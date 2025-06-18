@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   test.c                                             :+:      :+:    :+:   */
+/*   platform_test.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/18 14:47:27 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/18 14:47:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/18 14:54:07 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/18 14:55:48 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,9 +69,9 @@ int	main(void)
 	printf("Platform: Linux\n");
 #endif
 
-	printf("MLX window opened successfully!\n");
+	printf("MLX window opened successfully! :)\n");
 	printf("Press any key to see its keycode.\n");
-	printf("Press ESC to quit.\n");
+	printf("Press ESC to quit!!\n");
 
 	mlx_key_hook(data.win, key_hook, &data);
 	mlx_hook(data.win, 17, 0, close_hook, &data);
