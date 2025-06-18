@@ -1,0 +1,58 @@
+NAME = cub3D
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Darwin)
+    PLATFORM_FLAG = -DOS_MAC
+    MLX_DIR = ./minilibx_opengl
+    MLX_FLAGS = -framework OpenGL -framework AppKit
+else
+    PLATFORM_FLAG = -DOS_LINUX
+    MLX_DIR = ./minilibx-linux
+    MLX_FLAGS = -lXext -lX11 -lm
+endif
+LIBFT_DIR = libs/libft
+LIBFT = $(LIBFT_DIR)/libft.a
+LIBFTSNPRINTF_DIR = libs/ft_snprintf
+LIBFTSNPRINTF = $(LIBFTSNPRINTF_DIR)/libftsnprintf.a
+SRC_DIR = src
+OBJ_DIR = obj
+INC_DIR = include
+
+SRCS = $(SRC_DIR)/main.c
+OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+
+HEADERS = $(INC_DIR)/cub3D.h
+
+all: $(LIBFT) $(LIBFTSNPRINTF) $(NAME)
+
+$(NAME): $(OBJS) $(LIBFT) $(LIBFTSNPRINTF)
+	$(CC) $(CFLAGS) -o $@ $^ -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
+
+$(OBJ_DIR):
+	mkdir -p $(OBJ_DIR)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJS): | $(OBJ_DIR)
+
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
+
+$(LIBFTSNPRINTF):
+	$(MAKE) -C $(LIBFTSNPRINTF_DIR)
+
+clean:
+	@rm -rf $(OBJ_DIR)
+	$(MAKE) -C $(LIBFT_DIR) clean
+	$(MAKE) -C $(LIBFTSNPRINTF_DIR) clean
+
+fclean: clean
+	@rm -f $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C $(LIBFTSNPRINTF_DIR) fclean
+
+re: fclean all
+
+.PHONY: all clean fclean re
