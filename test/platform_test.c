@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 14:57:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/18 14:57:32 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/18 15:00:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,11 +32,7 @@ int	key_hook(int keycode, t_data *data)
 {
 	data->last_keycode = keycode;
 	snprintf(data->keycode_str, sizeof(data->keycode_str), "Last key pressed: %d", keycode);
-	
-	// Effacer la fenêtre (remplir en noir)
 	mlx_clear_window(data->mlx, data->win);
-	
-	// Afficher le texte dans la fenêtre
 	mlx_string_put(data->mlx, data->win, 50, 50, 0xFFFFFF, "Press any key to see its keycode");
 	mlx_string_put(data->mlx, data->win, 50, 80, 0xFFFFFF, "Press ESC to quit");
 	mlx_string_put(data->mlx, data->win, 50, 120, 0x00FF00, data->keycode_str);
@@ -77,18 +73,14 @@ int	main(void)
 		printf("Error: Failed to initialize MLX\n");
 		return (1);
 	}
-
 	data.win = mlx_new_window(data.mlx, 800, 600, "Test MLX - Press keys to see keycodes");
 	if (!data.win)
 	{
 		printf("Error: Failed to create window\n");
 		return (1);
 	}
-
 	data.last_keycode = -1;
 	snprintf(data.keycode_str, sizeof(data.keycode_str), "No key pressed yet");
-
-	// Affichage initial
 	mlx_string_put(data.mlx, data.win, 50, 50, 0xFFFFFF, "Press any key to see its keycode");
 	mlx_string_put(data.mlx, data.win, 50, 80, 0xFFFFFF, "Press ESC to quit");
 	mlx_string_put(data.mlx, data.win, 50, 120, 0x00FF00, data.keycode_str);
@@ -101,7 +93,6 @@ int	main(void)
 
 	mlx_key_hook(data.win, key_hook, &data);
 	mlx_hook(data.win, 17, 0, close_hook, &data);
-
 	mlx_loop(data.mlx);
 
 	return (0);
