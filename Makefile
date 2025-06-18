@@ -15,6 +15,7 @@ LIBFT_DIR = libs/libft
 LIBFT = $(LIBFT_DIR)/libft.a
 LIBFTSNPRINTF_DIR = libs/ft_snprintf
 LIBFTSNPRINTF = $(LIBFTSNPRINTF_DIR)/libftsnprintf.a
+MLX = $(MLX_DIR)/libmlx.a
 SRC_DIR = src
 OBJ_DIR = obj
 INC_DIR = include
@@ -24,10 +25,17 @@ OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 HEADERS = $(INC_DIR)/cub3D.h
 
+TEST_DIR = test
+TEST_SRC = test/platform_test.c
+TEST_NAME = test_cub3d
+
 all: $(LIBFT) $(LIBFTSNPRINTF) $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT) $(LIBFTSNPRINTF)
 	$(CC) $(CFLAGS) -o $@ $^ -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
+
+$(TEST_NAME): $(TEST_SRC) $(LIBFT) $(LIBFTSNPRINTF) $(MLX)
+	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
 
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
@@ -43,10 +51,15 @@ $(LIBFT):
 $(LIBFTSNPRINTF):
 	$(MAKE) -C $(LIBFTSNPRINTF_DIR)
 
+$(MLX):
+	$(MAKE) -C $(MLX_DIR)
+
 clean:
 	@rm -rf $(OBJ_DIR)
+	@rm -f $(TEST_NAME)
 	$(MAKE) -C $(LIBFT_DIR) clean
 	$(MAKE) -C $(LIBFTSNPRINTF_DIR) clean
+	$(MAKE) -C $(MLX_DIR) clean
 
 fclean: clean
 	@rm -f $(NAME)
@@ -55,4 +68,10 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+platformtest: $(LIBFT) $(LIBFTSNPRINTF) $(MLX)
+	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $(TEST_NAME) $(TEST_SRC) -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
+	./$(TEST_NAME)
+	rm -f $(TEST_NAME)
+
+.PHONY: all clean fclean re test
+
