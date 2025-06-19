@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/18 14:57:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 08:26:30 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/19 08:51:32 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,11 @@ int	key_hook(int keycode, t_data *data)
 	mlx_string_put(data->mlx, data->win, 50, 50, 0xFFFFFF, "Press any key to see its keycode");
 	mlx_string_put(data->mlx, data->win, 50, 80, 0xFFFFFF, "Press ESC to quit");
 	mlx_string_put(data->mlx, data->win, 50, 120, 0x00FF00, data->keycode_str);
-	
 #if OS_MAC
 	mlx_string_put(data->mlx, data->win, 50, 150, 0xFFFF00, "Platform: macOS");
 #else
 	mlx_string_put(data->mlx, data->win, 50, 150, 0xFFFF00, "Platform: Linux");
 #endif
-
 	if (keycode == KEY_ESC)
 	{
 		mlx_destroy_window(data->mlx, data->win);
@@ -84,13 +82,11 @@ int	main(void)
 	mlx_string_put(data.mlx, data.win, 50, 50, 0xFFFFFF, "Press any key to see its keycode");
 	mlx_string_put(data.mlx, data.win, 50, 80, 0xFFFFFF, "Press ESC to quit");
 	mlx_string_put(data.mlx, data.win, 50, 120, 0x00FF00, data.keycode_str);
-
 #if OS_MAC
 	mlx_string_put(data.mlx, data.win, 50, 150, 0xFFFF00, "Platform: macOS");
 #else
 	mlx_string_put(data.mlx, data.win, 50, 150, 0xFFFF00, "Platform: Linux");
 #endif
-
 	mlx_key_hook(data.win, key_hook, &data);
 	mlx_hook(data.win, 17, 0, close_hook, &data);
 	mlx_loop(data.mlx);
