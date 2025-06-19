@@ -14,7 +14,8 @@ BASE_OBJECTS = $(addprefix $(OBJDIR)/, $(patsubst %.c, %.o, $(BASE_SOURCES)))
 
 ADDITIONAL_SOURCES = ft_atol.c ft_htol.c ft_isspace.c ft_is_int_str.c ft_is_hex_str.c ft_cancel_newline_at_end.c \
 set.c ft_strcmp.c ft_isblank.c ft_remove_brackets.c ft_ptr_substr.c ft_quotes.c ft_str_only_spaces.c \
-ft_lstremove.c ft_lstsub.c ft_listfind.c ft_remove_quotes.c ft_strip.c ft_remove_last_backslash.c ft_strend.c debug.c
+ft_lstremove.c ft_lstsub.c ft_listfind.c ft_remove_quotes.c ft_strip.c ft_remove_last_backslash.c ft_strend.c 
+#debug.c
 #ft_strstr_outside.c
 ADDITIONAL_OBJECTS = $(addprefix $(OBJDIR)/, $(patsubst %.c, %.o, $(ADDITIONAL_SOURCES)))
 
