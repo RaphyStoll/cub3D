@@ -15,3 +15,4 @@ cub3D is a 3D graphics project inspired by the classic Wolfenstein 3D game. It i
 - **Compiler**: GCC or Clang
 - **Libraries**: 
   - `mlx` (MiniLibX)
+  - `libft`

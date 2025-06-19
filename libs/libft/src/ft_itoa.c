@@ -5,50 +5,69 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/09/21 13:10:31 by baschnit          #+#    #+#             */
-/*   Updated: 2025/06/18 14:12:33 by baschnit         ###   ########.fr       */
+/*   Created: 2025/05/04 13:59:00 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/19 12:59:12 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
+#include "../includes/ft_snprintf.h"
 
-static int	get_digits(int n)
+static size_t	ft_numlen(unsigned long n, int base)
 {
-	int	digits;
+	size_t	len;
 
-	digits = 1;
-	while (n / 10 != 0)
+	if (n == 0)
+		return (1);
+	len = 0;
+	while (n > 0)
 	{
-		n = n / 10;
-		digits++;
+		n /= base;
+		len++;
 	}
-	return (digits);
+	return (len);
+}
+
+static char	*allocate_itoa_str(int n, size_t *len, int *negative)
+{
+	unsigned int	num;
+
+	*negative = 0;
+	if (n < 0)
+		*negative = 1;
+	num = n;
+	if (n < 0)
+		num = -n;
+	*len = ft_numlen(num, 10) + *negative;
+	return ((char *)malloc(sizeof(char) * (*len + 1)));
+}
+
+static void	fill_itoa_str(char *str, unsigned int num, size_t len, int negative)
+{
+	if (negative)
+		str[0] = '-';
+	str[len] = '\0';
+	if (num == 0)
+		str[0] = '0';
+	while (num > 0)
+	{
+		str[--len] = (num % 10) + '0';
+		num /= 10;
+	}
 }
 
 char	*ft_itoa(int n)
 {
-	int		digits;
-	char	*target;
-	char	*start;
-	int		sign;
+	char			*str;
+	size_t			len;
+	unsigned int	num;
+	int				negative;
 
-	digits = get_digits(n);
-	sign = 1 - 2 * (n < 0);
-	target = malloc(sizeof(char) * (digits + (n < 0) + 1));
-	if (!target)
+	str = allocate_itoa_str(n, &len, &negative);
+	if (!str)
 		return (NULL);
-	start = target;
+	num = n;
 	if (n < 0)
-		*(target++) = '-';
-	target += digits;
-	*target = '\0';
-	target--;
-	*target = sign * (n % 10) + '0';
-	while (n / 10 != 0)
-	{
-		n = n / 10;
-		target--;
-		*target = sign * (n % 10) + '0';
-	}
-	return (start);
+		num = -n;
+	fill_itoa_str(str, num, len, negative);
+	return (str);
 }

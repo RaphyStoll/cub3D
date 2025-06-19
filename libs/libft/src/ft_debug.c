@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/19 11:58:06 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 11:58:29 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/19 13:28:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/19 13:28:19 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@
  * semaphore name, respectively.
  */
 
-#include "../include/ft_debug.h"
+#include "ft_debug.h"
 
 int g_debug_fd = 0;
 int g_debug_mode = 0;

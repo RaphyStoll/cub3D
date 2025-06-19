@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/05 11:36:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/05/05 11:37:33 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/19 13:14:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ char	*ft_strstr_outside(char *str, char *needle, int ignore_brackets)
 			if (brackets < 0 && !ignore_brackets)
 				return (NULL);
 		}
-		manage_quotes(str, &quotes);
+		ft_manage_quotes(str, &quotes);
 		str++;
 	}
 	return (NULL);
@@ -106,7 +106,7 @@ char	*ft_strstr_outside_rev(char *str, char *needle, int ignore_brackets)
 			brackets--;
 		if (!quotes && brackets > 0 && !ignore_brackets)
 			return (NULL);
-		manage_quotes(str, &quotes);
+		ft_manage_quotes(str, &quotes);
 		str--;
 	}
 	return (NULL);
