@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/19 09:27:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 09:27:48 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/19 09:32:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,7 @@ int	main(int ac, char **av)
 	}
 	else
 	{
-		data = malloc(sizeof(t_data));
-		if (!data)
+		if (!set(data, malloc(sizeof(t_data))));
 			return (1);
 		ft_memset(data, 0, sizeof(t_data));
 		if (parser(av[1], data))
