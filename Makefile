@@ -29,13 +29,16 @@ TEST_DIR = test
 TEST_SRC = test/platform_test.c
 TEST_NAME = test_cub3d
 
+LIBFTDEBUG_DIR = libs/ft_debug
+LIBFTDEBUG = $(LIBFTDEBUG_DIR)/libftdebug.a
+
 all: $(LIBFT) $(LIBFTSNPRINTF) $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT) $(LIBFTSNPRINTF)
 	$(CC) $(CFLAGS) -o $@ $^ -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
 
-$(TEST_NAME): $(TEST_SRC) $(LIBFT) $(LIBFTSNPRINTF) $(MLX)
-	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
+$(TEST_NAME): $(TEST_SRC) $(LIBFT) $(LIBFTSNPRINTF) $(MLX) $(LIBFTDEBUG)
+	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $@ $< -I$(INC_DIR) -L$(LIBFTDEBUG_DIR) -lftdebug -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
 
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
@@ -54,17 +57,22 @@ $(LIBFTSNPRINTF):
 $(MLX):
 	$(MAKE) -C $(MLX_DIR)
 
+$(LIBFTDEBUG):
+	$(MAKE) -C $(LIBFTDEBUG_DIR)
+
 clean:
 	@rm -rf $(OBJ_DIR)
 	@rm -f $(TEST_NAME)
 	$(MAKE) -C $(LIBFT_DIR) clean
 	$(MAKE) -C $(LIBFTSNPRINTF_DIR) clean
 	$(MAKE) -C $(MLX_DIR) clean
+	$(MAKE) -C $(LIBFTDEBUG_DIR) clean
 
 fclean: clean
 	@rm -f $(NAME)
 	$(MAKE) -C $(LIBFT_DIR) fclean
 	$(MAKE) -C $(LIBFTSNPRINTF_DIR) fclean
+	$(MAKE) -C $(LIBFTDEBUG_DIR) fclean
 
 re: fclean all
 

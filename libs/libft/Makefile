@@ -1,70 +1,70 @@
-NAME=libft.a
-OBJDIR=obj
-PRINTF_DIR=printf
+NAME = libft.a
 
-BASE_SOURCES = ft_atoi.c ft_bzero.c ft_calloc.c ft_isalnum.c ft_isalpha.c ft_isascii.c ft_isdigit.c ft_isprint.c \
-ft_itoa.c ft_memchr.c ft_memcmp.c ft_memcpy.c ft_memmove.c ft_memset.c \
-ft_split.c ft_strchr.c ft_strdup.c ft_striteri.c ft_strjoin.c ft_strlcat.c \
-ft_strlcpy.c ft_strlen.c ft_strmapi.c ft_strncmp.c ft_strnstr.c ft_strrchr.c ft_strtrim.c ft_substr.c \
-ft_tolower.c ft_toupper.c \
-ft_lstadd_back.c ft_lstadd_front.c ft_lstclear.c ft_lstdelone.c \
-ft_lstiter.c ft_lstlast.c ft_lstmap.c ft_lstnew.c ft_lstsize.c \
-ft_putchar_fd.c ft_putstr_fd.c ft_strcpy.c ft_realloc.c
-BASE_OBJECTS = $(addprefix $(OBJDIR)/, $(patsubst %.c, %.o, $(BASE_SOURCES)))
+OBJ_DIR = obj
+SRCDIR = libft/src
+PRINTFDIR = libft/ft_printf/src
+DEBUGDIR = libft/ft_debug/src
+SNPRINTFDIR = libft/ft_snprintf/src
 
-ADDITIONAL_SOURCES = ft_atol.c ft_htol.c ft_isspace.c ft_is_int_str.c ft_is_hex_str.c ft_cancel_newline_at_end.c \
-set.c ft_strcmp.c ft_isblank.c ft_remove_brackets.c ft_ptr_substr.c ft_quotes.c ft_str_only_spaces.c \
-ft_lstremove.c ft_lstsub.c ft_listfind.c ft_remove_quotes.c ft_strip.c ft_remove_last_backslash.c ft_strend.c 
-#debug.c
-#ft_strstr_outside.c
-ADDITIONAL_OBJECTS = $(addprefix $(OBJDIR)/, $(patsubst %.c, %.o, $(ADDITIONAL_SOURCES)))
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -I./include -Ift_debug/include -I$(PRINTFDIR) -Ift_snprintf/include -Iincludes
 
-GNL_SOURCES = get_next_line.c ft_stpcpy.c ft_join_list_to_str.c
-GNL_OBJECTS = $(addprefix $(OBJDIR)/, $(patsubst %.c, %.o, $(GNL_SOURCES)))
 
-PRINTF_SOURCES := ft_printf.c inner_length.c output_general.c output_general2.c \
-output_hex_int_ptr.c output_str_char.c parse_format_str.c split_format_str.c free_spec.c
-PRINTF_SOURCES := $(addprefix $(PRINTF_DIR)/, $(PRINTF_SOURCES))
-PRINTF_OBJECTS = $(addprefix $(OBJDIR)/, $(patsubst %.c, %.o, $(PRINTF_SOURCES:$(PRINTF_DIR)/%.c=%.o)))
+LIBFT_SRC =	$(SRCDIR)/ft_bzero.c $(SRCDIR)/ft_calloc.c \
+			$(SRCDIR)/ft_htol.c $(SRCDIR)/ft_isalnum.c $(SRCDIR)/ft_isalpha.c \
+			$(SRCDIR)/ft_isascii.c $(SRCDIR)/ft_isblank.c $(SRCDIR)/ft_isdigit.c \
+			$(SRCDIR)/ft_isprint.c $(SRCDIR)/ft_isspace.c $(SRCDIR)/ft_itoa.c \
+			$(SRCDIR)/ft_lstadd_back.c $(SRCDIR)/ft_lstadd_front.c $(SRCDIR)/ft_lstclear.c \
+			$(SRCDIR)/ft_lstdelone.c $(SRCDIR)/ft_lstiter.c $(SRCDIR)/ft_lstlast.c \
+			$(SRCDIR)/ft_lstmap.c $(SRCDIR)/ft_lstnew.c $(SRCDIR)/ft_lstremove.c \
+			$(SRCDIR)/ft_lstsize.c $(SRCDIR)/ft_lstsub.c $(SRCDIR)/ft_memchr.c \
+			$(SRCDIR)/ft_memcmp.c $(SRCDIR)/ft_memcpy.c $(SRCDIR)/ft_memmove.c \
+			$(SRCDIR)/ft_memset.c $(SRCDIR)/ft_putchar_fd.c $(SRCDIR)/ft_putstr_fd.c \
+			$(SRCDIR)/ft_realloc.c $(SRCDIR)/ft_split.c $(SRCDIR)/ft_strchr.c \
+			$(SRCDIR)/ft_strcmp.c $(SRCDIR)/ft_strcpy.c $(SRCDIR)/ft_strdup.c \
+			$(SRCDIR)/ft_strend.c $(SRCDIR)/ft_striteri.c $(SRCDIR)/ft_strjoin.c \
+			$(SRCDIR)/ft_strlcat.c $(SRCDIR)/ft_strlcpy.c $(SRCDIR)/ft_strlen.c \
+			$(SRCDIR)/ft_strmapi.c $(SRCDIR)/ft_strncmp.c $(SRCDIR)/ft_strnstr.c \
+			$(SRCDIR)/ft_str_only_spaces.c $(SRCDIR)/ft_strrchr.c $(SRCDIR)/ft_strstr_outside.c \
+			$(SRCDIR)/ft_strtrim.c $(SRCDIR)/ft_substr.c $(SRCDIR)/ft_tolower.c \
+			$(SRCDIR)/ft_toupper.c $(SRCDIR)/get_next_line.c $(SRCDIR)/set.c \
+			$(SRCDIR)/stop_time.c $(SRCDIR)/ft_atoi.c
 
-CC=gcc
-CFLAGS=-Wextra -Werror -Wall
-OBJECTS=$(BASE_OBJECTS) $(ADDITIONAL_OBJECTS) $(GNL_OBJECTS) $(PRINTF_OBJECTS)
+FT_DEBUG_SRC =	$(DEBUGDIR)ft_debug.c $(DEBUGDIR)ft_vdprintf.c
 
-OBJDIR_LIBFT = $(OBJDIR)/libft
-OBJDIR_PRINTF = $(OBJDIR)/printf
+FT_PRINTF_SRC = $(PRINTFDIR)/ft_printf.c $(PRINTFDIR)/src/src/free_spec.c $(PRINTFDIR)/src/inner_length.c \
+				$(PRINTFDIR)/src/null_str.c $(PRINTFDIR)/src/output_general.c $(PRINTFDIR)/src/output_general2.c \
+				$(PRINTFDIR)/src/output_hex_int_ptr.c $(PRINTFDIR)/src/output_str_char.c $(PRINTFDIR)/src/parse_format_str.c \
+				$(PRINTFDIR)/src/split_format_str.c
 
-BASE_OBJECTS = $(addprefix $(OBJDIR_LIBFT)/, $(patsubst %.c, %.o, $(BASE_SOURCES)))
-ADDITIONAL_OBJECTS = $(addprefix $(OBJDIR_LIBFT)/, $(patsubst %.c, %.o, $(ADDITIONAL_SOURCES)))
-GNL_OBJECTS = $(addprefix $(OBJDIR_LIBFT)/, $(patsubst %.c, %.o, $(GNL_SOURCES)))
-PRINTF_OBJECTS = $(addprefix $(OBJDIR_PRINTF)/, $(patsubst %.c, %.o, $(PRINTF_SOURCES:$(PRINTF_DIR)/%.c=%.o)))
+FT_SNPRINTF_SRC =	$(SNPRINTFDIR)/src/ft_buffer_utils.c $(SNPRINTFDIR)/src/ft_itoa.c \
+					$(SNPRINTFDIR)/src/ft_itoa_base.c $(SNPRINTFDIR)/src/ft_snprintf_core.c \
+					$(SNPRINTFDIR)/src/ft_snprintf_format_info.c $(SNPRINTFDIR)/src/ft_snprintf_format_numeric_arg.c \
+					$(SNPRINTFDIR)/src/ft_snprintf_format_parsing.c $(SNPRINTFDIR)/src/ft_snprintf_numeric_format.c \
+					$(SNPRINTFDIR)/src/ft_snprintf_numeric_setup.c $(SNPRINTFDIR)/src/ft_snprintf_padding.c \
+					$(SNPRINTFDIR)/src/ft_snprintf_parse_field_width.c $(SNPRINTFDIR)/src/ft_snprintf_parse_precision.c \
+					$(SNPRINTFDIR)/src/ft_snprtinf_process_non_format_chars.c $(SNPRINTFDIR)/src/ft_snprtinf_string_precision.c \
+					$(SNPRINTFDIR)/src/ft_utoa.c $(SNPRINTFDIR)/src/utils.c
+
+SOURCES = $(LIBFT_SRC) $(FT_DEBUG_SRC) $($(PRINTFDIR)_SRC) $(FT_SNPRINTF_SRC)
+OBJECTS = $(SOURCES:%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJDIR) $(OBJECTS)
-	@ar rcs $@ $(OBJECTS)
+$(NAME): $(OBJECTS)
+	@mkdir -p $(OBJ_DIR)
+	ar rcs $(NAME) $(OBJECTS)
 
-$(OBJDIR):
-	@mkdir -p $(OBJDIR)
-
-$(OBJDIR_LIBFT):
-	@mkdir -p $(OBJDIR_LIBFT)
-
-$(OBJDIR_PRINTF):
-	@mkdir -p $(OBJDIR_PRINTF)
-
-$(OBJDIR_LIBFT)/%.o: %.c | $(OBJDIR_LIBFT)
-	@$(CC) $(CFLAGS) -c -o $@ $<
-
-$(OBJDIR_PRINTF)/%.o: $(PRINTF_DIR)/%.c | $(OBJDIR_PRINTF)
-	@$(CC) $(CFLAGS) -c -o $@ $< -I$(PRINTF_DIR) -I.
+$(OBJ_DIR)/%.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	@rm -rf $(OBJDIR)
+	rm -rf $(OBJ_DIR)
 
 fclean: clean
-	@rm -f $(NAME)
+	rm -f $(NAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re $(OBJDIR)
+.PHONY: all clean fclean re

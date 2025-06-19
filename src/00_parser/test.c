@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/19 09:27:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 10:31:10 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/19 13:01:35 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/19 13:01:35 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,14 @@
 #include "parser.h"
 #include "libft.h"
 #include "types.h"
+#include "ft_debug.h"
 
 int	main(int ac, char **av)
 {
 	t_data	*data;
 
-	(void) ac;
-	(void) av;
+	init_debug();
+	data = NULL;
 	if (ac != 2)
 	{
 		ft_printf("Usage: %s <map_file>\n", av[0]);
@@ -30,7 +31,7 @@ int	main(int ac, char **av)
 	}
 	else
 	{
-		if (!set(data, malloc(sizeof(t_data))))
+		if (!set(&data, malloc(sizeof(t_data))))
 			return (1);
 		ft_memset(data, 0, sizeof(t_data));
 		if (parser(av[1], data))
@@ -40,6 +41,7 @@ int	main(int ac, char **av)
 		if (data->map)
 			free(data->map);
 		free(data);
+		close_debug_fd();
 		return (0);
 	}
 }
