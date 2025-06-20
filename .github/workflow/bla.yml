@@ -1,0 +1,29 @@
+name: Cube3D CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  ci:
+    name: Compilation & Tests & Report
+    runs-on: ubuntu-latest
+    env:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y valgrind gcc make python3 python3-pip jq
+        pip install norminette
+
+    - name: Run test pipeline (Python script)
+      run: python3 .github/script/tester.py
+      working-directory: ${{ github.workspace }}
