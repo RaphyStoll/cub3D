@@ -1,3 +1,8 @@
+TESTS_DIR = ci-test
+TEST_BIN_DIR = test_bin
+TEST_LOG_DIR = logs
+TESTS = ft_strlen
+
 NAME = cub3D
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
@@ -18,7 +23,7 @@ LIBFTSNPRINTF = $(LIBFTSNPRINTF_DIR)/libftsnprintf.a
 MLX = $(MLX_DIR)/libmlx.a
 SRC_DIR = src
 OBJ_DIR = obj
-INC_DIR = include
+INC_DIR = includes
 
 SRCS = $(SRC_DIR)/main.c
 OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
@@ -54,12 +59,30 @@ $(LIBFTSNPRINTF):
 $(MLX):
 	$(MAKE) -C $(MLX_DIR)
 
+$(TEST_BIN_DIR):
+	mkdir -p $@
+
+$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(LIBFTSNPRINTF) | $(TEST_BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
+
+.PHONY: tests
+tests: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
+
+
+#chaque new test ici
+$(foreach T, $(TESTS), $(eval .PHONY: test_$(T)))
+$(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
+
 clean:
 	@rm -rf $(OBJ_DIR)
 	@rm -f $(TEST_NAME)
 	$(MAKE) -C $(LIBFT_DIR) clean
 	$(MAKE) -C $(LIBFTSNPRINTF_DIR) clean
 	$(MAKE) -C $(MLX_DIR) clean
+	$(MAKE) clean-tests
+
+clean-tests:
+	@rm -rf $(TEST_BIN_DIR)
 
 fclean: clean
 	@rm -f $(NAME)
@@ -74,4 +97,3 @@ platformtest: $(LIBFT) $(LIBFTSNPRINTF) $(MLX)
 	rm -f $(TEST_NAME)
 
 .PHONY: all clean fclean re test
-
