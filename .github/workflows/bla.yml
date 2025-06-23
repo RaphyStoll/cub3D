@@ -25,5 +25,5 @@ jobs:
         pip install norminette
 
     - name: Run test pipeline (Python script)
-      run: python3 .github/script/tester.py
+      run: python3 .github/script/./run_unit_tests.sh
       working-directory: ${{ github.workspace }}
