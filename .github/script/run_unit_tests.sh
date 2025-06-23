@@ -1,15 +1,17 @@
 #!/bin/bash
 
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
 ### === CONFIGURATION ===
 
 # Dossiers
-TEST_BIN_DIR="../../test_bin"
+TEST_BIN_DIR="test_bin"
 LOG_DIR="logs"
 SUMMARY_FILE="summary.json"
-FAILED_LIST="../../../failed_tests.tmp"
+FAILED_LIST="failed_tests.tmp"
 
 # Makefile
-MAKE_TARGET="tests"
+MAKE_TARGET="ci-test"
 
 # Env file path (optionnel)
 ENV_FILE=".env"
@@ -81,7 +83,7 @@ EOF
 
 load_env() {
 	if [ -f "$ENV_FILE" ]; then
-		export $(grep -v '^#' "$ENV_FILE" | grep -E 'WEBHOOK_TEST|WEBHOOK_STATUS' | xargs)
+		export $(grep -v '^' "$ENV_FILE" | grep -E 'WEBHOOK_TEST|WEBHOOK_STATUS' | xargs)
 	fi
 }
 
@@ -212,3 +214,30 @@ send_discord_summary() {
 	fi
 
 	if [[ -z "${JSON//[[:space:]]/}" ]]; then
+		echo -e "${LIGHT_RED}❌ JSON vide, rien à envoyer.${RESET}"
+		send_status_error "Le résumé JSON est vide. Aucune donnée n’a été envoyée au webhook."
+		return
+	fi
+
+	echo -e "${CYAN}[3/3] 📤 Envoi du résumé à Discord...${RESET}"
+	echo -e "${MAGENTA}Contenu JSON généré :\n$JSON\n${RESET}"
+	RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" \
+		-X POST \
+		-d "$JSON" \
+		"$WEBHOOK_TEST")
+
+	if ! [[ "$RESPONSE" =~ ^[0-9]+$ ]] || [ "$RESPONSE" -ne 204 ]; then
+		echo -e "${LIGHT_RED}❌ Envoi échoué. Code HTTP: $RESPONSE${RESET}"
+	else
+		echo "✅ Résumé envoyé à Discord."
+	fi
+
+	send_combined_logs
+}
+
+### === EXECUTION PRINCIPALE ===
+
+load_env
+prepare_environment
+run_tests
+send_discord_summary
