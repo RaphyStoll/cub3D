@@ -15,9 +15,11 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 LIBFTSNPRINTF_DIR = $(LIBS_DIR)/ft_snprintf
 LIBFTSNPRINTF_INC = $(LIBFTSNPRINTF_DIR)/include
+LIBFTSNPRINTF = $(LIBFTSNPRINTF_DIR)/libftsnprintf.a
 
 LIBFTDEBUG_DIR = $(LIBS_DIR)/ft_debug
 LIBFTDEBUG_INC = $(LIBFTDEBUG_DIR)/include
+LIBFTDEBUG = $(LIBFTDEBUG_DIR)/libftdebug.a
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
@@ -37,7 +39,7 @@ TEST_NAME = test_parser
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
+$(NAME): $(LIBFT) $(LIBFTSNPRINTF) $(LIBFTDEBUG) $(OBJS)
 	$(AR) $(ARFLAGS) $@ $(OBJS)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
@@ -46,11 +48,17 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
 
-test: $(NAME) $(TEST_OBJ) $(LIBFT)
-	$(CC) $(CFLAGS) $(PLATFORM_FLAG) $(INCLUDES) $(TEST_OBJ) -o $(TEST_NAME) -L. -lparser -L$(LIBFT_DIR) -lft
+test: $(NAME) $(TEST_OBJ) $(LIBFT) $(LIBFTSNPRINTF) $(LIBFTDEBUG)
+	$(CC) $(CFLAGS) $(PLATFORM_FLAG) $(INCLUDES) $(TEST_OBJ) -o $(TEST_NAME) -L. -lparser -L$(LIBFTDEBUG_DIR) -lftdebug -L$(LIBFTSNPRINTF_DIR) -lftsnprintf -L$(LIBFT_DIR) -lft
 
 $(LIBFT):
 	@make -C $(LIBFT_DIR)
+
+$(LIBFTSNPRINTF):
+	@make -C $(LIBFTSNPRINTF_DIR)
+
+$(LIBFTDEBUG):
+	@make -C $(LIBFTDEBUG_DIR)
 
 clean:
 	@rm -rf $(OBJ_DIR)

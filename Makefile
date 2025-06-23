@@ -18,8 +18,6 @@ else
 endif
 LIBFT_DIR = libs/libft
 LIBFT = $(LIBFT_DIR)/libft.a
-LIBFTSNPRINTF_DIR = libs/ft_snprintf
-LIBFTSNPRINTF = $(LIBFTSNPRINTF_DIR)/libftsnprintf.a
 MLX = $(MLX_DIR)/libmlx.a
 SRC_DIR = src
 OBJ_DIR = obj
@@ -34,13 +32,21 @@ TEST_DIR = test
 TEST_SRC = test/platform_test.c
 TEST_NAME = test_cub3d
 
-all: $(LIBFT) $(LIBFTSNPRINTF) $(NAME)
+LIBFTDEBUG_DIR = libs/ft_debug
+LIBFTDEBUG = $(LIBFTDEBUG_DIR)/libftdebug.a
 
-$(NAME): $(OBJS) $(LIBFT) $(LIBFTSNPRINTF)
-	$(CC) $(CFLAGS) -o $@ $^ -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
+SRC = $(wildcard $(SRC_DIR)/*.c)
+OBJ = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
-$(TEST_NAME): $(TEST_SRC) $(LIBFT) $(LIBFTSNPRINTF) $(MLX)
-	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
+INCLUDES = -Iincludes
+
+all: $(LIBFT) $(NAME)
+
+$(NAME): $(OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) -o $@ $^ -I$(INC_DIR) -L$(LIBFT_DIR) 
+
+$(TEST_NAME): $(TEST_SRC) $(LIBFT) $(MLX)
+	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
 
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
@@ -52,9 +58,6 @@ $(OBJS): | $(OBJ_DIR)
 
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
-
-$(LIBFTSNPRINTF):
-	$(MAKE) -C $(LIBFTSNPRINTF_DIR)
 
 $(MLX):
 	$(MAKE) -C $(MLX_DIR)
@@ -76,8 +79,6 @@ $(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
 clean:
 	@rm -rf $(OBJ_DIR)
 	@rm -f $(TEST_NAME)
-	$(MAKE) -C $(LIBFT_DIR) clean
-	$(MAKE) -C $(LIBFTSNPRINTF_DIR) clean
 	$(MAKE) -C $(MLX_DIR) clean
 	$(MAKE) clean-tests
 
@@ -87,12 +88,11 @@ clean-tests:
 fclean: clean
 	@rm -f $(NAME)
 	$(MAKE) -C $(LIBFT_DIR) fclean
-	$(MAKE) -C $(LIBFTSNPRINTF_DIR) fclean
 
 re: fclean all
 
 platformtest: $(LIBFT) $(LIBFTSNPRINTF) $(MLX)
-	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $(TEST_NAME) $(TEST_SRC) -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
+	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $(TEST_NAME) $(TEST_SRC) -I$(INC_DIR) -L$(LIBFT_DIR) -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
 	./$(TEST_NAME)
 	rm -f $(TEST_NAME)
 
