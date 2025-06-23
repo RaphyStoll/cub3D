@@ -1,33 +1,8 @@
---62362-- === READ FILE ===
---62362-- O ./assets/north.xpm
+--65961-- File descriptor and semaphore initialized. Logging to file started.
 
---62362-- SO ./assets/south.xpm
-
---62362-- WE ./assets/west.xpm
-
---62362-- EA ./assets/east.xpm
-
---62362-- F 255,7,56
-
---62362-- C 225,30,0
-
---62362-- 1111111111111111111111111
-
---62362-- 1000000000000000000000001
-
---62362-- 1000000000000000000000001
-
---62362-- 1000000000000000000000001
-
---62362-- 1000000000000000000000001
-
---62362-- 1000000000000000000000001
-
---62362-- 1000000000000000000000001
-
---62362-- 1000001111111111000N00001
-
---62362-- 1000000000000000000000001
-
---62362-- 1111111111111111111111111
-
+--65961-- Start of parsing
+--65961-- Parsing map file: testmap/test.cub--65961-- Parsed texture path: %s
+--65961-- Parsed texture path: %s
+--65961-- Parsed texture path: %s
+--65961-- Parsed texture path: %s
+--65961-- Validating map with dimensions: 25x9--65961-- Checking map borders--65961-- Map not enclosed at position (0, 0)

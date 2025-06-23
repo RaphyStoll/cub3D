@@ -1,24 +1,47 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parser.h                                           :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/19 09:17:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 09:25:10 by blucken          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #ifndef PARSER_H
 # define PARSER_H
 
-# include <stdbool.h>
+# include "../libs/libft/includes/libft.h"
+# include <fcntl.h>
+# include <stdio.h>
 
-// Forward declaration of t_data which is defined in test.c
+# define DEBUG 1
+
+struct s_data;
 typedef struct s_data t_data;
 
-// Parser function prototype
-bool    parser(char *map_path, t_data *data);
+typedef struct s_rgb
+{
+    int r;
+    int g;
+    int b;
+} t_rgb;
+
+typedef struct s_map_data
+{
+    char    *north_texture;
+    char    *south_texture;
+    char    *west_texture;
+    char    *east_texture;
+    t_rgb   floor_color;
+    t_rgb   ceiling_color;
+    char    **map;
+    int     width;
+    int     height;
+    int     player_x;
+    int     player_y;
+    char    player_dir;
+} t_map_data;
+
+int         parser(const char *filename, t_data *data);
+t_map_data  *parse_map(const char *filename);
+void        free_map_data(t_map_data *data);
+int         validate_map(char **map, t_map_data *data);
+int         check_borders(char **map, int height, int width);
+int         check_player_position(char **map, t_map_data *data);
+int         parse_texture_path(char *line, char **texture_path);
+int         parse_color(char *line, t_rgb *color);
+int         is_map_line(char *line);
+char        **read_map_grid(int fd, int *height, int *width);
 
 #endif

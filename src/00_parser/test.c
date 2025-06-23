@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/19 13:01:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 13:01:35 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/23 13:35:30 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/23 13:38:30 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	main(int ac, char **av)
 	t_data	*data;
 
 	init_debug();
+	printf_debug("Start of parsing\n");
 	data = NULL;
 	if (ac != 2)
 	{
