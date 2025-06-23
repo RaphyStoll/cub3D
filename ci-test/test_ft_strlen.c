@@ -23,8 +23,9 @@ static int test_strlen_case(const char *input, const char *label, t_test_counter
 	{
 		printf(" > FAIL: [%s]: ft_strlen(\"%s\") = %zu (expected %zu)\n",
 			label, input, actual, expected);
-
 		fprintf(stderr, "ft_strlen: %s\n", label);
+		fprintf(stderr, " > FAIL: [%s]: ft_strlen(\"%s\") = %zu (expected %zu)\n",
+			label, input, actual, expected);
 		stats->failed++;
 		return false;
 	}
@@ -78,8 +79,6 @@ int main(void)
     RUN_SUBTEST("test_escaped_chars", test_escaped_chars, &stats);
     RUN_SUBTEST("test_long_text", test_long_text, &stats);
 
-    printf("===== Résumé =====\n");
-    printf("✅ %d / %d tests réussis\n", stats.passed, stats.total);
-    printf("❌ %d échec(s)\n", stats.failed);
+    PRINT_STATS
     return stats.failed;
 }
