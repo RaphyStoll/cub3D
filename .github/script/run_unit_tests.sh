@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
@@ -7,24 +8,15 @@ cd "$(git rev-parse --show-toplevel)" || exit 1
 # Dossiers
 TEST_BIN_DIR="test_bin"
 LOG_DIR="logs"
-SUMMARY_FILE="summary.json"
-FAILED_LIST="failed_tests.tmp"
+
+# Directories to check with norminette (modifiable)
+NORM_DIRS=(src includes)
 
 # Makefile
 MAKE_TARGET="ci-test"
 
 # Env file path (optionnel)
 ENV_FILE=".env"
-
-# Webhooks
-if [ -z "$WEBHOOK_TEST" ]; then
-	echo -e "${LIGHT_YELLOW}Error: WEBHOOK_TEST n’est pas défini. Veuillez le mettre dans .env ou en variable d'environnement.${RESET}"
-	exit 1
-fi
-
-if [ -z "$WEBHOOK_STATUS" ]; then
-	echo -e "${LIGHT_YELLOW}Warning: WEBHOOK_STATUS n’est pas défini ; les erreurs de status ne seront pas envoyées.${RESET}"
-fi
 
 ### === COULEURS TERMINAL ===
 
@@ -82,21 +74,92 @@ send_status_error() {
 }
 EOF
 	)
-	if [ -n "$WEBHOOK_STATUS" ]; then
-		curl -s -H "Content-Type: application/json" -X POST -d "$status_json" "$WEBHOOK_STATUS" >/dev/null
+	if [ -n "${WEBHOOK_STATUS:-}" ]; then
+		curl -s -H "Content-Type: application/json" -X POST -d "$status_json" "${WEBHOOK_STATUS:-}" >/dev/null
+	fi
+}
+
+send_log() {
+	local file="$1"
+	local hook_var="$2"
+	local url="${!hook_var}"
+	if [ -z "${!hook_var:-}" ]; then
+		echo -e "${LIGHT_YELLOW}⚠️ $hook_var non configuré, skip envoi de $file${RESET}"
+		return
+	fi
+	echo -e "${CYAN}📎 Envoi de $file via $hook_var...${RESET}"
+	curl -s -X POST "$url" \
+		-F "file=@$file" \
+		-F "payload_json={\"username\":\"CI Bot\",\"content\":\"📄 Résultat de $(basename "$file")\"}"
+}
+
+check_dependencies() {
+	local deps=(git norminette valgrind curl awk grep sed tee)
+	for cmd in "${deps[@]}"; do
+		if ! command -v "$cmd" >/dev/null 2>&1; then
+			echo -e "${LIGHT_RED}❌ Error: $cmd is not installed. Please install it before running CI.${RESET}"
+			send_status_error "Dependency $cmd not found."
+			exit 1
+		fi
+	done
+}
+
+check_test_binaries() {
+	if [ ! -d "$TEST_BIN_DIR" ]; then
+		echo -e "${LIGHT_RED}❌ Test binary directory $TEST_BIN_DIR not found.${RESET}"
+		send_status_error "Directory $TEST_BIN_DIR not found."
+		exit 1
+	fi
+	shopt -s nullglob
+	local bins=("$TEST_BIN_DIR"/*)
+	shopt -u nullglob
+	if [ ${#bins[@]} -eq 0 ]; then
+		echo -e "${LIGHT_RED}❌ No test binaries found in $TEST_BIN_DIR.${RESET}"
+		send_status_error "No test binaries found in $TEST_BIN_DIR."
+		exit 1
 	fi
 }
 
 load_env() {
+	# Ensure hooks are defined (empty if not set)
+	WEBHOOK_TEST="${WEBHOOK_TEST:-}"
+	WEBHOOK_STATUS="${WEBHOOK_STATUS:-}"
+	WEBHOOK_VALGRIND="${WEBHOOK_VALGRIND:-}"
+	WEBHOOK_NORM="${WEBHOOK_NORM:-}"
 	if [ -f "$ENV_FILE" ]; then
-		export $(grep -v '^' "$ENV_FILE" | grep -E 'WEBHOOK_TEST|WEBHOOK_STATUS' | xargs)
+		while IFS='=' read -r key val; do
+			case "$key" in
+			WEBHOOK_TEST)
+				if [ -z "$WEBHOOK_TEST" ]; then
+					WEBHOOK_TEST="$val"
+				fi
+				;;
+			WEBHOOK_STATUS)
+				if [ -z "$WEBHOOK_STATUS" ]; then
+					WEBHOOK_STATUS="$val"
+				fi
+				;;
+			WEBHOOK_VALGRIND)
+				if [ -z "$WEBHOOK_VALGRIND" ]; then
+					WEBHOOK_VALGRIND="$val"
+				fi
+				;;
+			WEBHOOK_NORM)
+				if [ -z "$WEBHOOK_NORM" ]; then
+					WEBHOOK_NORM="$val"
+				fi
+				;;
+			esac
+		done < <(grep -E '^(WEBHOOK_TEST|WEBHOOK_VALGRIND|WEBHOOK_NORM|WEBHOOK_STATUS)=' "$ENV_FILE")
 	fi
+
+	export WEBHOOK_TEST WEBHOOK_STATUS WEBHOOK_VALGRIND WEBHOOK_NORM
 }
 
 prepare_environment() {
 	mkdir -p "$LOG_DIR"
-	rm -f "$LOG_DIR"/*.log "$SUMMARY_FILE" "$FAILED_LIST"
-	echo -e "${CYAN}[1/3]🔨 Compilation des tests...${RESET}"
+	rm -f "$LOG_DIR"/*.log
+	echo -e "${CYAN}[1/5]🔨 Compilation des tests...${RESET}"
 	make "$MAKE_TARGET" || {
 		echo -e "${LIGHT_YELLOW}❌ Échec compilation des tests${RESET}"
 		exit 1
@@ -104,18 +167,18 @@ prepare_environment() {
 }
 
 run_tests() {
-	echo "[" >"$SUMMARY_FILE"
-	first=1
 	total=0
 	passed=0
 
 	for bin in "$TEST_BIN_DIR"/*; do
 		test_name=$(basename "$bin")
 		log_file="$LOG_DIR/$test_name.log"
-		echo -e "${CYAN}[2/3] 🧪 Lancement de $test_name ${RESET}"
+		echo -e "${CYAN}[2/5] 🧪 Lancement de $test_name ${RESET}"
 
 		"$bin" 2>&1 | tee "$log_file" | grep -vE '^Total:|^✅ Réussis:|^❌ Échecs:' >"$log_file.cleaned"
 		mv "$log_file.cleaned" "$log_file"
+
+		send_log "$log_file" WEBHOOK_TEST
 
 		if grep -q "KO 🔴" "$log_file"; then
 			status="KO"
@@ -126,13 +189,7 @@ run_tests() {
 		extract_summary_from_log "$log_file"
 		total=$((total + test_total))
 		passed=$((passed + test_passed))
-
-		[ $first -eq 0 ] && echo "," >>"$SUMMARY_FILE"
-		first=0
-		echo "  { \"test\": \"$test_name\", \"status\": \"$status\" }" >>"$SUMMARY_FILE"
 	done
-
-	echo "]" >>"$SUMMARY_FILE"
 }
 
 extract_summary_from_log() {
@@ -155,6 +212,31 @@ extract_summary_from_log() {
 	fi
 }
 
+run_norm_checks() {
+	NORM_STATUS="OK"
+	for dir in "${NORM_DIRS[@]}"; do
+		if [ ! -d "$dir" ]; then
+			echo -e "${LIGHT_YELLOW}⚠️ Directory $dir does not exist, skipping norm check.${RESET}"
+			continue
+		fi
+		log="$LOG_DIR/norm_${dir}.log"
+		echo -e "${CYAN}[3/5] 📝 Vérification norme sur $dir${RESET}"
+		norminette "$dir" >"$log" 2>&1 || NORM_STATUS="KO"
+		send_log "$log" WEBHOOK_NORM
+	done
+}
+
+run_valgrind_checks() {
+	VALGRIND_STATUS="OK"
+	for bin in "$TEST_BIN_DIR"/*; do
+		test_name=$(basename "$bin")
+		log="$LOG_DIR/valgrind_${test_name}.log"
+		echo -e "${CYAN}[4/5] 💀 Valgrind sur $test_name${RESET}"
+		valgrind --leak-check=full --error-exitcode=1 "$bin" >"$log" 2>&1 || VALGRIND_STATUS="KO"
+		send_log "$log" WEBHOOK_VALGRIND
+	done
+}
+
 generate_summary_json() {
 	JSON=$(
 		cat <<EOF
@@ -162,7 +244,7 @@ generate_summary_json() {
   "embeds": [
     {
       "title": "📋 Résultat des tests unitaires",
-      "description": "**$SUBTITLE**\\n\\n**Total:** $total\n**✅ Réussis:** $passed\n**❌ Échecs:** $failed$EXTRA_MSG",
+      "description": "**$SUBTITLE**\\n\\n**Total:** $total\\n**✅ Réussis:** $passed\\n**❌ Échecs:** $failed\\n**Norme:** $NORM_STATUS\\n**Valgrind:** $VALGRIND_STATUS$EXTRA_MSG",
       "color": $COLOR
     }
   ]
@@ -175,28 +257,17 @@ EOF
 send_combined_logs() {
 	local combined="$LOG_DIR/combined.log"
 	cat "$LOG_DIR"/*.log >"$combined"
-
-	echo -e "${CYAN}📎 Envoi du log complet à Discord...${RESET}"
-	curl -s -X POST "$WEBHOOK_TEST" \
-		-F "file=@$combined" \
-		-F "payload_json={\"username\":\"CI Bot\",\"content\":\"📄 Journal complet des tests en pièce jointe.\"}" \
-		>/dev/null
-	echo -e "${CYAN}✅ Log complet envoyé.${RESET}"
+	send_log "$combined" WEBHOOK_STATUS
 }
 
 collect_fail_details() {
 	awk '
-    /^ft_[^ ]+:/ {
-      fn = $0
-      if (getline && $0 ~ /^ > FAIL:/) {
-        print fn
-        print $0
-      }
-    }
+    /^----- .* -----$/ { header = $0 }
+    / > FAIL:/ { print header; print $0 }
   ' "$LOG_DIR"/*.log || true
 }
 
-send_discord_summary() {
+send_summary() {
 	total=${total:-0}
 	passed=${passed:-0}
 	failed=$((total - passed))
@@ -213,9 +284,14 @@ send_discord_summary() {
 
 	generate_summary_json
 
-	if [ -z "$WEBHOOK_TEST" ]; then
+	if [ -z "${WEBHOOK_TEST:-}" ]; then
 		echo -e "${LIGHT_RED}❌ Aucun webhook Discord défini. Abandon de l'envoi.${RESET}"
 		send_status_error "Aucun webhook de test n'est défini. Résumé non envoyé."
+		return
+	fi
+
+	if [ -z "${WEBHOOK_STATUS:-}" ]; then
+		echo -e "${LIGHT_YELLOW}⚠️ WEBHOOK_STATUS non configuré, skip résumé et log complet${RESET}"
 		return
 	fi
 
@@ -225,12 +301,12 @@ send_discord_summary() {
 		return
 	fi
 
-	echo -e "${CYAN}[3/3] 📤 Envoi du résumé à Discord...${RESET}"
+	echo -e "${CYAN}[5/5] 📤 Envoi du résumé à Discord...${RESET}"
 	echo -e "${MAGENTA}Contenu JSON généré :\n$JSON\n${RESET}"
 	RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" -H "Content-Type: application/json" \
 		-X POST \
 		-d "$JSON" \
-		"$WEBHOOK_TEST")
+		"$WEBHOOK_STATUS")
 
 	if ! [[ "$RESPONSE" =~ ^[0-9]+$ ]] || [ "$RESPONSE" -ne 204 ]; then
 		echo -e "${LIGHT_RED}❌ Envoi échoué. Code HTTP: $RESPONSE${RESET}"
@@ -241,9 +317,32 @@ send_discord_summary() {
 	send_combined_logs
 }
 
+check_webhook() {
+	if [ -z "${WEBHOOK_TEST:-}" ]; then
+		printf "${LIGHT_RED}❌ ERROR: WEBHOOK_TEST n’est pas défini. Merci de le passer en secret CI ou dans .env.${RESET}"
+		exit 1
+	fi
+
+	# Webhook de statut facultatif
+	if [ -z "${WEBHOOK_STATUS:-}" ]; then
+		printf "${LIGHT_YELLOW}⚠️ Warning: WEBHOOK_STATUS non défini ; les erreurs de status ne seront pas envoyées.${RESET}"
+	fi
+
+}
+
 ### === EXECUTION PRINCIPALE ===
 
-load_env
-prepare_environment
-run_tests
-send_discord_summary
+main() {
+	echo -e "${CYAN} starting ... ${RESET}"
+	check_dependencies
+	load_env
+	check_webhook
+	check_test_binaries
+	prepare_environment
+	run_tests
+	run_norm_checks
+	run_valgrind_checks
+	send_summary
+}
+
+main "$@"
