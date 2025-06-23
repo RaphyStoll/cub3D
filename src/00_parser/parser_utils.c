@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/23 13:40:09 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/23 13:41:11 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/23 14:44:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/23 14:44:59 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ int	is_map_line(char *line)
 	has_valid_char = 0;
 	while (line[i])
 	{
-		if (line[i] != ' ' && line[i] != '0' && line[i] != '1' && 
-			line[i] != 'N' && line[i] != 'S' && line[i] != 'E' && 
+		if (line[i] != ' ' && line[i] != '0' && line[i] != '1' && \
+			line[i] != 'N' && line[i] != 'S' && line[i] != 'E' && \
 			line[i] != 'W')
 			return (0);
 		if (line[i] == '0' || line[i] == '1' || line[i] == 'N' ||
@@ -49,12 +49,12 @@ int	parse_texture_path(char *line, char **texture_path)
 		return (0);
 	if (*texture_path)
 	{
-		print_debug("Duplicate texture path");
+		print_debug("Duplicate texture path\n");
 		free(trimmed);
 		return (0);
 	}
 	*texture_path = trimmed;
-	print_debug("Parsed texture path: %s", trimmed);
+	printf_debug("Parsed texture path: %s\n", trimmed);
 	return (1);
 }
 
@@ -64,10 +64,10 @@ static int	validate_color_values(char **parts)
 	int	g;
 	int	b;
 
-	if (!ft_is_int_str(parts[0]) || !ft_is_int_str(parts[1]) || 
+	if (!ft_is_int_str(parts[0]) || !ft_is_int_str(parts[1]) || \
 		!ft_is_int_str(parts[2]))
 	{
-		printf_debug("Color values must be numeric");
+		printf_debug("Color values must be numeric\n");
 		return (0);
 	}
 	r = ft_atoi(parts[0]);
@@ -75,7 +75,7 @@ static int	validate_color_values(char **parts)
 	b = ft_atoi(parts[2]);
 	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
 	{
-		printf_debug("Color values must be between 0 and 255");
+		printf_debug("Color values must be between 0 and 255\n");
 		return (0);
 	}
 	return (1);
@@ -95,7 +95,7 @@ int	parse_color(char *line, t_rgb *color)
 	free(trimmed);
 	if (!parts || ft_count_splits(parts) != 3)
 	{
-		printf_debug("Invalid color format (expected R,G,B)");
+		printf_debug("Invalid color format (expected R,G,B)\n");
 		ft_free_splits(parts);
 		return (0);
 	}

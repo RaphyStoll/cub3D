@@ -1,8 +1,11 @@
---65961-- File descriptor and semaphore initialized. Logging to file started.
+--79512-- File descriptor and semaphore initialized. Logging to file started.
 
---65961-- Start of parsing
---65961-- Parsing map file: testmap/test.cub--65961-- Parsed texture path: %s
---65961-- Parsed texture path: %s
---65961-- Parsed texture path: %s
---65961-- Parsed texture path: %s
---65961-- Validating map with dimensions: 25x9--65961-- Checking map borders--65961-- Map not enclosed at position (0, 0)
+--79512-- Start of parsing
+--79512-- Parsing map file: testmap/test.cub
+--79512-- Parsed texture path: ./assets/north.xpm
+--79512-- Parsed texture path: ./assets/south.xpm
+--79512-- Parsed texture path: ./assets/west.xpm
+--79512-- Parsed texture path: ./assets/east.xpm
+--79512-- Validating map with dimensions: 25x9
+--79512-- Checking map borders
+--79512-- Map not enclosed at position (0, 0)
