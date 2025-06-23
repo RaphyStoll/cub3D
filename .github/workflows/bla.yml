@@ -12,7 +12,7 @@ jobs:
     name: Compilation & Tests & Report
     runs-on: ubuntu-latest
     env:
-      DISCORD_WEBHOOK: ${{ env.DISCORD_WEBHOOK }}
+      DISCORD_WEBHOOK_TEST: ${{ secrets.WEBHOOK_TEST }}
 
     steps:
     - name: Checkout repository

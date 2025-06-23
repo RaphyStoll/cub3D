@@ -16,9 +16,15 @@ MAKE_TARGET="ci-test"
 # Env file path (optionnel)
 ENV_FILE=".env"
 
-# Webhooks (peuvent être surchargés par .env)
-WEBHOOK_TEST=""
-WEBHOOK_STATUS=""
+# Webhooks
+if [ -z "$WEBHOOK_TEST" ]; then
+	echo -e "${LIGHT_YELLOW}Error: WEBHOOK_TEST n’est pas défini. Veuillez le mettre dans .env ou en variable d'environnement.${RESET}"
+	exit 1
+fi
+
+if [ -z "$WEBHOOK_STATUS" ]; then
+	echo -e "${LIGHT_YELLOW}Warning: WEBHOOK_STATUS n’est pas défini ; les erreurs de status ne seront pas envoyées.${RESET}"
+fi
 
 ### === COULEURS TERMINAL ===
 
