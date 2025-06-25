@@ -1,77 +1,141 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
+#    Updated: 2025/06/25 16:31:47 by blucken          ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+# Program name
 NAME = cub3D
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror
+
+# Directories
+SRCDIR = src
+OBJDIR = obj
+INCDIR = includes
+LIBFTDIR = libs/libft
+
+# OS Detection
 UNAME_S := $(shell uname -s)
-ifeq ($(UNAME_S),Darwin)
-    PLATFORM_FLAG = -DOS_MAC
-    MLX_DIR = ./minilibx_opengl
-    MLX_FLAGS = -framework OpenGL -framework AppKit
+
+# MLX Configuration
+ifeq ($(UNAME_S), Darwin)
+	MLXDIR = minilibx_opengl
+	MLX_FLAGS = -framework OpenGL -framework AppKit
 else
-    PLATFORM_FLAG = -DOS_LINUX
-    MLX_DIR = ./minilibx-linux
-    MLX_FLAGS = -lXext -lX11 -lm
+	MLXDIR = minilibx-linux
+	MLX_FLAGS = -lXext -lX11 -lm
 endif
-LIBFT_DIR = libs/libft
-LIBFT = $(LIBFT_DIR)/libft.a
-MLX = $(MLX_DIR)/libmlx.a
-SRC_DIR = src
-OBJ_DIR = obj
-INC_DIR = include
 
-SRCS = $(SRC_DIR)/main.c
-OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+# Compiler and flags
+CC = cc
+CFLAGS = -Wall -Wextra -Werror -g
+INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR)
 
-HEADERS = $(INC_DIR)/cub3D.h
+# Libraries
+LIBFT = $(LIBFTDIR)/libft.a
+MLX = $(MLXDIR)/libmlx.a
 
-TEST_DIR = test
-TEST_SRC = test/platform_test.c
-TEST_NAME = test_cub3d
+# Source files
+SRCFILES = main.c \
+		   init.c \
+		   map_config_parser.c \
+		   map_grid_parser.c \
+		   map_parser.c \
+		   parsing.c \
+		   texture_loader.c \
+		   textures.c \
+		   time.c \
+		   utils.c \
+		   doors.c \
+		   sprites.c \
+		   utils/color_debug.c \
+		   utils/debug_utils.c \
+		   utils/memory_utils.c
 
-LIBFTDEBUG_DIR = libs/ft_debug
-LIBFTDEBUG = $(LIBFTDEBUG_DIR)/libftdebug.a
+# Object files
+SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 
-SRC = $(wildcard $(SRC_DIR)/*.c)
-OBJ = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
+# Colors for pretty output
+GREEN = \033[0;32m
+RED = \033[0;31m
+BLUE = \033[0;34m
+YELLOW = \033[0;33m
+NC = \033[0m
 
-INCLUDES = -Iincludes
+# Default target
+all: $(NAME)
 
-all: $(LIBFT) $(NAME)
+# Main target
+$(NAME): $(LIBFT) $(MLX) $(SRCOBJ)
+	@echo "$(BLUE)Linking $(NAME)...$(NC)"
+	@$(CC) $(CFLAGS) $(SRCOBJ) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -o $(NAME)
+	@echo "$(GREEN)✅ $(NAME) compiled successfully!$(NC)"
 
-$(NAME): $(OBJS) $(LIBFT)
-	$(CC) $(CFLAGS) -o $@ $^ -I$(INC_DIR) -L$(LIBFT_DIR) 
+# Compile source files
+$(OBJDIR)/%.o: $(SRCDIR)/%.c
+	@mkdir -p $(dir $@)
+	@echo "$(YELLOW)Compiling $<...$(NC)"
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
-$(TEST_NAME): $(TEST_SRC) $(LIBFT) $(MLX)
-	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
-
-$(OBJ_DIR):
-	mkdir -p $(OBJ_DIR)
-
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
-
-$(OBJS): | $(OBJ_DIR)
-
+# Build libft
 $(LIBFT):
-	$(MAKE) -C $(LIBFT_DIR)
+	@echo "$(BLUE)Building libft...$(NC)"
+	@$(MAKE) -C $(LIBFTDIR)
 
+# Build MLX
 $(MLX):
-	$(MAKE) -C $(MLX_DIR)
+	@echo "$(BLUE)Building MLX...$(NC)"
+	@$(MAKE) -C $(MLXDIR)
 
+# Clean object files
 clean:
-	@rm -rf $(OBJ_DIR)
-	@rm -f $(TEST_NAME)
-	$(MAKE) -C $(MLX_DIR) clean
+	@echo "$(RED)Cleaning object files...$(NC)"
+	@rm -rf $(OBJDIR)
+	@$(MAKE) -C $(LIBFTDIR) clean
+	@$(MAKE) -C $(MLXDIR) clean
 
+# Clean everything
 fclean: clean
+	@echo "$(RED)Cleaning executable and libraries...$(NC)"
 	@rm -f $(NAME)
-	$(MAKE) -C $(LIBFT_DIR) fclean
+	@$(MAKE) -C $(LIBFTDIR) fclean
+	@$(MAKE) -C $(MLXDIR) clean
 
+# Rebuild everything
 re: fclean all
 
-platformtest: $(LIBFT) $(LIBFTSNPRINTF) $(MLX)
-	$(CC) $(CFLAGS) $(PLATFORM_FLAG) -o $(TEST_NAME) $(TEST_SRC) -I$(INC_DIR) -L$(LIBFT_DIR) -L$(MLX_DIR) -lmlx $(MLX_FLAGS)
-	./$(TEST_NAME)
-	rm -f $(TEST_NAME)
+# Additional targets
+debug: CFLAGS += -DDEBUG
+debug: re
 
-.PHONY: all clean fclean re test
+# Run with test map
+test: $(NAME)
+	@echo "$(GREEN)Running cub3D with test map...$(NC)"
+	@./$(NAME) maps/test.cub
 
+# Install dependencies (for Linux)
+install_deps:
+ifeq ($(UNAME_S), Linux)
+	@echo "$(YELLOW)Installing dependencies for Linux...$(NC)"
+	@sudo apt-get update
+	@sudo apt-get install gcc make xorg libxext-dev libbsd-dev
+endif
+
+# Help target
+help:
+	@echo "$(BLUE)Available targets:$(NC)"
+	@echo "  all      - Build the program"
+	@echo "  clean    - Remove object files"
+	@echo "  fclean   - Remove object files and executable"
+	@echo "  re       - Rebuild everything"
+	@echo "  debug    - Build with debug flags"
+	@echo "  test     - Run with test map"
+	@echo "  help     - Show this help"
+
+# Declare phony targets
+.PHONY: all clean fclean re debug test install_deps help

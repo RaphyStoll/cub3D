@@ -5,14 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/18 14:57:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 08:51:32 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/25 15:54:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/25 15:54:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/platform.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include "cub3d.h"
+#include "platform.h"
 
 #if OS_MAC
 # include "../minilibx_opengl/mlx.h"

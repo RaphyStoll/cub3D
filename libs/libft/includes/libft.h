@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/23 13:13:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/23 13:13:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/24 11:50:06 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/24 11:51:07 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define LIBFT_H
 # include <stddef.h>
 # include <stdarg.h>
+# include "t_spec.h"
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 50
@@ -38,9 +39,11 @@ typedef struct s_typed_ptr
 	void	*ptr_malloc;
 }	t_typed_ptr;
 
-
+int		ft_dprintf(int fd, const char *format, ...);
 int		ft_printf(const char *format, ...);
 int		ft_eprintf(const char *format, ...);
+int		ft_vdprintf(int fd, const char *format, va_list ap);
+int		output_conversions(int fd, t_spec *spec, va_list args);
 
 void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);

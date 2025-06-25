@@ -20,9 +20,10 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -rf $(OBJDIR)
+	@rm -rf $(OBJDIR)
 
 fclean: clean
+	@rm -rf $(OBJDIR)
 	rm -f $(NAME)
 
 re: fclean all

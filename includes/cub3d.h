@@ -1,0 +1,102 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/25 18:34:46 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/25 18:34:46 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CUB3D_H
+# define CUB3D_H
+
+# include <stdio.h>
+# include <stdlib.h>
+# include <fcntl.h>
+# include <math.h>
+# include <stdint.h>
+# include <time.h>
+# include <sys/time.h>
+# include <limits.h>
+# include <unistd.h>
+# include <string.h>
+# include "libft.h"
+# include "platform.h"
+# include "types.h"
+# include "debug.h"
+# include "keycodes.h"
+# include "error_string.h"
+# include "ft_debug.h"
+
+# if OS_MAC
+#  include "../minilibx_opengl/mlx.h"
+# else
+#  include "../minilibx-linux/mlx.h"
+# endif
+
+# define WIN_WIDTH 1600
+# define WIN_HEIGHT 1200
+
+# define MOVE_SPEED 0.1
+# define ROT_SPEED 0.1
+# define SPRINT_FACTOR 2
+
+int			main(int argc, char **argv);
+int			exit_handler(t_data *data);
+
+void		init_data(t_data *data);
+void		cleanup(t_data *data);
+void		init_doors(t_data *data);
+
+int			parse_map(t_data *data, char *file_path);
+
+int			parse_color(char *line);
+int			check_if_texture_path(char *str);
+int			parse_identifier(t_data *data, char *line);
+int			parse_map_config(t_data *data, int fd);
+
+void		initialize_player(t_data *data, int y, int x, char direction);
+int			parse_map_grid(t_data *data, int fd, char *file_path);
+int			count_map_lines(int fd, char *line);
+
+int			parse_map_from_file(t_data *data, char *filename);
+
+int			load_texture(t_data *data, t_img *img, char *path);
+int			load_textures(t_data *data);
+
+int			load_all_textures(t_data *data);
+
+int			create_rgb(int r, int g, int b);
+
+unsigned long	get_fps(t_data *data);
+time_t		get_time_in_ms(void);
+
+void		debug_print_file(const char *filename);
+void		debug_color_values(int color, const char *label);
+void		print_debug_info(t_data *data);
+void		check_memory_usage(t_data *data);
+void		print_detailed_map_info(t_data *data);
+void		debug_map_loading(char *line, int line_num, const char *stage);
+int			check_color_validity(t_data *data);
+void		print_map_debug(t_data *data);
+
+void		debug_color(int color, const char *name);
+int			verify_colors(t_data *data);
+void		test_color_implementation(void);
+
+void		safe_free(void **ptr);
+void		free_2d_array(char ***array);
+void		check_alloc(void *ptr, t_data *data);
+void		*safe_malloc(size_t size, t_data *data);
+void		*safe_malloc_array(size_t count, size_t size, t_data *data);
+
+void		detect_doors(t_data *data);
+
+int			process_map_for_sprites(t_data *data);
+int			get_sprite_texture_id(t_data *data, int sprite_id);
+void		sort_sprites_by_distance(t_data *data);
+
+#endif

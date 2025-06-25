@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/09/24 11:10:03 by baschnit          #+#    #+#             */
-/*   Updated: 2025/06/18 14:09:38 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/24 11:23:51 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,5 +17,6 @@
 
 t_spec	*newspec(char *s, char conv);
 void	parse_spec(void *spec);
+int	get_specs_str_from_format_str(const char *format, t_spec_list **specs);
 
 #endif

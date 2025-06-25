@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/19 08:57:22 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 08:58:48 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/25 17:19:17 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/25 17:19:40 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@
 # include <semaphore.h>
 # include <stdbool.h>
 # include <stddef.h>
+# include <ft_snprintf.h>
 
 extern int		g_debug_fd;
 extern int		g_debug_mode;
@@ -38,6 +39,9 @@ extern sem_t	*g_sem_write;
 # endif
 # ifndef DEBUG_MODE
 #  define DEBUG_MODE 0
+# endif
+# ifndef PRINT_PID
+#  define PRINT_PID 0
 # endif
 
 # ifndef SEM_NAME_WRITE
@@ -50,6 +54,5 @@ int		close_debug_fd(void);
 void	print_debug(char *msg);
 int		printf_debug(const char *format, ...);
 int		ft_dprintf(int fd, const char *format, ...);
-int		ft_vdprintf(int fd, const char *format, va_list ap);
 
 #endif

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/19 13:28:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/23 11:52:59 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/25 17:19:55 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/25 17:20:06 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,12 +137,14 @@ int	printf_debug(const char *format, ...)
 	int		ret;
 	int		fd;
 
+	ret = 0;
 	if (g_sem_write)
 		sem_wait(g_sem_write);
 	fd = g_debug_fd;
 	if (fd <= 0)
 		fd = STDOUT_FILENO;
-	ret = ft_dprintf(fd, "--%i-- ", getpid());
+	if (PRINT_PID)
+		ret = ft_dprintf(fd, "--%i-- ", getpid());
 	va_start(args, format);
 	ret += vdprintf(fd, format, args);
 	va_end(args);
@@ -259,3 +261,6 @@ bool	init_debug(void)
 	print_debug("File descriptor and semaphore initialized. Logging to file started.\n");
 	return (true);
 }
+
+/* Note: ft_vdprintf est implémenté dans ft_printf.c */
+extern int	ft_vdprintf(int fd, const char *format, va_list ap);
