@@ -24,8 +24,13 @@ def parse_memory_log(lines: List[str]) -> str:
     parsed = []
     capture = False
     for line in lines:
-        if "ERROR SUMMARY:" in line or "leaks Report Version:" in line:
-            capture = True
+        if not capture:
+            if (
+                line.startswith("Process ")
+                or "ERROR SUMMARY:" in line
+                or "leaks Report Version:" in line
+            ):
+                capture = True
         if capture:
             parsed.append(line)
     return "".join(parsed).strip()
