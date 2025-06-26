@@ -16,7 +16,7 @@ typedef struct s_test_counters {
 	printf("===== Résumé =====\n"); \
     printf("✅ %d / %d tests réussis\n", stats.passed, stats.total); \
     printf("❌ %d échec(s)\n", stats.failed); \
-	fprintf(stderr, "\n"); \
+	fprintf(stderr, "\n");
 	
 #define ASSERT_EQ(expected, actual) do { \
 	if ((expected) != (actual)) { \
