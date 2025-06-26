@@ -1,26 +1,28 @@
---91086-- File descriptor and semaphore initialized. Logging to file started.
+--3943-- File descriptor and semaphore initialized. Logging to file started.
 
 Data initialized successfully
-=== Debug: File content 'maps/test.cub' ===
-  1: NO ./assets/wolftex/xpm/greystone.xpm
-  2: SO ./assets/wolftex/xpm/greystone.xpm
-  3: WE ./assets/wolftex/xpm/greystone.xpm
-  4: EA ./assets/wolftex/xpm/greystone.xpm
-  5: F 255,7,56
-  6: C ./assets/wolftex/xpm/purplestone.xpm
-  7: 2 ./assets/wolftex/xpm/greenlight.xpm
-  8: 3 ./assets/wolftex/xpm/pillar.xpm
-  9: D ./assets/wolftex/xpm/greystone.xpm
- 10: 1111111111111111111111111
- 11: 1000000000000000000000001
- 12: 1000000000000000000000001
- 13: 1000000020000000000D00001
- 14: 1000000000000000000000001
- 15: 1000000000000003000000001
- 16: 1000000000000000000000001
- 17: 1000001111111111000N00001
- 18: 1000000000000000000000001
- 19: 1111111111111111111111111
+=== Debug: File content 'maps/bad/wall_none.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 00000
+ 10: 00000
+ 11: 00S00
+ 12: 00000
+ 13: 00000
+ 14: 00000
+ 15: 00000
+ 16: 00000
+ 17: 00000
+ 18: 00000
+ 19: 00000
+ 20: 00000
+ 21: 00000
 === End of file ===
 
 Start config parsing
@@ -29,99 +31,112 @@ token received : SO
 token received : WE
 token received : EA
 token received : F
-Start parsing line :  255,7,56
+Start parsing line :  20,20,20
 
-Parsing color line: '255,7,56'
-Color components parsed: R:255 G:7 B:56
-Creating RGB color: R=255, G=7, B=56
-Resulting color: 0xFF0738
-Color parsed: R:255 G:7 B:56 => 0xFF0738
+Parsing color line: '20,20,20'
+Color components parsed: R:20 G:20 B:20
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
 token received : C
-Ceiling texture path: ./assets/wolftex/xpm/purplestone.xpm
-token received : 2
-Sprite 2 texture: ./assets/wolftex/xpm/greenlight.xpm
-token received : 3
-Sprite 3 texture: ./assets/wolftex/xpm/pillar.xpm
-token received : D
-Door texture: ./assets/wolftex/xpm/greystone.xpm
-Found start of map at line: 1111111111111111111111111
+Start parsing line :  200,200,200
 
-End of config parsing - all required elements found
+Parsing color line: '200,200,200'
+Color components parsed: R:200 G:200 B:200
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Found start of map at line: 00000
+
+End of config parsing - all required elements found :D
 Start map grid parsing
- LOADING [count] - Line 1: 'SO ./assets/NO ./assets/wolftex/xpm/greystone.xpm'
- LOADING [count] - Line 2: 'SO ./assets/wolftex/xpm/greystone.xpm'
- LOADING [count] - Line 3: 'WE ./assets/wolftex/xpm/greystone.xpm'
- LOADING [count] - Line 4: 'EA ./assets/wolftex/xpm/greystone.xpm'
- LOADING [count] - Line 5: 'F 255,7,56'
- LOADING [count] - Line 6: 'C ./assets/wolftex/xpm/purplestone.xpm'
- LOADING [count] - Line 7: '2 ./assets/wolftex/xpm/greenlight.xpm'
- LOADING [count] - Line 8: '3 ./assets/wolftex/xpm/pillar.xpm'
- LOADING [count] - Line 9: 'D ./assets/wolftex/xpm/greystone.xpm'
- LOADING [count] - Line 10: '1111111111111111111111111'
- LOADING [count] - Line 11: '1000000000000000000000001'
- LOADING [count] - Line 12: '1000000000000000000000001'
- LOADING [count] - Line 13: '1000000020000000000D00001'
- LOADING [count] - Line 14: '1000000000000000000000001'
- LOADING [count] - Line 15: '1000000000000003000000001'
- LOADING [count] - Line 16: '1000000000000000000000001'
- LOADING [count] - Line 17: '1000001111111111000N00001'
- LOADING [count] - Line 18: '1000000000000000000000001'
- LOADING [count] - Line 19: '1111111111111111111111111'
-Map dimensions detected: 25 x 10
- LOADING [loading] - Line 1: '1111111111111111111111111'
- LOADING [loading] - Line 2: '1000000000000000000000001'
- LOADING [loading] - Line 3: '1000000000000000000000001'
- LOADING [loading] - Line 4: '1000000020000000000D00001'
-Added sprite 2 at position (8, 3)
- LOADING [loading] - Line 5: '1000000000000000000000001'
- LOADING [loading] - Line 6: '1000000000000003000000001'
-Added sprite 3 at position (15, 5)
- LOADING [loading] - Line 7: '1000000000000000000000001'
- LOADING [loading] - Line 8: '1000001111111111000N00001'
- LOADING [loading] - Line 9: '1000000000000000000000001'
- LOADING [loading] - Line 10: '1111111111111111111111111'
+ LOADING [count] - Line 1: '00S00NO textures/test/north.xpm'
+ LOADING [count] - Line 2: 'SO textures/test/south.xpm'
+ LOADING [count] - Line 3: 'WE textures/test/west.xpm'
+ LOADING [count] - Line 4: 'EA textures/test/east.xpm'
+ LOADING [count] - Line 5: ''
+ LOADING [count] - Line 6: 'F 20,20,20'
+ LOADING [count] - Line 7: 'C 200,200,200'
+ LOADING [count] - Line 8: ''
+ LOADING [count] - Line 9: '00000'
+ LOADING [count] - Line 10: '00000'
+ LOADING [count] - Line 11: '00S00'
+ LOADING [count] - Line 12: '00000'
+ LOADING [count] - Line 13: '00000'
+ LOADING [count] - Line 14: '00000'
+ LOADING [count] - Line 15: '00000'
+ LOADING [count] - Line 16: '00000'
+ LOADING [count] - Line 17: '00000'
+ LOADING [count] - Line 18: '00000'
+ LOADING [count] - Line 19: '00000'
+ LOADING [count] - Line 20: '00000'
+ LOADING [count] - Line 21: '00000'
+Map dimensions detected: 31 x 21
+ LOADING [loading] - Line 1: '00000'
+ LOADING [loading] - Line 2: '00000'
+ LOADING [loading] - Line 3: '00S00'
+ LOADING [loading] - Line 4: '00000'
+ LOADING [loading] - Line 5: '00000'
+ LOADING [loading] - Line 6: '00000'
+ LOADING [loading] - Line 7: '00000'
+ LOADING [loading] - Line 8: '00000'
+ LOADING [loading] - Line 9: '00000'
+ LOADING [loading] - Line 10: '00000'
+ LOADING [loading] - Line 11: '00000'
+ LOADING [loading] - Line 12: '00000'
+ LOADING [loading] - Line 13: '00000'
 === Map Info ===
-Map dimensions: 25 x 10
+Map dimensions: 31 x 21
 Map content:
-  1: 1111111111111111111111111
-  2: 1000000000000000000000001
-  3: 1000000000000000000000001
-  4: 1000000000000000000D00001
-  5: 1000000000000000000000001
-  6: 1000000000000000000000001
-  7: 1000000000000000000000001
-  8: 1000001111111111000000001
-  9: 1000000000000000000000001
- 10: 1111111111111111111111111
+  1: 00000                          
+  2: 00000                          
+  3: 00000                          
+  4: 00000                          
+  5: 00000                          
+  6: 00000                          
+  7: 00000                          
+  8: 00000                          
+  9: 00000                          
+ 10: 00000                          
+ 11: 00000                          
+ 12: 00000                          
+ 13: 00000                          
+ 14: (null)
+ 15: (null)
+ 16: (null)
+ 17: (null)
+ 18: (null)
+ 19: (null)
+ 20: (null)
+ 21: (null)
 
-Detected 1 doors
+Detected 0 doors
 === Processing map for sprites ===
-Processed 2 sprites
-Loading texture: ./assets/wolftex/xpm/greystone.xpm
-Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
-Loading texture: ./assets/wolftex/xpm/greystone.xpm
-Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
-Loading texture: ./assets/wolftex/xpm/greystone.xpm
-Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
-Loading texture: ./assets/wolftex/xpm/greystone.xpm
-Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
-Loading texture: ./assets/wolftex/xpm/purplestone.xpm
-Successfully loaded texture ./assets/wolftex/xpm/purplestone.xpm (64x64)
-Loading texture: ./assets/wolftex/xpm/greystone.xpm
-Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
 
 === MAP DEBUG ===
-1111111111111111111111111
-1000000000000000000000001
-1000000000000000000000001
-1000000000000000000D00001
-1000000000000000000000001
-1000000000000000000000001
-1000000000000000000000001
-1000001111111111000000001
-1000000000000000000000001
-1111111111111111111111111
-Player position: (19.50, 7.50)
-Player direction: (0.00, -1.00)
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+00000                          
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
 ================
 

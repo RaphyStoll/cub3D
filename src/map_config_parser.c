@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/25 18:59:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 19:04:30 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/26 10:42:32 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/26 10:42:37 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -202,7 +202,7 @@ int	parse_identifier(t_data *data, char *line)
 		}
 		else
 		{
-			fd_dprintf(STDERR_FILENO, "Error: Too many sprite configurations (max 8)\n");
+			ft_dprintf(STDERR_FILENO, "Error: Too many sprite configurations (max 8)\n");
 			result = -1;
 		}
 	}

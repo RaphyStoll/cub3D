@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/25 16:31:47 by blucken          ###   ########.fr        #
+#    Updated: 2025/06/26 11:04:23 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -113,10 +113,11 @@ re: fclean all
 debug: CFLAGS += -DDEBUG
 debug: re
 
-# Run with test map
-test: $(NAME)
-	@echo "$(GREEN)Running cub3D with test map...$(NC)"
-	@./$(NAME) maps/test.cub
+# Run parser tests on all maps
+parsertest: $(NAME)
+	@echo "$(GREEN)Running parser tests on all maps...$(NC)"
+	@chmod +x test_maps.sh
+	@./test_maps.sh
 
 # Install dependencies (for Linux)
 install_deps:
@@ -133,9 +134,9 @@ help:
 	@echo "  clean    - Remove object files"
 	@echo "  fclean   - Remove object files and executable"
 	@echo "  re       - Rebuild everything"
-	@echo "  debug    - Build with debug flags"
-	@echo "  test     - Run with test map"
-	@echo "  help     - Show this help"
+	@echo "  debug      - Build with debug flags"
+	@echo "  parsertest - Run parser tests on all maps"
+	@echo "  help       - Show this help"
 
 # Declare phony targets
-.PHONY: all clean fclean re debug test install_deps help
+.PHONY: all clean fclean re debug parsertest install_deps help
