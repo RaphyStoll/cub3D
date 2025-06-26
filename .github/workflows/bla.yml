@@ -12,18 +12,30 @@ jobs:
     name: Compilation & Tests & Report
     runs-on: ubuntu-latest
     env:
-      DISCORD_WEBHOOK_TEST: ${{ secrets.WEBHOOK_TEST }}
+      WEBHOOK_TEST: ${{ secrets.WEBHOOK_TEST }}
+      WEBHOOK_STATUS: ${{ secrets.WEBHOOK_STATUS }}
+      WEBHOOK_VALGRIND: ${{ secrets.WEBHOOK_VALGRING }}
+      WEBHOOK_NORM: ${{ secrets.WEBHOOK_NORM }}
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-    - name: Install dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y valgrind gcc make python3 python3-pip jq
-        pip install norminette
+      - name: Setup Python 3
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
 
-    - name: Run test pipeline (Python script)
-      run: python3 .github/script/./run_unit_tests.sh
-      working-directory: ${{ github.workspace }}
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y valgrind gcc make python3-pip jq
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install requests norminette
+
+      - name: Run test pipeline (Python script)
+        run: python3 .github/script/run_unit_test.py
+        working-directory: ${{ github.workspace }}

@@ -17,7 +17,7 @@ size_t	ft_strlen(const char *str);
 static int test_strlen_case(const char *input, const char *label, t_test_counters *stats)
 {
 	stats->total++;
-	size_t expected = 1;
+	size_t expected = strlen(input);
 	size_t actual = ft_strlen(input);
 	if (expected != actual)
 	{
