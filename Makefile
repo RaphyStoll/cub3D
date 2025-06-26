@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/26 13:09:54 by blucken          ###   ########.fr        #
+#    Updated: 2025/06/26 19:49:16 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,21 +42,49 @@ MLX = $(MLXDIR)/libmlx.a
 
 # Source files
 SRCFILES = main.c \
-		   init.c \
-		   map_config_parser.c \
+		   init_data.c \
+		   cleanup.c \
+		   cleanup_mlx.c \
+		   init_doors.c \
+		   init_sprites.c \
+		   create_rgb.c \
+		   map_color_parser.c \
+		   map_texture_parser.c \
+		   map_texture_validation.c \
+		   map_wall_texture.c \
+		   map_floor_ceiling.c \
+		   map_door_sprite.c \
+		   map_identifier_parser.c \
+		   map_config_validation.c \
+		   parse_map_config.c \
+		   map_line_detection.c \
+		   map_duplicate_checker.c \
+		   map_definition_checker.c \
+		   map_file_validation.c \
+		   map_config_content_validation.c \
+		   map_character_validation.c \
+		   map_trailing_validation.c \
 		   map_grid_parser.c \
 		   map_parser.c \
-		   map_validation.c \
 		   parsing.c \
+		   map_dimensions.c \
+		   map_line_utils.c \
 		   texture_loader.c \
-		   textures.c \
+		   texture_manager.c \
 		   time.c \
-		   utils.c \
 		   doors.c \
 		   sprites.c \
+		   player_position_validation.c \
+		   flood_fill_validation.c \
+		   map_restoration.c \
+		   map_wall_validation.c \
+		   utils/alloc_check.c \
+		   utils/array_cleanup.c \
+		   utils/array_memory.c \
 		   utils/color_debug.c \
 		   utils/debug_utils.c \
-		   utils/memory_utils.c
+		   utils/memory_cleanup.c \
+		   utils/safe_memory.c
 
 # Object files
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)

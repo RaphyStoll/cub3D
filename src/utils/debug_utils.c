@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/25 18:38:06 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:38:06 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/26 13:17:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/26 15:04:23 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,30 +53,72 @@ void	debug_color_values(int color, const char *label)
 	printf_debug("Color %s: 0x%X (R:%d G:%d B:%d)\n", label, color, r, g, b);
 }
 
-void	print_debug_info(t_data *data)
+static void	print_player_position(t_data *data)
 {
-	if (!data || !data->debug_mode)
-		return ;
-	printf_debug("=== Debug Info ===\n");
 	printf_debug("Player position: (%.2f, %.2f)\n", 
 		data->player.pos_x, data->player.pos_y);
 	printf_debug("Player direction: (%.2f, %.2f)\n", 
 		data->player.dir_x, data->player.dir_y);
 	printf_debug("Current map cell: (%d, %d)\n", 
 		(int)data->player.pos_x, (int)data->player.pos_y);
+}
+
+static void	print_surrounding_cells(t_data *data)
+{
+	int	x;
+	int	y;
+
 	printf_debug("Surrounding cells:\n");
-	for (int y = (int)data->player.pos_y - 1; y <= (int)data->player.pos_y + 1; y++)
+	y = (int)data->player.pos_y - 1;
+	while (y <= (int)data->player.pos_y + 1)
 	{
-		if (y < 0 || y >= data->map.height)
-			continue ;
-		for (int x = (int)data->player.pos_x - 1; x <= (int)data->player.pos_x + 1; x++)
+		if (y >= 0 && y < data->map.height)
 		{
-			if (x < 0 || x >= (int)ft_strlen(data->map.grid[y]))
-				continue ;
-			printf_debug("  Cell [%d,%d]: %c\n", x, y, data->map.grid[y][x]);
+			x = (int)data->player.pos_x - 1;
+			while (x <= (int)data->player.pos_x + 1)
+			{
+				if (x >= 0 && x < (int)ft_strlen(data->map.grid[y]))
+					printf_debug("  Cell [%d,%d]: %c\n", x, y, data->map.grid[y][x]);
+				x++;
+			}
 		}
+		y++;
 	}
+}
+
+void	print_debug_info(t_data *data)
+{
+	if (!data || !data->debug_mode)
+		return ;
+	printf_debug("=== Debug Info ===\n");
+	print_player_position(data);
+	print_surrounding_cells(data);
 	printf_debug("=================\n");
+}
+
+static void	check_memory_mac(t_data *data)
+{
+	if (data->debug_mode)
+		system("ps -o rss= -p $PPID | awk '{print \"Memory usage: \"$1\" KB\"}'");
+}
+
+static void	check_memory_linux(t_data *data)
+{
+	FILE			*stat;
+	unsigned long	vm_size;
+
+	if (!data->debug_mode)
+		return ;
+	stat = fopen("/proc/self/stat", "r");
+	if (stat)
+	{
+		fscanf(stat, "%*d %*s %*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %*u %*u %*d %*d %*d %*d %*d %*d %*u %lu", &vm_size);
+		fclose(stat);
+		ft_printf("Memory usage: %lu KB\n", vm_size / 1024);
+		data->debug.memory = vm_size / 1000;
+	}
+	else
+		ft_printf("Error: stat not found\n");
 }
 
 void	check_memory_usage(t_data *data)
@@ -86,58 +128,39 @@ void	check_memory_usage(t_data *data)
 	if (!data->debug_mode || ++count % 100)
 		return ;
 	if (OS_MAC)
-	{
-		if (data->debug_mode)
-			system("ps -o rss= -p $PPID | awk '{print \"Memory usage: \"$1\" KB\"}'");
-	}
+		check_memory_mac(data);
 	else if (OS_LINUX)
+		check_memory_linux(data);
+}
+
+static void	print_map_grid_lines(t_data *data)
+{
+	int	y;
+
+	y = 0;
+	while (y < data->map.height)
 	{
-		if (data->debug_mode)
-		{
-			FILE *stat = fopen("/proc/self/stat", "r");
-			if (stat)
-			{
-				unsigned long vm_size;
-				fscanf(stat, "%*d %*s %*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %*u %*u %*d %*d %*d %*d %*d %*d %*u %lu", &vm_size);
-				fclose(stat);
-				ft_printf("Memory usage: %lu KB\n", vm_size / 1024);
-				data->debug.memory = vm_size / 1000;
-			}
-			else
-				ft_printf("Error: stat not found\n");
-		}
+		if (!data->map.grid[y])
+			printf_debug("%3d: (null)\n", y + 1);
+		else
+			printf_debug("%3d: %s\n", y + 1, data->map.grid[y]);
+		y++;
 	}
 }
 
 void	print_detailed_map_info(t_data *data)
 {
-	int	y;
-
 	if (!data || !data->debug_mode || !data->map.grid)
 		return ;
-
 	printf_debug("=== Map Info ===\n");
 	printf_debug("Map dimensions: %d x %d\n", data->map.width, data->map.height);
 	printf_debug("Map content:\n");
 	if (!data->map.grid)
 	{
-		printf("Map grid is NULL\n");
-		return;
+		printf_debug("Map grid is NULL\n");
+		return ;
 	}
-	
-	y = 0;
-	while (y < data->map.height)
-	{
-		if (!data->map.grid[y])
-		{
-			printf_debug("%3d: (null)\n", y + 1);
-		}
-		else
-		{
-			printf_debug("%3d: %s\n", y + 1, data->map.grid[y]);
-		}
-		y++;
-	}
+	print_map_grid_lines(data);
 	printf_debug("\n");
 }
 

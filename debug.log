@@ -1,4 +1,4 @@
---18784-- File descriptor and semaphore initialized. Logging to file started.
+--57651-- File descriptor and semaphore initialized. Logging to file started.
 
 Data initialized successfully
 === Debug: File content 'maps/bad/wall_none.cub' ===
@@ -34,45 +34,25 @@ token received : F
 Start parsing line :  20,20,20
 
 Parsing color line: '20,20,20'
-Color components parsed: R:20 G:20 B:20
 Creating RGB color: R=20, G=20, B=20
 Resulting color: 0x141414
 Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
 token received : C
 Start parsing line :  200,200,200
 
 Parsing color line: '200,200,200'
-Color components parsed: R:200 G:200 B:200
 Creating RGB color: R=200, G=200, B=200
 Resulting color: 0xC8C8C8
 Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
 Found start of map at line: 00000
 
 End of config parsing - all required elements found :D
 Start map grid parsing
- LOADING [count] - Line 1: '00000'
- LOADING [count] - Line 2: '00S00NO textures/test/north.xpm'
- LOADING [count] - Line 3: 'SO textures/test/south.xpm'
- LOADING [count] - Line 4: 'WE textures/test/west.xpm'
- LOADING [count] - Line 5: 'EA textures/test/east.xpm'
- LOADING [count] - Line 6: ''
- LOADING [count] - Line 7: 'F 20,20,20'
- LOADING [count] - Line 8: 'C 200,200,200'
- LOADING [count] - Line 9: ''
- LOADING [count] - Line 10: '00000'
- LOADING [count] - Line 11: '00000'
- LOADING [count] - Line 12: '00S00'
- LOADING [count] - Line 13: '00000'
- LOADING [count] - Line 14: '00000'
- LOADING [count] - Line 15: '00000'
- LOADING [count] - Line 16: '00000'
- LOADING [count] - Line 17: '00000'
- LOADING [count] - Line 18: '00000'
- LOADING [count] - Line 19: '00000'
- LOADING [count] - Line 20: '00000'
- LOADING [count] - Line 21: '00000'
- LOADING [count] - Line 22: '00000'
-Map dimensions detected: 31 x 22
+Map dimensions detected: 5 x 13
  LOADING [loading] - Line 1: '00000'
  LOADING [loading] - Line 2: '00000'
  LOADING [loading] - Line 3: '00S00'
@@ -87,30 +67,21 @@ Map dimensions detected: 31 x 22
  LOADING [loading] - Line 12: '00000'
  LOADING [loading] - Line 13: '00000'
 === Map Info ===
-Map dimensions: 31 x 22
+Map dimensions: 5 x 13
 Map content:
-  1: 00000                          
-  2: 00000                          
-  3: 00000                          
-  4: 00000                          
-  5: 00000                          
-  6: 00000                          
-  7: 00000                          
-  8: 00000                          
-  9: 00000                          
- 10: 00000                          
- 11: 00000                          
- 12: 00000                          
- 13: 00000                          
- 14: (null)
- 15: (null)
- 16: (null)
- 17: (null)
- 18: (null)
- 19: (null)
- 20: (null)
- 21: (null)
- 22: (null)
+  1: 00000
+  2: 00000
+  3: 00000
+  4: 00000
+  5: 00000
+  6: 00000
+  7: 00000
+  8: 00000
+  9: 00000
+ 10: 00000
+ 11: 00000
+ 12: 00000
+ 13: 00000
 
 Invalid top border at (0,0): '0'
 Cleanup complete
