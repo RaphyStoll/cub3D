@@ -1,4 +1,4 @@
---3943-- File descriptor and semaphore initialized. Logging to file started.
+--18784-- File descriptor and semaphore initialized. Logging to file started.
 
 Data initialized successfully
 === Debug: File content 'maps/bad/wall_none.cub' ===
@@ -50,18 +50,18 @@ Found start of map at line: 00000
 
 End of config parsing - all required elements found :D
 Start map grid parsing
- LOADING [count] - Line 1: '00S00NO textures/test/north.xpm'
- LOADING [count] - Line 2: 'SO textures/test/south.xpm'
- LOADING [count] - Line 3: 'WE textures/test/west.xpm'
- LOADING [count] - Line 4: 'EA textures/test/east.xpm'
- LOADING [count] - Line 5: ''
- LOADING [count] - Line 6: 'F 20,20,20'
- LOADING [count] - Line 7: 'C 200,200,200'
- LOADING [count] - Line 8: ''
- LOADING [count] - Line 9: '00000'
+ LOADING [count] - Line 1: '00000'
+ LOADING [count] - Line 2: '00S00NO textures/test/north.xpm'
+ LOADING [count] - Line 3: 'SO textures/test/south.xpm'
+ LOADING [count] - Line 4: 'WE textures/test/west.xpm'
+ LOADING [count] - Line 5: 'EA textures/test/east.xpm'
+ LOADING [count] - Line 6: ''
+ LOADING [count] - Line 7: 'F 20,20,20'
+ LOADING [count] - Line 8: 'C 200,200,200'
+ LOADING [count] - Line 9: ''
  LOADING [count] - Line 10: '00000'
- LOADING [count] - Line 11: '00S00'
- LOADING [count] - Line 12: '00000'
+ LOADING [count] - Line 11: '00000'
+ LOADING [count] - Line 12: '00S00'
  LOADING [count] - Line 13: '00000'
  LOADING [count] - Line 14: '00000'
  LOADING [count] - Line 15: '00000'
@@ -71,7 +71,8 @@ Start map grid parsing
  LOADING [count] - Line 19: '00000'
  LOADING [count] - Line 20: '00000'
  LOADING [count] - Line 21: '00000'
-Map dimensions detected: 31 x 21
+ LOADING [count] - Line 22: '00000'
+Map dimensions detected: 31 x 22
  LOADING [loading] - Line 1: '00000'
  LOADING [loading] - Line 2: '00000'
  LOADING [loading] - Line 3: '00S00'
@@ -86,7 +87,7 @@ Map dimensions detected: 31 x 21
  LOADING [loading] - Line 12: '00000'
  LOADING [loading] - Line 13: '00000'
 === Map Info ===
-Map dimensions: 31 x 21
+Map dimensions: 31 x 22
 Map content:
   1: 00000                          
   2: 00000                          
@@ -109,34 +110,7 @@ Map content:
  19: (null)
  20: (null)
  21: (null)
+ 22: (null)
 
-Detected 0 doors
-=== Processing map for sprites ===
-Processed 0 sprites
-Loading texture: textures/test/north.xpm
-Successfully loaded texture textures/test/north.xpm (64x64)
-Loading texture: textures/test/south.xpm
-Successfully loaded texture textures/test/south.xpm (64x64)
-Loading texture: textures/test/west.xpm
-Successfully loaded texture textures/test/west.xpm (64x64)
-Loading texture: textures/test/east.xpm
-Successfully loaded texture textures/test/east.xpm (64x64)
-
-=== MAP DEBUG ===
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-00000                          
-Player position: (2.50, 2.50)
-Player direction: (0.00, 1.00)
-================
-
+Invalid top border at (0,0): '0'
+Cleanup complete

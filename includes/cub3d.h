@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/25 18:34:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:34:46 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/26 12:59:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/26 13:09:54 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,19 @@ int			parse_map(t_data *data, char *file_path);
 
 int			parse_color(char *line);
 int			check_if_texture_path(char *str);
+int			validate_texture_extension(char *texture_path);
+int			check_duplicate_textures(t_data *data);
 int			parse_identifier(t_data *data, char *line);
 int			parse_map_config(t_data *data, int fd);
+int			validate_no_content_after_map_config(int fd);
+int			check_duplicate_texture_definitions(t_data *data, char *identifier);
+int			validate_file_content_order(int fd);
+int			validate_file_characters(char *file_path);
+int			validate_no_trailing_content(int fd);
 
 void		initialize_player(t_data *data, int y, int x, char direction);
 int			parse_map_grid(t_data *data, int fd, char *file_path);
+int			validate_no_content_after_map(int fd);
 int			count_map_lines(int fd, char *line);
 
 int			parse_map_from_file(t_data *data, char *filename);
@@ -94,6 +102,12 @@ void		*safe_malloc(size_t size, t_data *data);
 void		*safe_malloc_array(size_t count, size_t size, t_data *data);
 
 void		detect_doors(t_data *data);
+
+// Map validation functions
+int			validate_map_walls(t_data *data);
+int			validate_player_position(t_data *data);
+int			flood_fill_validation(t_data *data, int start_x, int start_y);
+int			is_valid_map_char(char c);
 
 int			process_map_for_sprites(t_data *data);
 int			get_sprite_texture_id(t_data *data, int sprite_id);

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 18:53:02 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:53:02 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/26 13:09:54 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,12 +21,28 @@ int	parse_map(t_data *data, char *file_path)
 		ft_printf("Error: Invalid map file extension (must be .cub)\n");
 		return (1);
 	}
+	
+	// Validation des caractères du fichier avant le parsing
+	if (validate_file_characters(file_path) != 0)
+	{
+		return (1);
+	}
+	
 	fd = open(file_path, O_RDONLY);
 	if (fd < 0)
 	{
 		ft_printf("Error: Could not open map file\n");
 		return (1);
 	}
+	
+	// Validation de l'ordre du contenu du fichier
+	if (validate_file_content_order(fd) != 0)
+	{
+		ft_dprintf(STDERR_FILENO, "Error: Configuration found after map data\n");
+		close(fd);
+		return (1);
+	}
+	
 	if (data->debug_mode)
 		debug_print_file(file_path);
 	printf_debug("Start config parsing\n");
@@ -50,6 +66,20 @@ int	parse_map(t_data *data, char *file_path)
 		return (1);
 	}
 	close(fd);
+	
+	// Validate map walls and player position
+	if (validate_map_walls(data) != 0)
+	{
+		ft_dprintf(STDERR_FILENO, "Error: Map is not properly enclosed by walls\n");
+		return (1);
+	}
+	
+	if (validate_player_position(data) != 0)
+	{
+		ft_dprintf(STDERR_FILENO, "Error: Player is positioned on the edge of the map\n");
+		return (1);
+	}
+	
 	init_doors(data);
 	detect_doors(data);
 	if (!data->sprites)

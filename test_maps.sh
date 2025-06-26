@@ -8,7 +8,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/26 14:30:00 by blucken           #+#    #+#              #
-#    Updated: 2025/06/26 11:04:08 by blucken          ###   ########.fr        #
+#    Updated: 2025/06/26 13:08:22 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,6 +19,8 @@ LOG_FILE="test_results.log"
 GOOD_MAPS_DIR="$MAPS_DIR/good"
 BAD_MAPS_DIR="$MAPS_DIR/bad"
 TIMEOUT_DURATION=5
+FORBIDDEN_FILE="$BAD_MAPS_DIR/forbidden.cub"
+FORBIDDEN_PERMISSIONS=""
 
 # Colors for output
 RED='\033[0;31m'
@@ -264,6 +266,12 @@ print_statistics() {
 cleanup() {
     echo -e "${YELLOW}Cleaning up...${NC}"
     rm -f compile.log
+    
+    # Restore original permissions for forbidden.cub if they were saved
+    if [ ! -z "$FORBIDDEN_PERMISSIONS" ] && [ -f "$FORBIDDEN_FILE" ]; then
+        echo -e "${YELLOW}Restoring permissions for forbidden.cub...${NC}"
+        chmod "$FORBIDDEN_PERMISSIONS" "$FORBIDDEN_FILE"
+    fi
 }
 
 main() {
@@ -281,15 +289,27 @@ main() {
         exit 1
     fi
     
+    # Setup permissions for forbidden.cub
+    if [ -f "$FORBIDDEN_FILE" ]; then
+        echo -e "${YELLOW}Setting up forbidden.cub permissions...${NC}"
+        # Save current permissions
+        FORBIDDEN_PERMISSIONS=$(stat -f "%Mp%Lp" "$FORBIDDEN_FILE" 2>/dev/null || stat -c "%a" "$FORBIDDEN_FILE" 2>/dev/null)
+        # Set no permissions
+        chmod 000 "$FORBIDDEN_FILE"
+        echo -e "${GREEN}✅ forbidden.cub permissions set to 000${NC}"
+    fi
+    
     # Compile the program
     if ! compile_program; then
         echo -e "${RED}Cannot proceed without successful compilation${NC}"
+        cleanup
         exit 1
     fi
     
     # Check if executable exists
     if [ ! -x "$PROGRAM" ]; then
         echo -e "${RED}Error: $PROGRAM not found or not executable${NC}"
+        cleanup
         exit 1
     fi
     

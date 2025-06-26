@@ -5,16 +5,22 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/25 18:42:51 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:42:51 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/26 12:49:34 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/26 12:49:42 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
+/**
+ * @brief init all structs
+ * 
+ * @param data will be allocated in init
+ */
 void	init_data(t_data *data)
 {
 	ft_memset(data, 0, sizeof(t_data));
+	data->map.floor_color = -1;
+	data->map.ceiling_color = -1;
 	data->mlx = mlx_init();
 	if (!data->mlx)
 	{

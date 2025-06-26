@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 18:49:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:49:00 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/26 12:03:30 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,39 @@ int	parse_map_grid(t_data *data, int fd, char *file_path)
 		debug_map_loading(line, i + 1, "count");
 		if (!map_started)
 		{
-			if (line[0] == '1' || \
-				(line[0] == '0' && (line[1] == '0' || line[1] == '1')))
+			// Skip configuration lines (trim leading spaces first)
+			char *trimmed = line;
+			while (*trimmed == ' ' || *trimmed == '\t')
+				trimmed++;
+			
+			if (ft_strncmp(trimmed, "NO ", 3) == 0 || ft_strncmp(trimmed, "SO ", 3) == 0 ||
+				ft_strncmp(trimmed, "WE ", 3) == 0 || ft_strncmp(trimmed, "EA ", 3) == 0 ||
+				ft_strncmp(trimmed, "F ", 2) == 0 || ft_strncmp(trimmed, "C ", 2) == 0 ||
+				ft_strncmp(trimmed, "D ", 2) == 0 || 
+				(trimmed[0] >= '2' && trimmed[0] <= '9' && trimmed[1] == ' '))
+			{
+				free(line);
+				i++;
+				continue ;
+			}
+			
+			// Check if line contains map characters (allowing leading spaces)
+			int has_map_char = 0;
+			for (int k = 0; line[k] && line[k] != '\n'; k++)
+			{
+				if (line[k] == '1' || line[k] == '0' || line[k] == 'N' || 
+					line[k] == 'S' || line[k] == 'E' || line[k] == 'W' || 
+					line[k] == 'D' || (line[k] >= '2' && line[k] <= '9'))
+				{
+					has_map_char = 1;
+					break;
+				}
+				else if (line[k] != ' ' && line[k] != '\t')
+				{
+					break;  // Non-space, non-map character
+				}
+			}
+			if (has_map_char)
 				map_started = 1;
 			else
 			{
@@ -128,11 +159,39 @@ int	parse_map_grid(t_data *data, int fd, char *file_path)
 	{
 		if (!map_started)
 		{
-			if (line[0] == '1' || \
-				(line[0] == '0' && (line[1] == '0' || line[1] == '1')))
+			// Skip configuration lines (trim leading spaces first)
+			char *trimmed = line;
+			while (*trimmed == ' ' || *trimmed == '\t')
+				trimmed++;
+			
+			if (ft_strncmp(trimmed, "NO ", 3) == 0 || ft_strncmp(trimmed, "SO ", 3) == 0 ||
+				ft_strncmp(trimmed, "WE ", 3) == 0 || ft_strncmp(trimmed, "EA ", 3) == 0 ||
+				ft_strncmp(trimmed, "F ", 2) == 0 || ft_strncmp(trimmed, "C ", 2) == 0 ||
+				ft_strncmp(trimmed, "D ", 2) == 0 || 
+				(trimmed[0] >= '2' && trimmed[0] <= '9' && trimmed[1] == ' '))
 			{
-				map_started = 1;
+				free(line);
+				continue ;
 			}
+			
+			// Check if line contains map characters (allowing leading spaces)
+			int has_map_char = 0;
+			for (int k = 0; line[k] && line[k] != '\n'; k++)
+			{
+				if (line[k] == '1' || line[k] == '0' || line[k] == 'N' || 
+					line[k] == 'S' || line[k] == 'E' || line[k] == 'W' || 
+					line[k] == 'D' || (line[k] >= '2' && line[k] <= '9'))
+				{
+					has_map_char = 1;
+					break;
+				}
+				else if (line[k] != ' ' && line[k] != '\t')
+				{
+					break;  // Non-space, non-map character
+				}
+			}
+			if (has_map_char)
+				map_started = 1;
 			else
 			{
 				free(line);
@@ -153,6 +212,12 @@ int	parse_map_grid(t_data *data, int fd, char *file_path)
 			{
 				if (line[j] == 'N' || line[j] == 'S' || line[j] == 'E' || line[j] == 'W')
 				{
+					if (player_found)
+					{
+						ft_dprintf(STDERR_FILENO, "Error: Multiple players found in map\n");
+						free(line);
+						return (-1);
+					}
 					initialize_player(data, i, j, line[j]);
 					player_found = 1;
 				}
@@ -180,6 +245,11 @@ int	parse_map_grid(t_data *data, int fd, char *file_path)
 		free(line);
 	}
 	data->map.grid[i] = NULL;
+	
+	// Validate that there's no invalid content after the map
+	if (validate_no_content_after_map(fd) != 0)
+		return (-1);
+		
 	if (data->debug_mode)
 		print_detailed_map_info(data);
 	return (player_found ? 0 : -1);
@@ -197,4 +267,41 @@ int	count_map_lines(int fd, char *line)
 		count++;
 	}
 	return (count);
+}
+
+int	validate_no_content_after_map(int fd)
+{
+	char	*line;
+	int		line_num = 0;
+
+	while ((line = get_next_line(fd)) != NULL)
+	{
+		line_num++;
+		// Skip empty lines
+		if (line[0] == '\n' || line[0] == '\0')
+		{
+			free(line);
+			continue ;
+		}
+		// Check for any non-whitespace content
+		int i = 0;
+		int has_content = 0;
+		while (line[i] && line[i] != '\n')
+		{
+			if (line[i] != ' ' && line[i] != '\t')
+			{
+				has_content = 1;
+				break ;
+			}
+			i++;
+		}
+		if (has_content)
+		{
+			ft_dprintf(STDERR_FILENO, "Error: Invalid content found after map at line %d: %s", line_num, line);
+			free(line);
+			return (1);
+		}
+		free(line);
+	}
+	return (0);
 }

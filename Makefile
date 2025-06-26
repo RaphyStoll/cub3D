@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/26 11:04:23 by blucken          ###   ########.fr        #
+#    Updated: 2025/06/26 13:09:54 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -46,6 +46,7 @@ SRCFILES = main.c \
 		   map_config_parser.c \
 		   map_grid_parser.c \
 		   map_parser.c \
+		   map_validation.c \
 		   parsing.c \
 		   texture_loader.c \
 		   textures.c \
