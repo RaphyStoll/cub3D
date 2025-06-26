@@ -18,10 +18,10 @@ typedef struct s_test_counters {
     printf("❌ %d échec(s)\n", stats.failed); \
 	fprintf(stderr, "\n");
 	
-#define ASSERT_EQ(expected, actual) do {           \
-    if ((expected) != (actual)) {                  \
-        fprintf(stderr,                           \
+#define ASSERT_EQ(expected, actual) do { \
+    if ((expected) != (actual)) { \
+        fprintf(stderr, \
             "   > FAIL: expected %ld, got %ld\n", \
-            (long)(expected), (long)(actual));    \
-    }                                              \
+            (long)(expected), (long)(actual)); \
+    } \
 } while (0)
