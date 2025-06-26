@@ -36,6 +36,11 @@ jobs:
           python3 -m pip install --upgrade pip
           pip install requests norminette
 
+      - name: Build test binaries
+        run: |
+          make ci-test
+        working-directory: ${{ github.workspace }}
+
       - name: Run test pipeline (Python script)
         run: python3 .github/scripts/run_unit_test.py
         working-directory: ${{ github.workspace }}
