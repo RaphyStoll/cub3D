@@ -68,8 +68,8 @@ $(TEST_BIN_DIR):
 $(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(LIBFTSNPRINTF) | $(TEST_BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
 
-.PHONY: tests
-tests: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
+.PHONY: ci-test
+ci-test: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
 
 
 #chaque new test ici
