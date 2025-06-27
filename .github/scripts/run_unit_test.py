@@ -258,7 +258,7 @@ def run_symbol_checks():
     for bin_path in sorted(glob.glob(os.path.join(TEST_BIN_DIR, "*"))):
         name = Path(bin_path).name
         log_path = os.path.join(LOG_DIR, f"symbols_{name}.log")
-        print(f"{CYAN}[4/6] ⛔ Vérification symboles interdits sur {name}{RESET}")
+        print(f"{CYAN}[4/6] ⛔ Vérification fonctions interdits sur {name}{RESET}")
         try:
             nm_output = subprocess.check_output(
                 ["nm", "--undefined-only", bin_path],
@@ -355,12 +355,12 @@ def generate_summary_json(
     norm_indicator = "🟢" if norm_status == "OK" else "🔴"
     symbol_indicator = "🟢" if symbol_status == "OK" else "🔴"
     valgrind_indicator = "🟢" if val_status == "OK" else "🔴"
-    # construction de la description avec liste des fonctions interdites
+
     desc_lines = [
         f"**{subtitle}**",
         "",
         f"{norm_indicator} **Norme:** {norm_status}",
-        f"{symbol_indicator} **Symboles:** {symbol_status}",
+        f"{symbol_indicator} **Fonction interdites:** {symbol_status}",
     ]
     if symbol_status == "KO" and symbol_found:
         desc_lines.append("Fonctions interdites :")
