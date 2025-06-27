@@ -39,19 +39,21 @@ jobs:
       - name: Build test binaries
         run: |
           make ci-test
+          ls
         working-directory: ${{ github.workspace }}
 
       - name: Run test pipeline (Python script)
-        run: python3 .github/scripts/run_unit_test.py
+        run: |
+          python3 .github/scripts/run_unit_test.py
         working-directory: ${{ github.workspace }}
 
       - name: Build Cube3D binaries
         run: |
           make
+          ls
         working-directory: ${{ github.workspace }}
 
       - name: Test cub3D
         run: |
-          ls
           nm -u cub3D
         working-directory: ${{ github.workspace }}
