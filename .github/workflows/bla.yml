@@ -50,7 +50,7 @@ jobs:
           make
         working-directory: ${{ github.workspace }}
 
-      - name: Test Cube3D
+      - name: Test cub3D
         run: |
-          nm -u cube3d | grep printf | grep strlen
+          nm -u cub3D | grep printf | grep strlen
         working-directory: ${{ github.workspace }}
