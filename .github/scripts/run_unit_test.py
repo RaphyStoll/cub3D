@@ -168,7 +168,7 @@ def prepare_environment():
     os.makedirs(LOG_DIR, exist_ok=True)
     for f in Path(LOG_DIR).glob("*.log"):
         f.unlink()
-    print(f"{CYAN}[1/5]🔨 Compilation des tests...{RESET}")
+    print(f"{CYAN}[1/6]🔨 Compilation des tests...{RESET}")
     try:
         subprocess.run(["make", MAKE_TARGET], check=True)
     except subprocess.CalledProcessError:
@@ -198,7 +198,7 @@ def extract_summary_from_log(log_file):
 async def run_single_test(bin_path):
     test_name = Path(bin_path).name
     log_path = os.path.join(LOG_DIR, f"{test_name}.log")
-    print(f"{CYAN}[2/5] 🧪 Lancement asynchrone de {test_name}{RESET}")
+    print(f"{CYAN}[2/6] 🧪 Lancement asynchrone de {test_name}{RESET}")
     proc = await asyncio.create_subprocess_exec(
         bin_path, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT
     )
@@ -239,7 +239,7 @@ def run_norm_checks():
             )
             continue
         log_path = os.path.join(LOG_DIR, f"norm_{d}.log")
-        print(f"{CYAN}[3/5] 📝 Vérification norme sur {d}{RESET}")
+        print(f"{CYAN}[3/6] 📝 Vérification norme sur {d}{RESET}")
         ret = subprocess.run(
             ["norminette", d], stdout=open(log_path, "w"), stderr=subprocess.STDOUT
         )
@@ -254,10 +254,11 @@ ILLEGAL_FUNCS = ["malloc", "free", "printf", "sprintf", "puts"]
 
 def run_symbol_checks():
     status = "OK"
+    found_all = []
     for bin_path in sorted(glob.glob(os.path.join(TEST_BIN_DIR, "*"))):
         name = Path(bin_path).name
         log_path = os.path.join(LOG_DIR, f"symbols_{name}.log")
-        print(f"{CYAN}[4/5] ⛔ Vérification symboles interdits sur {name}{RESET}")
+        print(f"{CYAN}[4/6] ⛔ Vérification symboles interdits sur {name}{RESET}")
         try:
             nm_output = subprocess.check_output(
                 ["nm", "--undefined-only", bin_path],
@@ -267,6 +268,7 @@ def run_symbol_checks():
         except subprocess.CalledProcessError:
             nm_output = ""
         found = [f for f in ILLEGAL_FUNCS if re.search(rf"\\b{f}\\b", nm_output)]
+        found_all.extend(found)
         with open(log_path, "w") as f:
             if found:
                 status = "KO"
@@ -275,7 +277,7 @@ def run_symbol_checks():
             else:
                 f.write("✅ Aucune fonction interdite détectée\n")
         send_log(log_path, "WEBHOOK_STATUS")
-    return status
+    return status, found_all
 
 
 def run_valgrind_checks():
@@ -298,7 +300,7 @@ def run_valgrind_checks():
         log_prefix = "valgrind" if use_valgrind else "leaks"
         log_path = os.path.join(LOG_DIR, f"{log_prefix}_{name}.log")
         if use_valgrind:
-            print(f"{CYAN}[4/5] 💀 Valgrind sur {name}{RESET}")
+            print(f"{CYAN}[5/6] 💀 Valgrind sur {name}{RESET}")
 
             cmd = [
                 valgrind_path,
@@ -309,7 +311,7 @@ def run_valgrind_checks():
             ]
             ret = subprocess.run(cmd)
         else:
-            print(f"{CYAN}[4/5] 💧 Leaks sur {name}{RESET}")
+            print(f"{CYAN}[6/6] 💧 Leaks sur {name}{RESET}")
             cmd = [leaks_path, "--atExit", "--list", "--", bin_path]
             ret = subprocess.run(
                 cmd, stdout=open(log_path, "w"), stderr=subprocess.STDOUT
@@ -340,19 +342,37 @@ def collect_fail_details():
 
 
 def generate_summary_json(
-    subtitle, total, passed, norm_status, val_status, failure_details
+    subtitle,
+    total,
+    passed,
+    norm_status,
+    symbol_status,
+    symbol_found,
+    val_status,
+    failure_details,
 ):
     color = 16711680 if (total - passed) > 0 else 65280
     norm_indicator = "🟢" if norm_status == "OK" else "🔴"
+    symbol_indicator = "🟢" if symbol_status == "OK" else "🔴"
     valgrind_indicator = "🟢" if val_status == "OK" else "🔴"
+    # construction de la description avec liste des fonctions interdites
+    desc_lines = [
+        f"**{subtitle}**",
+        "",
+        f"{norm_indicator} **Norme:** {norm_status}",
+        f"{symbol_indicator} **Symboles:** {symbol_status}",
+    ]
+    if symbol_status == "KO" and symbol_found:
+        desc_lines.append("Fonctions interdites :")
+        for func in symbol_found:
+            desc_lines.append(f"- {func}")
+    desc_lines.append(f"{valgrind_indicator} **Valgrind:** {val_status}")
+    if failure_details:
+        desc_lines.append(failure_details)
+    description = "\n".join(desc_lines)
     embed = {
         "title": "📋 Résultat des tests unitaires",
-        "description": (
-            f"**{subtitle}**\n\n"
-            f"{norm_indicator} **Norme:** {norm_status}\n"
-            f"{valgrind_indicator} **Valgrind:** {val_status}"
-            + (f"\n{failure_details}" if failure_details else "")
-        ),
+        "description": description,
         "color": color,
     }
     return {"embeds": [embed]}
@@ -367,11 +387,18 @@ def send_combined_logs():
     send_log(combined, "WEBHOOK_STATUS")
 
 
-def send_summary(passed, total, norm_status, val_status):
+def send_summary(passed, total, norm_status, symbol_status, symbol_found, val_status):
     subtitle = fetch_sub_title()
     failure_details = collect_fail_details()
     payload = generate_summary_json(
-        subtitle, total, passed, norm_status, val_status, failure_details
+        subtitle,
+        total,
+        passed,
+        norm_status,
+        symbol_status,
+        symbol_found,
+        val_status,
+        failure_details,
     )
 
     if not os.environ.get("WEBHOOK_TEST"):
@@ -385,7 +412,7 @@ def send_summary(passed, total, norm_status, val_status):
         )
         return
 
-    print(f"{CYAN}[5/5] 📤 Envoi du résumé à Discord...{RESET}")
+    print(f"{CYAN}[5/6] 📤 Envoi du résumé à Discord...{RESET}")
     resp = requests.post(
         os.environ["WEBHOOK_STATUS"],
         json=payload,
@@ -420,9 +447,9 @@ def main():
     prepare_environment()
     passed, total = run_tests()
     norm_status = run_norm_checks()
-    symbol_status = run_symbol_checks()
+    symbol_status, symbol_found = run_symbol_checks()
     val_status = run_valgrind_checks()
-    send_summary(passed, total, norm_status, val_status)
+    send_summary(passed, total, norm_status, symbol_status, symbol_found, val_status)
 
 
 if __name__ == "__main__":
