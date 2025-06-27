@@ -44,3 +44,13 @@ jobs:
       - name: Run test pipeline (Python script)
         run: python3 .github/scripts/run_unit_test.py
         working-directory: ${{ github.workspace }}
+
+      - name: Build Cube3D binaries
+        run: |
+          make
+        working-directory: ${{ github.workspace }}
+
+      - name: Test Cube3D
+        run: |
+          nm -u cube3d | grep printf | grep strlen
+        working-directory: ${{ github.workspace }}
