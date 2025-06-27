@@ -4,7 +4,7 @@ TEST_LOG_DIR = logs
 TESTS = ft_strlen
 
 NAME = cub3D
-CC = gcc
+CC = cc
 CFLAGS = -Wall -Wextra -Werror
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
