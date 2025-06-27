@@ -147,11 +147,9 @@ def check_test_binaries():
 
 
 def load_env():
-    # charger les variables existantes sans écraser
     for var in ["WEBHOOK_TEST", "WEBHOOK_STATUS", "WEBHOOK_VALGRIND", "WEBHOOK_NORM"]:
         os.environ.setdefault(var, "")
 
-    # charge .env du répertoire courant ou du projet
     script_root = Path(__file__).resolve().parent.parent.parent
     possible_env = [Path(ENV_FILE), script_root / ENV_FILE]
     for env_path in possible_env:
@@ -184,9 +182,7 @@ def extract_summary_from_log(log_file):
         lines = f.readlines()
     for i, line in enumerate(lines):
         if "===== Résumé =====" in line:
-            # La ligne suivante contient les nombres de tests réussis et totaux
             next_line = lines[i + 1] if i + 1 < len(lines) else ""
-            # Extraire tous les nombres entiers
             nums = re.findall(r"\d+", next_line)
             if len(nums) >= 1:
                 passed = int(nums[0])
@@ -231,7 +227,6 @@ async def run_tests_async():
 
 
 def run_tests():
-    # Exécute les tests de façon asynchrone
     return asyncio.run(run_tests_async())
 
 
@@ -254,9 +249,37 @@ def run_norm_checks():
     return status
 
 
+ILLEGAL_FUNCS = ["malloc", "free", "printf", "sprintf", "puts"]
+
+
+def run_symbol_checks():
+    status = "OK"
+    for bin_path in sorted(glob.glob(os.path.join(TEST_BIN_DIR, "*"))):
+        name = Path(bin_path).name
+        log_path = os.path.join(LOG_DIR, f"symbols_{name}.log")
+        print(f"{CYAN}[4/5] ⛔ Vérification symboles interdits sur {name}{RESET}")
+        try:
+            nm_output = subprocess.check_output(
+                ["nm", "--undefined-only", bin_path],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            )
+        except subprocess.CalledProcessError:
+            nm_output = ""
+        found = [f for f in ILLEGAL_FUNCS if re.search(rf"\\b{f}\\b", nm_output)]
+        with open(log_path, "w") as f:
+            if found:
+                status = "KO"
+                f.write("Fonctions interdites détectées: " + ", ".join(found) + "\n\n")
+                f.write(nm_output)
+            else:
+                f.write("✅ Aucune fonction interdite détectée\n")
+        send_log(log_path, "WEBHOOK_STATUS")
+    return status
+
+
 def run_valgrind_checks():
     status = "OK"
-    # détecte si valgrind ou leaks est disponible
     valgrind_path = shutil.which("valgrind")
     leaks_path = shutil.which("leaks")
     if not valgrind_path and not leaks_path:
@@ -293,7 +316,6 @@ def run_valgrind_checks():
             )
         if ret.returncode != 0:
             status = "KO"
-        # après exécution, on épure le rapport pour n’envoyer que le résumé mémoire
         with open(log_path) as f:
             raw_lines = f.readlines()
         parsed_log = parse_memory_log(raw_lines)
@@ -321,7 +343,6 @@ def generate_summary_json(
     subtitle, total, passed, norm_status, val_status, failure_details
 ):
     color = 16711680 if (total - passed) > 0 else 65280
-    # ajouter des indicateurs emoji pour Norme et Valgrind
     norm_indicator = "🟢" if norm_status == "OK" else "🔴"
     valgrind_indicator = "🟢" if val_status == "OK" else "🔴"
     embed = {
@@ -399,6 +420,7 @@ def main():
     prepare_environment()
     passed, total = run_tests()
     norm_status = run_norm_checks()
+    symbol_status = run_symbol_checks()
     val_status = run_valgrind_checks()
     send_summary(passed, total, norm_status, val_status)
 
