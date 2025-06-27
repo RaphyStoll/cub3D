@@ -30,6 +30,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y valgrind gcc make python3-pip jq
+          sudo apt-get install -y tree
 
       - name: Install Python dependencies
         run: |
@@ -39,7 +40,7 @@ jobs:
       - name: Build test binaries
         run: |
           make ci-test
-          ls
+          tree
         working-directory: ${{ github.workspace }}
 
       - name: Run test pipeline (Python script)
@@ -50,7 +51,7 @@ jobs:
       - name: Build Cube3D binaries
         run: |
           make
-          ls
+          tree
         working-directory: ${{ github.workspace }}
 
       - name: Test cub3D
