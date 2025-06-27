@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 12:59:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:49:16 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/27 11:17:26 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/27 11:17:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,10 +100,10 @@ void		free_2d_array(char ***array);
 void		check_alloc(void *ptr, t_data *data);
 void		*safe_malloc(size_t size, t_data *data);
 void		*safe_malloc_array(size_t count, size_t size, t_data *data);
+int			is_empty_line(char *line);
 
 void		detect_doors(t_data *data);
 
-// New refactored parser functions
 int			handle_wall_texture(t_data *data, char **tokens);
 int			handle_floor_ceiling(t_data *data, char **tokens, char *line);
 int			handle_door_sprite(t_data *data, char **tokens);
@@ -112,9 +112,7 @@ int			check_if_texture_path(char *str);
 int			validate_texture_extension(char *texture_path);
 int			validate_required_config(t_data *data);
 int			is_map_line(char *line);
-int			check_map_line_validity(char *line);
 
-// Map validation functions
 int			validate_map_walls(t_data *data);
 int			validate_player_position(t_data *data);
 int			flood_fill_validation(t_data *data, int start_x, int start_y);
@@ -124,7 +122,6 @@ int			is_valid_map_char(char c);
 int			process_map_for_sprites(t_data *data);
 int			get_sprite_texture_id(t_data *data, int sprite_id);
 
-// Map dimension and line utility functions
 int			count_map_dimensions(t_data *data, int fd, char *first_line);
 int			load_map_from_stream(t_data *data, int fd, char *first_line);
 int			find_map_start_position(int fd, char *first_map_line);

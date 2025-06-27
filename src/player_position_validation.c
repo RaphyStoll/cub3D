@@ -1,18 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   player_position_validation.c                      :+:      :+:    :+:   */
+/*   player_position_validation.c                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/28 00:00:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/01/28 00:00:00 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/27 11:20:45 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/27 11:20:45 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-/* Static function prototypes */
 static int	is_player_at_map_edge(t_data *data, int player_x, int player_y);
 static int	find_line_boundaries(char *line, int *first_non_space, int *last_non_space);
 static int	is_player_at_line_edge(t_data *data, int player_x, int player_y);

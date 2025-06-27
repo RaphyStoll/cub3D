@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['s_5farg_5fdata_0',['s_arg_data',['../structs__arg__data.html',1,'']]],
+  ['s_5fcol_5fname_1',['s_col_name',['../structs__col__name.html',1,'']]],
+  ['s_5fdata_2',['s_data',['../structs__data.html',1,'']]],
+  ['s_5fdebug_3',['s_debug',['../structs__debug.html',1,'']]],
+  ['s_5fdoor_4',['s_door',['../structs__door.html',1,'']]],
+  ['s_5fevent_5flist_5',['s_event_list',['../structs__event__list.html',1,'']]],
+  ['s_5fformat_5finfo_6',['s_format_info',['../structs__format__info.html',1,'']]],
+  ['s_5fimg_7',['s_img',['../structs__img.html',1,'']]],
+  ['s_5fkeys_8',['s_keys',['../structs__keys.html',1,'']]],
+  ['s_5flist_9',['s_list',['../structs__list.html',1,'']]],
+  ['s_5fmap_10',['s_map',['../structs__map.html',1,'']]],
+  ['s_5foutput_5fbuffer_11',['s_output_buffer',['../structs__output__buffer.html',1,'']]],
+  ['s_5fplayer_12',['s_player',['../structs__player.html',1,'']]],
+  ['s_5fray_13',['s_ray',['../structs__ray.html',1,'']]],
+  ['s_5fspec_5flist_14',['s_spec_list',['../structs__spec__list.html',1,'']]],
+  ['s_5fsprite_15',['s_sprite',['../structs__sprite.html',1,'']]],
+  ['s_5fsprite_5fconfig_16',['s_sprite_config',['../structs__sprite__config.html',1,'']]],
+  ['s_5fstr_5flist_17',['s_str_list',['../structs__str__list.html',1,'']]],
+  ['s_5ftextures_18',['s_textures',['../structs__textures.html',1,'']]],
+  ['s_5ftyped_5fptr_19',['s_typed_ptr',['../structs__typed__ptr.html',1,'']]],
+  ['s_5fwin_5flist_20',['s_win_list',['../structs__win__list.html',1,'']]],
+  ['s_5fxpm_5fcol_21',['s_xpm_col',['../structs__xpm__col.html',1,'']]],
+  ['s_5fxvar_22',['s_xvar',['../structs__xvar.html',1,'']]]
+];

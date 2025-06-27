@@ -5,14 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:49:45 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:50:24 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/27 11:20:22 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/27 11:20:22 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-/* Static function prototypes */
 static int	check_map_minimum_size(t_data *data);
 static int	validate_border_rows(t_data *data);
 static int	validate_border_columns(t_data *data);

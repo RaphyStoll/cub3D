@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/26 22:38:00 by blucken          ###   ########.fr        #
+#    Updated: 2025/06/27 11:26:16 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -77,7 +77,8 @@ SRCFILES = main.c \
 		   utils/color_debug.c \
 		   utils/debug_utils.c \
 		   utils/memory_cleanup.c \
-		   utils/safe_memory.c
+		   utils/safe_memory.c \
+		   utils/is_empty_line.c
 
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
@@ -119,6 +120,10 @@ fclean: clean
 	@rm -f $(NAME)
 	@$(MAKE) -C $(LIBFTDIR) fclean
 	@$(MAKE) -C $(MLXDIR) clean
+
+doc:
+	@echo "\033[33mGenerating documentation...\033[0m"
+	@doxygen doc/Doxyfile
 
 re: fclean all
 

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:42:31 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:42:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/27 11:17:23 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/27 11:17:23 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	check_line_order(char *line, int *found_map_start, int *config_after_map);
 static int	process_file_line(char *line, int *found_map_start, int *config_after_map);
-static int	is_empty_line(char *line);
+static int	check_map_line_validity(char *line);
 static int	is_config_line_type(char *line);
 
 int	validate_file_content_order(char *file_path)
@@ -59,11 +59,6 @@ static int	process_file_line(char *line, int *found_map_start, int *config_after
 	return (0);
 }
 
-static int	is_empty_line(char *line)
-{
-	return (line[0] == '\n' || line[0] == '\0');
-}
-
 static int	is_config_line_type(char *line)
 {
 	if (ft_strncmp(line, "NO ", 3) == 0 || ft_strncmp(line, "SO ", 3) == 0 ||
@@ -75,7 +70,7 @@ static int	is_config_line_type(char *line)
 	return (0);
 }
 
-int	check_map_line_validity(char *line)
+static int	check_map_line_validity(char *line)
 {
 	int	i;
 

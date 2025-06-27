@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:29:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/27 11:17:53 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/27 11:18:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 static int	validate_line_for_map(char *line);
 static int	process_trailing_content(char *line, int *found_map_end);
-static int	is_empty_line(char *line);
 static int	check_map_end_status(char *line, int *found_map_end);
 
 int	validate_no_trailing_content(char *file_path)
@@ -63,11 +62,6 @@ static int	process_trailing_content(char *line, int *found_map_end)
 	if (!is_empty_line(line))
 		return (check_map_end_status(line, found_map_end));
 	return (0);
-}
-
-static int	is_empty_line(char *line)
-{
-	return (line[0] == '\n' || line[0] == '\0');
 }
 
 static int	check_map_end_status(char *line, int *found_map_end)
