@@ -148,7 +148,7 @@ def check_test_binaries():
 
 def load_env():
     # charger les variables existantes sans écraser
-    for var in ["WEBHOOK_TEST", "WEBHOOK_STATUS", "WEBHOOK_VALGRING", "WEBHOOK_NORM"]:
+    for var in ["WEBHOOK_TEST", "WEBHOOK_STATUS", "WEBHOOK_VALGRIND", "WEBHOOK_NORM"]:
         os.environ.setdefault(var, "")
 
     # charge .env du répertoire courant ou du projet
@@ -299,7 +299,7 @@ def run_valgrind_checks():
         parsed_log = parse_memory_log(raw_lines)
         with open(log_path, "w") as f:
             f.write(parsed_log if parsed_log else "".join(raw_lines))
-        send_log(log_path, "WEBHOOK_VALGRING")
+        send_log(log_path, "WEBHOOK_VALGRIND")
     return status
 
 

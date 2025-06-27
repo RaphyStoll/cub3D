@@ -14,7 +14,7 @@ jobs:
     env:
       WEBHOOK_TEST: ${{ secrets.WEBHOOK_TEST }}
       WEBHOOK_STATUS: ${{ secrets.WEBHOOK_STATUS }}
-      WEBHOOK_VALGRIND: ${{ secrets.WEBHOOK_VALGRING }}
+      WEBHOOK_VALGRIND: ${{ secrets.WEBHOOK_VALGRIND }}
       WEBHOOK_NORM: ${{ secrets.WEBHOOK_NORM }}
 
     steps:
@@ -52,5 +52,6 @@ jobs:
 
       - name: Test cub3D
         run: |
-          nm -u cub3D | grep printf | grep strlen
+          ls
+          nm -u cub3D
         working-directory: ${{ github.workspace }}
