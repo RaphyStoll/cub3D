@@ -249,7 +249,36 @@ def run_norm_checks():
     return status
 
 
-ILLEGAL_FUNCS = ["malloc", "free", "printf", "sprintf", "puts"]
+ILLEGAL_FUNCS = [
+    "puts",
+    "strncmp",
+    "strcmp",
+    "strcat",
+    "strchr",
+    "strrchr",
+    "strlen",
+    "strlcpy",
+    "strlcat",
+    "strnstr",
+    "toupper",
+    "tolower",
+    "atoi",
+    "atol",
+    "calloc",
+    "isalnum",
+    "isalpha",
+    "isascii",
+    "isblank",
+    "isspace",
+    "isdigit",
+    "isprint",
+    "bzero",
+    "memcmp",
+    "memset",
+    "memcpy",
+    "memchr",
+    "memmove",
+]
 
 
 def run_symbol_checks():
