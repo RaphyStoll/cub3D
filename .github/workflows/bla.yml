@@ -2,10 +2,15 @@ name: Cube3D CI
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - dev
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
+      - dev
   workflow_dispatch:
+
 
 jobs:
   ci:
@@ -36,12 +41,16 @@ jobs:
         run: |
           python3 -m pip install --upgrade pip
           pip install requests norminette
+          pip3 install c-formatter-42
 
       - name: Build test binaries
         run: |
           make ci-test
           tree
         working-directory: ${{ github.workspace }}
+
+      - name : Apply C-Formt
+        run: 42c-format --apply src/*.c
 
       - name: Run test pipeline (Python script)
         run: |
