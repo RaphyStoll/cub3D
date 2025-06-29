@@ -6,6 +6,9 @@ TESTS = ft_strlen
 NAME = cub3D
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
+AR = ar rcs
+DYNAMIC_LIB = -fPIC -shared
+
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
     PLATFORM_FLAG = -DOS_MAC
@@ -16,9 +19,13 @@ else
     MLX_DIR = ./minilibx-linux
     MLX_FLAGS = -lXext -lX11 -lm
 endif
+
+
+LIBDIR = libs
 LIBFT_DIR = libs/libft
 LIBFT = $(LIBFT_DIR)/libft.a
 MLX = $(MLX_DIR)/libmlx.a
+WINLIB_DIR = $(LIBDIR)/winlib
 SRC_DIR = src
 OBJ_DIR = obj
 INC_DIR = includes
@@ -39,6 +46,20 @@ SRC = $(wildcard $(SRC_DIR)/*.c)
 OBJ = $(SRC:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 INCLUDES = -Iincludes
+
+winliba: libs/winlib/winlib.a
+
+libs/winlib/winlib.a: $(WINLIB_DIR)/open_win.o
+	ar rcs $@ $^
+
+$(WINLIB_DIR)/open_win.o: $(WINLIB_DIR)/open_win.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+	
+winlibso: libs/winlib/winlib.so
+
+libs/winlib/winlib.so: $(WINLIB_DIR)/open_win.c
+	$(CC) $(CFLAGS) $(DYNAMIC_LIB) $< -o $@
 
 all: $(LIBFT) $(NAME)
 
@@ -70,6 +91,9 @@ $(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(LIBFTSNPRINTF) | $(TEST
 
 .PHONY: ci-test
 ci-test: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
+
+	
+
 
 
 #chaque new test ici
