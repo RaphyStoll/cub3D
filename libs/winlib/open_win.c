@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/28 17:44:10 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/06/29 13:14:59 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/06/29 13:30:12 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,20 +68,6 @@ t_window	*window_init(void)
 	return (window_setup(win));
 }
 
-void	win_destroy(t_window *win)
-{
-	if (win->win_ptr)
-		mlx_destroy_window(win->mlx_ptr, win->win_ptr);
-	if (win->mlx_ptr)
-		free(win->mlx_ptr);
-	free(win);
-}
-
-void	win_clear(t_window *win)
-{
-	if (win && win->mlx_ptr && win->win_ptr)
-		mlx_clear_window(win->mlx_ptr, win->win_ptr);
-}
 void	win_resize(t_window *win, int w, int h)
 {
 	if (!win || !win->mlx_ptr)
@@ -99,11 +85,4 @@ void	window_put_image(t_window *win, void *img_ptr)
 	if (!win || !win->mlx_ptr || !win->win_ptr || !img_ptr)
 		return ;
 	mlx_put_image_to_window(win->mlx_ptr, win->win_ptr, img_ptr, 0, 0);
-}
-
-void	win_set_title(t_window *win, char *title)
-{
-	if (!win || !title)
-		return ;
-	mlx_string_put(win->mlx_ptr, win->win_ptr, 10, 10, 0xFFFFFF, title);
 }
