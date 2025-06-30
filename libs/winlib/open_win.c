@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/28 17:44:10 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/06/30 15:44:25 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/06/30 16:19:03 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+
 
 static bool	get_monitor_size(t_window *win, int *max_w, int *max_h)
 {
