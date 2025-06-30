@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/30 18:29:50 by blucken          ###   ########.fr        #
+#    Updated: 2025/06/30 18:35:28 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -120,7 +120,6 @@ $(TEST_BIN_DIR):
 $(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) | $(TEST_BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft
 
-.PHONY: ci-test
 ci-test: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
 
 # Chaque nouveau test ici
@@ -174,4 +173,4 @@ help:
 	@echo "  parsertest - Run parser tests on all maps"
 	@echo "  help       - Show this help"
 
-.PHONY: all clean fclean re debug parsertest install_deps help
+.PHONY: all clean fclean re debug parsertest install_deps help ci-test
