@@ -64,7 +64,6 @@ jobs:
       - name: Build Cube3D binaries
         run: |
           make
-          tree
         working-directory: ${{ github.workspace }}
 
       - name : run tree after build cub3D
