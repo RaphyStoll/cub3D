@@ -35,7 +35,24 @@ jobs:
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y valgrind gcc make python3-pip jq tree
+          sudo apt-get install -y \
+            valgrind \
+            clang \
+            gcc \
+            make \
+            python3-pip \
+            tree \
+            build-essential \
+            libx11-dev \
+            libxext-dev \
+            libxrandr-dev \
+            libxi-dev \
+            libxcursor-dev \
+            libxinerama-dev \
+            libxfixes-dev \
+            libgl1-mesa-dev \
+            xorg-dev \
+            pkg-config \
 
       - name: Install Python dependencies
         run: |
