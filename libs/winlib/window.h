@@ -6,11 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:44:24 by raphalme          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2025/06/30 15:44:20 by raphaelferr      ###   ########.fr       */
-=======
-/*   Updated: 2025/06/30 16:11:25 by raphaelferr      ###   ########.fr       */
->>>>>>> main
+/*   Updated: 2025/06/30 22:13:27 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +27,6 @@
 #else
 # error "Unsupported platform: Only macOS and Linux are supported"
 #endif
-<<<<<<< HEAD
-=======
-
->>>>>>> main
 typedef struct s_window
 {
 	void	*mlx_ptr;
