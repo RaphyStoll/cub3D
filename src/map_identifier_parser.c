@@ -1,0 +1,73 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   map_identifier_parser.c                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/26 19:20:01 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3d.h"
+
+static void	cleanup_tokens(char **tokens);
+static int	process_wall_texture(t_data *data, char **tokens);
+static int	process_floor_ceiling(t_data *data, char **tokens, char *line);
+static int	process_door_sprite(t_data *data, char **tokens);
+
+int	parse_identifier(t_data *data, char *line)
+{
+	char	**tokens;
+	int		result;
+
+	tokens = ft_split(line, ' ');
+	if (!tokens || !tokens[0])
+	{
+		if (tokens)
+			free(tokens);
+		return (0);
+	}
+	printf_debug("token received : %s\n", tokens[0]);
+	result = process_wall_texture(data, tokens);
+	if (result != 1)
+	{
+		cleanup_tokens(tokens);
+		return (result);
+	}
+	result = process_floor_ceiling(data, tokens, line);
+	if (result != 1)
+	{
+		cleanup_tokens(tokens);
+		return (result);
+	}
+	result = process_door_sprite(data, tokens);
+	cleanup_tokens(tokens);
+	return (result == 1 ? -1 : result);
+}
+
+static void	cleanup_tokens(char **tokens)
+{
+	int	i;
+
+	i = 0;
+	while (tokens[i])
+		free(tokens[i++]);
+	free(tokens);
+}
+
+static int	process_wall_texture(t_data *data, char **tokens)
+{
+	return (handle_wall_texture(data, tokens));
+}
+
+static int	process_floor_ceiling(t_data *data, char **tokens, char *line)
+{
+	return (handle_floor_ceiling(data, tokens, line));
+}
+
+static int	process_door_sprite(t_data *data, char **tokens)
+{
+	return (handle_door_sprite(data, tokens));
+}

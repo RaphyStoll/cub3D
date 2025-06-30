@@ -6,6 +6,7 @@ on:
       - main
       - dev
       - window_lib
+      - window_lib
   pull_request:
     branches:
       - main

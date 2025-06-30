@@ -1,0 +1,82 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sprites.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/26 14:59:07 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/26 14:59:31 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3d.h"
+
+int	get_sprite_texture_id(t_data *data, int sprite_id)
+{
+	int	i;
+
+	for (i = 0; i < data->sprite_config_count; i++)
+	{
+		if (data->sprite_configs[i].id == sprite_id)
+			return (i);
+	}
+	return (-1);
+}
+
+static int	initialize_sprites_array(t_data *data)
+{
+	if (!data->sprites)
+	{
+		data->max_sprites = 100;
+		data->sprites = (t_sprite *)safe_malloc_array(data->max_sprites, sizeof(t_sprite), data);
+		if (!data->sprites)
+			return (1);
+		data->sprite_count = 0;
+	}
+	return (0);
+}
+
+static void	add_sprite_at_position(t_data *data, int x, int y)
+{
+	data->sprites[data->sprite_count].x = x + 0.5;
+	data->sprites[data->sprite_count].y = y + 0.5;
+	data->sprites[data->sprite_count].texture_id = 0;
+	data->sprites[data->sprite_count].distance = 0.0;
+	data->sprite_count++;
+}
+
+static void	process_map_row(t_data *data, int y)
+{
+	int	x;
+
+	x = 0;
+	while (x < data->map.width && data->sprite_count < data->max_sprites)
+	{
+		if (data->map.grid[y] && x < (int)ft_strlen(data->map.grid[y]))
+		{
+			if (data->map.grid[y][x] == 'A')
+				add_sprite_at_position(data, x, y);
+		}
+		x++;
+	}
+}
+
+int	process_map_for_sprites(t_data *data)
+{
+	int	y;
+
+	if (!data || !data->map.grid)
+		return (1);
+	if (initialize_sprites_array(data) != 0)
+		return (1);
+	y = 0;
+	while (y < data->map.height && data->sprite_count < data->max_sprites)
+	{
+		process_map_row(data, y);
+		y++;
+	}
+	if (data->debug_mode)
+		printf_debug("Processed %d sprites\n", data->sprite_count);
+	return (0);
+}

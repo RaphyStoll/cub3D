@@ -5,14 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/18 14:57:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 08:51:32 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/26 22:38:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/26 22:38:37 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/platform.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include "cub3d.h"
+#include "platform.h"
 
 #if OS_MAC
 # include "../minilibx_opengl/mlx.h"
@@ -80,12 +79,11 @@ int	main(void)
 	data.last_keycode = -1;
 	snprintf(data.keycode_str, sizeof(data.keycode_str), "No key pressed yet");
 	mlx_string_put(data.mlx, data.win, 50, 50, 0xFFFFFF, "Press any key to see its keycode");
-	mlx_string_put(data.mlx, data.win, 50, 80, 0xFFFFFF, "Press ESC to quit");
-	mlx_string_put(data.mlx, data.win, 50, 120, 0x00FF00, data.keycode_str);
+	mlx_string_put(data.mlx, data.win, 50, 80, 0x00FF00, data.keycode_str);
 #if OS_MAC
-	mlx_string_put(data.mlx, data.win, 50, 150, 0xFFFF00, "Platform: macOS");
+	mlx_string_put(data.mlx, data.win, 50, 120, 0xFFFF00, "Platform: macOS");
 #else
-	mlx_string_put(data.mlx, data.win, 50, 150, 0xFFFF00, "Platform: Linux");
+	mlx_string_put(data.mlx, data.win, 50, 120, 0xFFFF00, "Platform: Linux");
 #endif
 	mlx_key_hook(data.win, key_hook, &data);
 	mlx_hook(data.win, 17, 0, close_hook, &data);
