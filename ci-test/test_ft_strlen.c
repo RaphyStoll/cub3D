@@ -10,7 +10,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <stdbool.h>
-#include "../includes/ci.h"
+#include "ci.h"
 
 size_t	ft_strlen(const char *str);
 
