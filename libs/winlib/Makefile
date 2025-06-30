@@ -19,25 +19,24 @@ AR             = ar rcs
 CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR)
 DYNAMIC_FLAGS  = -fPIC -shared
 
-UNAME_S        := $(shell uname -s)
-
+UNAME_S := $(shell uname -s)
 
 ifeq ($(UNAME_S), Darwin)
-	MLX_DIR = $(WORKFLOW)/minilibx_opengl
+	MLXDIR = ../../minilibx_opengl
 	MLX_FLAGS = -framework OpenGL -framework AppKit
 else
-	MLX_DIR = $(WORKFLOW)/minilibx-linux
+	MLXDIR = ../../minilibx-linux
 	MLX_FLAGS = -lXext -lX11 -lm
 endif
 
 # ------------------------------------------------------------------------------
 # Cibles principales
 # ------------------------------------------------------------------------------
-all: $(NAME_STATIC)
+all: $(NAME_STATIC) $(MLX)
 
 so: winlibso
 
-winliba: $(NAME_STATIC)
+winliba: $(NAME_STATIC) $(MLX)
 
 winlibso:
 ifeq ($(UNAME_S),Darwin)
@@ -49,7 +48,7 @@ endif
 # ------------------------------------------------------------------------------
 # Compilation
 # ------------------------------------------------------------------------------
-$(NAME_STATIC): $(OBJ_FILES)
+$(NAME_STATIC): $(OBJ_FILES) $(MLX)
 	@mkdir -p $(dir $@)
 	$(AR) $@ $^
 
@@ -66,6 +65,24 @@ $(NAME_MACOS): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -dynamiclib -o $@ $^ \
 		-L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
+
+
+$(MLX):
+	
+ifeq ($(UNAME_S), Darwin)
+	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
+	tar -xpf ../../minilibx_opengl.tgz
+else ifeq ($(UNAME_S), Linux)
+	@echo "$(BLUE)Extract mlx for Linux...$(NC)"
+	tar -xpf ../../minilibx-linux.tgz
+else
+	@echo "$(YELLOW)OS not supported$(NC)"
+endif
+
+	@echo "$(BLUE)Building MLX...$(NC)"
+	@$(MAKE) -C $(MLXDIR)
+	@echo "$(BLUE)Building MLX...$(NC)"
+	@$(MAKE) -C $(MLXDIR)
 
 # ------------------------------------------------------------------------------
 # Nettoyage

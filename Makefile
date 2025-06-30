@@ -6,7 +6,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/30 21:34:22 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/06/30 21:55:32 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -111,6 +111,19 @@ $(LIBFT):
 	@$(MAKE) -C $(LIBFTDIR)
 
 $(MLX):
+	
+ifeq ($(UNAME_S), Darwin)
+	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
+	tar -xpf minilibx_opengl.tgz
+else ifeq ($(UNAME_S), Linux)
+	@echo "$(BLUE)Extract mlx for Linux...$(NC)"
+	tar -xpf minilibx-linux.tgz
+else
+	@echo "$(YELLOW)OS not supported$(NC)"
+endif
+
+	@echo "$(BLUE)Building MLX...$(NC)"
+	@$(MAKE) -C $(MLXDIR)
 	@echo "$(BLUE)Building MLX...$(NC)"
 	@$(MAKE) -C $(MLXDIR)
 
