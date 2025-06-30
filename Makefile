@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/30 14:37:20 by blucken          ###   ########.fr        #
+#    Updated: 2025/06/30 17:43:43 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -39,43 +39,43 @@ INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR)
 LIBFT = $(LIBFTDIR)/libft.a
 MLX = $(MLXDIR)/libmlx.a
 
-SRCFILES = main.c \
-		   init_data.c \
-		   cleanup.c \
-		   cleanup_mlx.c \
-		   init_doors.c \
-		   init_sprites.c \
-		   create_rgb.c \
-		   map_color_parser.c \
-		   map_texture_parser.c \
-		   map_texture_validation.c \
-		   map_wall_texture.c \
-		   map_floor_ceiling.c \
-		   map_door_sprite.c \
-		   map_identifier_parser.c \
-		   map_config_validation.c \
-		   parse_map_config.c \
-		   map_line_detection.c \
-		   map_duplicate_checker.c \
-		   map_definition_checker.c \
-		   map_file_validation.c \
-		   map_config_content_validation.c \
-		   map_character_validation.c \
-		   map_trailing_validation.c \
-		   map_grid_parser.c \
-		   map_parser.c \
-		   parsing.c \
-		   map_dimensions.c \
-		   map_line_utils.c \
-		   texture_loader.c \
-		   texture_manager.c \
-		   time.c \
-		   doors.c \
-		   sprites.c \
-		   player_position_validation.c \
-		   flood_fill_validation.c \
-		   map_restoration.c \
-		   map_wall_validation.c \
+SRCFILES = 00_init/main.c \
+		   00_init/init_data.c \
+		   00_init/cleanup.c \
+		   00_init/cleanup_mlx.c \
+		   00_init/init_doors.c \
+		   00_init/init_sprites.c \
+		   00_init/create_rgb.c \
+		   00_init/texture_loader.c \
+		   00_init/texture_manager.c \
+		   00_init/time.c \
+		   00_init/doors.c \
+		   00_init/sprites.c \
+		   01_parser/map_color_parser.c \
+		   01_parser/map_texture_parser.c \
+		   01_parser/map_texture_validation.c \
+		   01_parser/map_wall_texture.c \
+		   01_parser/map_floor_ceiling.c \
+		   01_parser/map_door_sprite.c \
+		   01_parser/map_identifier_parser.c \
+		   01_parser/map_config_validation.c \
+		   01_parser/parse_map_config.c \
+		   01_parser/map_line_detection.c \
+		   01_parser/map_duplicate_checker.c \
+		   01_parser/map_definition_checker.c \
+		   01_parser/map_file_validation.c \
+		   01_parser/map_config_content_validation.c \
+		   01_parser/map_character_validation.c \
+		   01_parser/map_trailing_validation.c \
+		   01_parser/map_grid_parser.c \
+		   01_parser/map_parser.c \
+		   01_parser/parsing.c \
+		   01_parser/map_dimensions.c \
+		   01_parser/map_line_utils.c \
+		   01_parser/player_position_validation.c \
+		   01_parser/flood_fill_validation.c \
+		   01_parser/map_restoration.c \
+		   01_parser/map_wall_validation.c \
 		   utils/alloc_check.c \
 		   utils/array_cleanup.c \
 		   utils/array_memory.c \
