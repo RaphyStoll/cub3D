@@ -53,13 +53,21 @@ libs/winlib/winlib.a: $(WINLIB_DIR)/open_win.o
 	ar rcs $@ $^
 
 $(WINLIB_DIR)/open_win.o: $(WINLIB_DIR)/open_win.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -I$(INC_DIR) -I$(MLX_DIR) -c $< -o $@
 
-	
+ifeq ($(UNAME_S),Darwin)
+winlibso: libs/winlib/winlib.dylib
+
+libs/winlib/winlib.dylib: $(WINLIB_DIR)/open_win.c
+	$(CC) $(CFLAGS) -dynamiclib -o $@ $< -I$(INC_DIR) -L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
+endif
+
+ifeq ($(UNAME_S),Linux)
 winlibso: libs/winlib/winlib.so
 
 libs/winlib/winlib.so: $(WINLIB_DIR)/open_win.c
-	$(CC) $(CFLAGS) $(DYNAMIC_LIB) $< -o $@
+	$(CC) $(CFLAGS) $(DYNAMIC_LIB) -o $@ $< -I$(INC_DIR) -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
+endif
 
 all: $(LIBFT) $(NAME)
 
