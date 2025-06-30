@@ -107,6 +107,8 @@ ci-test: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
 #chaque new test ici
 $(foreach T, $(TESTS), $(eval .PHONY: test_$(T)))
 $(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
+$(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
+
 
 clean:
 	@rm -rf $(OBJ_DIR)
