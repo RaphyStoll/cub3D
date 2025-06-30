@@ -6,14 +6,14 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/30 22:46:47 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/06/30 23:32:24 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 TESTS_DIR = ci-test
 TEST_BIN_DIR = test_bin
 TEST_LOG_DIR = logs
-TESTS = ft_strlen
+TESTS = ft_strlen win_init
 
 NAME = cub3D
 
@@ -98,7 +98,7 @@ NC = \033[0m
 
 all: $(NAME)
 
-$(NAME): $(LIBFT) $(MLX) $(SRCOBJ)
+$(NAME): $(LIBFT) $(MLX) $(WINLIB) $(SRCOBJ)
 	@echo "$(BLUE)Linking $(NAME)...$(NC)"
 	@$(CC) $(CFLAGS) $(SRCOBJ) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -o $(NAME)
 	@echo "$(GREEN)✅ $(NAME) compiled successfully!$(NC)"
@@ -121,6 +121,7 @@ $(MLX):
 ifeq ($(UNAME_S), Darwin)
 	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
 	@tar --no-same-owner -xpf minilibx_opengl.tgz
+	@mv minilibx_opengl_* minilibx_opengl
 else ifeq ($(UNAME_S), Linux)
 	@echo "$(BLUE)Extract mlx for Linux...$(NC)"
 	@tar --no-same-owner -xpf minilibx-linux.tgz
@@ -136,11 +137,11 @@ $(TEST_BIN_DIR):
 $(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) | $(TEST_BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft
 
-ci-test: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
+ci-test: \
+$(LIBFT) $(MLX) \
+$(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
 
-# Chaque nouveau test ici
 $(foreach T, $(TESTS), $(eval .PHONY: test_$(T)))
-$(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
 $(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
 
 
@@ -191,6 +192,17 @@ ifeq ($(UNAME_S), Linux)
 	@sudo apt-get update
 	@sudo apt-get install gcc make xorg libxext-dev libbsd-dev
 endif
+
+IMAGE_NAME = cub3d-linux
+CONTAINER_NAME = cub3d_container
+
+docker_build:
+	@echo "$(YELLOW)🔨 Building Docker image '$(IMAGE_NAME)'...$(NC)"
+	docker build -t $(IMAGE_NAME) .
+
+docker_run:
+	@echo "$(YELLOW)🚀 Running container from image '$(IMAGE_NAME)'...$(NC)"
+	docker run -it --rm --name $(CONTAINER_NAME) -v "$(shell pwd)":/app $(IMAGE_NAME)
 
 help:
 	@echo "$(BLUE)Available targets:$(NC)"
