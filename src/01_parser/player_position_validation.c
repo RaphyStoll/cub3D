@@ -6,14 +6,15 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 11:20:45 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/27 11:20:45 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/30 19:23:08 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 static int	is_player_at_map_edge(t_data *data, int player_x, int player_y);
-static int	find_line_boundaries(char *line, int *first_non_space, int *last_non_space);
+static int	find_line_boundaries(char *line, int *first_non_space, \
+	int *last_non_space);
 static int	is_player_at_line_edge(t_data *data, int player_x, int player_y);
 
 /**
@@ -42,14 +43,15 @@ static int	is_player_at_map_edge(t_data *data, int player_x, int player_y)
 	if (player_y == 0 || player_y == data->map.height - 1)
 	{
 		if (data->debug_mode)
-			printf_debug("Player at edge: pos=(%d,%d), map_size=(%d,%d)\n", 
+			printf_debug("Player at edge: pos=(%d,%d), map_size=(%d,%d)\n", \
 				player_x, player_y, data->map.width, data->map.height);
 		return (1);
 	}
 	return (0);
 }
 
-static int	find_line_boundaries(char *line, int *first_non_space, int *last_non_space)
+static int	find_line_boundaries(char *line, int *first_non_space, \
+	int *last_non_space)
 {
 	int	line_len;
 
@@ -70,11 +72,12 @@ static int	is_player_at_line_edge(t_data *data, int player_x, int player_y)
 
 	if (!data->map.grid[player_y])
 		return (1);
-	find_line_boundaries(data->map.grid[player_y], &first_non_space, &last_non_space);
+	find_line_boundaries(data->map.grid[player_y], &first_non_space, \
+		&last_non_space);
 	if (player_x == first_non_space || player_x == last_non_space)
 	{
 		if (data->debug_mode)
-			printf_debug("Player at edge: pos=(%d,%d), map_size=(%d,%d)\n", 
+			printf_debug("Player at edge: pos=(%d,%d), map_size=(%d,%d)\n", \
 				player_x, player_y, data->map.width, data->map.height);
 		return (1);
 	}

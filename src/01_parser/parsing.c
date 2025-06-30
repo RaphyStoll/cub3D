@@ -5,14 +5,15 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:45:02 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:49:16 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/30 19:23:21 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/30 19:23:47 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int	process_map_file(t_data *data, char *filename, char **first_map_line)
+static int	process_map_file(t_data *data, char *filename, \
+	char **first_map_line)
 {
 	int	fd;
 
@@ -52,7 +53,8 @@ int	parse_map_from_file(t_data *data, char *filename)
 	if (data->debug_mode)
 		printf_debug("Found map start: %s\n", first_map_line);
 	if (data->debug_mode)
-		printf_debug("Map dimensions: %d x %d\n", data->map.width, data->map.height);
+		printf_debug("Map dimensions: %d x %d\n", data->map.width, \
+			data->map.height);
 	fd = open(filename, O_RDONLY);
 	if (fd < 0)
 	{
@@ -62,9 +64,7 @@ int	parse_map_from_file(t_data *data, char *filename)
 	}
 	find_map_start_position(fd, first_map_line);
 	load_map_from_stream(data, fd, first_map_line);
-	close(fd);
 	if (data->debug_mode)
 		print_detailed_map_info(data);
-	return (0);
+	return (close(fd), 0);
 }
-
