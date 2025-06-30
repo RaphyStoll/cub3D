@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/19 13:28:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/19 13:28:19 by blucken          ###   ########.fr       */
+/*   Created: 2025/06/25 17:19:55 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/25 17:20:06 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,15 +53,12 @@ int g_debug_mode = 0;
 sem_t *g_sem_write = NULL;
 
 /**
- * @brief use these two function only if extended printf lib is not linked to 
- * the project.
+ * @brief Alternative implementation of ft_dprintf when extended printf lib 
+ * is not linked to the project.
  * 
- * @param fd 
- * @param format 
- * @param ... 
- * @return int 
+ * This is used internally by the debug module and should not be exposed in headers.
  */
-int	ft_dprintf(int fd, const char *format, ...)
+static int	debug_dprintf(int fd, const char *format, ...)
 {
 	va_list	args;
 	int		ret;
@@ -70,11 +67,6 @@ int	ft_dprintf(int fd, const char *format, ...)
 	ret = vdprintf(fd, format, args);
 	va_end(args);
 	return (ret);
-}
-
-int	ft_vdprintf(int fd, const char *format, va_list ap)
-{
-	return (vdprintf(fd, format, ap));
 }
 
 /**
@@ -111,7 +103,7 @@ void	print_debug(char *msg)
 		sem_wait(g_sem_write);
 	fd = g_debug_fd;
 	if (fd > 0)
-		ft_dprintf(fd, "--%i-- %s\n", getpid(), msg);
+		debug_dprintf(fd, "--%i-- %s\n", getpid(), msg);
 	else
 		printf("--%i-- %s\n", getpid(), msg);
 	if (g_sem_write)
@@ -145,14 +137,16 @@ int	printf_debug(const char *format, ...)
 	int		ret;
 	int		fd;
 
+	ret = 0;
 	if (g_sem_write)
 		sem_wait(g_sem_write);
 	fd = g_debug_fd;
 	if (fd <= 0)
 		fd = STDOUT_FILENO;
-	ret = ft_dprintf(fd, "--%i-- ", getpid());
+	if (PRINT_PID)
+		ret = ft_dprintf(fd, "--%i-- ", getpid());
 	va_start(args, format);
-	ret += ft_vdprintf(fd, format, args);
+	ret += vdprintf(fd, format, args);
 	va_end(args);
 	if (g_sem_write)
 		sem_post(g_sem_write);
@@ -267,3 +261,6 @@ bool	init_debug(void)
 	print_debug("File descriptor and semaphore initialized. Logging to file started.\n");
 	return (true);
 }
+
+/* Note: ft_vdprintf est implémenté dans ft_printf.c */
+extern int	ft_vdprintf(int fd, const char *format, va_list ap);
