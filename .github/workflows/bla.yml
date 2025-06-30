@@ -43,15 +43,16 @@ jobs:
           pip install requests norminette
           pip3 install c-formatter-42
 
-      - name : run tree
+      - name : run tree init
         run : tree
 
       - name: Build test binaries
         run: |
           make ci-test
-          tree
         working-directory: ${{ github.workspace }}
 
+      - name : run tree after build test
+        run : tree
 #      - name : Apply C-Formt
 #        run: 42c-format --apply src/*.c
 
@@ -65,6 +66,9 @@ jobs:
           make
           tree
         working-directory: ${{ github.workspace }}
+
+      - name : run tree after build cub3D
+        run : tree
 
       - name: Test cub3D
         run: |
