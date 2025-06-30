@@ -6,7 +6,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/30 21:55:32 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/06/30 22:46:47 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,6 +21,7 @@ SRCDIR = src
 OBJDIR = obj
 INCDIR = includes
 LIBFTDIR = libs/libft
+WINLIBDIR = libs/winlib
 
 UNAME_S := $(shell uname -s)
 
@@ -38,6 +39,7 @@ INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR)
 
 LIBFT = $(LIBFTDIR)/libft.a
 MLX = $(MLXDIR)/libmlx.a
+WINLIB = $(WINLIBDIR)/winlib.a
 
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
@@ -110,20 +112,21 @@ $(LIBFT):
 	@echo "$(BLUE)Building libft...$(NC)"
 	@$(MAKE) -C $(LIBFTDIR)
 
+$(WINLIB):
+	@echo "$(BLUE)Building winlib...$(NC)"
+	@$(MAKE) -C $(WINLIBDIR)
+
 $(MLX):
 	
 ifeq ($(UNAME_S), Darwin)
 	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
-	tar -xpf minilibx_opengl.tgz
+	@tar --no-same-owner -xpf minilibx_opengl.tgz
 else ifeq ($(UNAME_S), Linux)
 	@echo "$(BLUE)Extract mlx for Linux...$(NC)"
-	tar -xpf minilibx-linux.tgz
+	@tar --no-same-owner -xpf minilibx-linux.tgz
 else
 	@echo "$(YELLOW)OS not supported$(NC)"
 endif
-
-	@echo "$(BLUE)Building MLX...$(NC)"
-	@$(MAKE) -C $(MLXDIR)
 	@echo "$(BLUE)Building MLX...$(NC)"
 	@$(MAKE) -C $(MLXDIR)
 
@@ -156,6 +159,17 @@ fclean: clean
 	@rm -f $(NAME)
 	@$(MAKE) -C $(LIBFTDIR) fclean
 	@$(MAKE) -C $(MLXDIR) clean
+	@$(MAKE) -C $(WINLIBDIR) fclean
+ifeq ($(UNAME_S), Darwin)
+	@echo "$(BLUE)Delet mlx for macOS...$(NC)"
+	rm -rf ../../minilibx_opengl
+else ifeq ($(UNAME_S), Linux)
+	@echo "$(BLUE)Delet mlx for Linux...$(NC)"
+	rm -rf ../../minilibx-linux
+else
+	@echo "$(YELLOW)OS not supported$(NC)"
+endif
+	
 
 doc:
 	@echo "\033[33mGenerating documentation...\033[0m"

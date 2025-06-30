@@ -1,9 +1,9 @@
 # ------------------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------------------
-NAME_STATIC    = lib/winlib/winlib.a
-NAME_DYNAMIC   = lib/winlib/winlib.so
-NAME_MACOS     = lib/winlib/winlib.dylib
+NAME_STATIC    = winlib.a
+NAME_DYNAMIC   = winlib.so
+NAME_MACOS     = winlib.dylib
 
 SRC_DIR        = .
 OBJ_DIR        = objects
@@ -29,14 +29,17 @@ else
 	MLX_FLAGS = -lXext -lX11 -lm
 endif
 
+MLX = $(MLXDIR)/libmlx.a
+LIBFT = $(LIBFTDIR)/libft.a
+
 # ------------------------------------------------------------------------------
 # Cibles principales
 # ------------------------------------------------------------------------------
-all: $(NAME_STATIC) $(MLX)
+all: $(MLX) $(NAME_STATIC) 
 
-so: winlibso
+so: $(MLX) winlibso
 
-winliba: $(NAME_STATIC) $(MLX)
+winliba: $(NAME_STATIC)
 
 winlibso:
 ifeq ($(UNAME_S),Darwin)
@@ -48,7 +51,7 @@ endif
 # ------------------------------------------------------------------------------
 # Compilation
 # ------------------------------------------------------------------------------
-$(NAME_STATIC): $(OBJ_FILES) $(MLX)
+$(NAME_STATIC): $(OBJ_FILES)
 	@mkdir -p $(dir $@)
 	$(AR) $@ $^
 
@@ -67,20 +70,18 @@ $(NAME_MACOS): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 		-L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
 
 
-$(MLX):
-	
+$(MLX): 
 ifeq ($(UNAME_S), Darwin)
 	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
-	tar -xpf ../../minilibx_opengl.tgz
+	@tar --no-same-owner -xpf ../../minilibx_opengl.tgz -C ../..
+	@chmod -R 755 ../../minilibx_opengl
 else ifeq ($(UNAME_S), Linux)
 	@echo "$(BLUE)Extract mlx for Linux...$(NC)"
-	tar -xpf ../../minilibx-linux.tgz
+	@tar --no-same-owner -xpf ../../minilibx-linux.tgz -C ../..
+	@chmod -R 755 ../../minilibx-linux
 else
 	@echo "$(YELLOW)OS not supported$(NC)"
 endif
-
-	@echo "$(BLUE)Building MLX...$(NC)"
-	@$(MAKE) -C $(MLXDIR)
 	@echo "$(BLUE)Building MLX...$(NC)"
 	@$(MAKE) -C $(MLXDIR)
 
@@ -92,6 +93,15 @@ clean:
 
 fclean: clean
 	@rm -f $(NAME_STATIC) $(NAME_DYNAMIC) $(NAME_MACOS)
+ifeq ($(UNAME_S), Darwin)
+	@echo "$(BLUE)Delet mlx for macOS...$(NC)"
+	rm -rf ../../minilibx_opengl
+else ifeq ($(UNAME_S), Linux)
+	@echo "$(BLUE)Delet mlx for Linux...$(NC)"
+	rm -rf ../../minilibx-linux
+else
+	@echo "$(YELLOW)OS not supported$(NC)"
+endif
 
 re: fclean all
 
