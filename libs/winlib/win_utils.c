@@ -1,4 +1,5 @@
 #include "window.h"
+#include <stdlib.h>
 
 void	win_destroy(t_window *win)
 {
