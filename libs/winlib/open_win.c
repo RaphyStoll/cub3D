@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   open_win.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/28 17:44:10 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/06/29 13:30:12 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/06/30 15:44:25 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,24 +15,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-#define WIN_HEIGHT 200
-#define WIN_WIDTH 200
-
-#if defined(__APPLE__)
-# include "../../minilibx_opengl/mlx.h"
-
-static void	mlx_get_screen_size(int *mlx_ptr, int *w, int *h)
-{
-	(void)mlx_ptr;
-	(void)w;
-	(void)h;
-}
-#elif defined(__linux__)
-# include "../../minilibx-linux/mlx.h"
-#else
-# error "Unsupported platform: Only macOS and Linux are supported"
-#endif
 
 static bool	get_monitor_size(t_window *win, int *max_w, int *max_h)
 {
@@ -46,15 +28,16 @@ static bool	get_monitor_size(t_window *win, int *max_w, int *max_h)
 
 static t_window	*window_setup(t_window *win)
 {
-	win->mlx_ptr = mlx_init(win);
+	win->mlx_ptr = mlx_init();
 	if (!win->mlx_ptr)
 		exit(WIN_ERROR);
 	win->win_ptr = mlx_new_window(win->mlx_ptr, WIN_WIDTH, WIN_HEIGHT, "Cub3D");
 	if (!win->win_ptr)
 		exit(WIN_ERROR);
 	win->title_size = TITLE_SIZE;
-	if (get_monitor_size(win, &win->max_w, &win->max_h))
+	if (get_monitor_size(win, &win->max_w, &win->max_h) == 0)
 		exit(WIN_ERROR);
+	
 	return (win);
 }
 

@@ -3,17 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   window.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:44:24 by raphalme          #+#    #+#             */
-/*   Updated: 2025/06/29 13:15:15 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/06/30 15:44:20 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef WINDOW_H
 # define WINDOW_H
 
+# define WIN_HEIGHT 200
+# define WIN_WIDTH 200
 # define TITLE_SIZE 32
+
+#if defined(__APPLE__)
+# include "../../minilibx_opengl/mlx.h"
+
+# define mlx_get_screen_size(x) ((void)x)
+
+#elif defined(__linux__)
+# include "../../minilibx-linux/mlx.h"
+#else
+# error "Unsupported platform: Only macOS and Linux are supported"
+#endif
 typedef struct s_window
 {
 	void	*mlx_ptr;
