@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/30 14:37:20 by blucken          ###   ########.fr        #
+#    Updated: 2025/06/30 14:42:46 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -117,42 +117,13 @@ $(MLX):
 $(TEST_BIN_DIR):
 	mkdir -p $@
 
-$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(LIBFTSNPRINTF) | $(TEST_BIN_DIR)
-	$(CC) $(CFLAGS) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
+$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) | $(TEST_BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft
 
 .PHONY: ci-test
 ci-test: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
 
-
-#chaque new test ici
-$(foreach T, $(TESTS), $(eval .PHONY: test_$(T)))
-$(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
-
-$(TEST_BIN_DIR):
-	mkdir -p $@
-
-$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(LIBFTSNPRINTF) | $(TEST_BIN_DIR)
-	$(CC) $(CFLAGS) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
-
-.PHONY: ci-test
-ci-test: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
-
-
-#chaque new test ici
-$(foreach T, $(TESTS), $(eval .PHONY: test_$(T)))
-$(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
-
-$(TEST_BIN_DIR):
-	mkdir -p $@
-
-$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(LIBFTSNPRINTF) | $(TEST_BIN_DIR)
-	$(CC) $(CFLAGS) -o $@ $< -I$(INC_DIR) -L$(LIBFT_DIR) -lft -L$(LIBFTSNPRINTF_DIR) -lftsnprintf
-
-.PHONY: ci-test
-ci-test: $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
-
-
-#chaque new test ici
+# Chaque nouveau test ici
 $(foreach T, $(TESTS), $(eval .PHONY: test_$(T)))
 $(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
 
