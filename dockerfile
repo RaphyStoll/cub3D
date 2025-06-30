@@ -21,12 +21,13 @@ RUN apt-get update && \
     clang \
     valgrind \
     pkg-config \
+	tree \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
 COPY . .
 
-RUN make
+RUN make fclean || true && make
 
 CMD ["/bin/bash"]
