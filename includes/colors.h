@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   colors.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/30 19:41:01 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/30 19:41:02 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef COLORS_H
 # define COLORS_H
@@ -11,14 +22,13 @@
 # define CYAN "\033[0;36m"
 # define WHITE "\033[0;37m"
 # define LIGHT_GRAY "\033[1;90m"
-#define LIGHT_RED "\033[1;91m"
-#define LIGHT_GREEN "\033[1;92m"
-#define LIGHT_YELLOW "\033[1;93m"
-#define LIGHT_BLUE "\033[1;94m"
-#define LIGHT_MAGENTA "\033[1;95m"
-#define LIGHT_CYAN "\033[1;96m"
-#define LIGHT_WHITE "\033[1;97m"
-
+# define LIGHT_RED "\033[1;91m"
+# define LIGHT_GREEN "\033[1;92m"
+# define LIGHT_YELLOW "\033[1;93m"
+# define LIGHT_BLUE "\033[1;94m"
+# define LIGHT_MAGENTA "\033[1;95m"
+# define LIGHT_CYAN "\033[1;96m"
+# define LIGHT_WHITE "\033[1;97m"
 # define RESET "\033[0m"
 # define BOLD "\033[1m"
 # define FAINT "\033[2m"
@@ -28,7 +38,6 @@
 # define RAPID_BLINK "\033[6m"
 # define REVERSE "\033[7m"
 # define CROSSED "\033[9m"
-
 # define NC "\033[0m"
 
 #endif

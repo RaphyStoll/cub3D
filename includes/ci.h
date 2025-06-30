@@ -1,29 +1,30 @@
-#include <time.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ci.h                                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/06/30 19:00:00 by blucken           #+#    #+#             */
+/*   Updated: 2025/06/30 19:34:13 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-typedef struct s_test_counters {
-	int total;
-	int passed;
-	int failed;
+#ifndef CI_H
+# define CI_H
+
+# include <time.h>
+
+typedef struct s_test_counters
+{
+	int	total;
+	int	passed;
+	int	failed;
 } t_test_counters;
 
-#define RUN_SUBTEST(name, func, stats) do { \
-    printf("----- %s -----\n", name); \
-    int result = func(stats); \
-    printf("result: %s\n\n", result ? "OK 🟢" : "KO 🔴"); \
-} while (0)
+/*
+** Les macros fonctions et ternaires sont interdites par la norme 42.
+** Il faut remplacer RUN_SUBTEST, PRINT_STATS, ASSERT_EQ par des fonctions classiques dans un .c
+*/
 
-#define PRINT_STATS  \
-	printf("===== Résumé =====\n"); \
-    printf("✅ %d / %d tests réussis\n", stats.passed, stats.total); \
-    printf("❌ %d échec(s)\n", stats.failed); \
-	fprintf(stderr, "\n");
-	
-/*	
-#define ASSERT_EQ(expected, actual) do { \
-    if ((expected) != (actual)) { \
-        fprintf(stderr, \
-            "   > FAIL: expected %ld, got %ld\n", \
-            (long)(expected), (long)(actual)); \
-    } \
-} while (0)
- */
+#endif

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 19:44:48 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:44:58 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/30 19:38:51 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	main(int argc, char **argv)
 
 	if (argc != 2)
 	{
-		ft_dprintf( STDERR_FILENO, ERROR_ARGS);
+		ft_dprintf(STDERR_FILENO, ERROR_ARGS);
 		ft_dprintf(STDERR_FILENO, "Usage: %s <map.cub>\n", argv[0]);
 		return (1);
 	}

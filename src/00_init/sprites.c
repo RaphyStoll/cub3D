@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 14:59:07 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 14:59:31 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/30 19:38:51 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,12 @@ int	get_sprite_texture_id(t_data *data, int sprite_id)
 {
 	int	i;
 
-	for (i = 0; i < data->sprite_config_count; i++)
+	i = 0;
+	while (i < data->sprite_config_count)
 	{
 		if (data->sprite_configs[i].id == sprite_id)
 			return (i);
+		i++;
 	}
 	return (-1);
 }

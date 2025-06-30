@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 19:10:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/30 19:38:51 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ static void	init_image(t_data *data)
 		exit(1);
 	}
 	data->img.addr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,
-		&data->img.line_length, &data->img.endian);
+			&data->img.line_length, &data->img.endian);
 	data->img.width = WIN_WIDTH;
 	data->img.height = WIN_HEIGHT;
 }
