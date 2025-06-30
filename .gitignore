@@ -13,3 +13,6 @@ summary.json
 obj
 *.log
 obj/
+minilibx*
+!minilibx_opengl.tgz
+!minilibx-linux.tgz
