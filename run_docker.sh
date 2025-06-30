@@ -1,0 +1,26 @@
+#!/bin/bash
+
+IMAGE_NAME="cub3d-linux"
+CONTAINER_NAME="cub3d_container"
+
+case "$1" in
+build)
+	echo "🔨 Building Docker image '$IMAGE_NAME'..."
+	docker build -t "$IMAGE_NAME" .
+	;;
+run)
+	echo "🚀 Running container from image '$IMAGE_NAME'..."
+	docker run -it --rm --name "$CONTAINER_NAME" -v "$(pwd)":/app "$IMAGE_NAME"
+	;;
+exec)
+	shift
+	echo "▶️ Running command in container: $@"
+	docker run -it --rm --name "$CONTAINER_NAME" -v "$(pwd)":/app "$IMAGE_NAME" "$@"
+	;;
+help | *)
+	echo "Usage: $0 [build|run|exec <command>]"
+	echo "  build         Build the Docker image"
+	echo "  run           Run container interactively"
+	echo "  exec <cmd>    Run a command inside the container (non-interactive)"
+	;;
+esac
