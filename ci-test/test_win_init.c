@@ -1,4 +1,4 @@
-#include "../ci.h"
+#include "ci.h"
 #include <stdbool.h>
 #include <stdio.h>
 #include <sys/time.h>
