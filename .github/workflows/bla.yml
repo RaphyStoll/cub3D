@@ -53,6 +53,7 @@ jobs:
             libgl1-mesa-dev \
             xorg-dev \
             pkg-config \
+            libbsd-dev
 
       - name: Install Python dependencies
         run: |
