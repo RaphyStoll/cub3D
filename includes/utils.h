@@ -6,14 +6,11 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 18:35:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:35:37 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/30 19:34:13 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef UTILS_H
 # define UTILS_H
-
-# define MIN(a, b) ((a) < (b) ? (a) : (b))
-# define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 #endif

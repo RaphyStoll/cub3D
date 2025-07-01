@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 18:35:28 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:35:28 by blucken          ###   ########.fr       */
+/*   Updated: 2025/06/30 19:34:13 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,29 +14,30 @@
 # define TYPES_H
 
 # define MAX_DOORS 50
+
 typedef struct s_keys
 {
-	int		w;
-	int		a;
-	int		s;
-	int		d;
-	int		left;
-	int		right;
-	int		shift;
-	int		space;
-	int		m;
-}	t_keys;
+	int	w;
+	int	a;
+	int	s;
+	int	d;
+	int	left;
+	int	right;
+	int	shift;
+	int	space;
+	int	m;
+} t_keys;
 
 typedef struct s_img
 {
 	void	*img;
 	char	*addr;
-	int		bits_per_pixel;
-	int		line_length;
-	int		endian;
-	int		width;
-	int		height;
-}	t_img;
+	int	bits_per_pixel;
+	int	line_length;
+	int	endian;
+	int	width;
+	int	height;
+} t_img;
 
 typedef struct s_player
 {
@@ -48,7 +49,7 @@ typedef struct s_player
 	double	plane_y;
 	double	movespeed;
 	double	rotspeed;
-}	t_player;
+} t_player;
 
 typedef struct s_ray
 {
@@ -69,7 +70,7 @@ typedef struct s_ray
 	int			line_height;
 	int			draw_start;
 	int			draw_end;
-}	t_ray;
+} t_ray;
 
 typedef struct s_map
 {
@@ -87,7 +88,7 @@ typedef struct s_map
 	int		ceiling_color;
 	int		has_floor_texture;
 	int		has_ceiling_texture;
-}	t_map;
+} t_map;
 
 typedef struct s_textures
 {
@@ -97,12 +98,12 @@ typedef struct s_textures
 	t_img	west;
 	t_img	floor;
 	t_img	ceiling;
-}	t_textures;
+} t_textures;
 
 typedef struct s_debug
 {
 	unsigned long	memory;
-}	t_debug;
+} t_debug;
 
 typedef struct s_door
 {

@@ -1,0 +1,87 @@
+--1000660-- File descriptor and semaphore initialized. Logging to file started.
+
+Data initialized successfully
+=== Debug: File content 'maps/bad/wall_none.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 00000
+ 10: 00000
+ 11: 00S00
+ 12: 00000
+ 13: 00000
+ 14: 00000
+ 15: 00000
+ 16: 00000
+ 17: 00000
+ 18: 00000
+ 19: 00000
+ 20: 00000
+ 21: 00000
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 00000
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '00000'
+ LOADING [loading] - Line 2: '00000'
+ LOADING [loading] - Line 3: '00S00'
+ LOADING [loading] - Line 4: '00000'
+ LOADING [loading] - Line 5: '00000'
+ LOADING [loading] - Line 6: '00000'
+ LOADING [loading] - Line 7: '00000'
+ LOADING [loading] - Line 8: '00000'
+ LOADING [loading] - Line 9: '00000'
+ LOADING [loading] - Line 10: '00000'
+ LOADING [loading] - Line 11: '00000'
+ LOADING [loading] - Line 12: '00000'
+ LOADING [loading] - Line 13: '00000'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 00000
+  2: 00000
+  3: 00000
+  4: 00000
+  5: 00000
+  6: 00000
+  7: 00000
+  8: 00000
+  9: 00000
+ 10: 00000
+ 11: 00000
+ 12: 00000
+ 13: 00000
+
+Invalid top border at 						(0,0): '0'
+Cleanup complete

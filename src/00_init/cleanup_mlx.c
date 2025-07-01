@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/27 11:04:27 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/27 11:04:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:42:56 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:43:52 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,9 @@ void	cleanup_mlx(t_data *data)
 	if (data->mlx)
 	{
 		mlx_destroy_display(data->mlx);
-		free(data->mlx);
+		safe_free((void **)&data->mlx);
 	}
+	data->img.img = 0;
+	data->win = 0;
+	data->mlx = 0;
 }

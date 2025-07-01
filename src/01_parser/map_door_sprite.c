@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:19:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:21:14 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:21:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static int	handle_sprite_texture(t_data *data, char **tokens)
 
 static int	validate_sprite_id(char *token)
 {
-	return (token && token[0] >= '2' && token[0] <= '9' && 
+	return (token && token[0] >= '2' && token[0] <= '9' && \
 			ft_strlen(token) == 1);
 }
 
@@ -61,14 +61,15 @@ static int	add_sprite_config(t_data *data, int sprite_id, char *texture_path)
 	if (data->sprite_config_count < 8)
 	{
 		data->sprite_configs[data->sprite_config_count].id = sprite_id;
-		data->sprite_configs[data->sprite_config_count].texture_path = ft_strdup(texture_path);
+		data->sprite_configs[data->sprite_config_count].texture_path = \
+			ft_strdup(texture_path);
 		data->sprite_config_count++;
 		printf_debug("Sprite %d texture: %s\n", sprite_id, texture_path);
 		return (0);
 	}
 	else
 	{
-		ft_dprintf(STDERR_FILENO, "Error: Too many sprite configurations (max 8)\n");
+		ft_dprintf(STDERR_FILENO, ERROR_TOO_MANY_SPRITE);
 		return (-1);
 	}
 }

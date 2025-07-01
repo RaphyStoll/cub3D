@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/27 11:17:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/27 11:18:20 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/01 11:35:56 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ int	validate_no_trailing_content(char *file_path)
 		return (1);
 	found_map_end = 0;
 	non_empty_after_map = 0;
-	while ((line = get_next_line(fd)) != NULL)
+	while ((set(&line, get_next_line(fd))))
 	{
 		if (process_trailing_content(line, &found_map_end))
 			non_empty_after_map = 1;
@@ -45,11 +45,11 @@ static int	validate_line_for_map(char *line)
 	i = 0;
 	while (line[i] && line[i] != '\n')
 	{
-		if (line[i] != '0' && line[i] != '1' && line[i] != 'N' && 
-			line[i] != 'S' && line[i] != 'E' && line[i] != 'W' && 
-			line[i] != 'D' && line[i] != '2' && line[i] != '3' && 
-			line[i] != '4' && line[i] != '5' && line[i] != '6' && 
-			line[i] != '7' && line[i] != '8' && line[i] != '9' && 
+		if (line[i] != '0' && line[i] != '1' && line[i] != 'N' && \
+			line[i] != 'S' && line[i] != 'E' && line[i] != 'W' && \
+			line[i] != 'D' && line[i] != '2' && line[i] != '3' && \
+			line[i] != '4' && line[i] != '5' && line[i] != '6' && \
+			line[i] != '7' && line[i] != '8' && line[i] != '9' && \
 			line[i] != ' ')
 			return (0);
 		i++;

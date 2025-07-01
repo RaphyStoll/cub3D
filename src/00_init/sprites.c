@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 14:59:07 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 14:59:31 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:46:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:46:13 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,12 @@ int	get_sprite_texture_id(t_data *data, int sprite_id)
 {
 	int	i;
 
-	for (i = 0; i < data->sprite_config_count; i++)
+	i = 0;
+	while (i < data->sprite_config_count)
 	{
 		if (data->sprite_configs[i].id == sprite_id)
 			return (i);
+		i++;
 	}
 	return (-1);
 }
@@ -29,7 +31,8 @@ static int	initialize_sprites_array(t_data *data)
 	if (!data->sprites)
 	{
 		data->max_sprites = 100;
-		data->sprites = (t_sprite *)safe_malloc_array(data->max_sprites, sizeof(t_sprite), data);
+		data->sprites = (t_sprite *)safe_malloc_array(data->max_sprites, \
+			sizeof(t_sprite), data);
 		if (!data->sprites)
 			return (1);
 		data->sprite_count = 0;
