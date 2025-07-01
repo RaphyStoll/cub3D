@@ -6,6 +6,7 @@ CONTAINER_NAME="cub3d_container"
 case "$1" in
 build)
 	echo "🔨 Building Docker image '$IMAGE_NAME'..."
+	make fclean
 	docker build -t "$IMAGE_NAME" .
 	;;
 run)

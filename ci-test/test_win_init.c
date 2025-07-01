@@ -7,8 +7,8 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include <stdlib.h>
-#include "../../libs/winlib/window.h"
-#include "../../libs/errorlib/exit_code.h"
+#include "../libs/winlib/window.h"
+#include "../libs/errorlib/exit_code.h"
 
 static int	test_base_init(t_test_counters *stats)
 {

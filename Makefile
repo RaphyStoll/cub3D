@@ -6,7 +6,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/30 23:32:24 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/01 00:18:32 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -98,7 +98,7 @@ NC = \033[0m
 
 all: $(NAME)
 
-$(NAME): $(LIBFT) $(MLX) $(WINLIB) $(SRCOBJ)
+$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(SRCOBJ)
 	@echo "$(BLUE)Linking $(NAME)...$(NC)"
 	@$(CC) $(CFLAGS) $(SRCOBJ) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -o $(NAME)
 	@echo "$(GREEN)✅ $(NAME) compiled successfully!$(NC)"
@@ -117,7 +117,6 @@ $(WINLIB):
 	@$(MAKE) -C $(WINLIBDIR)
 
 $(MLX):
-	
 ifeq ($(UNAME_S), Darwin)
 	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
 	@tar --no-same-owner -xpf minilibx_opengl.tgz
@@ -134,8 +133,8 @@ endif
 $(TEST_BIN_DIR):
 	mkdir -p $@
 
-$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) | $(TEST_BIN_DIR)
-	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft
+$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(WINLIB) $(MLX) | $(TEST_BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft -L$(WINLIBDIR) libs/winlib/winlib.a -L$(MLXDIR) -lmlx $(MLX_FLAGS)
 
 ci-test: \
 $(LIBFT) $(MLX) \
@@ -159,14 +158,13 @@ fclean: clean
 	@echo "$(RED)Cleaning executable and libraries...$(NC)"
 	@rm -f $(NAME)
 	@$(MAKE) -C $(LIBFTDIR) fclean
-	@$(MAKE) -C $(MLXDIR) clean
 	@$(MAKE) -C $(WINLIBDIR) fclean
 ifeq ($(UNAME_S), Darwin)
-	@echo "$(BLUE)Delet mlx for macOS...$(NC)"
-	rm -rf ../../minilibx_opengl
+	@echo "$(RED)Delet mlx for macOS...$(NC)"
+	rm -rf minilibx_opengl
 else ifeq ($(UNAME_S), Linux)
-	@echo "$(BLUE)Delet mlx for Linux...$(NC)"
-	rm -rf ../../minilibx-linux
+	@echo "$(RED)Delet mlx for Linux...$(NC)"
+	rm -rf minilibx-linux
 else
 	@echo "$(YELLOW)OS not supported$(NC)"
 endif

@@ -3,26 +3,32 @@ FROM ubuntu:22.04
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends\
-    build-essential \
-    libxext-dev \
-    libx11-dev \
-    libbsd-dev \
-    libgl1-mesa-dev \
-    libxrandr-dev \
-    libxi-dev \
-    libxcursor-dev \
-    libxinerama-dev \
-    libxfixes-dev \
-    xorg \
-    git \
-    make \
-    gcc \
-    clang \
-    valgrind \
-    pkg-config \
-	tree \
-    && rm -rf /var/lib/apt/lists/*
+    apt-get install -y --no-install-recommends \
+        zsh \
+        curl \
+        build-essential \
+        libxext-dev \
+        libx11-dev \
+        libbsd-dev \
+        libgl1-mesa-dev \
+        libxrandr-dev \
+        libxi-dev \
+        libxcursor-dev \
+        libxinerama-dev \
+        libxfixes-dev \
+        xorg \
+        git \
+        make \
+        gcc \
+        clang \
+        valgrind \
+        pkg-config \
+        tree \
+        python3-pip && \
+    pip3 install requests && \
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended && \
+    chsh -s $(which zsh) && \
+    rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
@@ -30,4 +36,4 @@ COPY . .
 
 RUN make fclean || true && make
 
-CMD ["/bin/bash"]
+CMD ["zsh"]
