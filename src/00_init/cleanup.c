@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 15:32:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/30 19:38:51 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:45:18 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:45:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static void	cleanup_texture_images(t_data *data);
 void	cleanup(t_data *data)
 {
 	if (data->z_buffer)
-		free(data->z_buffer);
+		safe_free((void **)&data->z_buffer);
 	cleanup_sprites(data);
 	cleanup_map_grid(data);
 	cleanup_map_textures(data);
@@ -32,7 +32,7 @@ void	cleanup(t_data *data)
 	if (data->mlx)
 	{
 		mlx_destroy_display(data->mlx);
-		free(data->mlx);
+		safe_free((void **)&data->mlx);
 	}
 	printf_debug("Cleanup complete\n");
 	if (DEBUG_MODE)
@@ -44,12 +44,12 @@ static void	cleanup_sprites(t_data *data)
 	int	i;
 
 	if (data->sprites)
-		free(data->sprites);
+		safe_free((void **)&data->sprites);
 	i = 0;
 	while (i < data->sprite_config_count)
 	{
 		if (data->sprite_configs[i].texture_path)
-			free(data->sprite_configs[i].texture_path);
+			safe_free((void **)&data->sprite_configs[i].texture_path);
 		i++;
 	}
 }
@@ -64,29 +64,29 @@ static void	cleanup_map_grid(t_data *data)
 		while (i < data->map.height)
 		{
 			if (data->map.grid[i])
-				free(data->map.grid[i]);
+				safe_free((void **)&data->map.grid[i]);
 			i++;
 		}
-		free(data->map.grid);
+		safe_free((void **)&data->map.grid);
 	}
 }
 
 static void	cleanup_map_textures(t_data *data)
 {
 	if (data->map.north_texture)
-		free(data->map.north_texture);
+		safe_free((void **)&data->map.north_texture);
 	if (data->map.south_texture)
-		free(data->map.south_texture);
+		safe_free((void **)&data->map.south_texture);
 	if (data->map.west_texture)
-		free(data->map.west_texture);
+		safe_free((void **)&data->map.west_texture);
 	if (data->map.east_texture)
-		free(data->map.east_texture);
+		safe_free((void **)&data->map.east_texture);
 	if (data->map.floor_texture)
-		free(data->map.floor_texture);
+		safe_free((void **)&data->map.floor_texture);
 	if (data->map.ceiling_texture)
-		free(data->map.ceiling_texture);
+		safe_free((void **)&data->map.ceiling_texture);
 	if (data->map.door_texture)
-		free(data->map.door_texture);
+		safe_free((void **)&data->map.door_texture);
 }
 
 static void	cleanup_texture_images(t_data *data)

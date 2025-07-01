@@ -1,4 +1,4 @@
---1286662-- File descriptor and semaphore initialized. Logging to file started.
+--1000660-- File descriptor and semaphore initialized. Logging to file started.
 
 Data initialized successfully
 === Debug: File content 'maps/bad/wall_none.cub' ===
@@ -83,5 +83,5 @@ Map content:
  12: 00000
  13: 00000
 
-Invalid top border at (0,0): '0'
+Invalid top border at 						(0,0): '0'
 Cleanup complete

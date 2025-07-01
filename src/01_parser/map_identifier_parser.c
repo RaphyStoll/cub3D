@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:20:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:35:27 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:35:28 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,9 @@ int	parse_identifier(t_data *data, char *line)
 	}
 	result = process_door_sprite(data, tokens);
 	cleanup_tokens(tokens);
-	return (result == 1 ? -1 : result);
+	if (result != 1)
+		return (-1);
+	return (result);
 }
 
 static void	cleanup_tokens(char **tokens)

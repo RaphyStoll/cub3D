@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:17:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:38:26 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:38:26 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,18 +33,13 @@ static int	process_texture_token(t_data *data, char **tokens, char *type)
 	char	*newline;
 
 	if (check_duplicate_texture_definitions(data, type))
-	{
-		ft_dprintf(STDERR_FILENO, "Error: Duplicate texture definition: %s\n", type);
-		return (-1);
-	}
+		return (ft_dprintf(STDERR_FILENO, ERROR_DUP_TEXTURE, type), -1);
 	newline = ft_strchr(tokens[1], '\n');
 	if (newline)
 		*newline = '\0';
 	if (!validate_texture_extension(tokens[1]))
-	{
-		ft_dprintf(STDERR_FILENO, "Error: Texture must have .xpm extension: %s\n", tokens[1]);
-		return (-1);
-	}
+
+		return (ft_dprintf(STDERR_FILENO, ERROR_XPM, tokens[1]), -1);
 	return (0);
 }
 

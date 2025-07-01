@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:10:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/30 19:38:51 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:45:53 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:45:53 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static void	init_window(t_data *data)
 	{
 		ft_dprintf(STDERR_FILENO, "Error: Failed to create window\n");
 		mlx_destroy_display(data->mlx);
-		free(data->mlx);
+		safe_free((void **)&data->mlx);
 		exit(1);
 	}
 }
@@ -81,7 +81,7 @@ static void	init_z_buffer(t_data *data)
 		mlx_destroy_image(data->mlx, data->img.img);
 		mlx_destroy_window(data->mlx, data->win);
 		mlx_destroy_display(data->mlx);
-		free(data->mlx);
+		safe_free((void **)&data->mlx);
 		exit(1);
 	}
 }

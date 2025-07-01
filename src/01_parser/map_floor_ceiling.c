@@ -5,15 +5,17 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:18:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:24:16 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:24:28 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int	process_floor_ceiling_color(t_data *data, char *line, char identifier);
-static int	handle_texture_path(t_data *data, char *value_part, char identifier);
+static int	process_floor_ceiling_color(t_data *data, char *line, \
+	char identifier);
+static int	handle_texture_path(t_data *data, char *value_part, \
+	char identifier);
 static int	handle_color_value(t_data *data, char *value_part, char identifier);
 static int	validate_no_duplicate(t_data *data, char identifier);
 
@@ -34,7 +36,8 @@ int	handle_floor_ceiling(t_data *data, char **tokens, char *line)
 	return (1);
 }
 
-static int	process_floor_ceiling_color(t_data *data, char *line, char identifier)
+static int	process_floor_ceiling_color(t_data *data, char *line, \
+	char identifier)
 {
 	char	*value_part;
 
@@ -92,7 +95,7 @@ static int	validate_no_duplicate(t_data *data, char identifier)
 	{
 		if (data->map.floor_color != -1 || data->map.has_floor_texture)
 		{
-			ft_dprintf(STDERR_FILENO, "Error: Duplicate floor definition\n");
+			ft_dprintf(STDERR_FILENO, ERROR_DUP_FLOOR);
 			return (-1);
 		}
 	}
@@ -100,7 +103,7 @@ static int	validate_no_duplicate(t_data *data, char identifier)
 	{
 		if (data->map.ceiling_color != -1 || data->map.has_ceiling_texture)
 		{
-			ft_dprintf(STDERR_FILENO, "Error: Duplicate ceiling definition\n");
+			ft_dprintf(STDERR_FILENO, ERROR_DUP_CEILING);
 			return (-1);
 		}
 	}

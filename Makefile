@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/06/30 18:35:28 by blucken          ###   ########.fr        #
+#    Updated: 2025/07/01 10:16:55 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,7 @@ else
 endif
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror -g3
 INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR)
 
 LIBFT = $(LIBFTDIR)/libft.a

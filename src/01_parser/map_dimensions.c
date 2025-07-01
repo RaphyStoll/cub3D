@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/27 00:00:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/27 11:11:25 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 11:20:29 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 11:20:31 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	count_map_dimensions(t_data *data, int fd, char *first_line)
 	while (first_line[line_len] && first_line[line_len] != '\n')
 		line_len++;
 	data->map.width = line_len;
-	while ((line = get_next_line(fd)) != NULL)
+	while ((set(&line, get_next_line(fd))))
 	{
 		debug_map_loading(line, data->map.height + 1, "count");
 		if (line[0] == '\n' || line[0] == '\0')
@@ -45,14 +45,16 @@ int	load_map_from_stream(t_data *data, int fd, char *first_line)
 {
 	char	*line;
 	int		i;
+	char *newline;
 
-	data->map.grid = (char **)safe_malloc(sizeof(char *) * (data->map.height + 1), data);
-	char *newline = ft_strchr(first_line, '\n');
+	data->map.grid = (char **)safe_malloc(sizeof(char *) * \
+	(data->map.height + 1), data);
+	newline = ft_strchr(first_line, '\n');
 	if (newline)
 		*newline = '\0';
 	data->map.grid[0] = first_line;
 	i = 1;
-	while (i < data->map.height && (line = get_next_line(fd)) != NULL)
+	while (i < data->map.height && (set(&line, get_next_line(fd))))
 	{
 		debug_map_loading(line, i + 1, "loading");
 		newline = ft_strchr(line, '\n');
@@ -74,11 +76,11 @@ int	find_map_start_position(int fd, char *first_map_line)
 	first_line_len = ft_strlen(first_map_line);
 	if (ft_strchr(first_map_line, '\n'))
 		first_line_len--;
-	while ((line = get_next_line(fd)) != NULL)
+	while ((set(&line, get_next_line(fd))))
 	{
 		matches = 0;
-		while (first_map_line[matches] && line[matches] && 
-			   first_map_line[matches] == line[matches])
+		while (first_map_line[matches] && line[matches] && \
+			first_map_line[matches] == line[matches])
 			matches++;
 		safe_free((void **)&line);
 		if (matches > 0 && matches == first_line_len)

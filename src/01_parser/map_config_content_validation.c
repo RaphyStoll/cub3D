@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 19:27:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/01 11:14:22 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,18 +23,15 @@ int	validate_no_content_after_map_config(int fd)
 	int		found_map;
 
 	found_map = 0;
-	while ((line = get_next_line(fd)) != NULL)
+	while ((set(&line, get_next_line(fd))))
 	{
 		if (handle_empty_content_line(line))
 		{
 			free(line);
-			continue;
+			continue ;
 		}
 		if (process_content_line(line, &found_map))
-		{
-			free(line);
-			return (1);
-		}
+			return (free(line), 1);
 		free(line);
 	}
 	return (0);
@@ -47,11 +44,11 @@ static int	is_valid_map_line_chars(char *line)
 	i = 0;
 	while (line[i] && line[i] != '\n')
 	{
-		if (line[i] != '0' && line[i] != '1' && line[i] != 'N' && 
-			line[i] != 'S' && line[i] != 'E' && line[i] != 'W' && 
-			line[i] != 'D' && line[i] != '2' && line[i] != '3' && 
-			line[i] != '4' && line[i] != '5' && line[i] != '6' && 
-			line[i] != '7' && line[i] != '8' && line[i] != '9' && 
+		if (line[i] != '0' && line[i] != '1' && line[i] != 'N' && \
+			line[i] != 'S' && line[i] != 'E' && line[i] != 'W' && \
+			line[i] != 'D' && line[i] != '2' && line[i] != '3' && \
+			line[i] != '4' && line[i] != '5' && line[i] != '6' && \
+			line[i] != '7' && line[i] != '8' && line[i] != '9' && \
 			line[i] != ' ')
 			return (0);
 		i++;

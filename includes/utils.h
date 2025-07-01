@@ -13,7 +13,4 @@
 #ifndef UTILS_H
 # define UTILS_H
 
-/* Les macros fonctions sont interdites par la norme 42. 
-   Remplacer MIN et MAX par des fonctions dans un .c */
-
 #endif

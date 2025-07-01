@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/30 20:06:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/30 20:06:52 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/01 10:09:57 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/01 10:10:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@
 # define ROT_SPEED 0.1
 # define SPRINT_FACTOR 2
 
-// Prototypes uniques, sans doublons
 int		main(int argc, char **argv);
 int		exit_handler(t_data *data);
 void	init_data(t_data *data);

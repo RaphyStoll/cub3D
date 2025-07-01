@@ -22,9 +22,4 @@ typedef struct s_test_counters
 	int	failed;
 } t_test_counters;
 
-/*
-** Les macros fonctions et ternaires sont interdites par la norme 42.
-** Il faut remplacer RUN_SUBTEST, PRINT_STATS, ASSERT_EQ par des fonctions classiques dans un .c
-*/
-
 #endif
