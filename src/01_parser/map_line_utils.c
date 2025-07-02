@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/27 00:00:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:49:16 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:38:58 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:39:04 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ int	is_valid_map_line(char *line)
 	i = 0;
 	while (line[i] && line[i] != '\n')
 	{
-		if (line[i] != '0' && line[i] != '1' && line[i] != ' ' && 
-			!ft_strchr("NSEW", line[i]) && line[i] != '\t')
+		if (line[i] != '0' && line[i] != '1' && line[i] != ' '
+			&& !ft_strchr("NSEW", line[i]) && line[i] != '\t')
 			return (0);
 		i++;
 	}
@@ -31,7 +31,7 @@ char	*get_first_map_line(int fd)
 {
 	char	*line;
 
-	while ((line = get_next_line(fd)) != NULL)
+	while ((set(&line, get_next_line(fd))))
 	{
 		if (line[0] == '\n' || line[0] == '\0')
 		{

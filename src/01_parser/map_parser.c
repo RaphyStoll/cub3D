@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:34:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:35:10 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:56:58 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:57:04 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,8 +72,8 @@ static int	initialize_game_objects(t_data *data)
 	if (!data->sprites)
 	{
 		data->max_sprites = data->max_sprites > 0 ? data->max_sprites : 100;
-		data->sprites = (t_sprite *)safe_malloc_array(data->max_sprites, \
-			sizeof(t_sprite), data);
+		data->sprites = (t_sprite *)safe_malloc_array(data->max_sprites,
+				sizeof(t_sprite), data);
 		if (!data->sprites)
 		{
 			ft_dprintf(STDERR_FILENO, ERROR_MALLOC);

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:16:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:56:40 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:56:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	trim_texture_path_for_validation(char **path, int *len)
 	while (**path && (**path == ' ' || **path == '\t'))
 		(*path)++;
 	*len = ft_strlen(*path);
-	while (*len > 0 && ((*path)[*len - 1] == ' ' || 
-		(*path)[*len - 1] == '\t' || (*path)[*len - 1] == '\n'))
+	while (*len > 0 && ((*path)[*len - 1] == ' '
+		|| (*path)[*len - 1] == '\t' || (*path)[*len - 1] == '\n'))
 		(*len)--;
 }

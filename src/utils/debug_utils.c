@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 13:17:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 15:04:23 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 15:10:36 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 15:13:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,11 @@ void	debug_color_values(int color, const char *label)
 
 static void	print_player_position(t_data *data)
 {
-	printf_debug("Player position: (%.2f, %.2f)\n", 
+	printf_debug("Player position: (%.2f, %.2f)\n",
 		data->player.pos_x, data->player.pos_y);
-	printf_debug("Player direction: (%.2f, %.2f)\n", 
+	printf_debug("Player direction: (%.2f, %.2f)\n",
 		data->player.dir_x, data->player.dir_y);
-	printf_debug("Current map cell: (%d, %d)\n", 
+	printf_debug("Current map cell: (%d, %d)\n",
 		(int)data->player.pos_x, (int)data->player.pos_y);
 }
 
@@ -99,7 +99,8 @@ void	print_debug_info(t_data *data)
 static void	check_memory_mac(t_data *data)
 {
 	if (data->debug_mode)
-		system("ps -o rss= -p $PPID | awk '{print \"Memory usage: \"$1\" KB\"}'");
+		system("ps -o rss= -p $PPID | \
+			awk '{print \"Memory usage: \"$1\" KB\"}'");
 }
 
 static void	check_memory_linux(t_data *data)
@@ -112,7 +113,8 @@ static void	check_memory_linux(t_data *data)
 	stat = fopen("/proc/self/stat", "r");
 	if (stat)
 	{
-		fscanf(stat, "%*d %*s %*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %*u %*u %*d %*d %*d %*d %*d %*d %*u %lu", &vm_size);
+		fscanf(stat, "%*d %*s %*c %*d %*d %*d %*d %*d %*u %*u \
+			%*u %*u %*u %*u %*u %*d %*d %*d %*d %*d %*d %*u %lu", &vm_size);
 		fclose(stat);
 		ft_printf("Memory usage: %lu KB\n", vm_size / 1024);
 		data->debug.memory = vm_size / 1000;
@@ -153,7 +155,8 @@ void	print_detailed_map_info(t_data *data)
 	if (!data || !data->debug_mode || !data->map.grid)
 		return ;
 	printf_debug("=== Map Info ===\n");
-	printf_debug("Map dimensions: %d x %d\n", data->map.width, data->map.height);
+	printf_debug("Map dimensions: %d x %d\n", data->map.width,
+		data->map.height);
 	printf_debug("Map content:\n");
 	if (!data->map.grid)
 	{
@@ -206,7 +209,7 @@ void	print_map_debug(t_data *data)
 	if (!data->map.grid)
 	{
 		printf_debug("Map grid is NULL\n");
-		return;
+		return ;
 	}
 	y = 0;
 	while (y < data->map.height && data->map.grid[y])

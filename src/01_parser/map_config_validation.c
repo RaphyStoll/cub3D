@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:21:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:20:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:20:39 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,8 @@ static int	validate_floor_definition(t_data *data)
 {
 	int	has_floor_definition;
 
-	has_floor_definition = (data->map.floor_color != -1 || data->map.has_floor_texture);
+	has_floor_definition = (data->map.floor_color != -1
+			|| data->map.has_floor_texture);
 	if (!has_floor_definition)
 	{
 		ft_dprintf(STDERR_FILENO, "Error: Floor color or texture definition missing\n");
@@ -44,7 +45,8 @@ static int	validate_ceiling_definition(t_data *data)
 {
 	int	has_ceiling_definition;
 
-	has_ceiling_definition = (data->map.ceiling_color != -1 || data->map.has_ceiling_texture);
+	has_ceiling_definition = (data->map.ceiling_color != -1
+			|| data->map.has_ceiling_texture);
 	if (!has_ceiling_definition)
 	{
 		ft_dprintf(STDERR_FILENO, "Error: Ceiling color or texture definition missing\n");
@@ -55,8 +57,8 @@ static int	validate_ceiling_definition(t_data *data)
 
 static int	check_required_textures(t_data *data)
 {
-	if (!data->map.north_texture || !data->map.south_texture || 
-		!data->map.west_texture || !data->map.east_texture)
+	if (!data->map.north_texture || !data->map.south_texture
+		|| !data->map.west_texture || !data->map.east_texture)
 	{
 		ft_dprintf(STDERR_FILENO, ERROR_MISSING_CONFIG);
 		return (1);

@@ -1,78 +1,134 @@
-CUB3D Map Testing Suite - Tue Jul  1 11:48:28 AM CEST 2025
+CUB3D Map Testing Suite - Mer  2 jul 2025 13:58:30 CEST
 ======================================
 
 Compilation: SUCCESS
-[2025-07-01 11:48:28] TEST: PASS - cheese_maze.cub
+[2025-07-02 13:58:31] TEST: PASS - cheese_maze.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - creepy.cub
+[2025-07-02 13:58:32] TEST: PASS - creepy.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - dungeon.cub
+[2025-07-02 13:58:33] TEST: PASS - dungeon.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - file_letter_end.cub
+[2025-07-02 13:58:34] TEST: PASS - file_letter_end.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - library.cub
+[2025-07-02 13:58:35] TEST: PASS - library.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - little.cub
+[2025-07-02 13:58:36] TEST: PASS - little.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - matrix.cub
+[2025-07-02 13:58:37] TEST: PASS - matrix.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - sad_face.cub
+[2025-07-02 13:58:38] TEST: PASS - sad_face.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - square_map.cub
+[2025-07-02 13:58:39] TEST: PASS - square_map.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - subject_map.cub
+[2025-07-02 13:58:40] TEST: PASS - subject_map.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test.cub
+[2025-07-02 13:58:41] TEST: PASS - test_map_hole.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+
+----------------------------------------
+[2025-07-02 13:58:42] TEST: PASS - test_map.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+
+----------------------------------------
+[2025-07-02 13:58:44] TEST: PASS - test_pos_bottom.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+
+----------------------------------------
+[2025-07-02 13:58:45] TEST: PASS - test_pos_left.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+
+----------------------------------------
+[2025-07-02 13:58:46] TEST: PASS - test_pos_right.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+
+----------------------------------------
+[2025-07-02 13:58:47] TEST: PASS - test_pos_top.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+
+----------------------------------------
+[2025-07-02 13:58:48] TEST: PASS - test_textures.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+
+----------------------------------------
+[2025-07-02 13:58:49] TEST: PASS - test_whitespace.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+
+----------------------------------------
+[2025-07-02 13:58:50] TEST: PASS - test.cub
 Expected: PASS
 Result: FAIL
 Exit Code: 1
@@ -80,70 +136,14 @@ Output:
 Invalid identifier in map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test_map.cub
+[2025-07-02 13:58:51] TEST: PASS - works.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
 
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test_map_hole.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test_pos_bottom.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test_pos_left.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test_pos_right.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test_pos_top.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test_textures.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - test_whitespace.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-01 11:48:28] TEST: PASS - works.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-01 11:48:28] TEST: FAIL - color_invalid_rgb.cub
+[2025-07-02 13:58:52] TEST: FAIL - color_invalid_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -152,7 +152,7 @@ Error: Color values must be between 0 and 255
 Invalid identifier in map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: FAIL - color_missing_ceiling_rgb.cub
+[2025-07-02 13:58:53] TEST: FAIL - color_missing_ceiling_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -161,15 +161,7 @@ Error: Invalid color format, expected 'R,G,B'
 Invalid identifier in map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: FAIL - color_missing.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Floor color or texture definition missing
-Failed to parse map file
-----------------------------------------
-[2025-07-01 11:48:28] TEST: FAIL - color_missing_floor_rgb.cub
+[2025-07-02 13:58:54] TEST: FAIL - color_missing_floor_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -178,7 +170,7 @@ Error: Invalid color format, expected 'R,G,B'
 Invalid identifier in map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: FAIL - color_none.cub
+[2025-07-02 13:58:55] TEST: FAIL - color_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -186,7 +178,15 @@ Output:
 Error: Floor color or texture definition missing
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: FAIL - empty.cub
+[2025-07-02 13:58:56] TEST: FAIL - color_none.cub
+Expected: FAIL
+Result: PASS
+Exit Code: 1
+Output:
+Error: Floor color or texture definition missing
+Failed to parse map file
+----------------------------------------
+[2025-07-02 13:58:57] TEST: FAIL - empty.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -194,7 +194,7 @@ Output:
 Missing required map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:28] TEST: FAIL - filetype_missing
+[2025-07-02 13:58:58] TEST: FAIL - filetype_missing
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -202,7 +202,7 @@ Output:
 Error: Invalid map file extension (must be .cub)
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - filetype_wrong.buc
+[2025-07-02 13:58:59] TEST: FAIL - filetype_wrong.buc
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -210,22 +210,14 @@ Output:
 Error: Invalid map file extension (must be .cub)
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - forbidden.cub
+[2025-07-02 13:59:00] TEST: FAIL - forbidden.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - map_first.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Configuration found after map data
-Failed to parse map file
-----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - map_middle.cub
+[2025-07-02 13:59:01] TEST: FAIL - map_first.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -233,7 +225,15 @@ Output:
 Error: Configuration found after map data
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - map_missing.cub
+[2025-07-02 13:59:02] TEST: FAIL - map_middle.cub
+Expected: FAIL
+Result: PASS
+Exit Code: 1
+Output:
+Error: Configuration found after map data
+Failed to parse map file
+----------------------------------------
+[2025-07-02 13:59:03] TEST: FAIL - map_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -241,7 +241,7 @@ Output:
 Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - map_only.cub
+[2025-07-02 13:59:04] TEST: FAIL - map_only.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -249,7 +249,7 @@ Output:
 Missing required map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - map_too_small.cub
+[2025-07-02 13:59:05] TEST: FAIL - map_too_small.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -257,7 +257,7 @@ Output:
 Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - player_multiple.cub
+[2025-07-02 13:59:06] TEST: FAIL - player_multiple.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -266,7 +266,7 @@ Error: Multiple players found in map
 Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - player_none.cub
+[2025-07-02 13:59:07] TEST: FAIL - player_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -274,7 +274,7 @@ Output:
 Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - player_on_edge.cub
+[2025-07-02 13:59:08] TEST: FAIL - player_on_edge.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -282,7 +282,7 @@ Output:
 Error: Map is not properly enclosed by walls
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - textures_dir.cub
+[2025-07-02 13:59:09] TEST: FAIL - textures_dir.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -291,14 +291,14 @@ Error: Texture must have .xpm extension: textures/test/
 Missing required map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - textures_duplicates.cub
+[2025-07-02 13:59:10] TEST: FAIL - textures_duplicates.cub
 Expected: FAIL
 Result: FAIL
 Exit Code: 0
 Output:
 Error: Duplicate texture definition: EA
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - textures_invalid.cub
+[2025-07-02 13:59:11] TEST: FAIL - textures_invalid.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -307,7 +307,7 @@ Error: Texture must have .xpm extension: textures/test/x
 Missing required map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - textures_missing.cub
+[2025-07-02 13:59:12] TEST: FAIL - textures_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -315,7 +315,7 @@ Output:
 Missing required map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - textures_none.cub
+[2025-07-02 13:59:13] TEST: FAIL - textures_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -323,7 +323,7 @@ Output:
 Missing required map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - textures_not_xpm.cub
+[2025-07-02 13:59:14] TEST: FAIL - textures_not_xpm.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -332,7 +332,7 @@ Error: Texture must have .xpm extension: textures/test/north
 Missing required map configuration
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - wall_hole_east.cub
+[2025-07-02 13:59:15] TEST: FAIL - wall_hole_east.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -340,7 +340,7 @@ Output:
 Error: Map is not properly enclosed by walls
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - wall_hole_north.cub
+[2025-07-02 13:59:17] TEST: FAIL - wall_hole_north.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -348,7 +348,7 @@ Output:
 Error: Map is not properly enclosed by walls
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - wall_hole_south.cub
+[2025-07-02 13:59:18] TEST: FAIL - wall_hole_south.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -356,7 +356,7 @@ Output:
 Error: Map is not properly enclosed by walls
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - wall_hole_west.cub
+[2025-07-02 13:59:19] TEST: FAIL - wall_hole_west.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -364,7 +364,7 @@ Output:
 Error: Map is not properly enclosed by walls
 Failed to parse map file
 ----------------------------------------
-[2025-07-01 11:48:29] TEST: FAIL - wall_none.cub
+[2025-07-02 13:59:20] TEST: FAIL - wall_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
