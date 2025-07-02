@@ -6,7 +6,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/01 21:01:06 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/03 01:20:22 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,6 +22,9 @@ OBJDIR = obj
 INCDIR = includes
 LIBFTDIR = libs/libft
 WINLIBDIR = libs/winlib
+RENDER2DDIR = libs/render2d
+PLAYER_MOVEDIR = libs/player_move
+
 
 UNAME_S := $(shell uname -s)
 
@@ -40,6 +43,12 @@ INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR)
 LIBFT = $(LIBFTDIR)/libft.a
 MLX = $(MLXDIR)/libmlx.a
 WINLIB = $(WINLIBDIR)/winlib.a
+RENDER2D = $(RENDER2DDIR)/render2d.a 
+PLAYER_MOVE = $(PLAYER_MOVEDIR)/player_move.a
+
+
+ALLLIBS = $(LIBFT) $(MLX) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE)
+LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS)
 
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
@@ -85,7 +94,13 @@ SRCFILES = 00_init/main.c \
 		   utils/debug_utils.c \
 		   utils/memory_cleanup.c \
 		   utils/safe_memory.c \
-		   utils/is_empty_line.c
+		   utils/is_empty_line.c \
+		   03_game_engine/render.c \
+		   03_game_engine/render_2d.c \
+		   03_game_engine/move_player.c \
+		   03_game_engine/rotate_player.c \
+		   03_game_engine/render_3d.c \
+		   03_game_engine/render_hybride.c
 
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
@@ -98,9 +113,9 @@ NC = \033[0m
 
 all: $(NAME)
 
-$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(SRCOBJ)
+$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(SRCOBJ)
 	@echo "$(BLUE)Linking $(NAME)...$(NC)"
-	@$(CC) $(CFLAGS) $(SRCOBJ) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -o $(NAME)
+	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME)
 	@echo "$(GREEN)✅ $(NAME) compiled successfully!$(NC)"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
@@ -115,6 +130,14 @@ $(LIBFT):
 $(WINLIB):
 	@echo "$(BLUE)Building winlib...$(NC)"
 	@$(MAKE) -C $(WINLIBDIR)
+
+$(RENDER2D):
+	@echo "$(BLUE)Building render2d libraries...$(NC)"
+	@$(MAKE) -C $(RENDER2DDIR)
+
+$(PLAYER_MOVE):
+	@echo "$(BLUE)Building player_move libraries...$(NC)"
+	@$(MAKE) -C $(RENDER2DDIR)
 
 $(MLX):
 ifeq ($(UNAME_S), Darwin)
@@ -159,6 +182,8 @@ fclean: clean
 	@rm -f $(NAME)
 	@$(MAKE) -C $(LIBFTDIR) fclean
 	@$(MAKE) -C $(WINLIBDIR) fclean
+	@$(MAKE) -C $(RENDER2DDIR) fclean
+	@$(MAKE) -C $(PLAYER_MOVEDIR) fclean
 ifeq ($(UNAME_S), Darwin)
 	@echo "$(RED)Delet mlx for macOS...$(NC)"
 	rm -rf minilibx_opengl
@@ -190,17 +215,6 @@ ifeq ($(UNAME_S), Linux)
 	@sudo apt-get update
 	@sudo apt-get install gcc make xorg libxext-dev libbsd-dev
 endif
-
-IMAGE_NAME = cub3d-linux
-CONTAINER_NAME = cub3d_container
-
-docker_build:
-	@echo "$(YELLOW)🔨 Building Docker image '$(IMAGE_NAME)'...$(NC)"
-	docker build -t $(IMAGE_NAME) .
-
-docker_run:
-	@echo "$(YELLOW)🚀 Running container from image '$(IMAGE_NAME)'...$(NC)"
-	docker run -it --rm --name $(CONTAINER_NAME) -v "$(shell pwd)":/app $(IMAGE_NAME)
 
 help:
 	@echo "$(BLUE)Available targets:$(NC)"
