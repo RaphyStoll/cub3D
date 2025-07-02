@@ -6,16 +6,25 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:44:24 by raphalme          #+#    #+#             */
-/*   Updated: 2025/07/01 20:39:14 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/03 01:06:51 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef WINDOW_H
 # define WINDOW_H
 
-# define WIN_HEIGHT 200
-# define WIN_WIDTH 200
+
+#ifndef WIN_WIDTH
+# define WIN_WIDTH 1600
+#endif
+
+#ifndef TITLE_SIZE
 # define TITLE_SIZE 32
+#endif
+
+#ifndef WIN_HEIGHT
+# define WIN_HEIGHT 1200
+#endif
 
 #if defined(__APPLE__)
 # include "../../minilibx_opengl/mlx.h"

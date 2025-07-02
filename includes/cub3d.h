@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 10:09:57 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 10:10:55 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/03 01:22:29 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,9 @@
 # include "keycodes.h"
 # include "error_string.h"
 # include "ft_debug.h"
+# include "../libs/render2d/render_2d.h"
+# include "../libs/player_move/player_move.h"
+# include "../libs/winlib/window.h"
 
 # if OS_MAC
 #  include "../minilibx_opengl/mlx.h"
@@ -37,11 +40,29 @@
 #  include "../minilibx-linux/mlx.h"
 # endif
 
+# ifndef WIN_WIDTH
 # define WIN_WIDTH 1600
+# endif
+
+# ifndef WIN_HEIGHT
 # define WIN_HEIGHT 1200
+# endif
+
+# ifndef MOVE_SPEED
 # define MOVE_SPEED 0.1
+# endif
+
+# ifndef ROT_SPEED
 # define ROT_SPEED 0.1
+# endif
+
+# ifndef TILE_SIZE
+# define TILE_SIZE 16
+# endif
+
+# ifndef SPRINT_FACTOR
 # define SPRINT_FACTOR 2
+# endif
 
 int		main(int argc, char **argv);
 int		exit_handler(t_data *data);
@@ -107,5 +128,16 @@ int		find_map_start_position(int fd, char *first_map_line);
 int		is_valid_map_line(char *line);
 char	*get_first_map_line(int fd);
 void	initialize_map_data(t_data *data);
+
+bool	rendering(t_data *data);
+bool	render_debug_2d(t_data *data);
+bool	render_3d(t_data *data);
+bool	render_hybrid(t_data *data);
+void	move_forward(t_movectx *ctx);
+void	move_backward(t_movectx *ctx);
+void	move_left(t_movectx *ctx);
+void	move_right(t_movectx *ctx);
+void	rotate_player(t_movectx *ctx, double angle);
+
 
 #endif
