@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   keycodes.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 18:35:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:35:11 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/02 22:51:19 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@
 #  define KEY_CTRL       256
 #  define KEY_M          46
 #  define KEY_E          14
+#  define KEY_V          9
 # else
 #  define KEY_ESC        65307
 #  define KEY_W          119
@@ -47,6 +48,7 @@
 #  define KEY_CTRL       65507
 #  define KEY_M          109
 #  define KEY_E          101
+#  define KEY_V          118
 # endif
 
 #endif
