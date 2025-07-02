@@ -1,6 +1,7 @@
 FROM ubuntu:22.04
 
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive \
+	DISPLAY=host.docker.internal:0
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \

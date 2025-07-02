@@ -10,6 +10,11 @@ build)
 	docker build -t "$IMAGE_NAME" .
 	;;
 run)
+
+	echo "🟦 Démarrage de XQuartz (si ce n’est pas déjà fait)..."
+	open -a XQuartz
+	sleep 2
+	xhost +localhost
 	echo "🚀 Running container from image '$IMAGE_NAME'..."
 	docker run -it --rm --name "$CONTAINER_NAME" -v "$(pwd)":/app "$IMAGE_NAME"
 	;;
