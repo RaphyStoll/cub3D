@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_string.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:46:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:47:34 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/02 22:15:02 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@
 # define ERROR_XPM "Error: Texture must have .xpm extension: %s\n"
 # define ERROR_DATA_ADD "Error: Failed to get data address for texture '%s'\n"
 # define ERROR_LOAD_TEX "Error: Failed to load texture '%s'\n"
+# define ERROR_MAP_RENDERING "Failed to Render map\n"
 #endif
 
 // safe_free((void **)&line);
