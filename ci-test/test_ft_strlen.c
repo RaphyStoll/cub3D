@@ -79,6 +79,6 @@ int main(void)
     RUN_SUBTEST("test_escaped_chars", test_escaped_chars, &stats);
     RUN_SUBTEST("test_long_text", test_long_text, &stats);
 
-    PRINT_STATS
+    PRINT_STATS;
     return stats.failed;
 }
