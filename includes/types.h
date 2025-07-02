@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 18:35:28 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/30 19:34:13 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/02 22:21:27 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -131,6 +131,12 @@ typedef struct s_sprite_config
 	char	*texture_path;
 }				t_sprite_config;
 
+typedef enum e_mode {
+    MODE_3D,
+    MODE_2D,
+    MODE_HYBRID
+} t_mode;
+
 typedef struct s_data
 {
 	void			*mlx;
@@ -141,6 +147,7 @@ typedef struct s_data
 	t_textures		textures;
 	t_keys			keys;
 	t_debug			debug;
+	t_mode			render_mode;
 	int				debug_mode;
 	int				floor_color;
 	int				ceiling_color;
@@ -153,7 +160,7 @@ typedef struct s_data
 	t_sprite		*sprites;
 	int				sprite_count;
 	int				max_sprites;
-	t_sprite_config	sprite_configs[8]; // For sprites 2-9
+	t_sprite_config	 sprite_configs[8]; // For sprites 2-9
 	int				sprite_config_count;
 }	t_data;
 
