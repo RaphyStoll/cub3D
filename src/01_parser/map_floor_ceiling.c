@@ -5,16 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:24:16 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:24:28 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:37:03 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:37:03 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int	process_floor_ceiling_color(t_data *data, char *line, \
+static int	process_floor_ceiling_color(t_data *data, char *line,
 	char identifier);
-static int	handle_texture_path(t_data *data, char *value_part, \
+static int	handle_texture_path(t_data *data, char *value_part,
 	char identifier);
 static int	handle_color_value(t_data *data, char *value_part, char identifier);
 static int	validate_no_duplicate(t_data *data, char identifier);
@@ -36,7 +36,7 @@ int	handle_floor_ceiling(t_data *data, char **tokens, char *line)
 	return (1);
 }
 
-static int	process_floor_ceiling_color(t_data *data, char *line, \
+static int	process_floor_ceiling_color(t_data *data, char *line,
 	char identifier)
 {
 	char	*value_part;

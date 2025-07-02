@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:31:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:30:35 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:37:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:37:45 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ int	is_map_line(char *line)
 
 int	is_valid_map_char(char c)
 {
-	return (c == '0' || c == '1' || c == 'N' || c == 'S' || \
-			c == 'E' || c == 'W' || c == 'D' || \
-			(c >= '2' && c <= '9') || c == ' ');
+	return (c == '0' || c == '1' || c == 'N' || c == 'S'
+		|| c == 'E' || c == 'W' || c == 'D'
+		|| (c >= '2' && c <= '9') || c == ' ');
 }
 
 static int	check_line_chars(char *line)

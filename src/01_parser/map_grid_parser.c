@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:28:31 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:28:56 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:36:38 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:36:44 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,14 +68,14 @@ static int	is_config_line(char *line)
 	trimmed = line;
 	while (*trimmed == ' ' || *trimmed == '\t')
 		trimmed++;
-	if (ft_strncmp(trimmed, "NO ", 3) == 0 || \
-		ft_strncmp(trimmed, "SO ", 3) == 0 || \
-		ft_strncmp(trimmed, "WE ", 3) == 0 || \
-		ft_strncmp(trimmed, "EA ", 3) == 0 || \
-		ft_strncmp(trimmed, "F ", 2) == 0 || \
-		ft_strncmp(trimmed, "C ", 2) == 0 || \
-		ft_strncmp(trimmed, "D ", 2) == 0 || \
-		(trimmed[0] >= '2' && trimmed[0] <= '9' && trimmed[1] == ' '))
+	if (ft_strncmp(trimmed, "NO ", 3) == 0
+		|| ft_strncmp(trimmed, "SO ", 3) == 0
+		|| ft_strncmp(trimmed, "WE ", 3) == 0
+		|| ft_strncmp(trimmed, "EA ", 3) == 0
+		|| ft_strncmp(trimmed, "F ", 2) == 0
+		|| ft_strncmp(trimmed, "C ", 2) == 0
+		|| ft_strncmp(trimmed, "D ", 2) == 0
+		|| (trimmed[0] >= '2' && trimmed[0] <= '9' && trimmed[1] == ' '))
 		return (1);
 	return (0);
 }
@@ -256,12 +256,12 @@ static int	allocate_map_grid(t_data *data)
 		ft_dprintf(STDERR_FILENO, ERROR_MAP_DATA);
 		return (-1);
 	}
-	data->map.grid = safe_malloc_array(data->map.height + 1, \
-		sizeof(char *), data);
+	data->map.grid = safe_malloc_array(data->map.height + 1,
+			sizeof(char *), data);
 	if (!data->map.grid)
 		return (-1);
 	if (data->debug_mode)
-		printf_debug("Map dimensions detected: %d x %d\n", \
+		printf_debug("Map dimensions detected: %d x %d\n",
 			data->map.width, data->map.height);
 	return (0);
 }
@@ -289,8 +289,8 @@ static int	load_map_content(t_data *data, char *file_path, int *player_found)
 		{
 			debug_map_loading(line, i + 1, "loading");
 			data->map.grid[i] = safe_malloc(data->map.width + 1, data);
-			if (!data->map.grid[i] || \
-				process_map_character(data, line, i, player_found) == -1)
+			if (!data->map.grid[i]
+				|| process_map_character(data, line, i, player_found) == -1)
 			{
 				free(line);
 				close(fd);

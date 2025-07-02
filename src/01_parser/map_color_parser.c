@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:18:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:14:53 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:57:36 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:57:39 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	parse_color(char *line)
 		return (-1);
 	if (extract_rgb_values(rgb, &r, &g, &b) == -1)
 		return (-1);
-	printf_debug("Color parsed: R:%d G:%d B:%d => 0x%X\n", r, g, b, \
+	printf_debug("Color parsed: R:%d G:%d B:%d => 0x%X\n", r, g, b,
 		create_rgb(r, g, b));
 	return (create_rgb(r, g, b));
 }

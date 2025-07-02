@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/27 11:20:22 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/30 19:27:10 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:30:52 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:30:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static int	check_map_minimum_size(t_data *data)
 	if (data->map.width < 3 || data->map.height < 3)
 	{
 		if (data->debug_mode)
-			printf_debug("Map too small: %dx%d\n", \
+			printf_debug("Map too small: %dx%d\n",
 				data->map.width, data->map.height);
 		return (1);
 	}
@@ -116,8 +116,8 @@ static int	validate_border_columns(t_data *data)
 			continue ;
 		}
 		first_char_pos = 0;
-		while (first_char_pos < line_len && \
-			data->map.grid[y][first_char_pos] == ' ')
+		while (first_char_pos < line_len
+			&& data->map.grid[y][first_char_pos] == ' ')
 			first_char_pos++;
 		last_char_pos = line_len - 1;
 		while (last_char_pos >= 0 && data->map.grid[y][last_char_pos] == ' ')

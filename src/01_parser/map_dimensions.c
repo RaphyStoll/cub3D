@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:20:29 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:20:31 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:29:23 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:29:39 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,10 @@ int	load_map_from_stream(t_data *data, int fd, char *first_line)
 {
 	char	*line;
 	int		i;
-	char *newline;
+	char	 *newline;
 
-	data->map.grid = (char **)safe_malloc(sizeof(char *) * \
-	(data->map.height + 1), data);
+	data->map.grid = (char **)safe_malloc(sizeof(char *)
+			* (data->map.height + 1), data);
 	newline = ft_strchr(first_line, '\n');
 	if (newline)
 		*newline = '\0';
@@ -79,8 +79,8 @@ int	find_map_start_position(int fd, char *first_map_line)
 	while ((set(&line, get_next_line(fd))))
 	{
 		matches = 0;
-		while (first_map_line[matches] && line[matches] && \
-			first_map_line[matches] == line[matches])
+		while (first_map_line[matches] && line[matches]
+			&& first_map_line[matches] == line[matches])
 			matches++;
 		safe_free((void **)&line);
 		if (matches > 0 && matches == first_line_len)

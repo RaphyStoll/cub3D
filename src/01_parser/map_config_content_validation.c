@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:27:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:14:22 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:57:52 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:58:08 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,12 @@ static int	is_valid_map_line_chars(char *line)
 	i = 0;
 	while (line[i] && line[i] != '\n')
 	{
-		if (line[i] != '0' && line[i] != '1' && line[i] != 'N' && \
-			line[i] != 'S' && line[i] != 'E' && line[i] != 'W' && \
-			line[i] != 'D' && line[i] != '2' && line[i] != '3' && \
-			line[i] != '4' && line[i] != '5' && line[i] != '6' && \
-			line[i] != '7' && line[i] != '8' && line[i] != '9' && \
-			line[i] != ' ')
+		if (line[i] != '0' && line[i] != '1' && line[i] != 'N'
+			&& line[i] != 'S' && line[i] != 'E' && line[i] != 'W'
+			&& line[i] != 'D' && line[i] != '2' && line[i] != '3'
+			&& line[i] != '4' && line[i] != '5' && line[i] != '6'
+			&& line[i] != '7' && line[i] != '8' && line[i] != '9'
+			&& line[i] != ' ')
 			return (0);
 		i++;
 	}
@@ -58,9 +58,9 @@ static int	is_valid_map_line_chars(char *line)
 
 static int	is_config_redefinition(char *line)
 {
-	if (ft_strncmp(line, "NO ", 3) == 0 || ft_strncmp(line, "SO ", 3) == 0 ||
-		ft_strncmp(line, "WE ", 3) == 0 || ft_strncmp(line, "EA ", 3) == 0 ||
-		ft_strncmp(line, "F ", 2) == 0 || ft_strncmp(line, "C ", 2) == 0)
+	if (ft_strncmp(line, "NO ", 3) == 0 || ft_strncmp(line, "SO ", 3) == 0
+		|| ft_strncmp(line, "WE ", 3) == 0 || ft_strncmp(line, "EA ", 3) == 0
+		|| ft_strncmp(line, "F ", 2) == 0 || ft_strncmp(line, "C ", 2) == 0)
 		return (1);
 	return (0);
 }

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:16:21 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:17:42 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/02 13:57:22 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/02 13:57:27 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,8 +31,8 @@ int	validate_file_characters(char *file_path)
 static int	validate_char_range(char c, int line_num, int pos)
 {
 	if (c < 9 || (c > 13 && c < 32) || c > 126)
-		return (ft_dprintf(STDERR_FILENO, ERROR_INVALID_CHAR, \
-			(unsigned char)c, line_num, pos + 1), 1);
+		return (ft_dprintf(STDERR_FILENO, ERROR_INVALID_CHAR,
+				(unsigned char)c, line_num, pos + 1), 1);
 	return (0);
 }
 
