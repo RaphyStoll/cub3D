@@ -1,4 +1,5 @@
-NAME = libft.a
+NAME_STATIC = libft.a
+NAME_DYNAMIC = libft.so
 
 SRCDIR = src
 OBJDIR = obj
@@ -10,10 +11,17 @@ CFLAGS = -Wall -Wextra -Werror -I$(INCDIR)
 SRC = $(wildcard $(SRCDIR)/*.c)
 OBJ = $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
-all: $(NAME)
+# Static build
+all: $(NAME_STATIC)
 
-$(NAME): $(OBJ)
+$(NAME_STATIC): $(OBJ)
 	@ar rcs $@ $^
+
+# Shared object build
+so: $(NAME_DYNAMIC)
+
+$(NAME_DYNAMIC): $(SRC)
+	$(CC) $(CFLAGS) -fPIC -shared $^ -o $@
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(OBJDIR)
@@ -23,9 +31,8 @@ clean:
 	@rm -rf $(OBJDIR)
 
 fclean: clean
-	@rm -rf $(OBJDIR)
-	rm -f $(NAME)
+	rm -f $(NAME_STATIC) $(NAME_DYNAMIC)
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re so
