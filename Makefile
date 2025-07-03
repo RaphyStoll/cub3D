@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
+#    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/01 21:01:06 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/03 11:06:19 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -99,36 +99,40 @@ NC = \033[0m
 all: $(NAME)
 
 $(NAME): $(MLX) $(LIBFT) $(WINLIB) $(SRCOBJ)
-	@echo "$(BLUE)Linking $(NAME)...$(NC)"
-	@$(CC) $(CFLAGS) $(SRCOBJ) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -o $(NAME)
-	@echo "$(GREEN)✅ $(NAME) compiled successfully!$(NC)"
+	@$(CC) $(CFLAGS) $(SRCOBJ) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -o $(NAME) > /dev/null 2>&1 \
+		&& echo "\033[32m[cub3D] Build succeeded!\033[0m" \
+		|| echo "\033[31m[cub3D] Build failed!\033[0m"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Compiling $<...$(NC)"
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@ > /dev/null 2>&1
 
 $(LIBFT):
-	@echo "$(BLUE)Building libft...$(NC)"
-	@$(MAKE) -C $(LIBFTDIR)
+	@$(MAKE) -C $(LIBFTDIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[libft] Build succeeded!\033[0m" \
+		|| echo "\033[31m[libft] Build failed!\033[0m"
 
-$(WINLIB):
-	@echo "$(BLUE)Building winlib...$(NC)"
-	@$(MAKE) -C $(WINLIBDIR)
+$(WINLIB): $(MLX)
+	@$(MAKE) -C $(WINLIBDIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[winlib] Build succeeded!\033[0m" \
+		|| echo "\033[31m[winlib] Build failed!\033[0m"
 
 $(MLX):
 ifeq ($(UNAME_S), Darwin)
-	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
-	@tar --no-same-owner -xpf minilibx_opengl.tgz
-	@mv minilibx_opengl_* minilibx_opengl
+	@if [ ! -d "minilibx_opengl" ] || [ ! -f "minilibx_opengl/libmlx.a" ]; then \
+		tar --no-same-owner -xpf minilibx_opengl.tgz > /dev/null 2>&1; \
+		mv minilibx_opengl_* minilibx_opengl > /dev/null 2>&1; \
+	fi
 else ifeq ($(UNAME_S), Linux)
-	@echo "$(BLUE)Extract mlx for Linux...$(NC)"
-	@tar --no-same-owner -xpf minilibx-linux.tgz
+	@if [ ! -d "minilibx-linux" ] || [ ! -f "minilibx-linux/libmlx.a" ]; then \
+		tar --no-same-owner -xpf minilibx-linux.tgz > /dev/null 2>&1; \
+	fi
 else
-	@echo "$(YELLOW)OS not supported$(NC)"
+	@echo "OS not supported"
 endif
-	@echo "$(BLUE)Building MLX...$(NC)"
-	@$(MAKE) -C $(MLXDIR)
+	@$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[mlx] Build succeeded!\033[0m" \
+		|| echo "\033[31m[mlx] Build failed!\033[0m"
 
 $(TEST_BIN_DIR):
 	mkdir -p $@
@@ -145,34 +149,21 @@ $(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
 
 
 clean:
-	@echo "$(RED)Cleaning object files...$(NC)"
 	@rm -rf $(OBJDIR)
-	@$(MAKE) -C $(LIBFTDIR) clean
-	@$(MAKE) -C $(MLXDIR) clean
-		$(MAKE) clean-tests
+	@$(MAKE) -C $(LIBFTDIR) clean > /dev/null 2>&1
+	@$(MAKE) -C $(WINLIBDIR) clean > /dev/null 2>&1
+	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
+	@echo "\033[32m[cub3D] Clean done!\033[0m"
 
 clean-tests:
 	@rm -rf $(TEST_BIN_DIR)
 
 fclean: clean
-	@echo "$(RED)Cleaning executable and libraries...$(NC)"
 	@rm -f $(NAME)
-	@$(MAKE) -C $(LIBFTDIR) fclean
-	@$(MAKE) -C $(WINLIBDIR) fclean
-ifeq ($(UNAME_S), Darwin)
-	@echo "$(RED)Delet mlx for macOS...$(NC)"
-	rm -rf minilibx_opengl
-else ifeq ($(UNAME_S), Linux)
-	@echo "$(RED)Delet mlx for Linux...$(NC)"
-	rm -rf minilibx-linux
-else
-	@echo "$(YELLOW)OS not supported$(NC)"
-endif
-	
-
-doc:
-	@echo "\033[33mGenerating documentation...\033[0m"
-	@doxygen doc/Doxyfile
+	@$(MAKE) -C $(LIBFTDIR) fclean > /dev/null 2>&1
+	@$(MAKE) -C $(WINLIBDIR) fclean > /dev/null 2>&1
+	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
+	@echo "\033[32m[cub3D] Full clean done!\033[0m"
 
 re: fclean all
 
