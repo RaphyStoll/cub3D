@@ -64,6 +64,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/time.c \
 		   00_init/doors.c \
 		   00_init/sprites.c \
+		   00_init/key_hook.c \
 		   01_parser/map_color_parser.c \
 		   01_parser/map_texture_parser.c \
 		   01_parser/map_texture_validation.c \
@@ -99,8 +100,6 @@ SRCFILES = 00_init/main.c \
 		   utils/is_empty_line.c \
 		   03_game_engine/render.c \
 		   03_game_engine/render_2d.c \
-		   03_game_engine/move_player.c \
-		   03_game_engine/rotate_player.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/render_hybride.c
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/26 19:44:48 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 01:27:45 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/03 12:28:07 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,12 +40,6 @@ int	main(int argc, char **argv)
 		cleanup(&data);
 		return (1);
 	}
-	return (0);
-}
-
-int	exit_handler(t_data *data)
-{
-	cleanup(data);
-	exit(0);
+	key_hook(&data);
 	return (0);
 }

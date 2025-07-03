@@ -3,22 +3,37 @@
 /*                                                        :::      ::::::::   */
 /*   player_move.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 00:21:17 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/03 01:01:34 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/03 14:18:03 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "player_move.h"
 #include <math.h>
+#include <stdlib.h>
 
+t_movectx	*init_movectx(void)
+{
+	t_movectx	*move;
 
+	move = malloc(sizeof(t_movectx));
+	if (!move)
+		return (NULL);
+	move->grid = NULL;
+	move->player = NULL;
+	move->speed = 0.0;
+	return (move);
+}
 
 void	move_forward(t_movectx *ctx)
 {
-	double new_x = ctx->player->pos_x + cos(ctx->player->dir_x) * ctx->speed;
-	double new_y = ctx->player->pos_y + sin(ctx->player->dir_x) * ctx->speed;
+	double	new_x;
+	double	new_y;
+
+	new_x = ctx->player->pos_x + cos(ctx->player->dir_x) * ctx->speed;
+	new_y = ctx->player->pos_y + sin(ctx->player->dir_x) * ctx->speed;
 	if (ctx->grid[(int)new_y][(int)new_x] != '1')
 	{
 		ctx->player->pos_x = new_x;
@@ -28,8 +43,11 @@ void	move_forward(t_movectx *ctx)
 
 void	move_backward(t_movectx *ctx)
 {
-	double new_x = ctx->player->pos_x - cos(ctx->player->dir_x) * ctx->speed;
-	double new_y = ctx->player->pos_y - sin(ctx->player->dir_x) * ctx->speed;
+	double	new_x;
+	double	new_y;
+
+	new_x = ctx->player->pos_x - cos(ctx->player->dir_x) * ctx->speed;
+	new_y = ctx->player->pos_y - sin(ctx->player->dir_x) * ctx->speed;
 	if (ctx->grid[(int)new_y][(int)new_x] != '1')
 	{
 		ctx->player->pos_x = new_x;
@@ -39,8 +57,11 @@ void	move_backward(t_movectx *ctx)
 
 void	move_left(t_movectx *ctx)
 {
-	double new_x = ctx->player->pos_x - sin(ctx->player->dir_x) * ctx->speed;
-	double new_y = ctx->player->pos_y + cos(ctx->player->dir_x) * ctx->speed;
+	double	new_x;
+	double	new_y;
+
+	new_x = ctx->player->pos_x - sin(ctx->player->dir_x) * ctx->speed;
+	new_y = ctx->player->pos_y + cos(ctx->player->dir_x) * ctx->speed;
 	if (ctx->grid[(int)new_y][(int)new_x] != '1')
 	{
 		ctx->player->pos_x = new_x;
@@ -50,8 +71,11 @@ void	move_left(t_movectx *ctx)
 
 void	move_right(t_movectx *ctx)
 {
-	double new_x = ctx->player->pos_x + sin(ctx->player->dir_x) * ctx->speed;
-	double new_y = ctx->player->pos_y - cos(ctx->player->dir_x) * ctx->speed;
+	double	new_x;
+	double	new_y;
+
+	new_x = ctx->player->pos_x + sin(ctx->player->dir_x) * ctx->speed;
+	new_y = ctx->player->pos_y - cos(ctx->player->dir_x) * ctx->speed;
 	if (ctx->grid[(int)new_y][(int)new_x] != '1')
 	{
 		ctx->player->pos_x = new_x;

@@ -1,24 +1,17 @@
 
 
-#include "../../libs/render2d/render_2d.h"
-#include "../../libs/player_move/player_move.h"
-#include "../../includes/types.h"
 #include "../../includes/keycodes.h"
+#include "../../includes/types.h"
+#include "../../libs/player_move/player_move.h"
+#include "../../libs/render2d/render_2d.h"
 #include <stdbool.h>
 #include <stdio.h>
-
-#ifndef PLAYER_SPEED
-#define PLAYER_SPEED 0.05
-#endif
-
-#ifndef ROT_SPEED
-#define ROT_SPEED 0.05
-#endif
+#include <stdlib.h>
 
 bool	render_debug_2d(t_data *data)
 {
 	t_render2d	*render;
-	t_movectx	move;
+	t_movectx	*move;
 
 	render = init_render();
 	if (!render)
@@ -27,26 +20,19 @@ bool	render_debug_2d(t_data *data)
 	render->win = data->win;
 	render->player = &data->player;
 	render->grid = data->map.grid;
-
-	move.player = &data->player;
-	move.grid = data->map.grid;
-	move.speed = PLAYER_SPEED;
-
-	if (data->keys.w)
-		move_forward(&move);
+	move = init_movectx();
+	move->player = &data->player;
+	move->grid = data->map.grid;
+	move->speed = PLAYER_SPEED;
 	if (data->keys.s)
-		move_backward(&move);
+		move_backward(move);
 	if (data->keys.a)
-		move_left(&move);
+		move_left(move);
 	if (data->keys.d)
-		move_right(&move);
-	if (data->keys.left)
-		rotate_player(&move, -ROT_SPEED);
-	if (data->keys.right)
-		rotate_player(&move, ROT_SPEED);
-
+		move_right(move);
 	draw_map_2d(render);
 	draw_player(render);
 	draw_direction(render);
+	free(render);
 	return (true);
 }
