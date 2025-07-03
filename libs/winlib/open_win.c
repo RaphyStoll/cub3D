@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   open_win.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/28 17:44:10 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/06/30 16:19:03 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/03 11:31:03 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-
 
 static bool	get_monitor_size(t_window *win, int *max_w, int *max_h)
 {
@@ -35,10 +34,9 @@ static t_window	*window_setup(t_window *win)
 	win->win_ptr = mlx_new_window(win->mlx_ptr, WIN_WIDTH, WIN_HEIGHT, "Cub3D");
 	if (!win->win_ptr)
 		exit(WIN_ERROR);
-	win->title_size = TITLE_SIZE;
+	win->tile_size = TILE_SIZE;
 	if (get_monitor_size(win, &win->max_w, &win->max_h) == 0)
 		exit(WIN_ERROR);
-	
 	return (win);
 }
 
