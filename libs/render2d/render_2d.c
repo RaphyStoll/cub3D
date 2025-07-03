@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_2d.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 22:56:00 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/03 01:07:17 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/03 18:19:23 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,22 +22,26 @@
 # error "Unsupported platform: Only macOS and Linux are supported"
 #endif
 
-#ifndef VIEW_LENGTH
-#define VIEW_LENGTH 20
+#ifndef RADIUS
+# define RADIUS 8
 #endif
 
-t_render2d	*init_render()
+#ifndef VIEW_LENGTH
+# define VIEW_LENGTH 30
+#endif
+
+t_render2d	*init_render(void)
 {
-	t_render2d *ctx;
+	t_render2d	*ctx;
 
 	ctx = malloc(sizeof(t_render2d));
 	if (!ctx)
-		return NULL;
+		return (NULL);
 	ctx->mlx = NULL;
 	ctx->win = NULL;
 	ctx->player = NULL;
 	ctx->grid = NULL;
-	return ctx;
+	return (ctx);
 }
 
 void	draw_square(t_render2d *ctx, int x, int y, int color)
@@ -51,8 +55,7 @@ void	draw_square(t_render2d *ctx, int x, int y, int color)
 		j = 0;
 		while (j < TILE_SIZE)
 		{
-			mlx_pixel_put(ctx->mlx, ctx->win,
-				x + i, y + j, color);
+			mlx_pixel_put(ctx->mlx, ctx->win, x + i, y + j, color);
 			j++;
 		}
 		i++;
@@ -90,7 +93,7 @@ void	draw_player(t_render2d *ctx)
 
 	px = ctx->player->pos_x * TILE_SIZE;
 	py = ctx->player->pos_y * TILE_SIZE;
-	radius = 3;
+	radius = RADIUS;
 	y = -radius;
 	while (y <= radius)
 	{
@@ -98,8 +101,7 @@ void	draw_player(t_render2d *ctx)
 		while (x <= radius)
 		{
 			if (x * x + y * y <= radius * radius)
-				mlx_pixel_put(ctx->mlx, ctx->win,
-					px + x, py + y, COLOR_PLAYER);
+				mlx_pixel_put(ctx->mlx, ctx->win, px + x, py + y, COLOR_PLAYER);
 			x++;
 		}
 		y++;
@@ -119,7 +121,7 @@ void	draw_direction(t_render2d *ctx)
 	px = ctx->player->pos_x * TILE_SIZE;
 	py = ctx->player->pos_y * TILE_SIZE;
 	dx = cos(ctx->player->dir_x) * VIEW_LENGTH;
-	dy = sin(ctx->player->dir_y) * VIEW_LENGTH;
+	dy = sin(ctx->player->dir_x) * VIEW_LENGTH;
 	i = 0;
 	while (i < VIEW_LENGTH)
 	{
