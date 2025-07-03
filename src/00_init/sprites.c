@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:46:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:46:13 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 13:54:26 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 13:54:30 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static int	initialize_sprites_array(t_data *data)
 	if (!data->sprites)
 	{
 		data->max_sprites = 100;
-		data->sprites = (t_sprite *)safe_malloc_array(data->max_sprites, \
+		data->sprites = (t_sprite *)safe_malloc_array(data->max_sprites,
 			sizeof(t_sprite), data);
 		if (!data->sprites)
 			return (1);

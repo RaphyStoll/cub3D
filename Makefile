@@ -123,7 +123,7 @@ $(NAME): $(MLX) $(LIBFT) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(SRCOBJ)
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
 	@echo "$(YELLOW)Compiling $<...$(NC)"
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@ > /dev/null 2>&1
 
 $(LIBFT):
 	@echo "$(BLUE)Building libft...$(NC)"

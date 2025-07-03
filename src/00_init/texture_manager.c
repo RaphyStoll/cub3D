@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:47:58 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:48:05 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/03 13:42:47 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ int	load_texture(t_data *data, t_img *img, char *path)
 	if (!path)
 		return (ft_dprintf(STDERR_FILENO, ERROR_PATH_EMPTY), -1);
 	printf_debug("Loading texture: %s\n", path);
-	img->img = mlx_xpm_file_to_image(data->mlx, path, &img->width, \
-		&img->height);
+	img->img = mlx_xpm_file_to_image(data->mlx, path, &img->width,
+			&img->height);
 	if (!img->img)
 		return (ft_dprintf(STDERR_FILENO, ERROR_LOAD_TEX, path), -1);
 	return (validate_texture_loading(data, img, path));
@@ -28,8 +28,8 @@ int	load_texture(t_data *data, t_img *img, char *path)
 
 static int	validate_texture_loading(t_data *data, t_img *img, char *path)
 {
-	img->addr = mlx_get_data_addr(img->img, &img->bits_per_pixel, \
-		&img->line_length, &img->endian);
+	img->addr = mlx_get_data_addr(img->img, &img->bits_per_pixel,
+			&img->line_length, &img->endian);
 	if (!img->addr)
 	{
 		ft_dprintf(STDERR_FILENO, ERROR_DATA_ADD, path);

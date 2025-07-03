@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:57:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:57:39 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 20:15:41 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 20:16:27 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,18 +50,15 @@ static void	cleanup_color_tokens(char **rgb)
 		return ;
 	i = 0;
 	while (rgb[i])
-		free(rgb[i++]);
-	free(rgb);
+		safe_free((void **)&rgb[i++]);
+	safe_free((void **)&rgb);
 }
 
 static int	validate_color_format(char **rgb)
 {
 	if (!rgb || !rgb[0] || !rgb[1] || !rgb[2] || rgb[3])
-	{
-		cleanup_color_tokens(rgb);
-		ft_dprintf(STDERR_FILENO, ERROR_COLOR_FMT);
-		return (-1);
-	}
+		return (cleanup_color_tokens(rgb),
+			ft_dprintf(STDERR_FILENO, ERROR_COLOR_FMT), -1);
 	return (0);
 }
 
@@ -79,9 +76,6 @@ static int	extract_rgb_values(char **rgb, int *r, int *g, int *b)
 static int	validate_color_range(int r, int g, int b)
 {
 	if (r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255)
-	{
-		ft_dprintf(STDERR_FILENO, ERROR_COLOR_VALUE);
-		return (-1);
-	}
+		return (ft_dprintf(STDERR_FILENO, ERROR_COLOR_VALUE), -1);
 	return (0);
 }

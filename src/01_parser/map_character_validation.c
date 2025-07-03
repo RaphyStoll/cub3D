@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:57:22 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:57:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 13:45:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 13:45:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,8 @@ static int	process_file_character_validation(int fd)
 	{
 		line_num++;
 		if (check_line_characters(line, line_num))
-			return (free(line), 1);
-		free(line);
+			return (safe_free((void **)&line), 1);
+		safe_free((void **)&line);
 	}
 	return (0);
 }

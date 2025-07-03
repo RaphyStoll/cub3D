@@ -5,18 +5,18 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:40:49 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:40:50 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 20:14:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 20:14:40 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int	process_config_line(t_data *data, char *line, \
+static int	process_config_line(t_data *data, char *line,
 	int *valid_identifier);
 static int	handle_empty_line(char *line);
 static int	handle_map_line(char *line);
-static int	handle_identifier_line(t_data *data, char *line, \
+static int	handle_identifier_line(t_data *data, char *line,
 	int *valid_identifier);
 
 int	parse_map_config(t_data *data, int fd)
@@ -65,14 +65,11 @@ static int	handle_empty_line(char *line)
 static int	handle_map_line(char *line)
 {
 	if (is_map_line(line))
-	{
-		printf_debug("Found start of map at line: %s\n", line);
-		return (2);
-	}
+		return (printf_debug("Found start of map at line: %s\n", line), 2);
 	return (1);
 }
 
-static int	handle_identifier_line(t_data *data, char *line, \
+static int	handle_identifier_line(t_data *data, char *line,
 	int *valid_identifier)
 {
 	int	result;
