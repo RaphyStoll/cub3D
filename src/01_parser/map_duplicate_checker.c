@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:32:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:32:51 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 20:21:40 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 20:21:41 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,17 +15,17 @@
 int	check_duplicate_textures(t_data *data)
 {
 	if ((data->map.north_texture && data->map.south_texture
-			&& ft_strcmp(data->map.north_texture, data->map.south_texture) == 0)
+			&& !ft_strcmp(data->map.north_texture, data->map.south_texture))
 		|| (data->map.north_texture && data->map.west_texture
-			&& ft_strcmp(data->map.north_texture, data->map.west_texture) == 0)
+			&& !ft_strcmp(data->map.north_texture, data->map.west_texture))
 		|| (data->map.north_texture && data->map.east_texture
-			&& ft_strcmp(data->map.north_texture, data->map.east_texture) == 0)
+			&& !ft_strcmp(data->map.north_texture, data->map.east_texture))
 		|| (data->map.south_texture && data->map.west_texture
-			&& ft_strcmp(data->map.south_texture, data->map.west_texture) == 0)
+			&& !ft_strcmp(data->map.south_texture, data->map.west_texture))
 		|| (data->map.south_texture && data->map.east_texture
-			&& ft_strcmp(data->map.south_texture, data->map.east_texture) == 0)
+			&& !ft_strcmp(data->map.south_texture, data->map.east_texture))
 		|| (data->map.west_texture && data->map.east_texture
-			&& ft_strcmp(data->map.west_texture, data->map.east_texture) == 0))
+			&& !ft_strcmp(data->map.west_texture, data->map.east_texture)))
 		return (1);
 	return (0);
 }

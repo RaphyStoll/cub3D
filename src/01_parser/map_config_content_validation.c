@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:57:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:58:08 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 20:18:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 20:18:12 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,12 @@ int	validate_no_content_after_map_config(int fd)
 	{
 		if (handle_empty_content_line(line))
 		{
-			free(line);
+			safe_free((void **)&line);
 			continue ;
 		}
 		if (process_content_line(line, &found_map))
-			return (free(line), 1);
-		free(line);
+			return (safe_free((void **)&line), 1);
+		safe_free((void **)&line);
 	}
 	return (0);
 }

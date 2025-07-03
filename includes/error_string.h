@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:46:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:47:34 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/03 20:23:15 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define ERROR_STRING_H
 
 # define ERROR_DEBUG_INIT "Warning: Failed to initialize debug system\n"
-# define ERROR_ARGS "Error: Invalid number of arguments\n"
+# define ERROR_ARGS "Error: Invalid number of arguments\nUsage: %s <map.cub>\n"
 # define ERROR_MLX_INIT "Failed to initialize MLX\n"
 # define ERROR_MLX_WINDOW "Failed to create window\n"
 # define ERROR_MLX_FIRST_IMAGE "Failed to create initial image\n"

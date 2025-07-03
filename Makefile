@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/03 12:24:46 by blucken          ###   ########.fr        #
+#    Updated: 2025/07/03 14:03:19 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -105,7 +105,7 @@ $(NAME): $(MLX) $(LIBFT) $(WINLIB) $(SRCOBJ)
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@ > /dev/null 2>&1
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@ > /dev/null 2>&1
 
 $(LIBFT):
 	@$(MAKE) -C $(LIBFTDIR) > /dev/null 2>&1 \

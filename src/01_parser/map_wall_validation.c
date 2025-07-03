@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 13:51:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 13:51:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 20:01:07 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 20:12:58 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,26 +23,31 @@ static int	validate_border_columns(t_data *data);
  */
 int	validate_map_walls(t_data *data)
 {
-	int	result;
-	int	player_x;
-	int	player_y;
+	int	zero_total;
+	int	zero_visited;
+	int	x;
+	int	y;
 
-	if (!data || !data->map.grid)
+	if ((!data || !data->map.grid) && check_map_minimum_size(data)
+		&& validate_border_rows(data) && validate_border_columns(data))
 		return (1);
-	if (check_map_minimum_size(data))
-		return (1);
-	if (validate_border_rows(data))
-		return (1);
-	if (validate_border_columns(data))
-		return (1);
-	player_x = (int)data->player.pos_x;
-	player_y = (int)data->player.pos_y;
-	result = flood_fill_validation(data, player_x, player_y);
+	zero_total = count_total_zeros(data, &x, &y);
+	if (zero_total == 0)
+		return (0);
+	zero_visited = 0;
+	while (zero_total > 0)
+	{
+		zero_visited += flood_fill_count(data, x, y);
+		zero_total = count_total_zeros(data, &x, &y);
+	}
+	printf_debug("Map after floodfill\n");
+	print_map_debug(data);
 	restore_map_after_flood_fill(data);
-	if (result && data->debug_mode)
-		printf_debug("Flood fill validation failed -\
-			 map not properly enclosed\n");
-	return (result);
+	if (zero_visited == 0)
+		return (restore_map_after_flood_fill(data), 0);
+	if (zero_total == 0 && zero_visited > 0)
+		return (0);
+	return (1);
 }
 
 static int	check_map_minimum_size(t_data *data)
@@ -69,24 +74,16 @@ static int	validate_border_rows(t_data *data)
 		{
 			cell = data->map.grid[0][x];
 			if (cell != '1' && cell != ' ')
-			{
-				if (data->debug_mode)
-					printf_debug("Invalid top border at \
-						(%d,0): '%c'\n", x, cell);
-				return (1);
-			}
+				return (printf_debug("Invalid top border at \
+					(%d,0): '%c'\n", x, cell), 1);
 		}
-		if (data->map.grid[data->map.height - 1] && \
-			x < (int)ft_strlen(data->map.grid[data->map.height - 1]))
+		if (data->map.grid[data->map.height - 1]
+			&& x < (int)ft_strlen(data->map.grid[data->map.height - 1]))
 		{
 			cell = data->map.grid[data->map.height - 1][x];
 			if (cell != '1' && cell != ' ')
-			{
-				if (data->debug_mode)
-					printf_debug("Invalid bottom border at (%d,%d): '%c'\n", 
-						x, data->map.height - 1, cell);
-				return (1);
-			}
+				return (printf_debug("Invalid bottom border at (%d,%d): '%c'\n",
+						x, data->map.height - 1, cell, 1));
 		}
 		x++;
 	}
@@ -126,23 +123,15 @@ static int	validate_border_columns(t_data *data)
 		{
 			cell = data->map.grid[y][first_char_pos];
 			if (cell != '1')
-			{
-				if (data->debug_mode)
-					printf_debug("Invalid left border at (%d,%d): '%c'\n", 
-						first_char_pos, y, cell);
-				return (1);
-			}
+				return (printf_debug("Invalid left border at (%d,%d): '%c'\n",
+						first_char_pos, y, cell), 1);
 		}
 		if (last_char_pos >= 0)
 		{
 			cell = data->map.grid[y][last_char_pos];
 			if (cell != '1')
-			{
-				if (data->debug_mode)
-					printf_debug("Invalid right border at (%d,%d): '%c'\n", 
-						last_char_pos, y, cell);
-				return (1);
-			}
+				return (printf_debug("Invalid right border at (%d,%d): '%c'\n",
+						last_char_pos, y, cell), 1);
 		}
 		y++;
 	}

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 10:09:57 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 10:10:55 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 14:18:47 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 14:19:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,5 +107,7 @@ int		find_map_start_position(int fd, char *first_map_line);
 int		is_valid_map_line(char *line);
 char	*get_first_map_line(int fd);
 void	initialize_map_data(t_data *data);
+int	count_total_zeros(t_data *data, int *out_x, int *out_y);
+int	flood_fill_count(t_data *data, int x, int y);
 
 #endif

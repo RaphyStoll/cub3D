@@ -1,7 +1,7 @@
---1642-- File descriptor and semaphore initialized. Logging to file started.
+--21632-- File descriptor and semaphore initialized. Logging to file started.
 
 Data initialized successfully
-=== Debug: File content 'maps/tofix/bad_char_in_map.cub' ===
+=== Debug: File content 'maps/tofix/flood_fill.cub' ===
   1: NO textures/simonkraft/wet_sponge.xpm
   2: SO textures/simonkraft/wet_sponge.xpm
   3: WE textures/simonkraft/wet_sponge.xpm
@@ -15,16 +15,27 @@ Data initialized successfully
  11: 101010101011111110001
  12: 100010100010000010001
  13: 111110101111101011101
- 14: 100000101000101000001
+ 14: 100000101000101000001  
  15: 101111101011101111111
- 16: 
- 17: 
- 18: 111111111111111111111
- 19: 100010000000000010001
- 20: 101010111011111111101
- 21: 1N1000001000000000001
+ 16: 101000001010100000101
+ 17: 101011111010111110101
+ 18: 11111111111111111111
+ 19: 11
+ 20: 111
+ 21: 
  22: 111111111111111111111
- 23: 
+ 23: 101110101010101010101
+ 24: 100000101010001010001
+ 25: 111111101011111011101
+ 26: 100000101000100010001
+ 27: 101110101110101110111
+ 28: 101000100000100010101
+ 29: 101011111111111010101
+ 30: 100010000000000010001
+ 31: 101010111011111111101
+ 32: 1N1000001000000000001
+ 33: 111111111111111111111
+ 34: 
 === End of file ===
 
 Start config parsing
@@ -54,24 +65,35 @@ Found start of map at line: 111111111111111111111
 
 End of config parsing - all required elements found :D
 Start map grid parsing
-Map dimensions detected: 32 x 15
+Map dimensions detected: 32 x 26
  LOADING [loading] - Line 1: '111111111111111111111           '
  LOADING [loading] - Line 2: '101000001000000000001'
  LOADING [loading] - Line 3: '101010101011111110001'
  LOADING [loading] - Line 4: '100010100010000010001'
  LOADING [loading] - Line 5: '111110101111101011101'
- LOADING [loading] - Line 6: '100000101000101000001'
+ LOADING [loading] - Line 6: '100000101000101000001  '
  LOADING [loading] - Line 7: '101111101011101111111'
- LOADING [loading] - Line 8: ''
- LOADING [loading] - Line 9: ''
- LOADING [loading] - Line 10: '111111111111111111111'
- LOADING [loading] - Line 11: '100010000000000010001'
- LOADING [loading] - Line 12: '101010111011111111101'
- LOADING [loading] - Line 13: '1N1000001000000000001'
+ LOADING [loading] - Line 8: '101000001010100000101'
+ LOADING [loading] - Line 9: '101011111010111110101'
+ LOADING [loading] - Line 10: '11111111111111111111'
+ LOADING [loading] - Line 11: '11'
+ LOADING [loading] - Line 12: '111'
+ LOADING [loading] - Line 13: ''
  LOADING [loading] - Line 14: '111111111111111111111'
- LOADING [loading] - Line 15: ''
+ LOADING [loading] - Line 15: '101110101010101010101'
+ LOADING [loading] - Line 16: '100000101010001010001'
+ LOADING [loading] - Line 17: '111111101011111011101'
+ LOADING [loading] - Line 18: '100000101000100010001'
+ LOADING [loading] - Line 19: '101110101110101110111'
+ LOADING [loading] - Line 20: '101000100000100010101'
+ LOADING [loading] - Line 21: '101011111111111010101'
+ LOADING [loading] - Line 22: '100010000000000010001'
+ LOADING [loading] - Line 23: '101010111011111111101'
+ LOADING [loading] - Line 24: '1N1000001000000000001'
+ LOADING [loading] - Line 25: '111111111111111111111'
+ LOADING [loading] - Line 26: ''
 === Map Info ===
-Map dimensions: 32 x 15
+Map dimensions: 32 x 26
 Map content:
   1: 111111111111111111111           
   2: 101000001000000000001           
@@ -80,14 +102,58 @@ Map content:
   5: 111110101111101011101           
   6: 100000101000101000001           
   7: 101111101011101111111           
-  8:                                 
-  9:                                 
- 10: 111111111111111111111           
- 11: 100010000000000010001           
- 12: 101010111011111111101           
- 13: 101000001000000000001           
+  8: 101000001010100000101           
+  9: 101011111010111110101           
+ 10: 11111111111111111111            
+ 11: 11                              
+ 12: 111                             
+ 13:                                 
  14: 111111111111111111111           
- 15:                                 
+ 15: 101110101010101010101           
+ 16: 100000101010001010001           
+ 17: 111111101011111011101           
+ 18: 100000101000100010001           
+ 19: 101110101110101110111           
+ 20: 101000100000100010101           
+ 21: 101011111111111010101           
+ 22: 100010000000000010001           
+ 23: 101010111011111111101           
+ 24: 101000001000000000001           
+ 25: 111111111111111111111           
+ 26:                                 
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111111111           
+1V1VVVVV1VVVVVVVVVVV1           
+1V1V1V1V1V1111111VVV1           
+1VVV1V1VVV1VVVVV1VVV1           
+11111V1V11111V1V111V1           
+1VVVVV1V1VVV1V1VVVVV1           
+1V11111V1V111V1111111           
+1V1VVVVV1V1V1VVVVV1V1           
+1V1V11111V1V11111V1V1           
+11111111111111111111            
+11                              
+111                             
+                                
+111111111111111111111           
+1V111V1V1V1V1V1V1V1V1           
+1VVVVV1V1V1VVV1V1VVV1           
+1111111V1V11111V111V1           
+1VVVVV1V1VVV1VVV1VVV1           
+1V111V1V111V1V111V111           
+1V1VVV1VVVVV1VVV1V1V1           
+1V1V11111111111V1V1V1           
+1VVV1VVVVVVVVVVV1VVV1           
+1V1V1V111V111111111V1           
+1V1VVVVV1VVVVVVVVVVV1           
+111111111111111111111           
+                                
+Player position: (1.50, 23.50)
+Player direction: (0.00, -1.00)
+================
 
 Detected 0 doors
 === Processing map for sprites ===
@@ -109,15 +175,26 @@ Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
 111110101111101011101           
 100000101000101000001           
 101111101011101111111           
-                                
+101000001010100000101           
+101011111010111110101           
+11111111111111111111            
+11                              
+111                             
                                 
 111111111111111111111           
+101110101010101010101           
+100000101010001010001           
+111111101011111011101           
+100000101000100010001           
+101110101110101110111           
+101000100000100010101           
+101011111111111010101           
 100010000000000010001           
 101010111011111111101           
 101000001000000000001           
 111111111111111111111           
                                 
-Player position: (1.50, 12.50)
+Player position: (1.50, 23.50)
 Player direction: (0.00, -1.00)
 ================
 

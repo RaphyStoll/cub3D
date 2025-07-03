@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:30:10 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:30:16 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 20:20:49 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 20:20:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,5 @@ static int	add_sprite_config(t_data *data, int sprite_id, char *texture_path)
 		return (0);
 	}
 	else
-	{
-		ft_dprintf(STDERR_FILENO, ERROR_TOO_MANY_SPRITE);
-		return (-1);
-	}
+		return (ft_dprintf(STDERR_FILENO, ERROR_TOO_MANY_SPRITE), -1);
 }

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:29:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:29:39 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 20:20:28 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 20:20:28 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	load_map_from_stream(t_data *data, int fd, char *first_line)
 {
 	char	*line;
 	int		i;
-	char	 *newline;
+	char	*newline;
 
 	data->map.grid = (char **)safe_malloc(sizeof(char *)
 			* (data->map.height + 1), data);

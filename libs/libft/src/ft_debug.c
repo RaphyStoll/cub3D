@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 17:19:55 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 17:20:06 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/03 20:24:50 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -236,6 +236,8 @@ bool	init_debug(void)
 	mode_t		mode;
 
 	mode = 0644;
+	if (!DEBUG_MODE)
+		return (false);
 	file = strdup(DEBUG_FILE);
 	if (!file)
 	{

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 13:52:06 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 13:52:38 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 18:02:29 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 18:07:26 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 static int	check_flood_fill_bounds(t_data *data, int x, int y);
 static int	is_space_at_border(t_data *data, int x, int y);
 static int	process_walkable_cell(t_data *data, int x, int y);
+static int	is_cell_walkable(char cell);
 
 /**
  * @brief Performs flood fill validation on the map
@@ -75,10 +76,77 @@ static int	is_space_at_border(t_data *data, int x, int y)
 static int	process_walkable_cell(t_data *data, int x, int y)
 {
 	data->map.grid[y][x] = 'V';
-	if (flood_fill_validation(data, x + 1, y) != 0
-		|| flood_fill_validation(data, x - 1, y) != 0
-		|| flood_fill_validation(data, x, y + 1) != 0
-		|| flood_fill_validation(data, x, y - 1) != 0)
+	if (flood_fill_validation(data, x + 1, y)
+		|| flood_fill_validation(data, x - 1, y)
+		|| flood_fill_validation(data, x, y + 1)
+		|| flood_fill_validation(data, x, y - 1))
 		return (1);
 	return (0);
+}
+
+int	count_total_zeros(t_data *data, int *out_x, int *out_y)
+{
+	int	x;
+	int	y;
+	int	count;
+
+	y = 0;
+	count = 0;
+	*out_x = -1;
+	*out_y = -1;
+	while (y < data->map.height)
+	{
+		if (data->map.grid[y])
+		{
+			x = 0;
+			while (x < (int)ft_strlen(data->map.grid[y]))
+			{
+				if (data->map.grid[y][x] == '0')
+				{
+					if (*out_x == -1 && *out_y == -1)
+					{
+						*out_x = x;
+						*out_y = y;
+					}
+					count++;
+				}
+				x++;
+			}
+		}
+		y++;
+	}
+	return (count);
+}
+
+int flood_fill_count(t_data *data, int x, int y)
+{
+	int		count;
+	char	cell;
+
+	if (check_flood_fill_bounds(data, x, y))
+		return (0);
+	cell = data->map.grid[y][x];
+	if (cell == '1' || cell == 'V')
+		return (0);
+	if (cell == ' ')
+		return (0);
+	if (is_cell_walkable(cell))
+	{
+		data->map.grid[y][x] = 'V';
+		count = 1;
+		count += flood_fill_count(data, x + 1, y);
+		count += flood_fill_count(data, x - 1, y);
+		count += flood_fill_count(data, x, y + 1);
+		count += flood_fill_count(data, x, y - 1);
+		return (count);
+	}
+	return (0);
+}
+
+static int is_cell_walkable(char cell)
+{
+	return (cell == '0' || cell == 'N'
+		|| cell == 'S' || cell == 'E'
+		||cell == 'W' || cell == 'D'
+		|| (cell >= '2' && cell <= '9'));
 }
