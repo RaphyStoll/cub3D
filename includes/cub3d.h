@@ -3,36 +3,36 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 10:09:57 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 01:22:29 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/03 14:22:59 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include <stdio.h>
-# include <stdlib.h>
-# include <fcntl.h>
-# include <math.h>
-# include <stdint.h>
-# include <time.h>
-# include <sys/time.h>
-# include <limits.h>
-# include <unistd.h>
-# include <string.h>
+# include "../libs/player_move/player_move.h"
+# include "../libs/render2d/render_2d.h"
+# include "../libs/winlib/window.h"
+# include "debug.h"
+# include "error_string.h"
+# include "ft_debug.h"
+# include "keycodes.h"
 # include "libft.h"
 # include "platform.h"
 # include "types.h"
-# include "debug.h"
-# include "keycodes.h"
-# include "error_string.h"
-# include "ft_debug.h"
-# include "../libs/render2d/render_2d.h"
-# include "../libs/player_move/player_move.h"
-# include "../libs/winlib/window.h"
+# include <fcntl.h>
+# include <limits.h>
+# include <math.h>
+# include <stdint.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
+# include <sys/time.h>
+# include <time.h>
+# include <unistd.h>
 
 # if OS_MAC
 #  include "../minilibx_opengl/mlx.h"
@@ -41,103 +41,107 @@
 # endif
 
 # ifndef WIN_WIDTH
-# define WIN_WIDTH 1600
+#  define WIN_WIDTH 1600
 # endif
 
 # ifndef WIN_HEIGHT
-# define WIN_HEIGHT 1200
+#  define WIN_HEIGHT 1200
 # endif
 
 # ifndef MOVE_SPEED
-# define MOVE_SPEED 0.1
+#  define MOVE_SPEED 0.1
 # endif
 
 # ifndef ROT_SPEED
-# define ROT_SPEED 0.1
+#  define ROT_SPEED 0.1
 # endif
 
 # ifndef TILE_SIZE
-# define TILE_SIZE 16
+#  define TILE_SIZE 16
 # endif
 
 # ifndef SPRINT_FACTOR
-# define SPRINT_FACTOR 2
+#  define SPRINT_FACTOR 2
 # endif
 
-int		main(int argc, char **argv);
-int		exit_handler(t_data *data);
-void	init_data(t_data *data);
-void	cleanup(t_data *data);
-void	init_doors(t_data *data);
-int		parse_map(t_data *data, char *file_path);
-int		parse_color(char *line);
-int		check_if_texture_path(char *str);
-int		validate_texture_extension(char *texture_path);
-int		check_duplicate_textures(t_data *data);
-int		parse_identifier(t_data *data, char *line);
-int		parse_map_config(t_data *data, int fd);
-int		validate_no_content_after_map_config(int fd);
-int		check_duplicate_texture_definitions(t_data *data, char *identifier);
-int		validate_file_content_order(char *file_path);
-int		validate_file_characters(char *file_path);
-int		validate_no_trailing_content(char *file_path);
-void	initialize_player(t_data *data, int y, int x, char direction);
-int		parse_map_grid(t_data *data, int fd, char *file_path);
-int		validate_no_content_after_map(int fd);
-int		count_map_lines(int fd, char *line);
-int		parse_map_from_file(t_data *data, char *filename);
-int		load_texture(t_data *data, t_img *img, char *path);
-int		load_textures(t_data *data);
-int		load_all_textures(t_data *data);
-int		create_rgb(int r, int g, int b);
+int				main(int argc, char **argv);
+int				exit_handler(t_data *data);
+void			init_data(t_data *data);
+void			cleanup(t_data *data);
+void			init_doors(t_data *data);
+int				parse_map(t_data *data, char *file_path);
+int				parse_color(char *line);
+int				check_if_texture_path(char *str);
+int				validate_texture_extension(char *texture_path);
+int				check_duplicate_textures(t_data *data);
+int				parse_identifier(t_data *data, char *line);
+int				parse_map_config(t_data *data, int fd);
+int				validate_no_content_after_map_config(int fd);
+int				check_duplicate_texture_definitions(t_data *data,
+					char *identifier);
+int				validate_file_content_order(char *file_path);
+int				validate_file_characters(char *file_path);
+int				validate_no_trailing_content(char *file_path);
+void			initialize_player(t_data *data, int y, int x, char direction);
+int				parse_map_grid(t_data *data, int fd, char *file_path);
+int				validate_no_content_after_map(int fd);
+int				count_map_lines(int fd, char *line);
+int				parse_map_from_file(t_data *data, char *filename);
+int				load_texture(t_data *data, t_img *img, char *path);
+int				load_textures(t_data *data);
+int				load_all_textures(t_data *data);
+int				create_rgb(int r, int g, int b);
 unsigned long	get_fps(t_data *data);
-time_t	get_time_in_ms(void);
-void	debug_print_file(const char *filename);
-void	debug_color_values(int color, const char *label);
-void	print_debug_info(t_data *data);
-void	check_memory_usage(t_data *data);
-void	print_detailed_map_info(t_data *data);
-void	debug_map_loading(char *line, int line_num, const char *stage);
-int		check_color_validity(t_data *data);
-void	print_map_debug(t_data *data);
-void	debug_color(int color, const char *name);
-int		verify_colors(t_data *data);
-void	test_color_implementation(void);
-void	safe_free(void **ptr);
-void	free_2d_array(char ***array);
-void	check_alloc(void *ptr, t_data *data);
-void	*safe_malloc(size_t size, t_data *data);
-void	*safe_malloc_array(size_t count, size_t size, t_data *data);
-int		is_empty_line(char *line);
-void	detect_doors(t_data *data);
-int		handle_wall_texture(t_data *data, char **tokens);
-int		handle_floor_ceiling(t_data *data, char **tokens, char *line);
-int		handle_door_sprite(t_data *data, char **tokens);
-int		validate_required_config(t_data *data);
-int		is_map_line(char *line);
-int		validate_map_walls(t_data *data);
-int		validate_player_position(t_data *data);
-int		flood_fill_validation(t_data *data, int start_x, int start_y);
-void	restore_map_after_flood_fill(t_data *data);
-int		is_valid_map_char(char c);
-int		process_map_for_sprites(t_data *data);
-int		get_sprite_texture_id(t_data *data, int sprite_id);
-int		count_map_dimensions(t_data *data, int fd, char *first_line);
-int		load_map_from_stream(t_data *data, int fd, char *first_line);
-int		find_map_start_position(int fd, char *first_map_line);
-int		is_valid_map_line(char *line);
-char	*get_first_map_line(int fd);
-void	initialize_map_data(t_data *data);
+time_t			get_time_in_ms(void);
+void			debug_print_file(const char *filename);
+void			debug_color_values(int color, const char *label);
+void			print_debug_info(t_data *data);
+void			check_memory_usage(t_data *data);
+void			print_detailed_map_info(t_data *data);
+void			debug_map_loading(char *line, int line_num, const char *stage);
+int				check_color_validity(t_data *data);
+void			print_map_debug(t_data *data);
+void			debug_color(int color, const char *name);
+int				verify_colors(t_data *data);
+void			test_color_implementation(void);
+void			safe_free(void **ptr);
+void			free_2d_array(char ***array);
+void			check_alloc(void *ptr, t_data *data);
+void			*safe_malloc(size_t size, t_data *data);
+void			*safe_malloc_array(size_t count, size_t size, t_data *data);
+int				is_empty_line(char *line);
+void			detect_doors(t_data *data);
+int				handle_wall_texture(t_data *data, char **tokens);
+int				handle_floor_ceiling(t_data *data, char **tokens, char *line);
+int				handle_door_sprite(t_data *data, char **tokens);
+int				validate_required_config(t_data *data);
+int				is_map_line(char *line);
+int				validate_map_walls(t_data *data);
+int				validate_player_position(t_data *data);
+int				flood_fill_validation(t_data *data, int start_x, int start_y);
+void			restore_map_after_flood_fill(t_data *data);
+int				is_valid_map_char(char c);
+int				process_map_for_sprites(t_data *data);
+int				get_sprite_texture_id(t_data *data, int sprite_id);
+int				count_map_dimensions(t_data *data, int fd, char *first_line);
+int				load_map_from_stream(t_data *data, int fd, char *first_line);
+int				find_map_start_position(int fd, char *first_map_line);
+int				is_valid_map_line(char *line);
+char			*get_first_map_line(int fd);
+void			initialize_map_data(t_data *data);
 
-bool	rendering(t_data *data);
-bool	render_debug_2d(t_data *data);
-bool	render_3d(t_data *data);
-bool	render_hybrid(t_data *data);
-void	move_forward(t_movectx *ctx);
-void	move_backward(t_movectx *ctx);
-void	move_left(t_movectx *ctx);
-void	move_right(t_movectx *ctx);
-void	rotate_player(t_movectx *ctx, double angle);
-
+bool			rendering(t_data *data);
+bool			render_debug_2d(t_data *data);
+bool			render_3d(t_data *data);
+bool			render_hybrid(t_data *data);
+void			move_forward(t_movectx *ctx);
+void			move_backward(t_movectx *ctx);
+void			move_left(t_movectx *ctx);
+void			move_right(t_movectx *ctx);
+void			rotate_player(t_movectx *ctx, double angle);
+void			key_hook(t_data *data);
+int				handle_key(int keycode, t_data *data);
+int				handle_key_release(int keycode, t_data *data);
+int				render_key(t_data *data);
 
 #endif
