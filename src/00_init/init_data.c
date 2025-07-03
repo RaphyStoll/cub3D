@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:45:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:45:53 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 13:55:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 13:55:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ static void	init_image(t_data *data)
 		ft_dprintf(STDERR_FILENO, ERROR_MLX_WINDOW);
 		mlx_destroy_window(data->mlx, data->win);
 		mlx_destroy_display(data->mlx);
-		free(data->mlx);
+		safe_free((void **)&data->mlx);
 		exit(1);
 	}
 	data->img.addr = mlx_get_data_addr(data->img.img, &data->img.bits_per_pixel,

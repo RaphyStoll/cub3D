@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:56:58 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:57:04 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 13:48:25 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 13:50:22 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ static int	validate_file_extension(char *file_path)
 
 static int	validate_file_content(char *file_path)
 {
-	if (validate_file_characters(file_path) != 0)
+	if (validate_file_characters(file_path))
 		return (1);
-	if (validate_file_content_order(file_path) != 0)
+	if (validate_file_content_order(file_path))
 		return (ft_dprintf(STDERR_FILENO, ERROR_CONFIG_MAP_DATA), 1);
 	return (0);
 }
@@ -88,42 +88,33 @@ static int	initialize_game_objects(t_data *data)
 static int	finalize_parsing(t_data *data)
 {
 	if (!data->map.grid)
-	{
-		ft_dprintf(STDERR_FILENO, ERROR_MAP_INIT);
-		return (1);
-	}
+		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_INIT), 1);
 	if (data->debug_mode)
 		printf_debug("=== Processing map for sprites ===\n");
-	if (process_map_for_sprites(data) != 0)
-	{
-		ft_dprintf(STDERR_FILENO, ERROR_SPRITE_PROCESS);
-		return (1);
-	}
-	if (load_all_textures(data) != 0)
-	{
-		ft_dprintf(STDERR_FILENO, ERROR_TEXTURES_LOAD);
-		return (1);
-	}
-	if (data->debug_mode && data->map.grid != NULL)
+	if (process_map_for_sprites(data))
+		return (ft_dprintf(STDERR_FILENO, ERROR_SPRITE_PROCESS), 1);
+	if (load_all_textures(data))
+		return (ft_dprintf(STDERR_FILENO, ERROR_TEXTURES_LOAD), 1);
+	if (data->debug_mode && data->map.grid)
 		print_map_debug(data);
 	return (0);
 }
 
 int	parse_map(t_data *data, char *file_path)
 {
-	if (validate_file_extension(file_path) != 0)
+	if (validate_file_extension(file_path))
 		return (1);
-	if (validate_file_content(file_path) != 0)
+	if (validate_file_content(file_path))
 		return (1);
-	if (parse_map_configuration(data, file_path) != 0)
+	if (parse_map_configuration(data, file_path))
 		return (1);
-	if (parse_map_grid_data(data, file_path) != 0)
+	if (parse_map_grid_data(data, file_path))
 		return (1);
-	if (validate_map_structure(data) != 0)
+	if (validate_map_structure(data))
 		return (1);
-	if (initialize_game_objects(data) != 0)
+	if (initialize_game_objects(data))
 		return (1);
-	if (finalize_parsing(data) != 0)
+	if (finalize_parsing(data))
 		return (1);
 	return (0);
 }

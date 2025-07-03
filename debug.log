@@ -1,38 +1,30 @@
---41400-- File descriptor and semaphore initialized. Logging to file started.
+--1642-- File descriptor and semaphore initialized. Logging to file started.
 
 Data initialized successfully
-=== Debug: File content 'maps/good/tester.cub' ===
+=== Debug: File content 'maps/tofix/bad_char_in_map.cub' ===
   1: NO textures/simonkraft/wet_sponge.xpm
   2: SO textures/simonkraft/wet_sponge.xpm
   3: WE textures/simonkraft/wet_sponge.xpm
   4: EA textures/simonkraft/wet_sponge.xpm
   5: 
   6: F 164,169,20
-  7: C 153,204,0
+  7: C 153,204,255
   8: 
-  9: 
- 10: 111111111111111111111           
- 11: 101000001000000000001
- 12: 101010101011111110001
- 13: 100010100010000010001
- 14: 111110101111101011101
- 15: 100000101000101000001
- 16: 101111101011101111111
- 17: 101000001010100000101
- 18: 101011111010111110101
- 19: 101010001010100010101
- 20: 101110101010101010101
- 21: 100000101010001010001
- 22: 111111101011111011101
- 23: 100000101000100010001
- 24: 101110101110101110111
- 25: 101000100000100010101
- 26: 101011111111111010101
- 27: 100010000000000010001
- 28: 101010111011111111101
- 29: 1N100000100000N000001
- 30: 111111111111111111111
- 31: 
+  9: 111111111111111111111           
+ 10: 101000001000000000001
+ 11: 101010101011111110001
+ 12: 100010100010000010001
+ 13: 111110101111101011101
+ 14: 100000101000101000001
+ 15: 101111101011101111111
+ 16: 
+ 17: 
+ 18: 111111111111111111111
+ 19: 100010000000000010001
+ 20: 101010111011111111101
+ 21: 1N1000001000000000001
+ 22: 111111111111111111111
+ 23: 
 === End of file ===
 
 Start config parsing
@@ -50,19 +42,19 @@ Color parsed: R:164 G:169 B:20 => 0xA4A914
 Creating RGB color: R=164, G=169, B=20
 Resulting color: 0xA4A914
 token received : C
-Start parsing line :  153,204,0
+Start parsing line :  153,204,255
 
-Parsing color line: '153,204,0'
-Creating RGB color: R=153, G=204, B=0
-Resulting color: 0x99CC00
-Color parsed: R:153 G:204 B:0 => 0x99CC00
-Creating RGB color: R=153, G=204, B=0
-Resulting color: 0x99CC00
+Parsing color line: '153,204,255'
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Color parsed: R:153 G:204 B:255 => 0x99CCFF
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
 Found start of map at line: 111111111111111111111           
 
 End of config parsing - all required elements found :D
 Start map grid parsing
-Map dimensions detected: 32 x 22
+Map dimensions detected: 32 x 15
  LOADING [loading] - Line 1: '111111111111111111111           '
  LOADING [loading] - Line 2: '101000001000000000001'
  LOADING [loading] - Line 3: '101010101011111110001'
@@ -70,17 +62,62 @@ Map dimensions detected: 32 x 22
  LOADING [loading] - Line 5: '111110101111101011101'
  LOADING [loading] - Line 6: '100000101000101000001'
  LOADING [loading] - Line 7: '101111101011101111111'
- LOADING [loading] - Line 8: '101000001010100000101'
- LOADING [loading] - Line 9: '101011111010111110101'
- LOADING [loading] - Line 10: '101010001010100010101'
- LOADING [loading] - Line 11: '101110101010101010101'
- LOADING [loading] - Line 12: '100000101010001010001'
- LOADING [loading] - Line 13: '111111101011111011101'
- LOADING [loading] - Line 14: '100000101000100010001'
- LOADING [loading] - Line 15: '101110101110101110111'
- LOADING [loading] - Line 16: '101000100000100010101'
- LOADING [loading] - Line 17: '101011111111111010101'
- LOADING [loading] - Line 18: '100010000000000010001'
- LOADING [loading] - Line 19: '101010111011111111101'
- LOADING [loading] - Line 20: '1N100000100000N000001'
-Cleanup complete
+ LOADING [loading] - Line 8: ''
+ LOADING [loading] - Line 9: ''
+ LOADING [loading] - Line 10: '111111111111111111111'
+ LOADING [loading] - Line 11: '100010000000000010001'
+ LOADING [loading] - Line 12: '101010111011111111101'
+ LOADING [loading] - Line 13: '1N1000001000000000001'
+ LOADING [loading] - Line 14: '111111111111111111111'
+ LOADING [loading] - Line 15: ''
+=== Map Info ===
+Map dimensions: 32 x 15
+Map content:
+  1: 111111111111111111111           
+  2: 101000001000000000001           
+  3: 101010101011111110001           
+  4: 100010100010000010001           
+  5: 111110101111101011101           
+  6: 100000101000101000001           
+  7: 101111101011101111111           
+  8:                                 
+  9:                                 
+ 10: 111111111111111111111           
+ 11: 100010000000000010001           
+ 12: 101010111011111111101           
+ 13: 101000001000000000001           
+ 14: 111111111111111111111           
+ 15:                                 
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111111111           
+101000001000000000001           
+101010101011111110001           
+100010100010000010001           
+111110101111101011101           
+100000101000101000001           
+101111101011101111111           
+                                
+                                
+111111111111111111111           
+100010000000000010001           
+101010111011111111101           
+101000001000000000001           
+111111111111111111111           
+                                
+Player position: (1.50, 12.50)
+Player direction: (0.00, -1.00)
+================
+

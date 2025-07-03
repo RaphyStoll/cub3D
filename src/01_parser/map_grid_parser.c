@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:36:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:36:44 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 13:46:14 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 13:48:06 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,9 +87,9 @@ static int	has_map_characters(char *line)
 	k = 0;
 	while (line[k] && line[k] != '\n')
 	{
-		if (line[k] == '1' || line[k] == '0' || line[k] == 'N' || \
-			line[k] == 'S' || line[k] == 'E' || line[k] == 'W' || \
-			line[k] == 'D' || (line[k] >= '2' && line[k] <= '9'))
+		if (line[k] == '1' || line[k] == '0' || line[k] == 'N'
+			|| line[k] == 'S' || line[k] == 'E' || line[k] == 'W'
+			|| line[k] == 'D' || (line[k] >= '2' && line[k] <= '9'))
 			return (1);
 		else if (line[k] != ' ' && line[k] != '\t')
 			break ;
@@ -129,7 +129,7 @@ static int	calculate_map_dimensions(t_data *data, char *file_path)
 	{
 		if (should_skip_line_config(line, &map_started))
 		{
-			free(line);
+			safe_free((void **)&line);
 			continue ;
 		}
 		if (map_started)
@@ -141,7 +141,7 @@ static int	calculate_map_dimensions(t_data *data, char *file_path)
 				data->map.width = j;
 			data->map.height++;
 		}
-		free(line);
+		safe_free((void **)&line);
 	}
 	close(fd);
 	if (data->map.height <= 0)
@@ -156,7 +156,7 @@ int	count_map_lines(int fd, char *line)
 	count = 0;
 	while (line)
 	{
-		free(line);
+		safe_free((void **)&line);
 		line = get_next_line(fd);
 		count++;
 	}
@@ -194,10 +194,10 @@ int	validate_no_content_after_map(int fd)
 		if (check_line_content(line))
 		{
 			ft_dprintf(STDERR_FILENO, ERROR_INVALID_CONTENT, line_num, line);
-			free(line);
+			safe_free((void **)&line);
 			return (1);
 		}
-		free(line);
+		safe_free((void **)&line);
 	}
 	return (0);
 }
@@ -231,8 +231,8 @@ static int	process_map_character(t_data *data, char *line, int i, int *player_fo
 	j = 0;
 	while (line[j] && line[j] != '\n')
 	{
-		if (line[j] == 'N' || line[j] == 'S' || \
-			line[j] == 'E' || line[j] == 'W')
+		if (line[j] == 'N' || line[j] == 'S'
+			|| line[j] == 'E' || line[j] == 'W')
 		{
 			if (process_player_char(data, line[j], i, j, player_found) == -1)
 				return (-1);
@@ -282,7 +282,7 @@ static int	load_map_content(t_data *data, char *file_path, int *player_found)
 	{
 		if (should_skip_line_config(line, &map_started))
 		{
-			free(line);
+			safe_free((void **)&line);
 			continue ;
 		}
 		if (map_started)
@@ -292,22 +292,18 @@ static int	load_map_content(t_data *data, char *file_path, int *player_found)
 			if (!data->map.grid[i]
 				|| process_map_character(data, line, i, player_found) == -1)
 			{
-				free(line);
+				safe_free((void **)&line);
 				close(fd);
 				return (-1);
 			}
 			i++;
 		}
-		free(line);
+		safe_free((void **)&line);
 	}
 	data->map.grid[i] = NULL;
 	if (validate_no_content_after_map(fd) != 0)
-	{
-		close(fd);
-		return (-1);
-	}
-	close(fd);
-	return (0);
+		return (close(fd), -1);
+	return (close(fd), 0);
 }
 
 int	parse_map_grid(t_data *data, int fd, char *file_path)

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:30:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:30:57 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/03 13:51:17 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/03 13:51:58 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,17 +29,17 @@ int	validate_map_walls(t_data *data)
 
 	if (!data || !data->map.grid)
 		return (1);
-	if (check_map_minimum_size(data) != 0)
+	if (check_map_minimum_size(data))
 		return (1);
-	if (validate_border_rows(data) != 0)
+	if (validate_border_rows(data))
 		return (1);
-	if (validate_border_columns(data) != 0)
+	if (validate_border_columns(data))
 		return (1);
 	player_x = (int)data->player.pos_x;
 	player_y = (int)data->player.pos_y;
 	result = flood_fill_validation(data, player_x, player_y);
 	restore_map_after_flood_fill(data);
-	if (result != 0 && data->debug_mode)
+	if (result && data->debug_mode)
 		printf_debug("Flood fill validation failed -\
 			 map not properly enclosed\n");
 	return (result);
