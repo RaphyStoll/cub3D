@@ -117,43 +117,45 @@ all: $(NAME)
 
 $(NAME): $(MLX) $(LIBFT) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(SRCOBJ)
 	@echo "$(BLUE)Linking $(NAME)...$(NC)"
-	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME)
-	@echo "$(GREEN)✅ $(NAME) compiled successfully!$(NC)"
+	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME) > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
 	@echo "$(YELLOW)Compiling $<...$(NC)"
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@ > /dev/null 2>&1
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 $(LIBFT):
 	@echo "$(BLUE)Building libft...$(NC)"
-	@$(MAKE) -C $(LIBFTDIR)
+	@$(MAKE) -C $(LIBFTDIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[libft] Build succeeded!\033[0m" \
+		|| echo "\033[31m[libft] Build failed!\033[0m"
 
 $(WINLIB):
 	@echo "$(BLUE)Building winlib...$(NC)"
-	@$(MAKE) -C $(WINLIBDIR)
+	@$(MAKE) -C $(WINLIBDIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[winlib] Build succeeded!\033[0m" \
+		|| echo "\033[31m[winlib] Build failed!\033[0m"
 
 $(RENDER2D):
 	@echo "$(BLUE)Building render2d libraries...$(NC)"
-	@$(MAKE) -C $(RENDER2DDIR)
+	@$(MAKE) -C $(RENDER2DDIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[render2d lib] Build succeeded!\033[0m" \
+		|| echo "\033[31m[render2d lib] Build failed!\033[0m"
 
 $(PLAYER_MOVE):
 	@echo "$(BLUE)Building player_move libraries...$(NC)"
-	@$(MAKE) -C $(PLAYER_MOVEDIR)
+	@$(MAKE) -C $(PLAYER_MOVEDIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[player_move lib] Build succeeded!\033[0m" \
+		|| echo "\033[31m[player_move lib] Build failed!\033[0m"
 
 $(MLX):
-ifeq ($(UNAME_S), Darwin)
-	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
-	@tar --no-same-owner -xpf minilibx_opengl.tgz
-	@mv minilibx_opengl_* minilibx_opengl
-else ifeq ($(UNAME_S), Linux)
-	@echo "$(BLUE)Extract mlx for Linux...$(NC)"
-	@tar --no-same-owner -xpf minilibx-linux.tgz
-else
-	@echo "$(YELLOW)OS not supported$(NC)"
-endif
 	@echo "$(BLUE)Building MLX...$(NC)"
-	@$(MAKE) -C $(MLXDIR)
+	@$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[mlx] Build succeeded!\033[0m" \
+		|| echo "\033[31m[mlx] Build failed!\033[0m"
+
 
 $(TEST_BIN_DIR):
 	mkdir -p $@
@@ -172,9 +174,12 @@ $(foreach T, $(TESTS), $(eval test_$(T): $(TEST_BIN_DIR)/test_$(T)))
 clean:
 	@echo "$(RED)Cleaning object files...$(NC)"
 	@rm -rf $(OBJDIR)
-	@$(MAKE) -C $(LIBFTDIR) clean
-	@$(MAKE) -C $(MLXDIR) clean
-		$(MAKE) clean-tests
+	@$(MAKE) -C $(LIBFTDIR) clean > /dev/null 2>&1
+	@$(MAKE) -C $(WINLIBDIR) clean > /dev/null 2>&1
+	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
+	@$(MAKE) -C $(RENDER2DDIR) clean > /dev/null 2>&1
+	@$(MAKE) -C $(PLAYER_MOVEDIR) clean > /dev/null 2>&1
+	@echo "\033[32m[cub3D] Clean done!\033[0m"
 
 clean-tests:
 	@rm -rf $(TEST_BIN_DIR)
@@ -182,19 +187,13 @@ clean-tests:
 fclean: clean
 	@echo "$(RED)Cleaning executable and libraries...$(NC)"
 	@rm -f $(NAME)
-	@$(MAKE) -C $(LIBFTDIR) fclean
-	@$(MAKE) -C $(WINLIBDIR) fclean
+	@$(MAKE) -C $(LIBFTDIR) fclean > /dev/null 2>&1
+	@$(MAKE) -C $(WINLIBDIR) fclean > /dev/null 2>&1
+	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(RENDER2DDIR) fclean
 	@$(MAKE) -C $(PLAYER_MOVEDIR) fclean
-ifeq ($(UNAME_S), Darwin)
-	@echo "$(RED)Delet mlx for macOS...$(NC)"
-	rm -rf minilibx_opengl
-else ifeq ($(UNAME_S), Linux)
-	@echo "$(RED)Delet mlx for Linux...$(NC)"
-	rm -rf minilibx-linux
-else
-	@echo "$(YELLOW)OS not supported$(NC)"
-endif
+	@rm -rf $(TEST_BIN_DIR)
+	@echo "\033[32m[cub3D] Full clean done!\033[0m"
 	
 dev: $(SRCOBJ)
 	@$(MAKE) -C $(WINLIBDIR) so

@@ -1,4 +1,19 @@
 # ------------------------------------------------------------------------------
+# Couleurs
+# ------------------------------------------------------------------------------
+
+BLACK   = \033[0;30m
+RED     = \033[0;91m
+GREEN   = \033[0;92m
+YELLOW  = \033[0;93m
+BLUE    = \033[0;94m
+MAGENTA = \033[0;95m
+CYAN    = \033[0;96m
+WHITE   = \033[0;97m
+BOLD    = \033[1m
+RESET   = \033[0m
+
+# ------------------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------------------
 NAME_STATIC    = render2d.a
@@ -53,37 +68,27 @@ endif
 # ------------------------------------------------------------------------------
 $(NAME_STATIC): $(OBJ_FILES)
 	@mkdir -p $(dir $@)
-	$(AR) $@ $^
+	@$(AR) $@ $^ > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "Compiling $< → $@"
-	$(CC) $(CFLAGS) -c $< -o $@
+	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
+	@$(CC) $(CFLAGS) -c $< -o $@ > /dev/null 2>&1
 
 $(NAME_DYNAMIC): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@
+	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@ > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 $(NAME_MACOS): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -dynamiclib -o $@ $^ \
-		-L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
-
-
-$(MLX): 
-ifeq ($(UNAME_S), Darwin)
-	@echo "$(BLUE)Extract mlx for macOS...$(NC)"
-	@tar --no-same-owner -xpf ../../minilibx_opengl.tgz -C ../..
-	@chmod -R 755 ../../minilibx_opengl
-else ifeq ($(UNAME_S), Linux)
-	@echo "$(BLUE)Extract mlx for Linux...$(NC)"
-	@tar --no-same-owner -xpf ../../minilibx-linux.tgz -C ../..
-	@chmod -R 755 ../../minilibx-linux
-else
-	@echo "$(YELLOW)OS not supported$(NC)"
-endif
-	@echo "$(BLUE)Building MLX...$(NC)"
-	@$(MAKE) -C $(MLXDIR)
+	@$(CC) $(CFLAGS) -dynamiclib -o $@ $^ \
+		-L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 # ------------------------------------------------------------------------------
 # Nettoyage
@@ -92,16 +97,9 @@ clean:
 	@rm -rf $(OBJ_DIR)
 
 fclean: clean
+	@echo "$(BLUE) [render2d lib] Cleaning...$(RESET)"
 	@rm -f $(NAME_STATIC) $(NAME_DYNAMIC) $(NAME_MACOS)
-ifeq ($(UNAME_S), Darwin)
-	@echo "$(BLUE)Delet mlx for macOS...$(NC)"
-	rm -rf ../../minilibx_opengl
-else ifeq ($(UNAME_S), Linux)
-	@echo "$(BLUE)Delet mlx for Linux...$(NC)"
-	rm -rf ../../minilibx-linux
-else
-	@echo "$(YELLOW)OS not supported$(NC)"
-endif
+	@echo "$(RED) [render2d lib] Clean done!$(RESET)"
 
 re: fclean all
 

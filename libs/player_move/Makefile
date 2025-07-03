@@ -1,4 +1,20 @@
 # ------------------------------------------------------------------------------
+# Couleurs
+# ------------------------------------------------------------------------------
+
+BLACK   = \033[0;30m
+RED     = \033[0;91m
+GREEN   = \033[0;92m
+YELLOW  = \033[0;93m
+BLUE    = \033[0;94m
+MAGENTA = \033[0;95m
+CYAN    = \033[0;96m
+WHITE   = \033[0;97m
+BOLD    = \033[1m
+RESET   = \033[0m
+
+
+# ------------------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------------------
 NAME_STATIC    = player_move.a
@@ -42,21 +58,31 @@ endif
 # ------------------------------------------------------------------------------
 $(NAME_STATIC): $(OBJ_FILES)
 	@mkdir -p $(dir $@)
-	$(AR) $@ $^
+	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
+	@$(AR) $@ $^
+	
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "Compiling $< → $@"
-	$(CC) $(CFLAGS) -c $< -o $@
+	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
+	@$(CC) $(CFLAGS) -c $< -o $@ > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 $(NAME_DYNAMIC): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@
+	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
+	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@ > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 $(NAME_MACOS): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -dynamiclib -o $@ $^ \
-		-L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit
+	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
+	@$(CC) $(CFLAGS) -dynamiclib -o $@ $^ \
+		-L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit > /dev/null 2>&1\
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 # ------------------------------------------------------------------------------
 # Nettoyage
@@ -65,7 +91,9 @@ clean:
 	@rm -rf $(OBJ_DIR)
 
 fclean: clean
-	@rm -f $(NAME_STATIC) $(NAME_DYNAMIC) $(NAME_MACOS)
+	@echo "$(BLUE) [player_move lib] Cleaning...$(RESET)"
+	@rm -f $(NAME_STATIC) $(NAME_DYNAMIC) $(NAME_MACOS) > /dev/null 2>&1
+	@echo "$(RED) [player_move lib] Clean done!$(RESET)"
 
 re: fclean all
 
