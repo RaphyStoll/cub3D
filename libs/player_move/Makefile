@@ -20,7 +20,7 @@ CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR)
 DYNAMIC_FLAGS  = -fPIC -shared
 
 LIBFT = $(LIBFTDIR)/libft.a
-
+UNAME_S := $(shell uname -s)
 # ------------------------------------------------------------------------------
 # Cibles principales
 # ------------------------------------------------------------------------------
