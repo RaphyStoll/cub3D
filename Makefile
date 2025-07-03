@@ -196,7 +196,7 @@ else
 	@echo "$(YELLOW)OS not supported$(NC)"
 endif
 	
-dev:
+dev: $(SRCOBJ)
 	@$(MAKE) -C $(WINLIBDIR) so
 	@$(MAKE) -C $(RENDER2DDIR) so
 	@$(MAKE) -C $(PLAYER_MOVEDIR) so
