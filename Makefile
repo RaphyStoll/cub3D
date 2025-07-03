@@ -6,7 +6,7 @@
 #    By: blucken <blucken@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/03 11:06:19 by blucken          ###   ########.fr        #
+#    Updated: 2025/07/03 11:23:06 by blucken          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -118,18 +118,6 @@ $(WINLIB): $(MLX)
 		|| echo "\033[31m[winlib] Build failed!\033[0m"
 
 $(MLX):
-ifeq ($(UNAME_S), Darwin)
-	@if [ ! -d "minilibx_opengl" ] || [ ! -f "minilibx_opengl/libmlx.a" ]; then \
-		tar --no-same-owner -xpf minilibx_opengl.tgz > /dev/null 2>&1; \
-		mv minilibx_opengl_* minilibx_opengl > /dev/null 2>&1; \
-	fi
-else ifeq ($(UNAME_S), Linux)
-	@if [ ! -d "minilibx-linux" ] || [ ! -f "minilibx-linux/libmlx.a" ]; then \
-		tar --no-same-owner -xpf minilibx-linux.tgz > /dev/null 2>&1; \
-	fi
-else
-	@echo "OS not supported"
-endif
 	@$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
 		&& echo "\033[32m[mlx] Build succeeded!\033[0m" \
 		|| echo "\033[31m[mlx] Build failed!\033[0m"
