@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 10:09:57 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 20:31:41 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/07/03 21:03:35 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,12 @@
 # include "libft.h"
 # include "platform.h"
 # include "types.h"
+# include <aio.h>
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
+# include <stdbool.h>
+# include <stddef.h>
 # include <stdint.h>
 # include <stdio.h>
 # include <stdlib.h>
