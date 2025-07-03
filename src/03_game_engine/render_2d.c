@@ -4,6 +4,7 @@
 #include "../../includes/types.h"
 #include "../../libs/player_move/player_move.h"
 #include "../../libs/render2d/render_2d.h"
+#include "../../includes/types.h"
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,7 +12,6 @@
 bool	render_debug_2d(t_data *data)
 {
 	t_render2d	*render;
-	t_movectx	*move;
 	t_movectx	*move;
 
 	render = init_render();
@@ -29,10 +29,8 @@ bool	render_debug_2d(t_data *data)
 		move_forward(move);
 	if (data->keys.s)
 		move_backward(move);
-	move_backward(move);
 	if (data->keys.a)
 		move_left(move);
-	move_left(move);
 	if (data->keys.d)
 		move_right(move);
 	if (data->keys.right)

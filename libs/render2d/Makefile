@@ -75,7 +75,7 @@ $(NAME_STATIC): $(OBJ_FILES)
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
 	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
-	@$(CC) $(CFLAGS) -c $< -o $@ > /dev/null 2>&1
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 $(NAME_DYNAMIC): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)

@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/07/03 18:46:47 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/07/03 21:19:39 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,19 +50,7 @@ typedef struct s_render2d
 	t_player	*player;
 	char		**grid;
 }				t_render2d;
-typedef struct s_render2d
-{
-	void		*mlx;
-	void		*win;
-	t_player	*player;
-	char		**grid;
-}				t_render2d;
 
-t_render2d		*init_render(void);
-void			draw_square(t_render2d *ctx, int x, int y, int color);
-void			draw_map_2d(t_render2d *ctx);
-void			draw_player(t_render2d *ctx);
-void			draw_direction(t_render2d *ctx);
 t_render2d		*init_render(void);
 void			draw_square(t_render2d *ctx, int x, int y, int color);
 void			draw_map_2d(t_render2d *ctx);
