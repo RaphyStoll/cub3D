@@ -5,10 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:44:48 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 20:30:36 by raphalme         ###   ########.fr       */
+/*   Created: Invalid date        by                   #+#    #+#             */
+/*   Updated: 2025/07/03 21:15:08 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "cub3d.h"
 
@@ -26,6 +27,7 @@ int	main(int argc, char **argv)
 	if (rendering(&data))
 		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_RENDERING), cleanup(&data),
 			1);
+	key_hook(&data);
 	return (0);
 }
 

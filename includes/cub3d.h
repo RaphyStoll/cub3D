@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 10:09:57 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 21:03:35 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/07/03 21:14:15 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@
 # include "libft.h"
 # include "platform.h"
 # include "types.h"
-# include <aio.h>
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
@@ -135,6 +134,7 @@ void			initialize_map_data(t_data *data);
 int				count_total_zeros(t_data *data, int *out_x, int *out_y);
 int				flood_fill_count(t_data *data, int x, int y);
 
+
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
@@ -144,5 +144,9 @@ void			move_backward(t_movectx *ctx);
 void			move_left(t_movectx *ctx);
 void			move_right(t_movectx *ctx);
 void			rotate_player(t_movectx *ctx, double angle);
+void			key_hook(t_data *data);
+int				handle_key(int keycode, t_data *data);
+int				handle_key_release(int keycode, t_data *data);
+int				render_key(t_data *data);
 
 #endif
