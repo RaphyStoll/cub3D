@@ -14,6 +14,5 @@ obj
 *.log
 obj/
 minilibx*
-!minilibx_opengl.tgz
-!minilibx-linux.tgz
-*.dylib
+minilibx_opengl.tgz
+minilibx-linux.tgz
