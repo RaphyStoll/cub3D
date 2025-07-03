@@ -3,44 +3,43 @@
 /*                                                        :::      ::::::::   */
 /*   window.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:44:24 by raphalme          #+#    #+#             */
-/*   Updated: 2025/07/03 01:06:51 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/03 10:52:28 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef WINDOW_H
 # define WINDOW_H
 
+# ifndef WIN_WIDTH
+#  define WIN_WIDTH 1600
+# endif
 
-#ifndef WIN_WIDTH
-# define WIN_WIDTH 1600
-#endif
+# ifndef TILE_SIZE
+#  define TILE_SIZE 64
+# endif
 
-#ifndef TITLE_SIZE
-# define TITLE_SIZE 32
-#endif
+# ifndef WIN_HEIGHT
+#  define WIN_HEIGHT 1200
+# endif
 
-#ifndef WIN_HEIGHT
-# define WIN_HEIGHT 1200
-#endif
+# if defined(__APPLE__)
+#  include "../../minilibx_opengl/mlx.h"
 
-#if defined(__APPLE__)
-# include "../../minilibx_opengl/mlx.h"
+#  define mlx_get_screen_size(x) ((void)x)
 
-# define mlx_get_screen_size(x) ((void)x)
-
-#elif defined(__linux__)
-# include "../../minilibx-linux/mlx.h"
-#else
-# error "Unsupported platform: Only macOS and Linux are supported"
-#endif
+# elif defined(__linux__)
+#  include "../../minilibx-linux/mlx.h"
+# else
+#  error "Unsupported platform: Only macOS and Linux are supported"
+# endif
 typedef struct s_window
 {
 	void	*mlx_ptr;
 	void	*win_ptr;
-	int		title_size;
+	int		tile_size;
 	int		max_w;
 	int		max_h;
 
