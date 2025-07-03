@@ -1,3 +1,4 @@
+.PHONY: all clean fclean re debug parsertest install_deps help ci-test dev
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
@@ -6,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/03 01:20:22 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/03 01:38:36 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -48,7 +49,8 @@ PLAYER_MOVE = $(PLAYER_MOVEDIR)/player_move.a
 
 
 ALLLIBS = $(LIBFT) $(MLX) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE)
-LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS)
+LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -L$(WINLIBDIR) \
+			-L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR)
 
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
@@ -137,7 +139,7 @@ $(RENDER2D):
 
 $(PLAYER_MOVE):
 	@echo "$(BLUE)Building player_move libraries...$(NC)"
-	@$(MAKE) -C $(RENDER2DDIR)
+	@$(MAKE) -C $(PLAYER_MOVEDIR)
 
 $(MLX):
 ifeq ($(UNAME_S), Darwin)
@@ -194,6 +196,20 @@ else
 	@echo "$(YELLOW)OS not supported$(NC)"
 endif
 	
+dev:
+	@$(MAKE) -C $(WINLIBDIR) so
+	@$(MAKE) -C $(RENDER2DDIR) so
+	@$(MAKE) -C $(PLAYER_MOVEDIR) so
+	@$(MAKE) -C $(LIBFTDIR) so
+	@$(CC) $(CFLAGS) $(SRCOBJ) \
+		-L$(WINLIBDIR) -L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) \
+		$(WINLIBDIR)/winlib.so \
+		$(RENDER2DDIR)/render2d.so \
+		$(PLAYER_MOVEDIR)/player_move.so \
+		$(LIBFTDIR)/libft.so \
+		$(MLXDIR)/libmlx.a $(MLX_FLAGS) \
+		-o $(NAME)
+	@echo "$(GREEN)✅ Built with dynamic libraries ($(UNAME_S))$(NC)"
 
 doc:
 	@echo "\033[33mGenerating documentation...\033[0m"
