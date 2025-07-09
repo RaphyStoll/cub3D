@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/07/03 21:19:22 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/07/07 20:13:26 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,22 +60,26 @@ typedef struct s_player
 typedef struct s_ray
 {
 	double			camera_x;
-	double			ray_dir_x;
-	double			ray_dir_y;
-	int				map_x;
-	int				map_y;
-	double			side_dist_x;
-	double			side_dist_y;
-	double			delta_dist_x;
-	double			delta_dist_y;
-	double			perp_wall_dist;
-	int				step_x;
-	int				step_y;
-	int				hit;
-	int				side;
-	int				line_height;
-	int				draw_start;
-	int				draw_end;
+	double			cam_x_l;		// offset X cam pour rayon tout à gauche
+	double			cam_x_q1;		// offset X cam pour rayon à 1/4 d’écran
+	double			cam_x_m;		// offset X cam pour rayon du milieu
+	double			cam_x_q3;		// offset X cam pour rayon à 3/4 d’écran
+	double			ray_dir_x;		// dir X du rayon
+	double			ray_dir_y;		// dir Y du rayon
+	int				map_x;			// case X de la map où passe le rayon
+	int				map_y;			// case Y de la map où passe le rayon
+	double			side_dist_x;	// dist de la cam à la prochaine grille verticale
+	double			side_dist_y;	// dist de la cam à la prochaine grille horizontale
+	double			delta_dist_x;	// dist pour traverser une case en X
+	double			delta_dist_y;	// dist pour traverser une case en Y
+	double			perp_wall_dist;	// dist perpendiculaire jusqu’au mur touché
+	int				step_x;			// pas en X (+1 ou -1)
+	int				step_y;			// pas en Y (+1 ou -1)
+	int				hit;			// mur touché ? (0=non,1=oui)
+	int				side;			// côté touché (0=X,1=Y)
+	int				line_height;	// hauteur de la tranche mur
+	int				draw_start;		// y de début du dessin
+	int				draw_end;		// y de fin du dessin
 } t_ray;
 
 typedef struct s_map
