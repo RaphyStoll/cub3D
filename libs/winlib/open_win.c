@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   open_win.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/28 17:44:10 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/03 11:31:03 by raphalme         ###   ########.fr       */
+/*   Created: 2025/07/09 15:16:54 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 15:17:13 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 static bool	get_monitor_size(t_window *win, int *max_w, int *max_h)
 {
-	if (mlx_get_screen_size(win->mlx_ptr, max_w, max_h) == 0)
+	if (!mlx_get_screen_size(win->mlx_ptr, max_w, max_h))
 	{
 		printf("Screen size: %d x %d\n", *max_w, *max_h);
 		return (false);
