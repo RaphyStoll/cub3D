@@ -54,6 +54,8 @@ static t_ray	*init_ray(t_data *data)
 {
 	t_ray	*ray;
 
+
+	(void)data;
 	ray = ft_calloc(1, sizeof(t_ray));
 	if (!ray)
 		return (NULL);

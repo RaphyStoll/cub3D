@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 10:09:57 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/07 20:45:04 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/09 15:24:47 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 15:24:59 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -149,6 +149,6 @@ int				handle_key(int keycode, t_data *data);
 int				handle_key_release(int keycode, t_data *data);
 int				render_key(t_data *data);
 void			setup_ray(t_ray *ray, const t_data *data, double cam_x);
-void init_dda(t_ray *ray, const t_player *player)
+void			init_dda(t_ray *ray, const t_player *player);
 
 #endif
