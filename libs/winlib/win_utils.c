@@ -10,10 +10,10 @@ void	win_destroy(t_window *win)
 	free(win);
 }
 
-void	win_clear(t_window *win)
+void	win_clear(void *mlx_ptr, void *win_ptr)
 {
-	if (win && win->mlx_ptr && win->win_ptr)
-		mlx_clear_window(win->mlx_ptr, win->win_ptr);
+	if (mlx_ptr && win_ptr)
+		mlx_clear_window(mlx_ptr, win_ptr);
 }
 
 void	win_set_title(t_window *win, char *title)
