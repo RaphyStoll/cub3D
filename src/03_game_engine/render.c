@@ -2,7 +2,7 @@
 
 bool	rendering(t_data *data)
 {
-	data->render_mode = 1; // provisoire
+	data->render_mode = 0; // provisoire
 	if (data->render_mode == MODE_2D)
 	{
 		if (render_debug_2d(data))
