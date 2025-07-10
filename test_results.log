@@ -1,394 +1,5131 @@
-CUB3D Map Testing Suite - Jeu  3 jul 2025 14:15:27 CEST
+CUB3D Map Testing Suite - Jeu 10 jul 2025 22:06:05 CEST
 ======================================
 
 Compilation: SUCCESS
-[2025-07-03 14:15:28] TEST: PASS - cheese_maze.cub
+[2025-07-10 22:06:06] TEST: PASS - cheese_maze.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/cheese_maze.cub' ===
+  1: NO textures/simonkraft/wet_sponge.xpm
+  2: SO textures/simonkraft/wet_sponge.xpm
+  3: WE textures/simonkraft/wet_sponge.xpm
+  4: EA textures/simonkraft/wet_sponge.xpm
+  5: 
+  6: F 164,169,20
+  7: C 153,204,255
+  8: 
+  9: 111111111111111111111
+ 10: 101000001000000000001
+ 11: 101010101011111110001
+ 12: 100010100010000010001
+ 13: 111110101111101011101
+ 14: 100000101000101000001
+ 15: 101111101011101111111
+ 16: 101000001010100000101
+ 17: 101011111010111110101
+ 18: 101010001010100010101
+ 19: 101110101010101010101
+ 20: 100000101010001010001
+ 21: 111111101011111011101
+ 22: 100000101000100010001
+ 23: 101110101110101110111
+ 24: 101000100000100010101
+ 25: 101011111111111010101
+ 26: 100010000000000010001
+ 27: 101010111011111111101
+ 28: 1N1000001000000000001
+ 29: 111111111111111111111
+ 30: 
+=== End of file ===
 
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  164,169,20
+
+Parsing color line: '164,169,20'
+Creating RGB color: R=164, G=169, B=20
+Resulting color: 0xA4A914
+Color parsed: R:164 G:169 B:20 => 0xA4A914
+Creating RGB color: R=164, G=169, B=20
+Resulting color: 0xA4A914
+token received : C
+Start parsing line :  153,204,255
+
+Parsing color line: '153,204,255'
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Color parsed: R:153 G:204 B:255 => 0x99CCFF
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Found start of map at line: 111111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 21 x 22
+ LOADING [loading] - Line 1: '111111111111111111111'
+ LOADING [loading] - Line 2: '101000001000000000001'
+ LOADING [loading] - Line 3: '101010101011111110001'
+ LOADING [loading] - Line 4: '100010100010000010001'
+ LOADING [loading] - Line 5: '111110101111101011101'
+ LOADING [loading] - Line 6: '100000101000101000001'
+ LOADING [loading] - Line 7: '101111101011101111111'
+ LOADING [loading] - Line 8: '101000001010100000101'
+ LOADING [loading] - Line 9: '101011111010111110101'
+ LOADING [loading] - Line 10: '101010001010100010101'
+ LOADING [loading] - Line 11: '101110101010101010101'
+ LOADING [loading] - Line 12: '100000101010001010001'
+ LOADING [loading] - Line 13: '111111101011111011101'
+ LOADING [loading] - Line 14: '100000101000100010001'
+ LOADING [loading] - Line 15: '101110101110101110111'
+ LOADING [loading] - Line 16: '101000100000100010101'
+ LOADING [loading] - Line 17: '101011111111111010101'
+ LOADING [loading] - Line 18: '100010000000000010001'
+ LOADING [loading] - Line 19: '101010111011111111101'
+ LOADING [loading] - Line 20: '1N1000001000000000001'
+ LOADING [loading] - Line 21: '111111111111111111111'
+ LOADING [loading] - Line 22: ''
+=== Map Info ===
+Map dimensions: 21 x 22
+Map content:
+  1: 111111111111111111111
+  2: 101000001000000000001
+  3: 101010101011111110001
+  4: 100010100010000010001
+  5: 111110101111101011101
+  6: 100000101000101000001
+  7: 101111101011101111111
+  8: 101000001010100000101
+  9: 101011111010111110101
+ 10: 101010001010100010101
+ 11: 101110101010101010101
+ 12: 100000101010001010001
+ 13: 111111101011111011101
+ 14: 100000101000100010001
+ 15: 101110101110101110111
+ 16: 101000100000100010101
+ 17: 101011111111111010101
+ 18: 100010000000000010001
+ 19: 101010111011111111101
+ 20: 101000001000000000001
+ 21: 111111111111111111111
+ 22:                      
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111111111
+1V1VVVVV1VVVVVVVVVVV1
+1V1V1V1V1V1111111VVV1
+1VVV1V1VVV1VVVVV1VVV1
+11111V1V11111V1V111V1
+1VVVVV1V1VVV1V1VVVVV1
+1V11111V1V111V1111111
+1V1VVVVV1V1V1VVVVV1V1
+1V1V11111V1V11111V1V1
+1V1V1VVV1V1V1VVV1V1V1
+1V111V1V1V1V1V1V1V1V1
+1VVVVV1V1V1VVV1V1VVV1
+1111111V1V11111V111V1
+1VVVVV1V1VVV1VVV1VVV1
+1V111V1V111V1V111V111
+1V1VVV1VVVVV1VVV1V1V1
+1V1V11111111111V1V1V1
+1VVV1VVVVVVVVVVV1VVV1
+1V1V1V111V111111111V1
+1V1VVVVV1VVVVVVVVVVV1
+111111111111111111111
+                     
+Player position: (1.50, 19.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111111111
+101000001000000000001
+101010101011111110001
+100010100010000010001
+111110101111101011101
+100000101000101000001
+101111101011101111111
+101000001010100000101
+101011111010111110101
+101010001010100010101
+101110101010101010101
+100000101010001010001
+111111101011111011101
+100000101000100010001
+101110101110101110111
+101000100000100010101
+101011111111111010101
+100010000000000010001
+101010111011111111101
+101000001000000000001
+111111111111111111111
+                     
+Player position: (1.50, 19.50)
+Player direction: (0.00, -1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:29] TEST: PASS - creepy.cub
+[2025-07-10 22:06:07] TEST: PASS - creepy.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/creepy.cub' ===
+  1: NO textures/simonkraft/respawn_anchor_side0.xpm
+  2: EA textures/simonkraft/respawn_anchor_side2.xpm
+  3: SO textures/simonkraft/respawn_anchor_side4.xpm
+  4: WE textures/simonkraft/respawn_anchor_side3.xpm
+  5: 
+  6: C 35,19,73
+  7: F 15,6,40
+  8: 
+  9: 111111111111111
+ 10: 111111000111111
+ 11: 111110000011111
+ 12: 1111000N0001111
+ 13: 111000000000111
+ 14: 110000000000011
+ 15: 100001111100001
+ 16: 110000111000011
+ 17: 111000010000111
+ 18: 111100000001111
+ 19: 111110000011111
+ 20: 111111000111111
+ 21: 111111111111111
+ 22: 
+=== End of file ===
 
+Start config parsing
+token received : NO
+token received : EA
+token received : SO
+token received : WE
+token received : C
+Start parsing line :  35,19,73
+
+Parsing color line: '35,19,73'
+Creating RGB color: R=35, G=19, B=73
+Resulting color: 0x231349
+Color parsed: R:35 G:19 B:73 => 0x231349
+Creating RGB color: R=35, G=19, B=73
+Resulting color: 0x231349
+token received : F
+Start parsing line :  15,6,40
+
+Parsing color line: '15,6,40'
+Creating RGB color: R=15, G=6, B=40
+Resulting color: 0xF0628
+Color parsed: R:15 G:6 B:40 => 0xF0628
+Creating RGB color: R=15, G=6, B=40
+Resulting color: 0xF0628
+Found start of map at line: 111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 15 x 14
+ LOADING [loading] - Line 1: '111111111111111'
+ LOADING [loading] - Line 2: '111111000111111'
+ LOADING [loading] - Line 3: '111110000011111'
+ LOADING [loading] - Line 4: '1111000N0001111'
+ LOADING [loading] - Line 5: '111000000000111'
+ LOADING [loading] - Line 6: '110000000000011'
+ LOADING [loading] - Line 7: '100001111100001'
+ LOADING [loading] - Line 8: '110000111000011'
+ LOADING [loading] - Line 9: '111000010000111'
+ LOADING [loading] - Line 10: '111100000001111'
+ LOADING [loading] - Line 11: '111110000011111'
+ LOADING [loading] - Line 12: '111111000111111'
+ LOADING [loading] - Line 13: '111111111111111'
+ LOADING [loading] - Line 14: ''
+=== Map Info ===
+Map dimensions: 15 x 14
+Map content:
+  1: 111111111111111
+  2: 111111000111111
+  3: 111110000011111
+  4: 111100000001111
+  5: 111000000000111
+  6: 110000000000011
+  7: 100001111100001
+  8: 110000111000011
+  9: 111000010000111
+ 10: 111100000001111
+ 11: 111110000011111
+ 12: 111111000111111
+ 13: 111111111111111
+ 14:                
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111
+111111VVV111111
+11111VVVVV11111
+1111VVVVVVV1111
+111VVVVVVVVV111
+11VVVVVVVVVVV11
+1VVVV11111VVVV1
+11VVVV111VVVV11
+111VVVV1VVVV111
+1111VVVVVVV1111
+11111VVVVV11111
+111111VVV111111
+111111111111111
+               
+Player position: (7.50, 3.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/respawn_anchor_side0.xpm
+Successfully loaded texture textures/simonkraft/respawn_anchor_side0.xpm (64x64)
+Loading texture: textures/simonkraft/respawn_anchor_side4.xpm
+Successfully loaded texture textures/simonkraft/respawn_anchor_side4.xpm (64x64)
+Loading texture: textures/simonkraft/respawn_anchor_side3.xpm
+Successfully loaded texture textures/simonkraft/respawn_anchor_side3.xpm (64x64)
+Loading texture: textures/simonkraft/respawn_anchor_side2.xpm
+Successfully loaded texture textures/simonkraft/respawn_anchor_side2.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111
+111111000111111
+111110000011111
+111100000001111
+111000000000111
+110000000000011
+100001111100001
+110000111000011
+111000010000111
+111100000001111
+111110000011111
+111111000111111
+111111111111111
+               
+Player position: (7.50, 3.50)
+Player direction: (0.00, -1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:30] TEST: PASS - dungeon.cub
+[2025-07-10 22:06:08] TEST: PASS - dungeon.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/dungeon.cub' ===
+  1: F 76,76,76
+  2: C 99,99,99
+  3: 
+  4: NO textures/simonkraft/cobblestone.xpm
+  5: SO textures/simonkraft/cobblestone_01.xpm
+  6: WE textures/simonkraft/mossy_cobblestone1.xpm
+  7: EA textures/simonkraft/cobblestone_02.xpm
+  8: 
+  9: 1111111111111111111
+ 10: 10W1001001001000001
+ 11: 1011000001000001001
+ 12: 1001001001111101111
+ 13: 1001111000001001001
+ 14: 1000000000000001001
+ 15: 1001111111111001001
+ 16: 1111000000000001011
+ 17: 1000000001000000001
+ 18: 1111111111111111111
+ 19: 
+=== End of file ===
 
+Start config parsing
+token received : F
+Start parsing line :  76,76,76
+
+Parsing color line: '76,76,76'
+Creating RGB color: R=76, G=76, B=76
+Resulting color: 0x4C4C4C
+Color parsed: R:76 G:76 B:76 => 0x4C4C4C
+Creating RGB color: R=76, G=76, B=76
+Resulting color: 0x4C4C4C
+token received : C
+Start parsing line :  99,99,99
+
+Parsing color line: '99,99,99'
+Creating RGB color: R=99, G=99, B=99
+Resulting color: 0x636363
+Color parsed: R:99 G:99 B:99 => 0x636363
+Creating RGB color: R=99, G=99, B=99
+Resulting color: 0x636363
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+Found start of map at line: 1111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 19 x 11
+ LOADING [loading] - Line 1: '1111111111111111111'
+ LOADING [loading] - Line 2: '10W1001001001000001'
+ LOADING [loading] - Line 3: '1011000001000001001'
+ LOADING [loading] - Line 4: '1001001001111101111'
+ LOADING [loading] - Line 5: '1001111000001001001'
+ LOADING [loading] - Line 6: '1000000000000001001'
+ LOADING [loading] - Line 7: '1001111111111001001'
+ LOADING [loading] - Line 8: '1111000000000001011'
+ LOADING [loading] - Line 9: '1000000001000000001'
+ LOADING [loading] - Line 10: '1111111111111111111'
+ LOADING [loading] - Line 11: ''
+=== Map Info ===
+Map dimensions: 19 x 11
+Map content:
+  1: 1111111111111111111
+  2: 1001001001001000001
+  3: 1011000001000001001
+  4: 1001001001111101111
+  5: 1001111000001001001
+  6: 1000000000000001001
+  7: 1001111111111001001
+  8: 1111000000000001011
+  9: 1000000001000000001
+ 10: 1111111111111111111
+ 11:                    
+
+Map after floodfill
+
+=== MAP DEBUG ===
+1111111111111111111
+1VV1VV1VV1VV1VVVVV1
+1V11VVVVV1VVVVV1VV1
+1VV1VV1VV11111V1111
+1VV1111VVVVV1VV1VV1
+1VVVVVVVVVVVVVV1VV1
+1VV1111111111VV1VV1
+1111VVVVVVVVVVV1V11
+1VVVVVVVV1VVVVVVVV1
+1111111111111111111
+                   
+Player position: (2.50, 1.50)
+Player direction: (-1.00, 0.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/cobblestone.xpm
+Successfully loaded texture textures/simonkraft/cobblestone.xpm (64x64)
+Loading texture: textures/simonkraft/cobblestone_01.xpm
+Successfully loaded texture textures/simonkraft/cobblestone_01.xpm (64x64)
+Loading texture: textures/simonkraft/mossy_cobblestone1.xpm
+Successfully loaded texture textures/simonkraft/mossy_cobblestone1.xpm (64x64)
+Loading texture: textures/simonkraft/cobblestone_02.xpm
+Successfully loaded texture textures/simonkraft/cobblestone_02.xpm (64x64)
+
+=== MAP DEBUG ===
+1111111111111111111
+1001001001001000001
+1011000001000001001
+1001001001111101111
+1001111000001001001
+1000000000000001001
+1001111111111001001
+1111000000000001011
+1000000001000000001
+1111111111111111111
+                   
+Player position: (2.50, 1.50)
+Player direction: (-1.00, 0.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:31] TEST: PASS - file_letter_end.cub
+[2025-07-10 22:06:09] TEST: PASS - file_letter_end.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/file_letter_end.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+ 22: 
+ 23: 
+ 24: 
+ 25: 
+ 26: 
+ 27: 
+ 28: 
+ 29: 
+ 30: 
+ 31: 
+ 32: 
+ 33: 
+ 34: 
+ 35: 1=== End of file ===
 
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 27
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+ LOADING [loading] - Line 14: ''
+ LOADING [loading] - Line 15: ''
+ LOADING [loading] - Line 16: ''
+ LOADING [loading] - Line 17: ''
+ LOADING [loading] - Line 18: ''
+ LOADING [loading] - Line 19: ''
+ LOADING [loading] - Line 20: ''
+ LOADING [loading] - Line 21: ''
+ LOADING [loading] - Line 22: ''
+ LOADING [loading] - Line 23: ''
+ LOADING [loading] - Line 24: ''
+ LOADING [loading] - Line 25: ''
+ LOADING [loading] - Line 26: ''
+ LOADING [loading] - Line 27: '1'
+=== Map Info ===
+Map dimensions: 5 x 27
+Map content:
+  1: 11111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+ 14:      
+ 15:      
+ 16:      
+ 17:      
+ 18:      
+ 19:      
+ 20:      
+ 21:      
+ 22:      
+ 23:      
+ 24:      
+ 25:      
+ 26:      
+ 27: 1    
+
+Map after floodfill
+
+=== MAP DEBUG ===
+11111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+1    
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+11111
+10001
+10001
+10001
+10001
+10001
+11001
+10001
+10001
+10001
+10001
+10001
+11111
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+1    
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:32] TEST: PASS - library.cub
+[2025-07-10 22:06:10] TEST: PASS - library.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/library.cub' ===
+  1: F 139,99,58
+  2: C 171,154,137
+  3: 
+  4: NO textures/simonkraft/bookshelf.xpm
+  5: SO textures/simonkraft/bookshelf_01.xpm
+  6: WE textures/simonkraft/bookshelf_02.xpm
+  7: EA textures/simonkraft/bookshelf_03.xpm
+  8: 
+  9: 1111111111111111111
+ 10: 1001001001001001001
+ 11: 1001001001001001001
+ 12: 1001001001001001001
+ 13: 1001001000001001001
+ 14: 100000000S000000001
+ 15: 1000011111111000001
+ 16: 1111000000000001111
+ 17: 1000000101010000001
+ 18: 1111111111111111111
+ 19: 
+=== End of file ===
 
+Start config parsing
+token received : F
+Start parsing line :  139,99,58
+
+Parsing color line: '139,99,58'
+Creating RGB color: R=139, G=99, B=58
+Resulting color: 0x8B633A
+Color parsed: R:139 G:99 B:58 => 0x8B633A
+Creating RGB color: R=139, G=99, B=58
+Resulting color: 0x8B633A
+token received : C
+Start parsing line :  171,154,137
+
+Parsing color line: '171,154,137'
+Creating RGB color: R=171, G=154, B=137
+Resulting color: 0xAB9A89
+Color parsed: R:171 G:154 B:137 => 0xAB9A89
+Creating RGB color: R=171, G=154, B=137
+Resulting color: 0xAB9A89
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+Found start of map at line: 1111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 19 x 11
+ LOADING [loading] - Line 1: '1111111111111111111'
+ LOADING [loading] - Line 2: '1001001001001001001'
+ LOADING [loading] - Line 3: '1001001001001001001'
+ LOADING [loading] - Line 4: '1001001001001001001'
+ LOADING [loading] - Line 5: '1001001000001001001'
+ LOADING [loading] - Line 6: '100000000S000000001'
+ LOADING [loading] - Line 7: '1000011111111000001'
+ LOADING [loading] - Line 8: '1111000000000001111'
+ LOADING [loading] - Line 9: '1000000101010000001'
+ LOADING [loading] - Line 10: '1111111111111111111'
+ LOADING [loading] - Line 11: ''
+=== Map Info ===
+Map dimensions: 19 x 11
+Map content:
+  1: 1111111111111111111
+  2: 1001001001001001001
+  3: 1001001001001001001
+  4: 1001001001001001001
+  5: 1001001000001001001
+  6: 1000000000000000001
+  7: 1000011111111000001
+  8: 1111000000000001111
+  9: 1000000101010000001
+ 10: 1111111111111111111
+ 11:                    
+
+Map after floodfill
+
+=== MAP DEBUG ===
+1111111111111111111
+1VV1VV1VV1VV1VV1VV1
+1VV1VV1VV1VV1VV1VV1
+1VV1VV1VV1VV1VV1VV1
+1VV1VV1VVVVV1VV1VV1
+1VVVVVVVVVVVVVVVVV1
+1VVVV11111111VVVVV1
+1111VVVVVVVVVVV1111
+1VVVVVV1V1V1VVVVVV1
+1111111111111111111
+                   
+Player position: (9.50, 5.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/bookshelf.xpm
+Successfully loaded texture textures/simonkraft/bookshelf.xpm (64x64)
+Loading texture: textures/simonkraft/bookshelf_01.xpm
+Successfully loaded texture textures/simonkraft/bookshelf_01.xpm (64x64)
+Loading texture: textures/simonkraft/bookshelf_02.xpm
+Successfully loaded texture textures/simonkraft/bookshelf_02.xpm (64x64)
+Loading texture: textures/simonkraft/bookshelf_03.xpm
+Successfully loaded texture textures/simonkraft/bookshelf_03.xpm (64x64)
+
+=== MAP DEBUG ===
+1111111111111111111
+1001001001001001001
+1001001001001001001
+1001001001001001001
+1001001000001001001
+1000000000000000001
+1000011111111000001
+1111000000000001111
+1000000101010000001
+1111111111111111111
+                   
+Player position: (9.50, 5.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:33] TEST: PASS - little.cub
+[2025-07-10 22:06:11] TEST: PASS - little.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/little.cub' ===
+  1: NO ./assets/wolftex/xpm/greystone.xpm
+  2: SO ./assets/wolftex/xpm/greystone.xpm
+  3: WE ./assets/wolftex/xpm/greystone.xpm
+  4: EA ./assets/wolftex/xpm/greystone.xpm
+  5: 
+  6: C 67, 161, 232
+  7: F 151, 101, 201
+  8: 
+  9:                                                         111111
+ 10:                                                         11010111111111
+ 11:                 11111111111111111                       11000000000001
+ 12:                 100000000000000011111111111111111111111111010010010011
+ 13:                 101000001000001000000000000000000000000000000000000001
+ 14:                 100000000000000011111111111111111001111111111111011111
+ 15:                 10001000100010001               1001           101
+ 16:                 10000000000000001               1001           101111111111111111
+ 17:                 10101010N01010101               1001           100000000000000001
+ 18:                 10000000000000001           111110011111       111111111111111101
+ 19:                 10001000100100001           100000000001                      101
+ 20:                 10000000000000001           100000000001                      101
+ 21:                 10100000100001001111111111111000100100011111111111111111111111101
+ 22:                 10000000000000000000000000000000000000000000000000000000000000001
+ 23:                 11111011111111111111111111111000100100011111111111111111111111101
+ 24:                     101                     100000000001                      101
+ 25:                 11111011111111111           100000000001                      101
+ 26:                 10000000000000001           111110011111                      101
+ 27:                 10100000100000101               1001                          101
+ 28:                 10000000000000001111111111111111100111111111111111111111111111101
+ 29:                 10001000100010000000000000000000000000000000000000000000000000001
+ 30:                 10000000000000001111111111111111111111111111111111111111111111111
+ 31:                 10101010001010101
+ 32:                 10000000000000001                                                                   1111
+ 33:                 10001000100100001                                                                   1001
+ 34:                 10000000000000001                                                                   1111
+ 35:                 10100000100001001111111111111
+ 36:                 10000000000000000000000000001
+ 37:                 11111111111111111111111111101
+ 38:                                          11011
+ 39:                                         11000111111111
+ 40: 11111111111111111                       11000000000001
+ 41: 100000000000000011111111111111111111111111010010010011
+ 42: 101000001000001000000000000000000000000000000000000001
+ 43: 100000000000000011111111111111111001111111111111011111
+ 44: 10001000100010001               1001           101
+ 45: 10000000000000001               1001           101111111111111111
+ 46: 10101010001010101               1001           100000000000000001
+ 47: 10000000000000001           111110011111       111111111111111101
+ 48: 10001000100100001           100000000001                      101
+ 49: 10000000000000001           100000000001                      101
+ 50: 10100000100001001111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+ 51: 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+ 52: 11111011111111111111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+ 53:     101                     100000000001                      101
+ 54: 11111011111111111           100000000001                      101
+ 55: 10000000000000001           111110011111            1         101
+ 56: 10100000100000101               1001                          101
+ 57: 10000000000000001111111111111111100111111111111111111111111111101
+ 58: 10001000100010000000000000000000000000000000000000000000000000001
+ 59: 10000000000000001111111111111111111111111111111111111111111111111
+ 60: 10101010001010101
+ 61: 10000000000000001                               1
+ 62: 10001000100100001                                                                           1
+ 63: 10000000000000001
+ 64: 10100000100001001                           1
+ 65: 10000000000000001
+ 66: 11111111111111111
+ 67: 111111                                                          1
+ 68: 1111                            1
+ 69: 111                 1
+ 70: 11                                          1
+ 71: 1
+ 72: 1
+ 73: 1
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : C
+Start parsing line :  67, 161, 232
+
+Parsing color line: '67, 161, 232'
+Creating RGB color: R=67, G=161, B=232
+Resulting color: 0x43A1E8
+Color parsed: R:67 G:161 B:232 => 0x43A1E8
+Creating RGB color: R=67, G=161, B=232
+Resulting color: 0x43A1E8
+token received : F
+Start parsing line :  151, 101, 201
+
+Parsing color line: '151, 101, 201'
+Creating RGB color: R=151, G=101, B=201
+Resulting color: 0x9765C9
+Color parsed: R:151 G:101 B:201 => 0x9765C9
+Creating RGB color: R=151, G=101, B=201
+Resulting color: 0x9765C9
+Found start of map at line:                                                         111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 167 x 65
+ LOADING [loading] - Line 1: '                                                        111111'
+ LOADING [loading] - Line 2: '                                                        11010111111111'
+ LOADING [loading] - Line 3: '                11111111111111111                       11000000000001'
+ LOADING [loading] - Line 4: '                100000000000000011111111111111111111111111010010010011'
+ LOADING [loading] - Line 5: '                101000001000001000000000000000000000000000000000000001'
+ LOADING [loading] - Line 6: '                100000000000000011111111111111111001111111111111011111'
+ LOADING [loading] - Line 7: '                10001000100010001               1001           101'
+ LOADING [loading] - Line 8: '                10000000000000001               1001           101111111111111111'
+ LOADING [loading] - Line 9: '                10101010N01010101               1001           100000000000000001'
+ LOADING [loading] - Line 10: '                10000000000000001           111110011111       111111111111111101'
+ LOADING [loading] - Line 11: '                10001000100100001           100000000001                      101'
+ LOADING [loading] - Line 12: '                10000000000000001           100000000001                      101'
+ LOADING [loading] - Line 13: '                10100000100001001111111111111000100100011111111111111111111111101'
+ LOADING [loading] - Line 14: '                10000000000000000000000000000000000000000000000000000000000000001'
+ LOADING [loading] - Line 15: '                11111011111111111111111111111000100100011111111111111111111111101'
+ LOADING [loading] - Line 16: '                    101                     100000000001                      101'
+ LOADING [loading] - Line 17: '                11111011111111111           100000000001                      101'
+ LOADING [loading] - Line 18: '                10000000000000001           111110011111                      101'
+ LOADING [loading] - Line 19: '                10100000100000101               1001                          101'
+ LOADING [loading] - Line 20: '                10000000000000001111111111111111100111111111111111111111111111101'
+ LOADING [loading] - Line 21: '                10001000100010000000000000000000000000000000000000000000000000001'
+ LOADING [loading] - Line 22: '                10000000000000001111111111111111111111111111111111111111111111111'
+ LOADING [loading] - Line 23: '                10101010001010101'
+ LOADING [loading] - Line 24: '                10000000000000001                                                                   1111'
+ LOADING [loading] - Line 25: '                10001000100100001                                                                   1001'
+ LOADING [loading] - Line 26: '                10000000000000001                                                                   1111'
+ LOADING [loading] - Line 27: '                10100000100001001111111111111'
+ LOADING [loading] - Line 28: '                10000000000000000000000000001'
+ LOADING [loading] - Line 29: '                11111111111111111111111111101'
+ LOADING [loading] - Line 30: '                                         11011'
+ LOADING [loading] - Line 31: '                                        11000111111111'
+ LOADING [loading] - Line 32: '11111111111111111                       11000000000001'
+ LOADING [loading] - Line 33: '100000000000000011111111111111111111111111010010010011'
+ LOADING [loading] - Line 34: '101000001000001000000000000000000000000000000000000001'
+ LOADING [loading] - Line 35: '100000000000000011111111111111111001111111111111011111'
+ LOADING [loading] - Line 36: '10001000100010001               1001           101'
+ LOADING [loading] - Line 37: '10000000000000001               1001           101111111111111111'
+ LOADING [loading] - Line 38: '10101010001010101               1001           100000000000000001'
+ LOADING [loading] - Line 39: '10000000000000001           111110011111       111111111111111101'
+ LOADING [loading] - Line 40: '10001000100100001           100000000001                      101'
+ LOADING [loading] - Line 41: '10000000000000001           100000000001                      101'
+ LOADING [loading] - Line 42: '10100000100001001111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'
+ LOADING [loading] - Line 43: '10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001'
+ LOADING [loading] - Line 44: '11111011111111111111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111'
+ LOADING [loading] - Line 45: '    101                     100000000001                      101'
+ LOADING [loading] - Line 46: '11111011111111111           100000000001                      101'
+ LOADING [loading] - Line 47: '10000000000000001           111110011111            1         101'
+ LOADING [loading] - Line 48: '10100000100000101               1001                          101'
+ LOADING [loading] - Line 49: '10000000000000001111111111111111100111111111111111111111111111101'
+ LOADING [loading] - Line 50: '10001000100010000000000000000000000000000000000000000000000000001'
+ LOADING [loading] - Line 51: '10000000000000001111111111111111111111111111111111111111111111111'
+ LOADING [loading] - Line 52: '10101010001010101'
+ LOADING [loading] - Line 53: '10000000000000001                               1'
+ LOADING [loading] - Line 54: '10001000100100001                                                                           1'
+ LOADING [loading] - Line 55: '10000000000000001'
+ LOADING [loading] - Line 56: '10100000100001001                           1'
+ LOADING [loading] - Line 57: '10000000000000001'
+ LOADING [loading] - Line 58: '11111111111111111'
+ LOADING [loading] - Line 59: '111111                                                          1'
+ LOADING [loading] - Line 60: '1111                            1'
+ LOADING [loading] - Line 61: '111                 1'
+ LOADING [loading] - Line 62: '11                                          1'
+ LOADING [loading] - Line 63: '1'
+ LOADING [loading] - Line 64: '1'
+ LOADING [loading] - Line 65: '1'
+=== Map Info ===
+Map dimensions: 167 x 65
+Map content:
+  1:                                                         111111                                                                                                         
+  2:                                                         11010111111111                                                                                                 
+  3:                 11111111111111111                       11000000000001                                                                                                 
+  4:                 100000000000000011111111111111111111111111010010010011                                                                                                 
+  5:                 101000001000001000000000000000000000000000000000000001                                                                                                 
+  6:                 100000000000000011111111111111111001111111111111011111                                                                                                 
+  7:                 10001000100010001               1001           101                                                                                                     
+  8:                 10000000000000001               1001           101111111111111111                                                                                      
+  9:                 10101010001010101               1001           100000000000000001                                                                                      
+ 10:                 10000000000000001           111110011111       111111111111111101                                                                                      
+ 11:                 10001000100100001           100000000001                      101                                                                                      
+ 12:                 10000000000000001           100000000001                      101                                                                                      
+ 13:                 10100000100001001111111111111000100100011111111111111111111111101                                                                                      
+ 14:                 10000000000000000000000000000000000000000000000000000000000000001                                                                                      
+ 15:                 11111011111111111111111111111000100100011111111111111111111111101                                                                                      
+ 16:                     101                     100000000001                      101                                                                                      
+ 17:                 11111011111111111           100000000001                      101                                                                                      
+ 18:                 10000000000000001           111110011111                      101                                                                                      
+ 19:                 10100000100000101               1001                          101                                                                                      
+ 20:                 10000000000000001111111111111111100111111111111111111111111111101                                                                                      
+ 21:                 10001000100010000000000000000000000000000000000000000000000000001                                                                                      
+ 22:                 10000000000000001111111111111111111111111111111111111111111111111                                                                                      
+ 23:                 10101010001010101                                                                                                                                      
+ 24:                 10000000000000001                                                                   1111                                                               
+ 25:                 10001000100100001                                                                   1001                                                               
+ 26:                 10000000000000001                                                                   1111                                                               
+ 27:                 10100000100001001111111111111                                                                                                                          
+ 28:                 10000000000000000000000000001                                                                                                                          
+ 29:                 11111111111111111111111111101                                                                                                                          
+ 30:                                          11011                                                                                                                         
+ 31:                                         11000111111111                                                                                                                 
+ 32: 11111111111111111                       11000000000001                                                                                                                 
+ 33: 100000000000000011111111111111111111111111010010010011                                                                                                                 
+ 34: 101000001000001000000000000000000000000000000000000001                                                                                                                 
+ 35: 100000000000000011111111111111111001111111111111011111                                                                                                                 
+ 36: 10001000100010001               1001           101                                                                                                                     
+ 37: 10000000000000001               1001           101111111111111111                                                                                                      
+ 38: 10101010001010101               1001           100000000000000001                                                                                                      
+ 39: 10000000000000001           111110011111       111111111111111101                                                                                                      
+ 40: 10001000100100001           100000000001                      101                                                                                                      
+ 41: 10000000000000001           100000000001                      101                                                                                                      
+ 42: 10100000100001001111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+ 43: 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+ 44: 11111011111111111111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+ 45:     101                     100000000001                      101                                                                                                      
+ 46: 11111011111111111           100000000001                      101                                                                                                      
+ 47: 10000000000000001           111110011111            1         101                                                                                                      
+ 48: 10100000100000101               1001                          101                                                                                                      
+ 49: 10000000000000001111111111111111100111111111111111111111111111101                                                                                                      
+ 50: 10001000100010000000000000000000000000000000000000000000000000001                                                                                                      
+ 51: 10000000000000001111111111111111111111111111111111111111111111111                                                                                                      
+ 52: 10101010001010101                                                                                                                                                      
+ 53: 10000000000000001                               1                                                                                                                      
+ 54: 10001000100100001                                                                           1                                                                          
+ 55: 10000000000000001                                                                                                                                                      
+ 56: 10100000100001001                           1                                                                                                                          
+ 57: 10000000000000001                                                                                                                                                      
+ 58: 11111111111111111                                                                                                                                                      
+ 59: 111111                                                          1                                                                                                      
+ 60: 1111                            1                                                                                                                                      
+ 61: 111                 1                                                                                                                                                  
+ 62: 11                                          1                                                                                                                          
+ 63: 1                                                                                                                                                                      
+ 64: 1                                                                                                                                                                      
+ 65: 1                                                                                                                                                                      
+
+Map after floodfill
+
+=== MAP DEBUG ===
+                                                        111111                                                                                                         
+                                                        11V1V111111111                                                                                                 
+                11111111111111111                       11VVVVVVVVVVV1                                                                                                 
+                1VVVVVVVVVVVVVVV11111111111111111111111111V1VV1VV1VV11                                                                                                 
+                1V1VVVVV1VVVVV1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                                 
+                1VVVVVVVVVVVVVVV11111111111111111VV1111111111111V11111                                                                                                 
+                1VVV1VVV1VVV1VVV1               1VV1           1V1                                                                                                     
+                1VVVVVVVVVVVVVVV1               1VV1           1V1111111111111111                                                                                      
+                1V1V1V1VVV1V1V1V1               1VV1           1VVVVVVVVVVVVVVVV1                                                                                      
+                1VVVVVVVVVVVVVVV1           11111VV11111       1111111111111111V1                                                                                      
+                1VVV1VVV1VV1VVVV1           1VVVVVVVVVV1                      1V1                                                                                      
+                1VVVVVVVVVVVVVVV1           1VVVVVVVVVV1                      1V1                                                                                      
+                1V1VVVVV1VVVV1VV1111111111111VVV1VV1VVV111111111111111111111111V1                                                                                      
+                1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                      
+                11111V11111111111111111111111VVV1VV1VVV111111111111111111111111V1                                                                                      
+                    1V1                     1VVVVVVVVVV1                      1V1                                                                                      
+                11111V11111111111           1VVVVVVVVVV1                      1V1                                                                                      
+                1VVVVVVVVVVVVVVV1           11111VV11111                      1V1                                                                                      
+                1V1VVVVV1VVVVV1V1               1VV1                          1V1                                                                                      
+                1VVVVVVVVVVVVVVV11111111111111111VV1111111111111111111111111111V1                                                                                      
+                1VVV1VVV1VVV1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                      
+                1VVVVVVVVVVVVVVV1111111111111111111111111111111111111111111111111                                                                                      
+                1V1V1V1VVV1V1V1V1                                                                                                                                      
+                1VVVVVVVVVVVVVVV1                                                                   1111                                                               
+                1VVV1VVV1VV1VVVV1                                                                   1VV1                                                               
+                1VVVVVVVVVVVVVVV1                                                                   1111                                                               
+                1V1VVVVV1VVVV1VV1111111111111                                                                                                                          
+                1VVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                                                          
+                111111111111111111111111111V1                                                                                                                          
+                                         11V11                                                                                                                         
+                                        11VVV111111111                                                                                                                 
+11111111111111111                       11VVVVVVVVVVV1                                                                                                                 
+1VVVVVVVVVVVVVVV11111111111111111111111111V1VV1VV1VV11                                                                                                                 
+1V1VVVVV1VVVVV1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                                                 
+1VVVVVVVVVVVVVVV11111111111111111VV1111111111111V11111                                                                                                                 
+1VVV1VVV1VVV1VVV1               1VV1           1V1                                                                                                                     
+1VVVVVVVVVVVVVVV1               1VV1           1V1111111111111111                                                                                                      
+1V1V1V1VVV1V1V1V1               1VV1           1VVVVVVVVVVVVVVVV1                                                                                                      
+1VVVVVVVVVVVVVVV1           11111VV11111       1111111111111111V1                                                                                                      
+1VVV1VVV1VV1VVVV1           1VVVVVVVVVV1                      1V1                                                                                                      
+1VVVVVVVVVVVVVVV1           1VVVVVVVVVV1                      1V1                                                                                                      
+1V1VVVVV1VVVV1VV1111111111111VVV1VV1VVV111111111111111111111111V1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1
+11111V11111111111111111111111VVV1VV1VVV111111111111111111111111V1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+    1V1                     1VVVVVVVVVV1                      1V1                                                                                                      
+11111V11111111111           1VVVVVVVVVV1                      1V1                                                                                                      
+1VVVVVVVVVVVVVVV1           11111VV11111            1         1V1                                                                                                      
+1V1VVVVV1VVVVV1V1               1VV1                          1V1                                                                                                      
+1VVVVVVVVVVVVVVV11111111111111111VV1111111111111111111111111111V1                                                                                                      
+1VVV1VVV1VVV1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                                      
+1VVVVVVVVVVVVVVV1111111111111111111111111111111111111111111111111                                                                                                      
+1V1V1V1VVV1V1V1V1                                                                                                                                                      
+1VVVVVVVVVVVVVVV1                               1                                                                                                                      
+1VVV1VVV1VV1VVVV1                                                                           1                                                                          
+1VVVVVVVVVVVVVVV1                                                                                                                                                      
+1V1VVVVV1VVVV1VV1                           1                                                                                                                          
+1VVVVVVVVVVVVVVV1                                                                                                                                                      
+11111111111111111                                                                                                                                                      
+111111                                                          1                                                                                                      
+1111                            1                                                                                                                                      
+111                 1                                                                                                                                                  
+11                                          1                                                                                                                          
+1                                                                                                                                                                      
+1                                                                                                                                                                      
+1                                                                                                                                                                      
+Player position: (24.50, 8.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: ./assets/wolftex/xpm/greystone.xpm
+Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
+Loading texture: ./assets/wolftex/xpm/greystone.xpm
+Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
+Loading texture: ./assets/wolftex/xpm/greystone.xpm
+Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
+Loading texture: ./assets/wolftex/xpm/greystone.xpm
+Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
+
+=== MAP DEBUG ===
+                                                        111111                                                                                                         
+                                                        11010111111111                                                                                                 
+                11111111111111111                       11000000000001                                                                                                 
+                100000000000000011111111111111111111111111010010010011                                                                                                 
+                101000001000001000000000000000000000000000000000000001                                                                                                 
+                100000000000000011111111111111111001111111111111011111                                                                                                 
+                10001000100010001               1001           101                                                                                                     
+                10000000000000001               1001           101111111111111111                                                                                      
+                10101010001010101               1001           100000000000000001                                                                                      
+                10000000000000001           111110011111       111111111111111101                                                                                      
+                10001000100100001           100000000001                      101                                                                                      
+                10000000000000001           100000000001                      101                                                                                      
+                10100000100001001111111111111000100100011111111111111111111111101                                                                                      
+                10000000000000000000000000000000000000000000000000000000000000001                                                                                      
+                11111011111111111111111111111000100100011111111111111111111111101                                                                                      
+                    101                     100000000001                      101                                                                                      
+                11111011111111111           100000000001                      101                                                                                      
+                10000000000000001           111110011111                      101                                                                                      
+                10100000100000101               1001                          101                                                                                      
+                10000000000000001111111111111111100111111111111111111111111111101                                                                                      
+                10001000100010000000000000000000000000000000000000000000000000001                                                                                      
+                10000000000000001111111111111111111111111111111111111111111111111                                                                                      
+                10101010001010101                                                                                                                                      
+                10000000000000001                                                                   1111                                                               
+                10001000100100001                                                                   1001                                                               
+                10000000000000001                                                                   1111                                                               
+                10100000100001001111111111111                                                                                                                          
+                10000000000000000000000000001                                                                                                                          
+                11111111111111111111111111101                                                                                                                          
+                                         11011                                                                                                                         
+                                        11000111111111                                                                                                                 
+11111111111111111                       11000000000001                                                                                                                 
+100000000000000011111111111111111111111111010010010011                                                                                                                 
+101000001000001000000000000000000000000000000000000001                                                                                                                 
+100000000000000011111111111111111001111111111111011111                                                                                                                 
+10001000100010001               1001           101                                                                                                                     
+10000000000000001               1001           101111111111111111                                                                                                      
+10101010001010101               1001           100000000000000001                                                                                                      
+10000000000000001           111110011111       111111111111111101                                                                                                      
+10001000100100001           100000000001                      101                                                                                                      
+10000000000000001           100000000001                      101                                                                                                      
+10100000100001001111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+11111011111111111111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+    101                     100000000001                      101                                                                                                      
+11111011111111111           100000000001                      101                                                                                                      
+10000000000000001           111110011111            1         101                                                                                                      
+10100000100000101               1001                          101                                                                                                      
+10000000000000001111111111111111100111111111111111111111111111101                                                                                                      
+10001000100010000000000000000000000000000000000000000000000000001                                                                                                      
+10000000000000001111111111111111111111111111111111111111111111111                                                                                                      
+10101010001010101                                                                                                                                                      
+10000000000000001                               1                                                                                                                      
+10001000100100001                                                                           1                                                                          
+10000000000000001                                                                                                                                                      
+10100000100001001                           1                                                                                                                          
+10000000000000001                                                                                                                                                      
+11111111111111111                                                                                                                                                      
+111111                                                          1                                                                                                      
+1111                            1                                                                                                                                      
+111                 1                                                                                                                                                  
+11                                          1                                                                                                                          
+1                                                                                                                                                                      
+1                                                                                                                                                                      
+1                                                                                                                                                                      
+Player position: (24.50, 8.50)
+Player direction: (0.00, -1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:12] TEST: PASS - matrix.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/matrix.cub' ===
+  1: NO textures/matrix.xpm
+  2: SO textures/matrix.xpm
+  3: WE textures/matrix.xpm
+  4: EA textures/matrix.xpm
+  5: 
+  6: F 0,0,0
+  7: C 0,0,0
+  8: 
+  9: 111111111111111111111
+ 10: 101000001000000000001
+ 11: 101010101011111110001
+ 12: 100010100010000010001
+ 13: 111110101111101011101
+ 14: 100000101000101000001
+ 15: 101111101011101111111
+ 16: 101000001010100000101
+ 17: 101011111010111110101
+ 18: 101010001010100010101
+ 19: 101110101010101010101
+ 20: 100000101010001010001
+ 21: 111111101011111011101
+ 22: 100000101000100010001
+ 23: 101110101110101110111
+ 24: 101000100000100010101
+ 25: 101011111111111010101
+ 26: 100010000000000010001
+ 27: 101010111011111111101
+ 28: 1N1000001000000000001
+ 29: 111111111111111111111
+ 30: 
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  0,0,0
+
+Parsing color line: '0,0,0'
+Creating RGB color: R=0, G=0, B=0
+Resulting color: 0x0
+Color parsed: R:0 G:0 B:0 => 0x0
+Creating RGB color: R=0, G=0, B=0
+Resulting color: 0x0
+token received : C
+Start parsing line :  0,0,0
+
+Parsing color line: '0,0,0'
+Creating RGB color: R=0, G=0, B=0
+Resulting color: 0x0
+Color parsed: R:0 G:0 B:0 => 0x0
+Creating RGB color: R=0, G=0, B=0
+Resulting color: 0x0
+Found start of map at line: 111111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 21 x 22
+ LOADING [loading] - Line 1: '111111111111111111111'
+ LOADING [loading] - Line 2: '101000001000000000001'
+ LOADING [loading] - Line 3: '101010101011111110001'
+ LOADING [loading] - Line 4: '100010100010000010001'
+ LOADING [loading] - Line 5: '111110101111101011101'
+ LOADING [loading] - Line 6: '100000101000101000001'
+ LOADING [loading] - Line 7: '101111101011101111111'
+ LOADING [loading] - Line 8: '101000001010100000101'
+ LOADING [loading] - Line 9: '101011111010111110101'
+ LOADING [loading] - Line 10: '101010001010100010101'
+ LOADING [loading] - Line 11: '101110101010101010101'
+ LOADING [loading] - Line 12: '100000101010001010001'
+ LOADING [loading] - Line 13: '111111101011111011101'
+ LOADING [loading] - Line 14: '100000101000100010001'
+ LOADING [loading] - Line 15: '101110101110101110111'
+ LOADING [loading] - Line 16: '101000100000100010101'
+ LOADING [loading] - Line 17: '101011111111111010101'
+ LOADING [loading] - Line 18: '100010000000000010001'
+ LOADING [loading] - Line 19: '101010111011111111101'
+ LOADING [loading] - Line 20: '1N1000001000000000001'
+ LOADING [loading] - Line 21: '111111111111111111111'
+ LOADING [loading] - Line 22: ''
+=== Map Info ===
+Map dimensions: 21 x 22
+Map content:
+  1: 111111111111111111111
+  2: 101000001000000000001
+  3: 101010101011111110001
+  4: 100010100010000010001
+  5: 111110101111101011101
+  6: 100000101000101000001
+  7: 101111101011101111111
+  8: 101000001010100000101
+  9: 101011111010111110101
+ 10: 101010001010100010101
+ 11: 101110101010101010101
+ 12: 100000101010001010001
+ 13: 111111101011111011101
+ 14: 100000101000100010001
+ 15: 101110101110101110111
+ 16: 101000100000100010101
+ 17: 101011111111111010101
+ 18: 100010000000000010001
+ 19: 101010111011111111101
+ 20: 101000001000000000001
+ 21: 111111111111111111111
+ 22:                      
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111111111
+1V1VVVVV1VVVVVVVVVVV1
+1V1V1V1V1V1111111VVV1
+1VVV1V1VVV1VVVVV1VVV1
+11111V1V11111V1V111V1
+1VVVVV1V1VVV1V1VVVVV1
+1V11111V1V111V1111111
+1V1VVVVV1V1V1VVVVV1V1
+1V1V11111V1V11111V1V1
+1V1V1VVV1V1V1VVV1V1V1
+1V111V1V1V1V1V1V1V1V1
+1VVVVV1V1V1VVV1V1VVV1
+1111111V1V11111V111V1
+1VVVVV1V1VVV1VVV1VVV1
+1V111V1V111V1V111V111
+1V1VVV1VVVVV1VVV1V1V1
+1V1V11111111111V1V1V1
+1VVV1VVVVVVVVVVV1VVV1
+1V1V1V111V111111111V1
+1V1VVVVV1VVVVVVVVVVV1
+111111111111111111111
+                     
+Player position: (1.50, 19.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/matrix.xpm
+Successfully loaded texture textures/matrix.xpm (64x64)
+Loading texture: textures/matrix.xpm
+Successfully loaded texture textures/matrix.xpm (64x64)
+Loading texture: textures/matrix.xpm
+Successfully loaded texture textures/matrix.xpm (64x64)
+Loading texture: textures/matrix.xpm
+Successfully loaded texture textures/matrix.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111111111
+101000001000000000001
+101010101011111110001
+100010100010000010001
+111110101111101011101
+100000101000101000001
+101111101011101111111
+101000001010100000101
+101011111010111110101
+101010001010100010101
+101110101010101010101
+100000101010001010001
+111111101011111011101
+100000101000100010001
+101110101110101110111
+101000100000100010101
+101011111111111010101
+100010000000000010001
+101010111011111111101
+101000001000000000001
+111111111111111111111
+                     
+Player position: (1.50, 19.50)
+Player direction: (0.00, -1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:13] TEST: PASS - sad_face.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/sad_face.cub' ===
+  1: NO textures/simonkraft/soul_sand.xpm
+  2: SO textures/simonkraft/soul_soil_01.xpm
+  3: WE textures/simonkraft/soul_soil.xpm
+  4: EA textures/simonkraft/soul_sand.xpm
+  5: 
+  6: C 53,41,34
+  7: F 45,33,27
+  8: 
+  9: 111111111111111
+ 10: 111111000111111
+ 11: 111110000011111
+ 12: 1111000N0001111
+ 13: 111000000000111
+ 14: 110000000000011
+ 15: 100001111100001
+ 16: 110000111000011
+ 17: 111000010000111
+ 18: 111100000001111
+ 19: 111110000011111
+ 20: 111111000111111
+ 21: 111111111111111
+ 22: 
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : C
+Start parsing line :  53,41,34
+
+Parsing color line: '53,41,34'
+Creating RGB color: R=53, G=41, B=34
+Resulting color: 0x352922
+Color parsed: R:53 G:41 B:34 => 0x352922
+Creating RGB color: R=53, G=41, B=34
+Resulting color: 0x352922
+token received : F
+Start parsing line :  45,33,27
+
+Parsing color line: '45,33,27'
+Creating RGB color: R=45, G=33, B=27
+Resulting color: 0x2D211B
+Color parsed: R:45 G:33 B:27 => 0x2D211B
+Creating RGB color: R=45, G=33, B=27
+Resulting color: 0x2D211B
+Found start of map at line: 111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 15 x 14
+ LOADING [loading] - Line 1: '111111111111111'
+ LOADING [loading] - Line 2: '111111000111111'
+ LOADING [loading] - Line 3: '111110000011111'
+ LOADING [loading] - Line 4: '1111000N0001111'
+ LOADING [loading] - Line 5: '111000000000111'
+ LOADING [loading] - Line 6: '110000000000011'
+ LOADING [loading] - Line 7: '100001111100001'
+ LOADING [loading] - Line 8: '110000111000011'
+ LOADING [loading] - Line 9: '111000010000111'
+ LOADING [loading] - Line 10: '111100000001111'
+ LOADING [loading] - Line 11: '111110000011111'
+ LOADING [loading] - Line 12: '111111000111111'
+ LOADING [loading] - Line 13: '111111111111111'
+ LOADING [loading] - Line 14: ''
+=== Map Info ===
+Map dimensions: 15 x 14
+Map content:
+  1: 111111111111111
+  2: 111111000111111
+  3: 111110000011111
+  4: 111100000001111
+  5: 111000000000111
+  6: 110000000000011
+  7: 100001111100001
+  8: 110000111000011
+  9: 111000010000111
+ 10: 111100000001111
+ 11: 111110000011111
+ 12: 111111000111111
+ 13: 111111111111111
+ 14:                
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111
+111111VVV111111
+11111VVVVV11111
+1111VVVVVVV1111
+111VVVVVVVVV111
+11VVVVVVVVVVV11
+1VVVV11111VVVV1
+11VVVV111VVVV11
+111VVVV1VVVV111
+1111VVVVVVV1111
+11111VVVVV11111
+111111VVV111111
+111111111111111
+               
+Player position: (7.50, 3.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/soul_sand.xpm
+Successfully loaded texture textures/simonkraft/soul_sand.xpm (64x64)
+Loading texture: textures/simonkraft/soul_soil_01.xpm
+Successfully loaded texture textures/simonkraft/soul_soil_01.xpm (64x64)
+Loading texture: textures/simonkraft/soul_soil.xpm
+Successfully loaded texture textures/simonkraft/soul_soil.xpm (64x64)
+Loading texture: textures/simonkraft/soul_sand.xpm
+Successfully loaded texture textures/simonkraft/soul_sand.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111
+111111000111111
+111110000011111
+111100000001111
+111000000000111
+110000000000011
+100001111100001
+110000111000011
+111000010000111
+111100000001111
+111110000011111
+111111000111111
+111111111111111
+               
+Player position: (7.50, 3.50)
+Player direction: (0.00, -1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:14] TEST: PASS - square_map.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/square_map.cub' ===
+  1:    WE                            textures/wolfenstein/eagle.xpm 
+  2: NO      textures/wolfenstein/grey_stone.xpm
+  3: 
+  4: 
+  5: 
+  6: SO textures/wolfenstein/red_brick.xpm
+  7: 
+  8: F   69, 222, 199
+  9: 
+ 10: EA textures/wolfenstein/mossy.xpm
+ 11: 
+ 12: 
+ 13: 
+ 14: C 235, 198, 52
+ 15: 
+ 16: 111111111111111111111111
+ 17: 100000000000000000000001
+ 18: 100000000000000000000001
+ 19: 100000000N00000000000001
+ 20: 100000000000000000000001
+ 21: 100000000000000000000001
+ 22: 100000000000000000000001
+ 23: 100000111110000101010001
+ 24: 100000100010000000000001
+ 25: 100000100010000100010001
+ 26: 100000100010000000000001
+ 27: 100000111100001010100001
+ 28: 100000000000000000000001
+ 29: 100000000000000000000001
+ 30: 100000000000000000000001
+ 31: 100000000000000000000001
+ 32: 100000000000000000000001
+ 33: 100000000000000000000001
+ 34: 100000000000000000000001
+ 35: 111111111000000000000001
+ 36: 100100001000000000000001
+ 37: 100000101000000000000001
+ 38: 100100001000000000000001
+ 39: 100111111000000000000001
+ 40: 100000000000000000000001
+ 41: 100000000000000000000001
+ 42: 111111111111111111111111
+=== End of file ===
+
+Start config parsing
+token received : WE
+token received : NO
+token received : SO
+token received : F
+Start parsing line :    69, 222, 199
+
+Parsing color line: '69, 222, 199'
+Creating RGB color: R=69, G=222, B=199
+Resulting color: 0x45DEC7
+Color parsed: R:69 G:222 B:199 => 0x45DEC7
+Creating RGB color: R=69, G=222, B=199
+Resulting color: 0x45DEC7
+token received : EA
+token received : C
+Start parsing line :  235, 198, 52
+
+Parsing color line: '235, 198, 52'
+Creating RGB color: R=235, G=198, B=52
+Resulting color: 0xEBC634
+Color parsed: R:235 G:198 B:52 => 0xEBC634
+Creating RGB color: R=235, G=198, B=52
+Resulting color: 0xEBC634
+Found start of map at line: 111111111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 24 x 27
+ LOADING [loading] - Line 1: '111111111111111111111111'
+ LOADING [loading] - Line 2: '100000000000000000000001'
+ LOADING [loading] - Line 3: '100000000000000000000001'
+ LOADING [loading] - Line 4: '100000000N00000000000001'
+ LOADING [loading] - Line 5: '100000000000000000000001'
+ LOADING [loading] - Line 6: '100000000000000000000001'
+ LOADING [loading] - Line 7: '100000000000000000000001'
+ LOADING [loading] - Line 8: '100000111110000101010001'
+ LOADING [loading] - Line 9: '100000100010000000000001'
+ LOADING [loading] - Line 10: '100000100010000100010001'
+ LOADING [loading] - Line 11: '100000100010000000000001'
+ LOADING [loading] - Line 12: '100000111100001010100001'
+ LOADING [loading] - Line 13: '100000000000000000000001'
+ LOADING [loading] - Line 14: '100000000000000000000001'
+ LOADING [loading] - Line 15: '100000000000000000000001'
+ LOADING [loading] - Line 16: '100000000000000000000001'
+ LOADING [loading] - Line 17: '100000000000000000000001'
+ LOADING [loading] - Line 18: '100000000000000000000001'
+ LOADING [loading] - Line 19: '100000000000000000000001'
+ LOADING [loading] - Line 20: '111111111000000000000001'
+ LOADING [loading] - Line 21: '100100001000000000000001'
+ LOADING [loading] - Line 22: '100000101000000000000001'
+ LOADING [loading] - Line 23: '100100001000000000000001'
+ LOADING [loading] - Line 24: '100111111000000000000001'
+ LOADING [loading] - Line 25: '100000000000000000000001'
+ LOADING [loading] - Line 26: '100000000000000000000001'
+ LOADING [loading] - Line 27: '111111111111111111111111'
+=== Map Info ===
+Map dimensions: 24 x 27
+Map content:
+  1: 111111111111111111111111
+  2: 100000000000000000000001
+  3: 100000000000000000000001
+  4: 100000000000000000000001
+  5: 100000000000000000000001
+  6: 100000000000000000000001
+  7: 100000000000000000000001
+  8: 100000111110000101010001
+  9: 100000100010000000000001
+ 10: 100000100010000100010001
+ 11: 100000100010000000000001
+ 12: 100000111100001010100001
+ 13: 100000000000000000000001
+ 14: 100000000000000000000001
+ 15: 100000000000000000000001
+ 16: 100000000000000000000001
+ 17: 100000000000000000000001
+ 18: 100000000000000000000001
+ 19: 100000000000000000000001
+ 20: 111111111000000000000001
+ 21: 100100001000000000000001
+ 22: 100000101000000000000001
+ 23: 100100001000000000000001
+ 24: 100111111000000000000001
+ 25: 100000000000000000000001
+ 26: 100000000000000000000001
+ 27: 111111111111111111111111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111111111111
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVV11111VVVV1V1V1VVV1
+1VVVVV1VVV1VVVVVVVVVVVV1
+1VVVVV1VVV1VVVV1VVV1VVV1
+1VVVVV1VVV1VVVVVVVVVVVV1
+1VVVVV1111VVVV1V1V1VVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+111111111VVVVVVVVVVVVVV1
+1VV1VVVV1VVVVVVVVVVVVVV1
+1VVVVV1V1VVVVVVVVVVVVVV1
+1VV1VVVV1VVVVVVVVVVVVVV1
+1VV111111VVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+111111111111111111111111
+Player position: (9.50, 3.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/wolfenstein/grey_stone.xpm
+Successfully loaded texture textures/wolfenstein/grey_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/red_brick.xpm
+Successfully loaded texture textures/wolfenstein/red_brick.xpm (64x64)
+Loading texture: textures/wolfenstein/eagle.xpm
+Successfully loaded texture textures/wolfenstein/eagle.xpm (64x64)
+Loading texture: textures/wolfenstein/mossy.xpm
+Successfully loaded texture textures/wolfenstein/mossy.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111111111111
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+100000111110000101010001
+100000100010000000000001
+100000100010000100010001
+100000100010000000000001
+100000111100001010100001
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+100000000000000000000001
+111111111000000000000001
+100100001000000000000001
+100000101000000000000001
+100100001000000000000001
+100111111000000000000001
+100000000000000000000001
+100000000000000000000001
+111111111111111111111111
+Player position: (9.50, 3.50)
+Player direction: (0.00, -1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:15] TEST: PASS - subject_map.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/subject_map.cub' ===
+  1: NO textures/wolfenstein/grey_stone.xpm
+  2: SO textures/wolfenstein/purple_stone.xpm
+  3: WE textures/wolfenstein/red_brick.xpm
+  4: EA textures/wolfenstein/wood.xpm
+  5: 
+  6: F 220,100,0
+  7: C 225,30,0
+  8: 
+  9:         1111111111111111111111111
+ 10:         1000000000110000000000001
+ 11:         1011000001110000000000001
+ 12:         1001000000000000000000001
+ 13: 111111111011000001110000000000001
+ 14: 100000000011000001110111111111111
+ 15: 11110111111111011100000010001
+ 16: 11110111111111011101010010001
+ 17: 11000000110101011100000010001
+ 18: 10000000000000001100000010001
+ 19: 10000000000000001101010010001
+ 20: 11000001110101011111011110N0111
+ 21: 11110111 1110101 101111010001
+ 22: 11111111 1111111 111111111111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  220,100,0
+
+Parsing color line: '220,100,0'
+Creating RGB color: R=220, G=100, B=0
+Resulting color: 0xDC6400
+Color parsed: R:220 G:100 B:0 => 0xDC6400
+Creating RGB color: R=220, G=100, B=0
+Resulting color: 0xDC6400
+token received : C
+Start parsing line :  225,30,0
+
+Parsing color line: '225,30,0'
+Creating RGB color: R=225, G=30, B=0
+Resulting color: 0xE11E00
+Color parsed: R:225 G:30 B:0 => 0xE11E00
+Creating RGB color: R=225, G=30, B=0
+Resulting color: 0xE11E00
+Found start of map at line:         1111111111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 33 x 14
+ LOADING [loading] - Line 1: '        1111111111111111111111111'
+ LOADING [loading] - Line 2: '        1000000000110000000000001'
+ LOADING [loading] - Line 3: '        1011000001110000000000001'
+ LOADING [loading] - Line 4: '        1001000000000000000000001'
+ LOADING [loading] - Line 5: '111111111011000001110000000000001'
+ LOADING [loading] - Line 6: '100000000011000001110111111111111'
+ LOADING [loading] - Line 7: '11110111111111011100000010001'
+ LOADING [loading] - Line 8: '11110111111111011101010010001'
+ LOADING [loading] - Line 9: '11000000110101011100000010001'
+ LOADING [loading] - Line 10: '10000000000000001100000010001'
+ LOADING [loading] - Line 11: '10000000000000001101010010001'
+ LOADING [loading] - Line 12: '11000001110101011111011110N0111'
+ LOADING [loading] - Line 13: '11110111 1110101 101111010001'
+ LOADING [loading] - Line 14: '11111111 1111111 111111111111'
+=== Map Info ===
+Map dimensions: 33 x 14
+Map content:
+  1:         1111111111111111111111111
+  2:         1000000000110000000000001
+  3:         1011000001110000000000001
+  4:         1001000000000000000000001
+  5: 111111111011000001110000000000001
+  6: 100000000011000001110111111111111
+  7: 11110111111111011100000010001    
+  8: 11110111111111011101010010001    
+  9: 11000000110101011100000010001    
+ 10: 10000000000000001100000010001    
+ 11: 10000000000000001101010010001    
+ 12: 1100000111010101111101111000111  
+ 13: 11110111 1110101 101111010001    
+ 14: 11111111 1111111 111111111111    
+
+Map after floodfill
+
+=== MAP DEBUG ===
+        1111111111111111111111111
+        1VVVVVVVVV11VVVVVVVVVVVV1
+        1V11VVVVV111VVVVVVVVVVVV1
+        1VV1VVVVVVVVVVVVVVVVVVVV1
+111111111V11VVVVV111VVVVVVVVVVVV1
+1VVVVVVVVV11VVVVV111V111111111111
+1111V111111111V111VVVVVV1VVV1    
+1111V111111111V111V1V1VV1VVV1    
+11VVVVVV11V1V1V111VVVVVV1VVV1    
+1VVVVVVVVVVVVVVV11VVVVVV1VVV1    
+1VVVVVVVVVVVVVVV11V1V1VV1VVV1    
+11VVVVV111V1V1V11111V1111VVV111  
+1111V111 111V1V1 1V1111V1VVV1    
+11111111 1111111 111111111111    
+Player position: (26.50, 11.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/wolfenstein/grey_stone.xpm
+Successfully loaded texture textures/wolfenstein/grey_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/purple_stone.xpm
+Successfully loaded texture textures/wolfenstein/purple_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/red_brick.xpm
+Successfully loaded texture textures/wolfenstein/red_brick.xpm (64x64)
+Loading texture: textures/wolfenstein/wood.xpm
+Successfully loaded texture textures/wolfenstein/wood.xpm (64x64)
+
+=== MAP DEBUG ===
+        1111111111111111111111111
+        1000000000110000000000001
+        1011000001110000000000001
+        1001000000000000000000001
+111111111011000001110000000000001
+100000000011000001110111111111111
+11110111111111011100000010001    
+11110111111111011101010010001    
+11000000110101011100000010001    
+10000000000000001100000010001    
+10000000000000001101010010001    
+1100000111010101111101111000111  
+11110111 1110101 101111010001    
+11111111 1111111 111111111111    
+Player position: (26.50, 11.50)
+Player direction: (0.00, -1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:16] TEST: PASS - test_map_hole.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test_map_hole.cub' ===
+  1: NO textures/wolfenstein/grey_stone.xpm
+  2: SO textures/wolfenstein/purple_stone.xpm
+  3: WE textures/wolfenstein/red_brick.xpm
+  4: EA textures/wolfenstein/wood.xpm
+  5: 
+  6: F 18,53,25
+  7: C 153,204,255
+  8: 
+  9: 111111111111
+ 10: 1         11
+ 11: 1       0001
+ 12: 1000000 0011
+ 13: 10S000000001
+ 14: 111111111111
+ 15: 11         1
+ 16: 111111111111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  18,53,25
+
+Parsing color line: '18,53,25'
+Creating RGB color: R=18, G=53, B=25
+Resulting color: 0x123519
+Color parsed: R:18 G:53 B:25 => 0x123519
+Creating RGB color: R=18, G=53, B=25
+Resulting color: 0x123519
+token received : C
+Start parsing line :  153,204,255
+
+Parsing color line: '153,204,255'
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Color parsed: R:153 G:204 B:255 => 0x99CCFF
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Found start of map at line: 111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 12 x 8
+ LOADING [loading] - Line 1: '111111111111'
+ LOADING [loading] - Line 2: '1         11'
+ LOADING [loading] - Line 3: '1       0001'
+ LOADING [loading] - Line 4: '1000000 0011'
+ LOADING [loading] - Line 5: '10S000000001'
+ LOADING [loading] - Line 6: '111111111111'
+ LOADING [loading] - Line 7: '11         1'
+ LOADING [loading] - Line 8: '111111111111'
+=== Map Info ===
+Map dimensions: 12 x 8
+Map content:
+  1: 111111111111
+  2: 1         11
+  3: 1       0001
+  4: 1000000 0011
+  5: 100000000001
+  6: 111111111111
+  7: 11         1
+  8: 111111111111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111
+1         11
+1       VVV1
+1VVVVVV VV11
+1VVVVVVVVVV1
+111111111111
+11         1
+111111111111
+Player position: (2.50, 4.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/wolfenstein/grey_stone.xpm
+Successfully loaded texture textures/wolfenstein/grey_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/purple_stone.xpm
+Successfully loaded texture textures/wolfenstein/purple_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/red_brick.xpm
+Successfully loaded texture textures/wolfenstein/red_brick.xpm (64x64)
+Loading texture: textures/wolfenstein/wood.xpm
+Successfully loaded texture textures/wolfenstein/wood.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111
+1         11
+1       0001
+1000000 0011
+100000000001
+111111111111
+11         1
+111111111111
+Player position: (2.50, 4.50)
+Player direction: (0.00, 1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:17] TEST: PASS - test_map.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test_map.cub' ===
+  1: NO textures/wolfenstein/grey_stone.xpm
+  2: SO textures/wolfenstein/purple_stone.xpm
+  3: WE textures/wolfenstein/red_brick.xpm
+  4: EA textures/wolfenstein/wood.xpm
+  5: 
+  6: F 18,53,25
+  7: C 153,204,255
+  8: 
+  9: 111111111111
+ 10: 1         11
+ 11: 1          1
+ 12: 111111111111
+ 13: 10S000000001
+ 14: 111111111111
+ 15: 11         1
+ 16: 111111111111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  18,53,25
+
+Parsing color line: '18,53,25'
+Creating RGB color: R=18, G=53, B=25
+Resulting color: 0x123519
+Color parsed: R:18 G:53 B:25 => 0x123519
+Creating RGB color: R=18, G=53, B=25
+Resulting color: 0x123519
+token received : C
+Start parsing line :  153,204,255
+
+Parsing color line: '153,204,255'
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Color parsed: R:153 G:204 B:255 => 0x99CCFF
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Found start of map at line: 111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 12 x 8
+ LOADING [loading] - Line 1: '111111111111'
+ LOADING [loading] - Line 2: '1         11'
+ LOADING [loading] - Line 3: '1          1'
+ LOADING [loading] - Line 4: '111111111111'
+ LOADING [loading] - Line 5: '10S000000001'
+ LOADING [loading] - Line 6: '111111111111'
+ LOADING [loading] - Line 7: '11         1'
+ LOADING [loading] - Line 8: '111111111111'
+=== Map Info ===
+Map dimensions: 12 x 8
+Map content:
+  1: 111111111111
+  2: 1         11
+  3: 1          1
+  4: 111111111111
+  5: 100000000001
+  6: 111111111111
+  7: 11         1
+  8: 111111111111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111
+1         11
+1          1
+111111111111
+1VVVVVVVVVV1
+111111111111
+11         1
+111111111111
+Player position: (2.50, 4.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/wolfenstein/grey_stone.xpm
+Successfully loaded texture textures/wolfenstein/grey_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/purple_stone.xpm
+Successfully loaded texture textures/wolfenstein/purple_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/red_brick.xpm
+Successfully loaded texture textures/wolfenstein/red_brick.xpm (64x64)
+Loading texture: textures/wolfenstein/wood.xpm
+Successfully loaded texture textures/wolfenstein/wood.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111
+1         11
+1          1
+111111111111
+100000000001
+111111111111
+11         1
+111111111111
+Player position: (2.50, 4.50)
+Player direction: (0.00, 1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:18] TEST: PASS - test_pos_bottom.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test_pos_bottom.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 111
+ 10: 101
+ 11: 101
+ 12: 101
+ 13: 101
+ 14: 101
+ 15: 101
+ 16: 101
+ 17: 101
+ 18: 101
+ 19: 101
+ 20: 1S1
+ 21: 111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 3 x 13
+ LOADING [loading] - Line 1: '111'
+ LOADING [loading] - Line 2: '101'
+ LOADING [loading] - Line 3: '101'
+ LOADING [loading] - Line 4: '101'
+ LOADING [loading] - Line 5: '101'
+ LOADING [loading] - Line 6: '101'
+ LOADING [loading] - Line 7: '101'
+ LOADING [loading] - Line 8: '101'
+ LOADING [loading] - Line 9: '101'
+ LOADING [loading] - Line 10: '101'
+ LOADING [loading] - Line 11: '101'
+ LOADING [loading] - Line 12: '1S1'
+ LOADING [loading] - Line 13: '111'
+=== Map Info ===
+Map dimensions: 3 x 13
+Map content:
+  1: 111
+  2: 101
+  3: 101
+  4: 101
+  5: 101
+  6: 101
+  7: 101
+  8: 101
+  9: 101
+ 10: 101
+ 11: 101
+ 12: 101
+ 13: 111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+111
+Player position: (1.50, 11.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+111
+101
+101
+101
+101
+101
+101
+101
+101
+101
+101
+101
+111
+Player position: (1.50, 11.50)
+Player direction: (0.00, 1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:19] TEST: PASS - test_pos_left.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test_pos_left.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 111111111111111111111
+ 10: 1W0000000000000000001
+ 11: 111111111111111111111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 111111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 21 x 3
+ LOADING [loading] - Line 1: '111111111111111111111'
+ LOADING [loading] - Line 2: '1W0000000000000000001'
+ LOADING [loading] - Line 3: '111111111111111111111'
+=== Map Info ===
+Map dimensions: 21 x 3
+Map content:
+  1: 111111111111111111111
+  2: 100000000000000000001
+  3: 111111111111111111111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111111111
+1VVVVVVVVVVVVVVVVVVV1
+111111111111111111111
+Player position: (1.50, 1.50)
+Player direction: (-1.00, 0.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111111111
+100000000000000000001
+111111111111111111111
+Player position: (1.50, 1.50)
+Player direction: (-1.00, 0.00)
+================
+----------------------------------------
+[2025-07-10 22:06:20] TEST: PASS - test_pos_right.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test_pos_right.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 111111111111111111111
+ 10: 1000000000000000000E1
+ 11: 111111111111111111111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 111111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 21 x 3
+ LOADING [loading] - Line 1: '111111111111111111111'
+ LOADING [loading] - Line 2: '1000000000000000000E1'
+ LOADING [loading] - Line 3: '111111111111111111111'
+=== Map Info ===
+Map dimensions: 21 x 3
+Map content:
+  1: 111111111111111111111
+  2: 100000000000000000001
+  3: 111111111111111111111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111111111
+1VVVVVVVVVVVVVVVVVVV1
+111111111111111111111
+Player position: (19.50, 1.50)
+Player direction: (1.00, 0.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111111111
+100000000000000000001
+111111111111111111111
+Player position: (19.50, 1.50)
+Player direction: (1.00, 0.00)
+================
+----------------------------------------
+[2025-07-10 22:06:21] TEST: PASS - test_pos_top.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test_pos_top.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 111
+ 10: 1N1
+ 11: 101
+ 12: 101
+ 13: 101
+ 14: 101
+ 15: 101
+ 16: 101
+ 17: 101
+ 18: 101
+ 19: 101
+ 20: 101
+ 21: 111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 3 x 13
+ LOADING [loading] - Line 1: '111'
+ LOADING [loading] - Line 2: '1N1'
+ LOADING [loading] - Line 3: '101'
+ LOADING [loading] - Line 4: '101'
+ LOADING [loading] - Line 5: '101'
+ LOADING [loading] - Line 6: '101'
+ LOADING [loading] - Line 7: '101'
+ LOADING [loading] - Line 8: '101'
+ LOADING [loading] - Line 9: '101'
+ LOADING [loading] - Line 10: '101'
+ LOADING [loading] - Line 11: '101'
+ LOADING [loading] - Line 12: '101'
+ LOADING [loading] - Line 13: '111'
+=== Map Info ===
+Map dimensions: 3 x 13
+Map content:
+  1: 111
+  2: 101
+  3: 101
+  4: 101
+  5: 101
+  6: 101
+  7: 101
+  8: 101
+  9: 101
+ 10: 101
+ 11: 101
+ 12: 101
+ 13: 111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+111
+Player position: (1.50, 1.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+111
+101
+101
+101
+101
+101
+101
+101
+101
+101
+101
+101
+111
+Player position: (1.50, 1.50)
+Player direction: (0.00, -1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:22] TEST: PASS - test_textures.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test_textures.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 11111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+11111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+11111
+10001
+10001
+10001
+10001
+10001
+11001
+10001
+10001
+10001
+10001
+10001
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:23] TEST: PASS - test_whitespace.cub
+Expected: PASS
+Result: PASS
+Exit Code: 0
+Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test_whitespace.cub' ===
+  1: 
+  2: 
+  3: 
+  4: 
+  5: 
+  6: 
+  7: 
+  8: 
+  9: NO textures/test/north.xpm
+ 10: 
+ 11: 
+ 12: 
+ 13: 
+ 14: 
+ 15: 
+ 16: 
+ 17: 
+ 18: SO textures/test/south.xpm
+ 19:                         WE textures/test/west.xpm
+ 20:         EA textures/test/east.xpm            
+ 21: 
+ 22:         F 20,           20,             20
+ 23: C 200,          200,200
+ 24: 
+ 25: 11111
+ 26: 10001
+ 27: 10S01                
+ 28: 10001
+ 29: 10001
+ 30: 10001
+ 31: 11001               
+ 32: 10001
+ 33: 10001
+ 34: 10001
+ 35: 10001
+ 36: 10001
+ 37: 11111           
+ 38: 
+ 39:         
+ 40: 
+ 41: 
+ 42: 
+ 43: 
+ 44: 
+ 45: 
+ 46: 
+ 47: 
+ 48: 
+ 49: 
+ 50: 
+ 51: 
+ 52: 
+ 53: 
+ 54: 
+ 55: 
+ 56: 
+ 57: 
+ 58: 
+ 59: 
+ 60: 
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,           20,             20
+
+Parsing color line: '20,           20,             20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,          200,200
+
+Parsing color line: '200,          200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 21 x 36
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01                '
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001               '
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111           '
+ LOADING [loading] - Line 14: ''
+ LOADING [loading] - Line 15: '        '
+ LOADING [loading] - Line 16: ''
+ LOADING [loading] - Line 17: ''
+ LOADING [loading] - Line 18: ''
+ LOADING [loading] - Line 19: ''
+ LOADING [loading] - Line 20: ''
+ LOADING [loading] - Line 21: ''
+ LOADING [loading] - Line 22: ''
+ LOADING [loading] - Line 23: ''
+ LOADING [loading] - Line 24: ''
+ LOADING [loading] - Line 25: ''
+ LOADING [loading] - Line 26: ''
+ LOADING [loading] - Line 27: ''
+ LOADING [loading] - Line 28: ''
+ LOADING [loading] - Line 29: ''
+ LOADING [loading] - Line 30: ''
+ LOADING [loading] - Line 31: ''
+ LOADING [loading] - Line 32: ''
+ LOADING [loading] - Line 33: ''
+ LOADING [loading] - Line 34: ''
+ LOADING [loading] - Line 35: ''
+ LOADING [loading] - Line 36: ''
+=== Map Info ===
+Map dimensions: 21 x 36
+Map content:
+  1: 11111                
+  2: 10001                
+  3: 10001                
+  4: 10001                
+  5: 10001                
+  6: 10001                
+  7: 11001                
+  8: 10001                
+  9: 10001                
+ 10: 10001                
+ 11: 10001                
+ 12: 10001                
+ 13: 11111                
+ 14:                      
+ 15:                      
+ 16:                      
+ 17:                      
+ 18:                      
+ 19:                      
+ 20:                      
+ 21:                      
+ 22:                      
+ 23:                      
+ 24:                      
+ 25:                      
+ 26:                      
+ 27:                      
+ 28:                      
+ 29:                      
+ 30:                      
+ 31:                      
+ 32:                      
+ 33:                      
+ 34:                      
+ 35:                      
+ 36:                      
+
+Map after floodfill
+
+=== MAP DEBUG ===
+11111                
+1VVV1                
+1VVV1                
+1VVV1                
+1VVV1                
+1VVV1                
+11VV1                
+1VVV1                
+1VVV1                
+1VVV1                
+1VVV1                
+1VVV1                
+11111                
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+11111                
+10001                
+10001                
+10001                
+10001                
+10001                
+11001                
+10001                
+10001                
+10001                
+10001                
+10001                
+11111                
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+                     
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+----------------------------------------
+[2025-07-10 22:06:24] TEST: PASS - test.cub
 Expected: PASS
 Result: FAIL
 Exit Code: 1
 Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:34] TEST: PASS - matrix.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/test.cub' ===
+  1: NO ./assets/wolftex/xpm/greystone.xpm
+  2: SO ./assets/wolftex/xpm/greystone.xpm
+  3: WE ./assets/wolftex/xpm/greystone.xpm
+  4: EA ./assets/wolftex/xpm/greystone.xpm
+  5: F 255,7,56
+  6: C ./assets/wolftex/xpm/purplestone.xpm
+  7: 2 ./assets/wolftex/xpm/greenlight.xpm
+  8: 3 ./assets/wolftex/xpm/pillar.xpm
+  9: D ./assets/wolftex/xpm/greystone.xpm
+ 10: 1111111111111111111111111
+ 11: 1000000000000000000000001
+ 12: 1000000000000000000000001
+ 13: 1000000020000000000D00001
+ 14: 1000000000000000000000001
+ 15: 1000000000000003000000001
+ 16: 1000000000000000000000001
+ 17: 1000001111111111000N00001
+ 18: 1000000000000000000000001
+ 19: 1111111111111111111111111
+=== End of file ===
 
-----------------------------------------
-[2025-07-03 14:15:36] TEST: PASS - sad_face.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  255,7,56
 
-----------------------------------------
-[2025-07-03 14:15:37] TEST: PASS - square_map.cub
-Expected: PASS
-Result: FAIL
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:38] TEST: PASS - subject_map.cub
-Expected: PASS
-Result: FAIL
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:39] TEST: PASS - test_map_hole.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:40] TEST: PASS - test_map.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:41] TEST: PASS - test_pos_bottom.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:42] TEST: PASS - test_pos_left.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:43] TEST: PASS - test_pos_right.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:44] TEST: PASS - test_pos_top.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:45] TEST: PASS - test_textures.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:46] TEST: PASS - test_whitespace.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:47] TEST: PASS - test.cub
-Expected: PASS
-Result: FAIL
-Exit Code: 1
-Output:
+Parsing color line: '255,7,56'
+Creating RGB color: R=255, G=7, B=56
+Resulting color: 0xFF0738
+Color parsed: R:255 G:7 B:56 => 0xFF0738
+Creating RGB color: R=255, G=7, B=56
+Resulting color: 0xFF0738
+token received : C
+token received : 2
+Sprite 2 texture: ./assets/wolftex/xpm/greenlight.xpm
 Invalid identifier in map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:48] TEST: PASS - tester.cub
+[2025-07-10 22:06:26] TEST: PASS - tester.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/tester.cub' ===
+  1: NO textures/simonkraft/wet_sponge.xpm
+  2: SO textures/simonkraft/wet_sponge.xpm
+  3: WE textures/simonkraft/wet_sponge.xpm
+  4: EA textures/simonkraft/wet_sponge.xpm
+  5: 
+  6: F 164,169,20
+  7: C 153,204,0
+  8: 
+  9: 
+ 10: 111111111111111111111           
+ 11: 101000001000000000001
+ 12: 101010101011111110001
+ 13: 100010100010000010001
+ 14: 111110101111101011101
+ 15: 100000101000101000001
+ 16: 101111101011101111111
+ 17: 101000001010100000101
+ 18: 101011111010111110101
+ 19: 101010001010100010101
+ 20: 101110101010101010101
+ 21: 100000101010001010001
+ 22: 111111101011111011101
+ 23: 100000101000100010001
+ 24: 101110101110101110111
+ 25: 101000100000100010101
+ 26: 101011111111111010101
+ 27: 100010000000000010001
+ 28: 101010111011111111101
+ 29: 1N1000001000000000001
+ 30: 111111111111111111111
+ 31: 
+=== End of file ===
 
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  164,169,20
+
+Parsing color line: '164,169,20'
+Creating RGB color: R=164, G=169, B=20
+Resulting color: 0xA4A914
+Color parsed: R:164 G:169 B:20 => 0xA4A914
+Creating RGB color: R=164, G=169, B=20
+Resulting color: 0xA4A914
+token received : C
+Start parsing line :  153,204,0
+
+Parsing color line: '153,204,0'
+Creating RGB color: R=153, G=204, B=0
+Resulting color: 0x99CC00
+Color parsed: R:153 G:204 B:0 => 0x99CC00
+Creating RGB color: R=153, G=204, B=0
+Resulting color: 0x99CC00
+Found start of map at line: 111111111111111111111           
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 32 x 22
+ LOADING [loading] - Line 1: '111111111111111111111           '
+ LOADING [loading] - Line 2: '101000001000000000001'
+ LOADING [loading] - Line 3: '101010101011111110001'
+ LOADING [loading] - Line 4: '100010100010000010001'
+ LOADING [loading] - Line 5: '111110101111101011101'
+ LOADING [loading] - Line 6: '100000101000101000001'
+ LOADING [loading] - Line 7: '101111101011101111111'
+ LOADING [loading] - Line 8: '101000001010100000101'
+ LOADING [loading] - Line 9: '101011111010111110101'
+ LOADING [loading] - Line 10: '101010001010100010101'
+ LOADING [loading] - Line 11: '101110101010101010101'
+ LOADING [loading] - Line 12: '100000101010001010001'
+ LOADING [loading] - Line 13: '111111101011111011101'
+ LOADING [loading] - Line 14: '100000101000100010001'
+ LOADING [loading] - Line 15: '101110101110101110111'
+ LOADING [loading] - Line 16: '101000100000100010101'
+ LOADING [loading] - Line 17: '101011111111111010101'
+ LOADING [loading] - Line 18: '100010000000000010001'
+ LOADING [loading] - Line 19: '101010111011111111101'
+ LOADING [loading] - Line 20: '1N1000001000000000001'
+ LOADING [loading] - Line 21: '111111111111111111111'
+ LOADING [loading] - Line 22: ''
+=== Map Info ===
+Map dimensions: 32 x 22
+Map content:
+  1: 111111111111111111111           
+  2: 101000001000000000001           
+  3: 101010101011111110001           
+  4: 100010100010000010001           
+  5: 111110101111101011101           
+  6: 100000101000101000001           
+  7: 101111101011101111111           
+  8: 101000001010100000101           
+  9: 101011111010111110101           
+ 10: 101010001010100010101           
+ 11: 101110101010101010101           
+ 12: 100000101010001010001           
+ 13: 111111101011111011101           
+ 14: 100000101000100010001           
+ 15: 101110101110101110111           
+ 16: 101000100000100010101           
+ 17: 101011111111111010101           
+ 18: 100010000000000010001           
+ 19: 101010111011111111101           
+ 20: 101000001000000000001           
+ 21: 111111111111111111111           
+ 22:                                 
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111111111           
+1V1VVVVV1VVVVVVVVVVV1           
+1V1V1V1V1V1111111VVV1           
+1VVV1V1VVV1VVVVV1VVV1           
+11111V1V11111V1V111V1           
+1VVVVV1V1VVV1V1VVVVV1           
+1V11111V1V111V1111111           
+1V1VVVVV1V1V1VVVVV1V1           
+1V1V11111V1V11111V1V1           
+1V1V1VVV1V1V1VVV1V1V1           
+1V111V1V1V1V1V1V1V1V1           
+1VVVVV1V1V1VVV1V1VVV1           
+1111111V1V11111V111V1           
+1VVVVV1V1VVV1VVV1VVV1           
+1V111V1V111V1V111V111           
+1V1VVV1VVVVV1VVV1V1V1           
+1V1V11111111111V1V1V1           
+1VVV1VVVVVVVVVVV1VVV1           
+1V1V1V111V111111111V1           
+1V1VVVVV1VVVVVVVVVVV1           
+111111111111111111111           
+                                
+Player position: (1.50, 19.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111111111           
+101000001000000000001           
+101010101011111110001           
+100010100010000010001           
+111110101111101011101           
+100000101000101000001           
+101111101011101111111           
+101000001010100000101           
+101011111010111110101           
+101010001010100010101           
+101110101010101010101           
+100000101010001010001           
+111111101011111011101           
+100000101000100010001           
+101110101110101110111           
+101000100000100010101           
+101011111111111010101           
+100010000000000010001           
+101010111011111111101           
+101000001000000000001           
+111111111111111111111           
+                                
+Player position: (1.50, 19.50)
+Player direction: (0.00, -1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:49] TEST: PASS - works.cub
+[2025-07-10 22:06:27] TEST: PASS - works.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/works.cub' ===
+  1:    WE                            textures/wolfenstein/grey_stone.xpm
+  2: NO      textures/wolfenstein/purple_stone.xpm
+  3: 
+  4: 
+  5: 
+  6: SO textures/wolfenstein/red_brick.xpm
+  7: 
+  8: F      17,    38,     64
+  9: 
+ 10: EA textures/wolfenstein/wood.xpm
+ 11: 
+ 12: 
+ 13: 
+ 14: C 218, 234, 235
+ 15: 
+ 16: 1111111111111111111111111
+ 17: 10S0110000100000000000001
+ 18: 1000110000000000111111001
+ 19: 1000110000000000110001001
+ 20: 1000000000100000000001001
+ 21: 1111111111111111111111111
+=== End of file ===
 
+Start config parsing
+token received : WE
+token received : NO
+token received : SO
+token received : F
+Start parsing line :       17,    38,     64
+
+Parsing color line: '17,    38,     64'
+Creating RGB color: R=17, G=38, B=64
+Resulting color: 0x112640
+Color parsed: R:17 G:38 B:64 => 0x112640
+Creating RGB color: R=17, G=38, B=64
+Resulting color: 0x112640
+token received : EA
+token received : C
+Start parsing line :  218, 234, 235
+
+Parsing color line: '218, 234, 235'
+Creating RGB color: R=218, G=234, B=235
+Resulting color: 0xDAEAEB
+Color parsed: R:218 G:234 B:235 => 0xDAEAEB
+Creating RGB color: R=218, G=234, B=235
+Resulting color: 0xDAEAEB
+Found start of map at line: 1111111111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 25 x 6
+ LOADING [loading] - Line 1: '1111111111111111111111111'
+ LOADING [loading] - Line 2: '10S0110000100000000000001'
+ LOADING [loading] - Line 3: '1000110000000000111111001'
+ LOADING [loading] - Line 4: '1000110000000000110001001'
+ LOADING [loading] - Line 5: '1000000000100000000001001'
+ LOADING [loading] - Line 6: '1111111111111111111111111'
+=== Map Info ===
+Map dimensions: 25 x 6
+Map content:
+  1: 1111111111111111111111111
+  2: 1000110000100000000000001
+  3: 1000110000000000111111001
+  4: 1000110000000000110001001
+  5: 1000000000100000000001001
+  6: 1111111111111111111111111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+1111111111111111111111111
+1VVV11VVVV1VVVVVVVVVVVVV1
+1VVV11VVVVVVVVVV111111VV1
+1VVV11VVVVVVVVVV11VVV1VV1
+1VVVVVVVVV1VVVVVVVVVV1VV1
+1111111111111111111111111
+Player position: (2.50, 1.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/wolfenstein/purple_stone.xpm
+Successfully loaded texture textures/wolfenstein/purple_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/red_brick.xpm
+Successfully loaded texture textures/wolfenstein/red_brick.xpm (64x64)
+Loading texture: textures/wolfenstein/grey_stone.xpm
+Successfully loaded texture textures/wolfenstein/grey_stone.xpm (64x64)
+Loading texture: textures/wolfenstein/wood.xpm
+Successfully loaded texture textures/wolfenstein/wood.xpm (64x64)
+
+=== MAP DEBUG ===
+1111111111111111111111111
+1000110000100000000000001
+1000110000000000111111001
+1000110000000000110001001
+1000000000100000000001001
+1111111111111111111111111
+Player position: (2.50, 1.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:50] TEST: FAIL - color_invalid_rgb.cub
+[2025-07-10 22:06:28] TEST: FAIL - color_invalid_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/color_invalid_rgb.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,-20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,-20
+
+Parsing color line: '20,20,-20'
 Error: Color values must be between 0 and 255
 Invalid identifier in map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:51] TEST: FAIL - color_missing_ceiling_rgb.cub
+[2025-07-10 22:06:29] TEST: FAIL - color_missing_ceiling_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/color_missing_ceiling_rgb.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,
+
+Parsing color line: '200,200,'
 Error: Invalid color format, expected 'R,G,B'
 Invalid identifier in map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:52] TEST: FAIL - color_missing_floor_rgb.cub
+[2025-07-10 22:06:30] TEST: FAIL - color_missing_floor_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/color_missing_floor_rgb.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20
+
+Parsing color line: '20,20'
 Error: Invalid color format, expected 'R,G,B'
 Invalid identifier in map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:53] TEST: FAIL - color_missing.cub
+[2025-07-10 22:06:31] TEST: FAIL - color_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/color_missing.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: C 200,200,200
+  7: 
+  8: 11111
+  9: 10001
+ 10: 10S01
+ 11: 10001
+ 12: 10001
+ 13: 10001
+ 14: 11001
+ 15: 10001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
 Error: Floor color or texture definition missing
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:54] TEST: FAIL - color_none.cub
+[2025-07-10 22:06:32] TEST: FAIL - color_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/color_none.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: 11111
+  7: 10001
+  8: 10S01
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 11001
+ 13: 10001
+ 14: 10001
+ 15: 10001
+ 16: 10001
+ 17: 10001
+ 18: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+Found start of map at line: 11111
+
 Error: Floor color or texture definition missing
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:55] TEST: FAIL - empty.cub
+[2025-07-10 22:06:33] TEST: FAIL - empty.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/empty.cub' ===
+=== End of file ===
+
+Start config parsing
 Missing required map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:56] TEST: FAIL - filetype_missing
+[2025-07-10 22:06:34] TEST: FAIL - filetype_missing
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
 Error: Invalid map file extension (must be .cub)
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:57] TEST: FAIL - filetype_wrong.buc
+[2025-07-10 22:06:35] TEST: FAIL - filetype_wrong.buc
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
 Error: Invalid map file extension (must be .cub)
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:58] TEST: FAIL - forbidden.cub
+[2025-07-10 22:06:36] TEST: FAIL - forbidden.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:15:59] TEST: FAIL - map_first.cub
+[2025-07-10 22:06:37] TEST: FAIL - map_first.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
 Error: Configuration found after map data
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:00] TEST: FAIL - map_middle.cub
+[2025-07-10 22:06:38] TEST: FAIL - map_middle.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
 Error: Configuration found after map data
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:01] TEST: FAIL - map_missing.cub
+[2025-07-10 22:06:39] TEST: FAIL - map_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/map_missing.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+End of config parsing - all required elements found :D
+Start map grid parsing
 Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:02] TEST: FAIL - map_only.cub
+[2025-07-10 22:06:40] TEST: FAIL - map_only.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/map_only.cub' ===
+  1: 11111
+  2: 10001
+  3: 10S01
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+=== End of file ===
+
+Start config parsing
+Found start of map at line: 11111
+
 Missing required map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:03] TEST: FAIL - map_too_small.cub
+[2025-07-10 22:06:41] TEST: FAIL - map_too_small.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/map_too_small.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 111
+ 10: 111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 3 x 2
+ LOADING [loading] - Line 1: '111'
+ LOADING [loading] - Line 2: '111'
+=== Map Info ===
+Map dimensions: 3 x 2
+Map content:
+  1: 111
+  2: 111
+
 Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:04] TEST: FAIL - player_multiple.cub
+[2025-07-10 22:06:42] TEST: FAIL - player_multiple.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/player_multiple.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11E01
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11E01'
 Error: Multiple players found in map
 Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:05] TEST: FAIL - player_none.cub
+[2025-07-10 22:06:43] TEST: FAIL - player_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/player_none.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10001'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 11111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+
 Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:07] TEST: FAIL - player_on_edge.cub
+[2025-07-10 22:06:44] TEST: FAIL - player_on_edge.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/player_on_edge.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 1S111
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 1S111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '1S111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10001'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 10111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+1V111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+Player position: (1.50, 0.50)
+Player direction: (0.00, 1.00)
+================
+
+Player at edge: pos=(1,0), map_size=(5,13)
 Error: Map is not properly enclosed by walls
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:08] TEST: FAIL - textures_dir.cub
+[2025-07-10 22:06:45] TEST: FAIL - textures_dir.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/textures_dir.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
 Error: Texture must have .xpm extension: textures/test/
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
 Missing required map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:09] TEST: FAIL - textures_duplicates.cub
+[2025-07-10 22:06:46] TEST: FAIL - textures_duplicates.cub
 Expected: FAIL
 Result: FAIL
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/textures_duplicates.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: EA textures/test/east.xpm
+  6: 
+  7: F 20,20,20
+  8: C 200,200,200
+  9: 
+ 10: 11111
+ 11: 10001
+ 12: 10S01
+ 13: 10001
+ 14: 10001
+ 15: 10001
+ 16: 11001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 10001
+ 22: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : EA
 Error: Duplicate texture definition: EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 11111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+11111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+11111
+10001
+10001
+10001
+10001
+10001
+11001
+10001
+10001
+10001
+10001
+10001
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:16:10] TEST: FAIL - textures_invalid.cub
+[2025-07-10 22:06:47] TEST: FAIL - textures_invalid.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/textures_invalid.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/x
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
 Error: Texture must have .xpm extension: textures/test/x
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
 Missing required map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:11] TEST: FAIL - textures_missing.cub
+[2025-07-10 22:06:48] TEST: FAIL - textures_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/textures_missing.cub' ===
+  1: SO textures/test/south.xpm
+  2: WE textures/test/west.xpm
+  3: EA textures/test/east.xpm
+  4: 
+  5: F 20,20,20
+  6: C 200,200,200
+  7: 
+  8: 11111
+  9: 10001
+ 10: 10S01
+ 11: 10001
+ 12: 10001
+ 13: 10001
+ 14: 11001
+ 15: 10001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 11111
+=== End of file ===
+
+Start config parsing
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
 Missing required map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:12] TEST: FAIL - textures_none.cub
+[2025-07-10 22:06:49] TEST: FAIL - textures_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/textures_none.cub' ===
+  1: F 20,20,20
+  2: C 200,200,200
+  3: 
+  4: 11111
+  5: 10001
+  6: 10S01
+  7: 10001
+  8: 10001
+  9: 10001
+ 10: 11001
+ 11: 10001
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 10001
+ 16: 11111
+=== End of file ===
+
+Start config parsing
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
 Missing required map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:13] TEST: FAIL - textures_not_xpm.cub
+[2025-07-10 22:06:50] TEST: FAIL - textures_not_xpm.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/bad/textures_not_xpm.cub' ===
+  1: NO textures/test/north
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
 Error: Texture must have .xpm extension: textures/test/north
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
 Missing required map configuration
 Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-03 14:16:14] TEST: FAIL - wall_hole_east.cub
+[2025-07-10 22:06:51] TEST: FAIL - wall_hole_east.cub
 Expected: FAIL
-Result: PASS
-Exit Code: 1
+Result: FAIL
+Exit Code: 0
 Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
+Data initialized successfully
+=== Debug: File content 'maps/bad/wall_hole_east.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11000
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11000'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 11111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11000
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+11111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VVV
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+11111
+10001
+10001
+10001
+10001
+10001
+11000
+10001
+10001
+10001
+10001
+10001
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:16:15] TEST: FAIL - wall_hole_north.cub
+[2025-07-10 22:06:52] TEST: FAIL - wall_hole_north.cub
 Expected: FAIL
-Result: PASS
-Exit Code: 1
+Result: FAIL
+Exit Code: 0
 Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
+Data initialized successfully
+=== Debug: File content 'maps/bad/wall_hole_north.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11011
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11011
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '11011'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 11011
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+11V11
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+11011
+10001
+10001
+10001
+10001
+10001
+11001
+10001
+10001
+10001
+10001
+10001
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:16:16] TEST: FAIL - wall_hole_south.cub
+[2025-07-10 22:06:53] TEST: FAIL - wall_hole_south.cub
 Expected: FAIL
-Result: PASS
-Exit Code: 1
+Result: FAIL
+Exit Code: 0
 Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
+Data initialized successfully
+=== Debug: File content 'maps/bad/wall_hole_south.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11011
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11011'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 11111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11011
+
+Map after floodfill
+
+=== MAP DEBUG ===
+11111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11V11
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+11111
+10001
+10001
+10001
+10001
+10001
+11001
+10001
+10001
+10001
+10001
+10001
+11011
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:16:17] TEST: FAIL - wall_hole_west.cub
+[2025-07-10 22:06:54] TEST: FAIL - wall_hole_west.cub
 Expected: FAIL
-Result: PASS
-Exit Code: 1
+Result: FAIL
+Exit Code: 0
 Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
+Data initialized successfully
+=== Debug: File content 'maps/bad/wall_hole_west.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 00001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '00001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 11111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 00001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+
+Map after floodfill
+
+=== MAP DEBUG ===
+11111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+VVVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+11111
+10001
+10001
+10001
+10001
+00001
+11001
+10001
+10001
+10001
+10001
+10001
+11111
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:16:18] TEST: FAIL - wall_none.cub
+[2025-07-10 22:06:55] TEST: FAIL - wall_none.cub
 Expected: FAIL
-Result: PASS
-Exit Code: 1
+Result: FAIL
+Exit Code: 0
 Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
+Data initialized successfully
+=== Debug: File content 'maps/bad/wall_none.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 00000
+ 10: 00000
+ 11: 00S00
+ 12: 00000
+ 13: 00000
+ 14: 00000
+ 15: 00000
+ 16: 00000
+ 17: 00000
+ 18: 00000
+ 19: 00000
+ 20: 00000
+ 21: 00000
+=== End of file ===
+
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
+
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
+
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 00000
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 13
+ LOADING [loading] - Line 1: '00000'
+ LOADING [loading] - Line 2: '00000'
+ LOADING [loading] - Line 3: '00S00'
+ LOADING [loading] - Line 4: '00000'
+ LOADING [loading] - Line 5: '00000'
+ LOADING [loading] - Line 6: '00000'
+ LOADING [loading] - Line 7: '00000'
+ LOADING [loading] - Line 8: '00000'
+ LOADING [loading] - Line 9: '00000'
+ LOADING [loading] - Line 10: '00000'
+ LOADING [loading] - Line 11: '00000'
+ LOADING [loading] - Line 12: '00000'
+ LOADING [loading] - Line 13: '00000'
+=== Map Info ===
+Map dimensions: 5 x 13
+Map content:
+  1: 00000
+  2: 00000
+  3: 00000
+  4: 00000
+  5: 00000
+  6: 00000
+  7: 00000
+  8: 00000
+  9: 00000
+ 10: 00000
+ 11: 00000
+ 12: 00000
+ 13: 00000
+
+Map after floodfill
+
+=== MAP DEBUG ===
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+VVVVV
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
+
+=== MAP DEBUG ===
+00000
+00000
+00000
+00000
+00000
+00000
+00000
+00000
+00000
+00000
+00000
+00000
+00000
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
 
 === FINAL STATISTICS ===
 Total tests: 49
-Passed: 44
-Failed: 5
-Good maps passed: 17
-Good maps failed: 4
-Bad maps correctly failed: 27
-Bad maps incorrectly passed: 1
-Success rate: 89%
+Passed: 42
+Failed: 7
+Good maps passed: 20
+Good maps failed: 1
+Bad maps correctly failed: 22
+Bad maps incorrectly passed: 6
+Success rate: 85%
