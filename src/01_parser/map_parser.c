@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 13:48:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 13:50:22 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/09 20:27:05 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 20:27:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ static int	initialize_game_objects(t_data *data)
 	return (0);
 }
 
-static int	finalize_parsing(t_data *data)
+static int	initialize_sprites(t_data *data)
 {
 	if (!data->map.grid)
 		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_INIT), 1);
@@ -93,6 +93,10 @@ static int	finalize_parsing(t_data *data)
 		printf_debug("=== Processing map for sprites ===\n");
 	if (process_map_for_sprites(data))
 		return (ft_dprintf(STDERR_FILENO, ERROR_SPRITE_PROCESS), 1);
+	return (0);
+}
+static int	textures_loader(t_data *data)
+{
 	if (load_all_textures(data))
 		return (ft_dprintf(STDERR_FILENO, ERROR_TEXTURES_LOAD), 1);
 	if (data->debug_mode && data->map.grid)
@@ -114,7 +118,9 @@ int	parse_map(t_data *data, char *file_path)
 		return (1);
 	if (initialize_game_objects(data))
 		return (1);
-	if (finalize_parsing(data))
+	if (initialize_sprites(data))
+		return (1);
+	if (textures_loader(data))
 		return (1);
 	return (0);
 }

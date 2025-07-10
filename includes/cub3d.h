@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 10:09:57 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 21:14:15 by raphalme         ###   ########.fr       */
+/*   Created: 2025/07/09 15:33:55 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 15:33:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@
 # endif
 
 # ifndef SPRINT_FACTOR
-#  define SPRINT_FACTOR 2
+#  define SPRINT_FACTOR 1.4
 # endif
 
 int				main(int argc, char **argv);

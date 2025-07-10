@@ -5,16 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:56:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:56:28 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/09 20:33:45 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 20:33:52 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 static int	is_player_at_map_edge(t_data *data, int player_x, int player_y);
-static int	find_line_boundaries(char *line, int *first_non_space, \
-	int *last_non_space);
+static int	find_line_boundaries(char *line, int *first_non_space,
+				int *last_non_space);
 static int	is_player_at_line_edge(t_data *data, int player_x, int player_y);
 
 /**

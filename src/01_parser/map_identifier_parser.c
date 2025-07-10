@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 13:43:26 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 13:44:24 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/09 20:24:10 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 20:24:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,8 @@ static void	cleanup_tokens(char **tokens)
 
 	i = 0;
 	while (tokens[i])
-		free(tokens[i++]);
-	free(tokens);
+		safe_free((void **)&tokens[i++]);
+	safe_free((void **)&tokens);
 }
 
 static int	process_wall_texture(t_data *data, char **tokens)
