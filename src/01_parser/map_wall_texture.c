@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 22:52:40 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/10 22:52:43 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/10 22:57:41 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,7 @@ static int	process_texture_token(t_data *data, char **tokens, char *type)
 		cleanup(data);
 		exit(1);
 	}
-	newline = ft_strchr(tokens[1], '\n');
-	if (newline)
+	if (set(&newline, ft_strchr(tokens[1], '\n')))
 		*newline = '\0';
 	if (!validate_texture_extension(tokens[1]))
 		return (ft_dprintf(STDERR_FILENO, ERROR_XPM, tokens[1]), -1);
