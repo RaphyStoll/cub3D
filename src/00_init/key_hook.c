@@ -75,7 +75,7 @@ int	handle_key_release(int keycode, t_data *data)
 
 int	render_key(t_data *data)
 {
-	render_debug_2d(data);
+	rendering(data);
 	return (0);
 }
 

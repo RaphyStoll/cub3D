@@ -1,8 +1,7 @@
 #include "../../libs/winlib/window.h"
 #include "../../libs/player_move/player_move.h"
-#include "../../includes/types.h"
-#include "../../includes/keycodes.h"
-#include "../../includes/types.h"
+#include "types.h"
+#include "keycodes.h"
 #include "cub3d.h"
 #include "libft.h"
 #include <math.h>
@@ -10,26 +9,35 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static void my_mlx_pixel_put(t_img *img, int x, int y, int color)
+{
+    char *dst;
+
+    dst = img->addr + (y * img->line_length
+                       + x * (img->bits_per_pixel / 8));
+    *(unsigned int *)dst = color;
+}
+
+
 static void render_column(t_data *data, t_ray *ray, int x)
 {
 	int     y;
 	int     line_height;
 	int     draw_start; 
 	int     draw_end;
-	int     color;
 
 	setup_ray(ray, data, 2 * x / (double)data->img.width - 1);
 	perform_dda(ray, data->map.grid);
-	line_height = compute_line_height(compute_perp_dist(ray), data->img.height);
+	line_height = compute_line_height(compute_perp_dist(ray, &data->player), data->img.height);
 	compute_draw_limits(line_height, data->img.height, &draw_start, &draw_end);
-	color = select_wall_color(ray);
 	y = draw_start;
 	while (y <= draw_end)
 	{
-		mlx_pixel_put(data->mlx, data->win, x, y, color);
+		int color = select_wall_color(data, ray, y, line_height);
+		my_mlx_pixel_put(&data->img, x, y, color);
 		y++;
 	}
-	data->z_buffer[x] = compute_perp_dist(ray);
+	data->z_buffer[x] = ray->perp_wall_dist;
 }
 
 static void	clear_image(t_data *data)
@@ -43,7 +51,7 @@ static void	clear_image(t_data *data)
 		x = 0;
 		while (x < data->img.width)
 		{
-			mlx_pixel_put(data->mlx, data->win, x, y, 0x000000);
+			my_mlx_pixel_put(&data->img, x, y, 0x000000);
 			x++;
 		}
 		y++;

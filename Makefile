@@ -101,7 +101,13 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/render.c \
 		   03_game_engine/render_2d.c \
 		   03_game_engine/render_3d.c \
-		   03_game_engine/render_hybride.c
+		   03_game_engine/render_hybride.c \
+		   03_game_engine/init_dda.c \
+		   03_game_engine/init_ray.c \
+		   03_game_engine/perform_dda.c \
+		   03_game_engine/shade_utils.c \
+		   03_game_engine/textures_utils.c \
+		   03_game_engine/compute.c
 
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
@@ -116,9 +122,7 @@ all: $(NAME)
 
 $(NAME): $(MLX) $(LIBFT) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(SRCOBJ)
 	@echo "$(BLUE)Linking $(NAME)...$(NC)"
-	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME) > /dev/null 2>&1 \
-	&& echo "\033[32mBuild succeeded!\033[0m" \
-	|| echo "\033[31mBuild failed!\033[0m"
+	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME) 
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
