@@ -10,8 +10,8 @@ var searchData=
   ['image_5ffshader_7',['image_fshader',['../structglsl__info__s.html#af0cb59563a884531f8825d2832ba95f7',1,'glsl_info_s']]],
   ['image_5fprogram_8',['image_program',['../structglsl__info__s.html#a531eb0813c603464d1cace0981d63437',1,'glsl_info_s']]],
   ['image_5fvshader_9',['image_vshader',['../structglsl__info__s.html#accc08a3bc9b236e66845c61976a4186c',1,'glsl_info_s']]],
-  ['img_10',['img',['../structs__img.html#a7f748fb0d04de74c571c48fb79cbd393',1,'s_img::img'],['../structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33',1,'s_data::img'],['../structmlx__img__ctx__s.html#add6e6b573589eadfcbd4693e920c5cd4',1,'mlx_img_ctx_s::img']]],
-  ['img_5flist_11',['img_list',['../structmlx__win__list__s.html#aaee18121ed172b99d1859e4ccd95bcbd',1,'mlx_win_list_s::img_list'],['../structmlx__ptr__s.html#a611d9e7023b649110d5ade8c6aa2b99e',1,'mlx_ptr_s::img_list']]],
+  ['img_10',['img',['../structs__img.html#a7f748fb0d04de74c571c48fb79cbd393',1,'s_img::img'],['../structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33',1,'s_data::img'],['../structmlx__img__ctx__s.html#ada2f06da279822053fdb9f14a364e08f',1,'mlx_img_ctx_s::img']]],
+  ['img_5flist_11',['img_list',['../structmlx__win__list__s.html#a09ec20f74cbaaddfb3c515774dc6fa17',1,'mlx_win_list_s::img_list'],['../structmlx__ptr__s.html#a13114ffd14e711dc58a2532ab3718a41',1,'mlx_ptr_s::img_list']]],
   ['interlace_12',['interlace',['../structpng__info__s.html#aab2e7b0ec48e73e94f043de1f13954d3',1,'png_info_s']]],
   ['ival_13',['ival',['../unionu__value.html#a128cc59d391ff27065f2c2fcef68bf06',1,'u_value']]]
 ];

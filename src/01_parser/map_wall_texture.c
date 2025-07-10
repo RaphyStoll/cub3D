@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 13:50:58 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 13:50:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/10 22:52:40 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/10 22:52:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ static int	validate_and_clean_token(char **tokens);
 
 int	handle_wall_texture(t_data *data, char **tokens)
 {
-	if (validate_and_clean_token(tokens) == -1)
-		return (-1);
+	if (validate_and_clean_token(tokens) != 0)
+		return (1);
 	if (set_north_south_texture(data, tokens) == 0)
 		return (0);
 	if (set_west_east_texture(data, tokens) == 0)
@@ -33,7 +33,11 @@ static int	process_texture_token(t_data *data, char **tokens, char *type)
 	char	*newline;
 
 	if (check_duplicate_texture_definitions(data, type))
-		return (ft_dprintf(STDERR_FILENO, ERROR_DUP_TEXTURE, type), -1);
+	{
+		ft_dprintf(STDERR_FILENO, ERROR_DUP_TEXTURE, type);
+		cleanup(data);
+		exit(1);
+	}
 	newline = ft_strchr(tokens[1], '\n');
 	if (newline)
 		*newline = '\0';

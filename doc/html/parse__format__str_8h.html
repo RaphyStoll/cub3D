@@ -300,7 +300,7 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   63</span>    <span class="keywordflow">if</span> (spec-&gt;<a class="code hl_variable" href="structt__spec.html#a54058236a7b23bdf5fa5d4bd4b62af2f">conv</a> == <span class="charliteral">&#39;l&#39;</span>)</div>
 <div class="line"><span class="lineno">   64</span>        return ;</div>
 <div class="line"><span class="lineno">   65</span>    i = spec-&gt;<a class="code hl_variable" href="structt__spec.html#a97be8d14de2dfb86a65cdf7875ce0304">str</a>;</div>
-<div class="line"><span class="lineno">   66</span>    last = i + <a class="code hl_function" href="libft_8h.html#abbb8c6c4ed85d892e7f1509f65f5768a">ft_strlen</a>(spec-&gt;<a class="code hl_variable" href="structt__spec.html#a97be8d14de2dfb86a65cdf7875ce0304">str</a>) - 1;</div>
+<div class="line"><span class="lineno">   66</span>    last = i + <a class="code hl_function" href="test__ft__strlen_8c.html#a828402378653640f545a4be2e00e92f9">ft_strlen</a>(spec-&gt;<a class="code hl_variable" href="structt__spec.html#a97be8d14de2dfb86a65cdf7875ce0304">str</a>) - 1;</div>
 <div class="line"><span class="lineno">   67</span>    spec-&gt;<a class="code hl_variable" href="structt__spec.html#a54058236a7b23bdf5fa5d4bd4b62af2f">conv</a> = *(last);</div>
 <div class="line"><span class="lineno">   68</span>    <span class="keywordflow">while</span> (*i == <span class="charliteral">&#39;0&#39;</span> || (!<a class="code hl_function" href="libft_8h.html#ae4357e3be7375449be803b3e11439124">ft_isdigit</a>(*i) &amp;&amp; *i != <span class="charliteral">&#39;.&#39;</span> &amp;&amp; i != last))</div>
 <div class="line"><span class="lineno">   69</span>    {</div>
@@ -313,11 +313,11 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   76</span>        spec-&gt;<a class="code hl_variable" href="structt__spec.html#a8e732b289b561657e5fc18f7810492e5">width</a> = <a class="code hl_function" href="libft_8h.html#add42b4526258474611c3a359785f84eb">ft_atoi</a>(i);</div>
 <div class="line"><span class="lineno">   77</span>    <a class="code hl_function" href="parse__format__str_8c.html#ae15c7ba41c26f1f9ae0bb4b8d55b46de">adjust_precision_and_padding</a>(i, spec);</div>
 <div class="line"><span class="lineno">   78</span>}</div>
-<div class="ttc" id="alibft_8h_html_abbb8c6c4ed85d892e7f1509f65f5768a"><div class="ttname"><a href="libft_8h.html#abbb8c6c4ed85d892e7f1509f65f5768a">ft_strlen</a></div><div class="ttdeci">size_t ft_strlen(const char *s)</div><div class="ttdef"><b>Definition</b> ft_strlen.c:15</div></div>
 <div class="ttc" id="alibft_8h_html_add42b4526258474611c3a359785f84eb"><div class="ttname"><a href="libft_8h.html#add42b4526258474611c3a359785f84eb">ft_atoi</a></div><div class="ttdeci">int ft_atoi(const char *nptr)</div><div class="ttdef"><b>Definition</b> ft_atoi.c:18</div></div>
 <div class="ttc" id="alibft_8h_html_ae4357e3be7375449be803b3e11439124"><div class="ttname"><a href="libft_8h.html#ae4357e3be7375449be803b3e11439124">ft_isdigit</a></div><div class="ttdeci">int ft_isdigit(char c)</div></div>
 <div class="ttc" id="aparse__format__str_8c_html_a6e5b4d9f5461d6ea354b0202d5af8a29"><div class="ttname"><a href="parse__format__str_8c.html#a6e5b4d9f5461d6ea354b0202d5af8a29">parse_flag_char</a></div><div class="ttdeci">void parse_flag_char(char c, t_spec *spec)</div><div class="ttdef"><b>Definition</b> parse_format_str.c:19</div></div>
 <div class="ttc" id="aparse__format__str_8c_html_ae15c7ba41c26f1f9ae0bb4b8d55b46de"><div class="ttname"><a href="parse__format__str_8c.html#ae15c7ba41c26f1f9ae0bb4b8d55b46de">adjust_precision_and_padding</a></div><div class="ttdeci">void adjust_precision_and_padding(char *i, t_spec *spec)</div><div class="ttdef"><b>Definition</b> parse_format_str.c:33</div></div>
+<div class="ttc" id="atest__ft__strlen_8c_html_a828402378653640f545a4be2e00e92f9"><div class="ttname"><a href="test__ft__strlen_8c.html#a828402378653640f545a4be2e00e92f9">ft_strlen</a></div><div class="ttdeci">size_t ft_strlen(const char *str)</div><div class="ttdef"><b>Definition</b> ft_strlen.c:15</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/07/03 21:19:22 by raphalme         ###   ########.fr       */
+/*   Created: 2025/07/10 22:17:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/10 22:18:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,7 @@ typedef struct s_keys
 	bool			m;
 	bool			e;
 	bool			v;
-
-}					t_keys;
+}	t_keys;
 
 typedef struct s_img
 {
@@ -42,8 +41,7 @@ typedef struct s_img
 	int				endian;
 	int				width;
 	int				height;
-}
-t_img;
+}	t_img;
 
 typedef struct s_player
 {
@@ -55,7 +53,7 @@ typedef struct s_player
 	double			plane_y;
 	double			movespeed;
 	double			rotspeed;
-}					t_player;
+}	t_player;
 
 typedef struct s_ray
 {
@@ -76,7 +74,7 @@ typedef struct s_ray
 	int				line_height;
 	int				draw_start;
 	int				draw_end;
-} t_ray;
+}	t_ray;
 
 typedef struct s_map
 {
@@ -142,7 +140,7 @@ typedef enum e_mode
 	MODE_3D,
 	MODE_2D,
 	MODE_HYBRID
-}					t_mode;
+}	t_mode;
 
 typedef struct s_data
 {
@@ -167,7 +165,7 @@ typedef struct s_data
 	t_sprite		*sprites;
 	int				sprite_count;
 	int				max_sprites;
-	t_sprite_config sprite_configs[8]; // For sprites 2-9
+	t_sprite_config	sprite_configs[8];
 	int				sprite_config_count;
 }					t_data;
 

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 18:02:29 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 18:07:26 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/10 22:20:10 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/10 22:20:13 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,8 @@ int	flood_fill_validation(t_data *data, int x, int y)
 		return (0);
 	if (cell == ' ')
 		return (is_space_at_border(data, x, y));
+	if (x == 0 && cell == '0')
+		return (1);
 	if (cell == '0' || cell == 'N' || cell == 'S' || cell == 'E'
 		|| cell == 'W' || cell == 'D' || (cell >= '2' && cell <= '9'))
 		return (process_walkable_cell(data, x, y));

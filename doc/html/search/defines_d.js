@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['return_0',['RETURN',['../minilibx-linux_2mlx__xpm_8c.html#a6a0e6b80dd3d5ca395cf58151749f5e2',1,'RETURN:&#160;mlx_xpm.c'],['../minilibx__opengl_2mlx__xpm_8c.html#a6a0e6b80dd3d5ca395cf58151749f5e2',1,'RETURN:&#160;mlx_xpm.c']]],
-  ['rot_5fspeed_1',['ROT_SPEED',['../cub3d_8h.html#a286c2d2c63e7b1bde1cdf3e12823b0b3',1,'cub3d.h']]]
+  ['os_5flinux_0',['OS_LINUX',['../platform_8h.html#ae273c7db78098028c7a6b6b230ac0503',1,'platform.h']]],
+  ['os_5fmac_1',['OS_MAC',['../platform_8h.html#aed780a73afd13baec93bd08fbdae4ad7',1,'platform.h']]],
+  ['osx_5foutput_5fptr_5fnull_2',['OSX_OUTPUT_PTR_NULL',['../null__str_8h.html#aca7a6c0d6a44278b9ae705e1ef872f6f',1,'null_str.h']]],
+  ['osx_5foutput_5fstr_5fnull_3',['OSX_OUTPUT_STR_NULL',['../null__str_8h.html#a6ef6446ca7278738d78c46ea142cf1cf',1,'null_str.h']]]
 ];

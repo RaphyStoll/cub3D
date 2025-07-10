@@ -18,7 +18,7 @@ var searchData=
   ['parse_5fprecision_5fdigits_15',['parse_precision_digits',['../ft__snprintf__parse__precision_8c.html#a6f98685e6033fed6b504e0a6ef20e966',1,'ft_snprintf_parse_precision.c']]],
   ['parse_5fprecision_5fstar_16',['parse_precision_star',['../ft__snprintf__parse__precision_8c.html#a4966844d3e6a587ee7b55add7593bc86',1,'ft_snprintf_parse_precision.c']]],
   ['parse_5fspec_17',['parse_spec',['../parse__format__str_8h.html#a2ad2e989ed981a40516d023779a95c67',1,'parse_spec(void *spec):&#160;parse_format_str.c'],['../parse__format__str_8c.html#aa5c98e3e7c3b99ed58b1d4ba23c77d9a',1,'parse_spec(void *vspec):&#160;parse_format_str.c']]],
-  ['pixelputcolor_3ax_3ay_3a_18',['pixelPutColor:X:Y:',['../interfaceMlxWin.html#a3034d5ccedf6978a02868acb167c5be4',1,'MlxWin']]],
+  ['pixelputcolor_3ax_3ay_3a_18',['pixelPutColor:X:Y:',['../interfaceMlxWin.html#a3034d5ccedf6978a02868acb167c5be4',1,'MlxWin::pixelPutColor:X:Y:(int color,[X] int x,[Y] int y)'],['../interfaceMlxWin.html#a3034d5ccedf6978a02868acb167c5be4',1,'MlxWin::pixelPutColor:X:Y:(int color,[X] int x,[Y] int y)']]],
   ['posstrchr_19',['posstrchr',['../ft__split_8c.html#ad1ffe8cd142a6aefe584a49be62d72be',1,'ft_split.c']]],
   ['prepare_5fformat_5finfo_20',['prepare_format_info',['../ft__snprintf_8h.html#a971ff50f86cb6bca4f08ce3fe183b82b',1,'prepare_format_info(t_format_info *info, t_arg_data *arg, const char **p, va_list ap):&#160;ft_snprintf_core.c'],['../ft__snprintf__core_8c.html#a971ff50f86cb6bca4f08ce3fe183b82b',1,'prepare_format_info(t_format_info *info, t_arg_data *arg, const char **p, va_list ap):&#160;ft_snprintf_core.c']]],
   ['print_5fconversions_21',['print_conversions',['../output__general_8c.html#a17ef5bda941a7cc1edc39e1c32da1786',1,'output_general.c']]],

@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['debug_5ffile_0',['DEBUG_FILE',['../ft__debug_8h.html#a7201066a7f98df69ca8f01d974dcfb53',1,'ft_debug.h']]],
-  ['debug_5fmode_1',['DEBUG_MODE',['../debug_8h.html#ac80a3592e72fd96b772ee47a7d8e0d0a',1,'DEBUG_MODE:&#160;debug.h'],['../ft__debug_8h.html#ac80a3592e72fd96b772ee47a7d8e0d0a',1,'DEBUG_MODE:&#160;ft_debug.h']]]
+  ['color_5fdir_0',['COLOR_DIR',['../render__2d_8h.html#a9b24dc80d1644131ce658981ab306aaa',1,'render_2d.h']]],
+  ['color_5fempty_1',['COLOR_EMPTY',['../render__2d_8h.html#ac9db60d6a122414df7723d2e59b94304',1,'render_2d.h']]],
+  ['color_5fplayer_2',['COLOR_PLAYER',['../render__2d_8h.html#a51ef1b80ad801552c12de5d4cb8635b0',1,'render_2d.h']]],
+  ['color_5fwall_3',['COLOR_WALL',['../render__2d_8h.html#a528521b4019fe0dbc561165851660df5',1,'render_2d.h']]],
+  ['crossed_4',['CROSSED',['../colors_8h.html#a51552b9fbf75abfd768d73499f079b4c',1,'colors.h']]],
+  ['cyan_5',['CYAN',['../colors_8h.html#ad243f93c16bc4c1d3e0a13b84421d760',1,'colors.h']]]
 ];

@@ -1,5 +1,9 @@
 var searchData=
 [
-  ['breakeven_5fpoint_0',['BREAKEVEN_POINT',['../ft__snprintf_8h.html#a9a80ebfefbaf939d2beb2c6dea034527',1,'ft_snprintf.h']]],
-  ['buffer_5fsize_1',['BUFFER_SIZE',['../libft_8h.html#a6b20d41d6252e9871430c242cb1a56e7',1,'libft.h']]]
+  ['black_0',['BLACK',['../colors_8h.html#a7b3b25cba33b07c303f3060fe41887f6',1,'colors.h']]],
+  ['blink_1',['BLINK',['../colors_8h.html#a38eec52a7dccb94ff563e30eda32c891',1,'colors.h']]],
+  ['blue_2',['BLUE',['../colors_8h.html#a79d10e672abb49ad63eeaa8aaef57c38',1,'colors.h']]],
+  ['bold_3',['BOLD',['../colors_8h.html#a26cdbb1a00213c810caccf21cd33a631',1,'colors.h']]],
+  ['breakeven_5fpoint_4',['BREAKEVEN_POINT',['../ft__snprintf_8h.html#a9a80ebfefbaf939d2beb2c6dea034527',1,'ft_snprintf.h']]],
+  ['buffer_5fsize_5',['BUFFER_SIZE',['../libft_8h.html#a6b20d41d6252e9871430c242cb1a56e7',1,'libft.h']]]
 ];

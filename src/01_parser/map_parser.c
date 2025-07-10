@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/09 20:27:05 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/09 20:27:43 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/10 22:48:50 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/10 22:48:53 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,9 @@ int	parse_map(t_data *data, char *file_path)
 	if (parse_map_grid_data(data, file_path))
 		return (1);
 	if (validate_map_structure(data))
+		return (1);
+	if (flood_fill_validation(data, (int)(data->player.pos_x - 0.5),
+		(int)(data->player.pos_y - 0.5)))
 		return (1);
 	if (initialize_game_objects(data))
 		return (1);

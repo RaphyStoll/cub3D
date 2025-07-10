@@ -1,8 +1,8 @@
-CUB3D Map Testing Suite - Jeu 10 jul 2025 22:06:05 CEST
+CUB3D Map Testing Suite - Jeu 10 jul 2025 22:53:09 CEST
 ======================================
 
 Compilation: SUCCESS
-[2025-07-10 22:06:06] TEST: PASS - cheese_maze.cub
+[2025-07-10 22:53:10] TEST: PASS - cheese_maze.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -160,32 +160,32 @@ Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
 
 === MAP DEBUG ===
 111111111111111111111
-101000001000000000001
-101010101011111110001
-100010100010000010001
-111110101111101011101
-100000101000101000001
-101111101011101111111
-101000001010100000101
-101011111010111110101
-101010001010100010101
-101110101010101010101
-100000101010001010001
-111111101011111011101
-100000101000100010001
-101110101110101110111
-101000100000100010101
-101011111111111010101
-100010000000000010001
-101010111011111111101
-101000001000000000001
+1V1VVVVV1VVVVVVVVVVV1
+1V1V1V1V1V1111111VVV1
+1VVV1V1VVV1VVVVV1VVV1
+11111V1V11111V1V111V1
+1VVVVV1V1VVV1V1VVVVV1
+1V11111V1V111V1111111
+1V1VVVVV1V1V1VVVVV1V1
+1V1V11111V1V11111V1V1
+1V1V1VVV1V1V1VVV1V1V1
+1V111V1V1V1V1V1V1V1V1
+1VVVVV1V1V1VVV1V1VVV1
+1111111V1V11111V111V1
+1VVVVV1V1VVV1VVV1VVV1
+1V111V1V111V1V111V111
+1V1VVV1VVVVV1VVV1V1V1
+1V1V11111111111V1V1V1
+1VVV1VVVVVVVVVVV1VVV1
+1V1V1V111V111111111V1
+1V1VVVVV1VVVVVVVVVVV1
 111111111111111111111
                      
 Player position: (1.50, 19.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:07] TEST: PASS - creepy.cub
+[2025-07-10 22:53:11] TEST: PASS - creepy.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -311,24 +311,24 @@ Successfully loaded texture textures/simonkraft/respawn_anchor_side2.xpm (64x64)
 
 === MAP DEBUG ===
 111111111111111
-111111000111111
-111110000011111
-111100000001111
-111000000000111
-110000000000011
-100001111100001
-110000111000011
-111000010000111
-111100000001111
-111110000011111
-111111000111111
+111111VVV111111
+11111VVVVV11111
+1111VVVVVVV1111
+111VVVVVVVVV111
+11VVVVVVVVVVV11
+1VVVV11111VVVV1
+11VVVV111VVVV11
+111VVVV1VVVV111
+1111VVVVVVV1111
+11111VVVVV11111
+111111VVV111111
 111111111111111
                
 Player position: (7.50, 3.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:08] TEST: PASS - dungeon.cub
+[2025-07-10 22:53:12] TEST: PASS - dungeon.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -442,21 +442,21 @@ Successfully loaded texture textures/simonkraft/cobblestone_02.xpm (64x64)
 
 === MAP DEBUG ===
 1111111111111111111
-1001001001001000001
-1011000001000001001
-1001001001111101111
-1001111000001001001
-1000000000000001001
-1001111111111001001
-1111000000000001011
-1000000001000000001
+1VV1VV1VV1VV1VVVVV1
+1V11VVVVV1VVVVV1VV1
+1VV1VV1VV11111V1111
+1VV1111VVVVV1VV1VV1
+1VVVVVVVVVVVVVV1VV1
+1VV1111111111VV1VV1
+1111VVVVVVVVVVV1V11
+1VVVVVVVV1VVVVVVVV1
 1111111111111111111
                    
 Player position: (2.50, 1.50)
 Player direction: (-1.00, 0.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:09] TEST: PASS - file_letter_end.cub
+[2025-07-10 22:53:13] TEST: PASS - file_letter_end.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -633,17 +633,17 @@ Successfully loaded texture textures/test/east.xpm (64x64)
 
 === MAP DEBUG ===
 11111
-10001
-10001
-10001
-10001
-10001
-11001
-10001
-10001
-10001
-10001
-10001
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
 11111
      
      
@@ -663,7 +663,7 @@ Player position: (2.50, 2.50)
 Player direction: (0.00, 1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:10] TEST: PASS - library.cub
+[2025-07-10 22:53:14] TEST: PASS - library.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -777,21 +777,21 @@ Successfully loaded texture textures/simonkraft/bookshelf_03.xpm (64x64)
 
 === MAP DEBUG ===
 1111111111111111111
-1001001001001001001
-1001001001001001001
-1001001001001001001
-1001001000001001001
-1000000000000000001
-1000011111111000001
-1111000000000001111
-1000000101010000001
+1VV1VV1VV1VV1VV1VV1
+1VV1VV1VV1VV1VV1VV1
+1VV1VV1VV1VV1VV1VV1
+1VV1VV1VVVVV1VV1VV1
+1VVVVVVVVVVVVVVVVV1
+1VVVV11111111VVVVV1
+1111VVVVVVVVVVV1111
+1VVVVVV1V1V1VVVVVV1
 1111111111111111111
                    
 Player position: (9.50, 5.50)
 Player direction: (0.00, 1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:11] TEST: PASS - little.cub
+[2025-07-10 22:53:15] TEST: PASS - little.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -1121,62 +1121,62 @@ Successfully loaded texture ./assets/wolftex/xpm/greystone.xpm (64x64)
 
 === MAP DEBUG ===
                                                         111111                                                                                                         
-                                                        11010111111111                                                                                                 
-                11111111111111111                       11000000000001                                                                                                 
-                100000000000000011111111111111111111111111010010010011                                                                                                 
-                101000001000001000000000000000000000000000000000000001                                                                                                 
-                100000000000000011111111111111111001111111111111011111                                                                                                 
-                10001000100010001               1001           101                                                                                                     
-                10000000000000001               1001           101111111111111111                                                                                      
-                10101010001010101               1001           100000000000000001                                                                                      
-                10000000000000001           111110011111       111111111111111101                                                                                      
-                10001000100100001           100000000001                      101                                                                                      
-                10000000000000001           100000000001                      101                                                                                      
-                10100000100001001111111111111000100100011111111111111111111111101                                                                                      
-                10000000000000000000000000000000000000000000000000000000000000001                                                                                      
-                11111011111111111111111111111000100100011111111111111111111111101                                                                                      
-                    101                     100000000001                      101                                                                                      
-                11111011111111111           100000000001                      101                                                                                      
-                10000000000000001           111110011111                      101                                                                                      
-                10100000100000101               1001                          101                                                                                      
-                10000000000000001111111111111111100111111111111111111111111111101                                                                                      
-                10001000100010000000000000000000000000000000000000000000000000001                                                                                      
-                10000000000000001111111111111111111111111111111111111111111111111                                                                                      
-                10101010001010101                                                                                                                                      
-                10000000000000001                                                                   1111                                                               
-                10001000100100001                                                                   1001                                                               
-                10000000000000001                                                                   1111                                                               
-                10100000100001001111111111111                                                                                                                          
-                10000000000000000000000000001                                                                                                                          
-                11111111111111111111111111101                                                                                                                          
-                                         11011                                                                                                                         
-                                        11000111111111                                                                                                                 
-11111111111111111                       11000000000001                                                                                                                 
-100000000000000011111111111111111111111111010010010011                                                                                                                 
-101000001000001000000000000000000000000000000000000001                                                                                                                 
-100000000000000011111111111111111001111111111111011111                                                                                                                 
-10001000100010001               1001           101                                                                                                                     
-10000000000000001               1001           101111111111111111                                                                                                      
-10101010001010101               1001           100000000000000001                                                                                                      
-10000000000000001           111110011111       111111111111111101                                                                                                      
-10001000100100001           100000000001                      101                                                                                                      
-10000000000000001           100000000001                      101                                                                                                      
-10100000100001001111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
-11111011111111111111111111111000100100011111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
-    101                     100000000001                      101                                                                                                      
-11111011111111111           100000000001                      101                                                                                                      
-10000000000000001           111110011111            1         101                                                                                                      
-10100000100000101               1001                          101                                                                                                      
-10000000000000001111111111111111100111111111111111111111111111101                                                                                                      
-10001000100010000000000000000000000000000000000000000000000000001                                                                                                      
-10000000000000001111111111111111111111111111111111111111111111111                                                                                                      
-10101010001010101                                                                                                                                                      
-10000000000000001                               1                                                                                                                      
-10001000100100001                                                                           1                                                                          
-10000000000000001                                                                                                                                                      
-10100000100001001                           1                                                                                                                          
-10000000000000001                                                                                                                                                      
+                                                        11V1V111111111                                                                                                 
+                11111111111111111                       11VVVVVVVVVVV1                                                                                                 
+                1VVVVVVVVVVVVVVV11111111111111111111111111V1VV1VV1VV11                                                                                                 
+                1V1VVVVV1VVVVV1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                                 
+                1VVVVVVVVVVVVVVV11111111111111111VV1111111111111V11111                                                                                                 
+                1VVV1VVV1VVV1VVV1               1VV1           1V1                                                                                                     
+                1VVVVVVVVVVVVVVV1               1VV1           1V1111111111111111                                                                                      
+                1V1V1V1VVV1V1V1V1               1VV1           1VVVVVVVVVVVVVVVV1                                                                                      
+                1VVVVVVVVVVVVVVV1           11111VV11111       1111111111111111V1                                                                                      
+                1VVV1VVV1VV1VVVV1           1VVVVVVVVVV1                      1V1                                                                                      
+                1VVVVVVVVVVVVVVV1           1VVVVVVVVVV1                      1V1                                                                                      
+                1V1VVVVV1VVVV1VV1111111111111VVV1VV1VVV111111111111111111111111V1                                                                                      
+                1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                      
+                11111V11111111111111111111111VVV1VV1VVV111111111111111111111111V1                                                                                      
+                    1V1                     1VVVVVVVVVV1                      1V1                                                                                      
+                11111V11111111111           1VVVVVVVVVV1                      1V1                                                                                      
+                1VVVVVVVVVVVVVVV1           11111VV11111                      1V1                                                                                      
+                1V1VVVVV1VVVVV1V1               1VV1                          1V1                                                                                      
+                1VVVVVVVVVVVVVVV11111111111111111VV1111111111111111111111111111V1                                                                                      
+                1VVV1VVV1VVV1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                      
+                1VVVVVVVVVVVVVVV1111111111111111111111111111111111111111111111111                                                                                      
+                1V1V1V1VVV1V1V1V1                                                                                                                                      
+                1VVVVVVVVVVVVVVV1                                                                   1111                                                               
+                1VVV1VVV1VV1VVVV1                                                                   1001                                                               
+                1VVVVVVVVVVVVVVV1                                                                   1111                                                               
+                1V1VVVVV1VVVV1VV1111111111111                                                                                                                          
+                1VVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                                                          
+                111111111111111111111111111V1                                                                                                                          
+                                         11V11                                                                                                                         
+                                        11VVV111111111                                                                                                                 
+11111111111111111                       11VVVVVVVVVVV1                                                                                                                 
+1VVVVVVVVVVVVVVV11111111111111111111111111V1VV1VV1VV11                                                                                                                 
+1V1VVVVV1VVVVV1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                                                 
+1VVVVVVVVVVVVVVV11111111111111111VV1111111111111V11111                                                                                                                 
+1VVV1VVV1VVV1VVV1               1VV1           1V1                                                                                                                     
+1VVVVVVVVVVVVVVV1               1VV1           1V1111111111111111                                                                                                      
+1V1V1V1VVV1V1V1V1               1VV1           1VVVVVVVVVVVVVVVV1                                                                                                      
+1VVVVVVVVVVVVVVV1           11111VV11111       1111111111111111V1                                                                                                      
+1VVV1VVV1VV1VVVV1           1VVVVVVVVVV1                      1V1                                                                                                      
+1VVVVVVVVVVVVVVV1           1VVVVVVVVVV1                      1V1                                                                                                      
+1V1VVVVV1VVVV1VV1111111111111VVV1VV1VVV111111111111111111111111V1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1
+11111V11111111111111111111111VVV1VV1VVV111111111111111111111111V1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+    1V1                     1VVVVVVVVVV1                      1V1                                                                                                      
+11111V11111111111           1VVVVVVVVVV1                      1V1                                                                                                      
+1VVVVVVVVVVVVVVV1           11111VV11111            1         1V1                                                                                                      
+1V1VVVVV1VVVVV1V1               1VV1                          1V1                                                                                                      
+1VVVVVVVVVVVVVVV11111111111111111VV1111111111111111111111111111V1                                                                                                      
+1VVV1VVV1VVV1VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV1                                                                                                      
+1VVVVVVVVVVVVVVV1111111111111111111111111111111111111111111111111                                                                                                      
+1V1V1V1VVV1V1V1V1                                                                                                                                                      
+1VVVVVVVVVVVVVVV1                               1                                                                                                                      
+1VVV1VVV1VV1VVVV1                                                                           1                                                                          
+1VVVVVVVVVVVVVVV1                                                                                                                                                      
+1V1VVVVV1VVVV1VV1                           1                                                                                                                          
+1VVVVVVVVVVVVVVV1                                                                                                                                                      
 11111111111111111                                                                                                                                                      
 111111                                                          1                                                                                                      
 1111                            1                                                                                                                                      
@@ -1189,7 +1189,7 @@ Player position: (24.50, 8.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:12] TEST: PASS - matrix.cub
+[2025-07-10 22:53:17] TEST: PASS - matrix.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -1347,32 +1347,32 @@ Successfully loaded texture textures/matrix.xpm (64x64)
 
 === MAP DEBUG ===
 111111111111111111111
-101000001000000000001
-101010101011111110001
-100010100010000010001
-111110101111101011101
-100000101000101000001
-101111101011101111111
-101000001010100000101
-101011111010111110101
-101010001010100010101
-101110101010101010101
-100000101010001010001
-111111101011111011101
-100000101000100010001
-101110101110101110111
-101000100000100010101
-101011111111111010101
-100010000000000010001
-101010111011111111101
-101000001000000000001
+1V1VVVVV1VVVVVVVVVVV1
+1V1V1V1V1V1111111VVV1
+1VVV1V1VVV1VVVVV1VVV1
+11111V1V11111V1V111V1
+1VVVVV1V1VVV1V1VVVVV1
+1V11111V1V111V1111111
+1V1VVVVV1V1V1VVVVV1V1
+1V1V11111V1V11111V1V1
+1V1V1VVV1V1V1VVV1V1V1
+1V111V1V1V1V1V1V1V1V1
+1VVVVV1V1V1VVV1V1VVV1
+1111111V1V11111V111V1
+1VVVVV1V1VVV1VVV1VVV1
+1V111V1V111V1V111V111
+1V1VVV1VVVVV1VVV1V1V1
+1V1V11111111111V1V1V1
+1VVV1VVVVVVVVVVV1VVV1
+1V1V1V111V111111111V1
+1V1VVVVV1VVVVVVVVVVV1
 111111111111111111111
                      
 Player position: (1.50, 19.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:13] TEST: PASS - sad_face.cub
+[2025-07-10 22:53:18] TEST: PASS - sad_face.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -1498,24 +1498,24 @@ Successfully loaded texture textures/simonkraft/soul_sand.xpm (64x64)
 
 === MAP DEBUG ===
 111111111111111
-111111000111111
-111110000011111
-111100000001111
-111000000000111
-110000000000011
-100001111100001
-110000111000011
-111000010000111
-111100000001111
-111110000011111
-111111000111111
+111111VVV111111
+11111VVVVV11111
+1111VVVVVVV1111
+111VVVVVVVVV111
+11VVVVVVVVVVV11
+1VVVV11111VVVV1
+11VVVV111VVVV11
+111VVVV1VVVV111
+1111VVVVVVV1111
+11111VVVVV11111
+111111VVV111111
 111111111111111
                
 Player position: (7.50, 3.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:14] TEST: PASS - square_map.cub
+[2025-07-10 22:53:19] TEST: PASS - square_map.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -1700,37 +1700,37 @@ Successfully loaded texture textures/wolfenstein/mossy.xpm (64x64)
 
 === MAP DEBUG ===
 111111111111111111111111
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-100000111110000101010001
-100000100010000000000001
-100000100010000100010001
-100000100010000000000001
-100000111100001010100001
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-100000000000000000000001
-111111111000000000000001
-100100001000000000000001
-100000101000000000000001
-100100001000000000000001
-100111111000000000000001
-100000000000000000000001
-100000000000000000000001
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVV11111VVVV1V1V1VVV1
+1VVVVV10001VVVVVVVVVVVV1
+1VVVVV10001VVVV1VVV1VVV1
+1VVVVV10001VVVVVVVVVVVV1
+1VVVVV1111VVVV1V1V1VVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+111111111VVVVVVVVVVVVVV1
+1VV1VVVV1VVVVVVVVVVVVVV1
+1VVVVV1V1VVVVVVVVVVVVVV1
+1VV1VVVV1VVVVVVVVVVVVVV1
+1VV111111VVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
+1VVVVVVVVVVVVVVVVVVVVVV1
 111111111111111111111111
 Player position: (9.50, 3.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:15] TEST: PASS - subject_map.cub
+[2025-07-10 22:53:20] TEST: PASS - subject_map.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -1861,19 +1861,19 @@ Successfully loaded texture textures/wolfenstein/wood.xpm (64x64)
         1001000000000000000000001
 111111111011000001110000000000001
 100000000011000001110111111111111
-11110111111111011100000010001    
-11110111111111011101010010001    
-11000000110101011100000010001    
-10000000000000001100000010001    
-10000000000000001101010010001    
-1100000111010101111101111000111  
-11110111 1110101 101111010001    
+1111011111111101110000001VVV1    
+1111011111111101110101001VVV1    
+1100000011010101110000001VVV1    
+1000000000000000110000001VVV1    
+1000000000000000110101001VVV1    
+1100000111010101111101111VVV111  
+11110111 1110101 10111101VVV1    
 11111111 1111111 111111111111    
 Player position: (26.50, 11.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:16] TEST: PASS - test_map_hole.cub
+[2025-07-10 22:53:21] TEST: PASS - test_map_hole.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -1976,9 +1976,9 @@ Successfully loaded texture textures/wolfenstein/wood.xpm (64x64)
 === MAP DEBUG ===
 111111111111
 1         11
-1       0001
-1000000 0011
-100000000001
+1       VVV1
+1VVVVVV VV11
+1VVVVVVVVVV1
 111111111111
 11         1
 111111111111
@@ -1986,7 +1986,7 @@ Player position: (2.50, 4.50)
 Player direction: (0.00, 1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:17] TEST: PASS - test_map.cub
+[2025-07-10 22:53:22] TEST: PASS - test_map.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -2091,7 +2091,7 @@ Successfully loaded texture textures/wolfenstein/wood.xpm (64x64)
 1         11
 1          1
 111111111111
-100000000001
+1VVVVVVVVVV1
 111111111111
 11         1
 111111111111
@@ -2099,7 +2099,7 @@ Player position: (2.50, 4.50)
 Player direction: (0.00, 1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:18] TEST: PASS - test_pos_bottom.cub
+[2025-07-10 22:53:23] TEST: PASS - test_pos_bottom.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -2221,23 +2221,23 @@ Successfully loaded texture textures/test/east.xpm (64x64)
 
 === MAP DEBUG ===
 111
-101
-101
-101
-101
-101
-101
-101
-101
-101
-101
-101
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
 111
 Player position: (1.50, 11.50)
 Player direction: (0.00, 1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:19] TEST: PASS - test_pos_left.cub
+[2025-07-10 22:53:24] TEST: PASS - test_pos_left.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -2319,13 +2319,13 @@ Successfully loaded texture textures/test/east.xpm (64x64)
 
 === MAP DEBUG ===
 111111111111111111111
-100000000000000000001
+1VVVVVVVVVVVVVVVVVVV1
 111111111111111111111
 Player position: (1.50, 1.50)
 Player direction: (-1.00, 0.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:20] TEST: PASS - test_pos_right.cub
+[2025-07-10 22:53:25] TEST: PASS - test_pos_right.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -2407,13 +2407,13 @@ Successfully loaded texture textures/test/east.xpm (64x64)
 
 === MAP DEBUG ===
 111111111111111111111
-100000000000000000001
+1VVVVVVVVVVVVVVVVVVV1
 111111111111111111111
 Player position: (19.50, 1.50)
 Player direction: (1.00, 0.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:21] TEST: PASS - test_pos_top.cub
+[2025-07-10 22:53:26] TEST: PASS - test_pos_top.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -2535,23 +2535,23 @@ Successfully loaded texture textures/test/east.xpm (64x64)
 
 === MAP DEBUG ===
 111
-101
-101
-101
-101
-101
-101
-101
-101
-101
-101
-101
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
+1V1
 111
 Player position: (1.50, 1.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:22] TEST: PASS - test_textures.cub
+[2025-07-10 22:53:27] TEST: PASS - test_textures.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -2673,23 +2673,23 @@ Successfully loaded texture textures/test/east.xpm (64x64)
 
 === MAP DEBUG ===
 11111
-10001
-10001
-10001
-10001
-10001
-11001
-10001
-10001
-10001
-10001
-10001
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
 11111
 Player position: (2.50, 2.50)
 Player direction: (0.00, 1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:23] TEST: PASS - test_whitespace.cub
+[2025-07-10 22:53:28] TEST: PASS - test_whitespace.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -2919,17 +2919,17 @@ Successfully loaded texture textures/test/east.xpm (64x64)
 
 === MAP DEBUG ===
 11111                
-10001                
-10001                
-10001                
-10001                
-10001                
-11001                
-10001                
-10001                
-10001                
-10001                
-10001                
+1VVV1                
+1VVV1                
+1VVV1                
+1VVV1                
+1VVV1                
+11VV1                
+1VVV1                
+1VVV1                
+1VVV1                
+1VVV1                
+1VVV1                
 11111                
                      
                      
@@ -2958,7 +2958,7 @@ Player position: (2.50, 2.50)
 Player direction: (0.00, 1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:24] TEST: PASS - test.cub
+[2025-07-10 22:53:29] TEST: PASS - test.cub
 Expected: PASS
 Result: FAIL
 Exit Code: 1
@@ -3007,7 +3007,7 @@ Invalid identifier in map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:26] TEST: PASS - tester.cub
+[2025-07-10 22:53:30] TEST: PASS - tester.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -3166,32 +3166,32 @@ Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
 
 === MAP DEBUG ===
 111111111111111111111           
-101000001000000000001           
-101010101011111110001           
-100010100010000010001           
-111110101111101011101           
-100000101000101000001           
-101111101011101111111           
-101000001010100000101           
-101011111010111110101           
-101010001010100010101           
-101110101010101010101           
-100000101010001010001           
-111111101011111011101           
-100000101000100010001           
-101110101110101110111           
-101000100000100010101           
-101011111111111010101           
-100010000000000010001           
-101010111011111111101           
-101000001000000000001           
+1V1VVVVV1VVVVVVVVVVV1           
+1V1V1V1V1V1111111VVV1           
+1VVV1V1VVV1VVVVV1VVV1           
+11111V1V11111V1V111V1           
+1VVVVV1V1VVV1V1VVVVV1           
+1V11111V1V111V1111111           
+1V1VVVVV1V1V1VVVVV1V1           
+1V1V11111V1V11111V1V1           
+1V1V1VVV1V1V1VVV1V1V1           
+1V111V1V1V1V1V1V1V1V1           
+1VVVVV1V1V1VVV1V1VVV1           
+1111111V1V11111V111V1           
+1VVVVV1V1VVV1VVV1VVV1           
+1V111V1V111V1V111V111           
+1V1VVV1VVVVV1VVV1V1V1           
+1V1V11111111111V1V1V1           
+1VVV1VVVVVVVVVVV1VVV1           
+1V1V1V111V111111111V1           
+1V1VVVVV1VVVVVVVVVVV1           
 111111111111111111111           
                                 
 Player position: (1.50, 19.50)
 Player direction: (0.00, -1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:27] TEST: PASS - works.cub
+[2025-07-10 22:53:31] TEST: PASS - works.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
@@ -3292,16 +3292,16 @@ Successfully loaded texture textures/wolfenstein/wood.xpm (64x64)
 
 === MAP DEBUG ===
 1111111111111111111111111
-1000110000100000000000001
-1000110000000000111111001
-1000110000000000110001001
-1000000000100000000001001
+1VVV11VVVV1VVVVVVVVVVVVV1
+1VVV11VVVVVVVVVV111111VV1
+1VVV11VVVVVVVVVV11VVV1VV1
+1VVVVVVVVV1VVVVVVVVVV1VV1
 1111111111111111111111111
 Player position: (2.50, 1.50)
 Player direction: (0.00, 1.00)
 ================
 ----------------------------------------
-[2025-07-10 22:06:28] TEST: FAIL - color_invalid_rgb.cub
+[2025-07-10 22:53:32] TEST: FAIL - color_invalid_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3345,7 +3345,7 @@ Invalid identifier in map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:29] TEST: FAIL - color_missing_ceiling_rgb.cub
+[2025-07-10 22:53:33] TEST: FAIL - color_missing_ceiling_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3398,7 +3398,7 @@ Invalid identifier in map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:30] TEST: FAIL - color_missing_floor_rgb.cub
+[2025-07-10 22:53:34] TEST: FAIL - color_missing_floor_rgb.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3442,7 +3442,7 @@ Invalid identifier in map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:31] TEST: FAIL - color_missing.cub
+[2025-07-10 22:53:35] TEST: FAIL - color_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3491,7 +3491,7 @@ Error: Floor color or texture definition missing
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:32] TEST: FAIL - color_none.cub
+[2025-07-10 22:53:36] TEST: FAIL - color_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3529,7 +3529,7 @@ Error: Floor color or texture definition missing
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:33] TEST: FAIL - empty.cub
+[2025-07-10 22:53:37] TEST: FAIL - empty.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3543,7 +3543,7 @@ Missing required map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:34] TEST: FAIL - filetype_missing
+[2025-07-10 22:53:38] TEST: FAIL - filetype_missing
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3553,7 +3553,7 @@ Error: Invalid map file extension (must be .cub)
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:35] TEST: FAIL - filetype_wrong.buc
+[2025-07-10 22:53:39] TEST: FAIL - filetype_wrong.buc
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3563,7 +3563,7 @@ Error: Invalid map file extension (must be .cub)
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:36] TEST: FAIL - forbidden.cub
+[2025-07-10 22:53:40] TEST: FAIL - forbidden.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3572,17 +3572,7 @@ Data initialized successfully
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:37] TEST: FAIL - map_first.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Data initialized successfully
-Error: Configuration found after map data
-Failed to parse map file
-Cleanup complete
-----------------------------------------
-[2025-07-10 22:06:38] TEST: FAIL - map_middle.cub
+[2025-07-10 22:53:41] TEST: FAIL - map_first.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3592,7 +3582,17 @@ Error: Configuration found after map data
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:39] TEST: FAIL - map_missing.cub
+[2025-07-10 22:53:42] TEST: FAIL - map_middle.cub
+Expected: FAIL
+Result: PASS
+Exit Code: 1
+Output:
+Data initialized successfully
+Error: Configuration found after map data
+Failed to parse map file
+Cleanup complete
+----------------------------------------
+[2025-07-10 22:53:43] TEST: FAIL - map_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3638,7 +3638,7 @@ Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:40] TEST: FAIL - map_only.cub
+[2025-07-10 22:53:44] TEST: FAIL - map_only.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3667,7 +3667,7 @@ Missing required map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:41] TEST: FAIL - map_too_small.cub
+[2025-07-10 22:53:45] TEST: FAIL - map_too_small.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3726,7 +3726,7 @@ Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:42] TEST: FAIL - player_multiple.cub
+[2025-07-10 22:53:46] TEST: FAIL - player_multiple.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3796,7 +3796,7 @@ Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:43] TEST: FAIL - player_none.cub
+[2025-07-10 22:53:47] TEST: FAIL - player_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -3888,7 +3888,7 @@ Error: Invalid map grid - player position not found or map validation failed
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:44] TEST: FAIL - player_on_edge.cub
+[2025-07-10 22:53:48] TEST: FAIL - player_on_edge.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -4001,7 +4001,7 @@ Error: Map is not properly enclosed by walls
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:45] TEST: FAIL - textures_dir.cub
+[2025-07-10 22:53:50] TEST: FAIL - textures_dir.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -4061,10 +4061,10 @@ Missing required map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:46] TEST: FAIL - textures_duplicates.cub
+[2025-07-10 22:53:51] TEST: FAIL - textures_duplicates.cub
 Expected: FAIL
-Result: FAIL
-Exit Code: 0
+Result: PASS
+Exit Code: 1
 Output:
 Data initialized successfully
 === Debug: File content 'maps/bad/textures_duplicates.cub' ===
@@ -4099,110 +4099,9 @@ token received : WE
 token received : EA
 token received : EA
 Error: Duplicate texture definition: EA
-token received : F
-Start parsing line :  20,20,20
-
-Parsing color line: '20,20,20'
-Creating RGB color: R=20, G=20, B=20
-Resulting color: 0x141414
-Color parsed: R:20 G:20 B:20 => 0x141414
-Creating RGB color: R=20, G=20, B=20
-Resulting color: 0x141414
-token received : C
-Start parsing line :  200,200,200
-
-Parsing color line: '200,200,200'
-Creating RGB color: R=200, G=200, B=200
-Resulting color: 0xC8C8C8
-Color parsed: R:200 G:200 B:200 => 0xC8C8C8
-Creating RGB color: R=200, G=200, B=200
-Resulting color: 0xC8C8C8
-Found start of map at line: 11111
-
-End of config parsing - all required elements found :D
-Start map grid parsing
-Map dimensions detected: 5 x 13
- LOADING [loading] - Line 1: '11111'
- LOADING [loading] - Line 2: '10001'
- LOADING [loading] - Line 3: '10S01'
- LOADING [loading] - Line 4: '10001'
- LOADING [loading] - Line 5: '10001'
- LOADING [loading] - Line 6: '10001'
- LOADING [loading] - Line 7: '11001'
- LOADING [loading] - Line 8: '10001'
- LOADING [loading] - Line 9: '10001'
- LOADING [loading] - Line 10: '10001'
- LOADING [loading] - Line 11: '10001'
- LOADING [loading] - Line 12: '10001'
- LOADING [loading] - Line 13: '11111'
-=== Map Info ===
-Map dimensions: 5 x 13
-Map content:
-  1: 11111
-  2: 10001
-  3: 10001
-  4: 10001
-  5: 10001
-  6: 10001
-  7: 11001
-  8: 10001
-  9: 10001
- 10: 10001
- 11: 10001
- 12: 10001
- 13: 11111
-
-Map after floodfill
-
-=== MAP DEBUG ===
-11111
-1VVV1
-1VVV1
-1VVV1
-1VVV1
-1VVV1
-11VV1
-1VVV1
-1VVV1
-1VVV1
-1VVV1
-1VVV1
-11111
-Player position: (2.50, 2.50)
-Player direction: (0.00, 1.00)
-================
-
-Detected 0 doors
-=== Processing map for sprites ===
-Processed 0 sprites
-Loading texture: textures/test/north.xpm
-Successfully loaded texture textures/test/north.xpm (64x64)
-Loading texture: textures/test/south.xpm
-Successfully loaded texture textures/test/south.xpm (64x64)
-Loading texture: textures/test/west.xpm
-Successfully loaded texture textures/test/west.xpm (64x64)
-Loading texture: textures/test/east.xpm
-Successfully loaded texture textures/test/east.xpm (64x64)
-
-=== MAP DEBUG ===
-11111
-10001
-10001
-10001
-10001
-10001
-11001
-10001
-10001
-10001
-10001
-10001
-11111
-Player position: (2.50, 2.50)
-Player direction: (0.00, 1.00)
-================
+Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:47] TEST: FAIL - textures_invalid.cub
+[2025-07-10 22:53:52] TEST: FAIL - textures_invalid.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -4262,7 +4161,7 @@ Missing required map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:48] TEST: FAIL - textures_missing.cub
+[2025-07-10 22:53:53] TEST: FAIL - textures_missing.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -4319,7 +4218,7 @@ Missing required map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:49] TEST: FAIL - textures_none.cub
+[2025-07-10 22:53:54] TEST: FAIL - textures_none.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -4369,7 +4268,7 @@ Missing required map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:50] TEST: FAIL - textures_not_xpm.cub
+[2025-07-10 22:53:55] TEST: FAIL - textures_not_xpm.cub
 Expected: FAIL
 Result: PASS
 Exit Code: 1
@@ -4429,10 +4328,10 @@ Missing required map configuration
 Failed to parse map file
 Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:51] TEST: FAIL - wall_hole_east.cub
+[2025-07-10 22:53:56] TEST: FAIL - wall_hole_east.cub
 Expected: FAIL
-Result: FAIL
-Exit Code: 0
+Result: PASS
+Exit Code: 1
 Output:
 Data initialized successfully
 === Debug: File content 'maps/bad/wall_hole_east.cub' ===
@@ -4537,40 +4436,13 @@ Player position: (2.50, 2.50)
 Player direction: (0.00, 1.00)
 ================
 
-Detected 0 doors
-=== Processing map for sprites ===
-Processed 0 sprites
-Loading texture: textures/test/north.xpm
-Successfully loaded texture textures/test/north.xpm (64x64)
-Loading texture: textures/test/south.xpm
-Successfully loaded texture textures/test/south.xpm (64x64)
-Loading texture: textures/test/west.xpm
-Successfully loaded texture textures/test/west.xpm (64x64)
-Loading texture: textures/test/east.xpm
-Successfully loaded texture textures/test/east.xpm (64x64)
-
-=== MAP DEBUG ===
-11111
-10001
-10001
-10001
-10001
-10001
-11000
-10001
-10001
-10001
-10001
-10001
-11111
-Player position: (2.50, 2.50)
-Player direction: (0.00, 1.00)
-================
+Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:52] TEST: FAIL - wall_hole_north.cub
+[2025-07-10 22:53:57] TEST: FAIL - wall_hole_north.cub
 Expected: FAIL
-Result: FAIL
-Exit Code: 0
+Result: PASS
+Exit Code: 1
 Output:
 Data initialized successfully
 === Debug: File content 'maps/bad/wall_hole_north.cub' ===
@@ -4675,40 +4547,13 @@ Player position: (2.50, 2.50)
 Player direction: (0.00, 1.00)
 ================
 
-Detected 0 doors
-=== Processing map for sprites ===
-Processed 0 sprites
-Loading texture: textures/test/north.xpm
-Successfully loaded texture textures/test/north.xpm (64x64)
-Loading texture: textures/test/south.xpm
-Successfully loaded texture textures/test/south.xpm (64x64)
-Loading texture: textures/test/west.xpm
-Successfully loaded texture textures/test/west.xpm (64x64)
-Loading texture: textures/test/east.xpm
-Successfully loaded texture textures/test/east.xpm (64x64)
-
-=== MAP DEBUG ===
-11011
-10001
-10001
-10001
-10001
-10001
-11001
-10001
-10001
-10001
-10001
-10001
-11111
-Player position: (2.50, 2.50)
-Player direction: (0.00, 1.00)
-================
+Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:53] TEST: FAIL - wall_hole_south.cub
+[2025-07-10 22:53:58] TEST: FAIL - wall_hole_south.cub
 Expected: FAIL
-Result: FAIL
-Exit Code: 0
+Result: PASS
+Exit Code: 1
 Output:
 Data initialized successfully
 === Debug: File content 'maps/bad/wall_hole_south.cub' ===
@@ -4813,40 +4658,13 @@ Player position: (2.50, 2.50)
 Player direction: (0.00, 1.00)
 ================
 
-Detected 0 doors
-=== Processing map for sprites ===
-Processed 0 sprites
-Loading texture: textures/test/north.xpm
-Successfully loaded texture textures/test/north.xpm (64x64)
-Loading texture: textures/test/south.xpm
-Successfully loaded texture textures/test/south.xpm (64x64)
-Loading texture: textures/test/west.xpm
-Successfully loaded texture textures/test/west.xpm (64x64)
-Loading texture: textures/test/east.xpm
-Successfully loaded texture textures/test/east.xpm (64x64)
-
-=== MAP DEBUG ===
-11111
-10001
-10001
-10001
-10001
-10001
-11001
-10001
-10001
-10001
-10001
-10001
-11011
-Player position: (2.50, 2.50)
-Player direction: (0.00, 1.00)
-================
+Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:54] TEST: FAIL - wall_hole_west.cub
+[2025-07-10 22:53:59] TEST: FAIL - wall_hole_west.cub
 Expected: FAIL
-Result: FAIL
-Exit Code: 0
+Result: PASS
+Exit Code: 1
 Output:
 Data initialized successfully
 === Debug: File content 'maps/bad/wall_hole_west.cub' ===
@@ -4951,40 +4769,13 @@ Player position: (2.50, 2.50)
 Player direction: (0.00, 1.00)
 ================
 
-Detected 0 doors
-=== Processing map for sprites ===
-Processed 0 sprites
-Loading texture: textures/test/north.xpm
-Successfully loaded texture textures/test/north.xpm (64x64)
-Loading texture: textures/test/south.xpm
-Successfully loaded texture textures/test/south.xpm (64x64)
-Loading texture: textures/test/west.xpm
-Successfully loaded texture textures/test/west.xpm (64x64)
-Loading texture: textures/test/east.xpm
-Successfully loaded texture textures/test/east.xpm (64x64)
-
-=== MAP DEBUG ===
-11111
-10001
-10001
-10001
-10001
-00001
-11001
-10001
-10001
-10001
-10001
-10001
-11111
-Player position: (2.50, 2.50)
-Player direction: (0.00, 1.00)
-================
+Failed to parse map file
+Cleanup complete
 ----------------------------------------
-[2025-07-10 22:06:55] TEST: FAIL - wall_none.cub
+[2025-07-10 22:54:00] TEST: FAIL - wall_none.cub
 Expected: FAIL
-Result: FAIL
-Exit Code: 0
+Result: PASS
+Exit Code: 1
 Output:
 Data initialized successfully
 === Debug: File content 'maps/bad/wall_none.cub' ===
@@ -5089,43 +4880,16 @@ Player position: (2.50, 2.50)
 Player direction: (0.00, 1.00)
 ================
 
-Detected 0 doors
-=== Processing map for sprites ===
-Processed 0 sprites
-Loading texture: textures/test/north.xpm
-Successfully loaded texture textures/test/north.xpm (64x64)
-Loading texture: textures/test/south.xpm
-Successfully loaded texture textures/test/south.xpm (64x64)
-Loading texture: textures/test/west.xpm
-Successfully loaded texture textures/test/west.xpm (64x64)
-Loading texture: textures/test/east.xpm
-Successfully loaded texture textures/test/east.xpm (64x64)
-
-=== MAP DEBUG ===
-00000
-00000
-00000
-00000
-00000
-00000
-00000
-00000
-00000
-00000
-00000
-00000
-00000
-Player position: (2.50, 2.50)
-Player direction: (0.00, 1.00)
-================
+Failed to parse map file
+Cleanup complete
 ----------------------------------------
 
 === FINAL STATISTICS ===
 Total tests: 49
-Passed: 42
-Failed: 7
+Passed: 48
+Failed: 1
 Good maps passed: 20
 Good maps failed: 1
-Bad maps correctly failed: 22
-Bad maps incorrectly passed: 6
-Success rate: 85%
+Bad maps correctly failed: 28
+Bad maps incorrectly passed: 0
+Success rate: 97%

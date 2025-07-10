@@ -5,9 +5,10 @@ var searchData=
   ['uival_2',['uival',['../unionu__value.html#a4849e3e9f662730ae4773e47d1d92f0d',1,'u_value']]],
   ['ullval_3',['ullval',['../unionu__value.html#abce9ad8328494fea478953945bfdbb11',1,'u_value']]],
   ['ulval_4',['ulval',['../unionu__value.html#a8138f2544a0b25384cd14ccfedc8e688',1,'u_value']]],
-  ['uniq_5fbpp_5',['UNIQ_BPP',['../minilibx__opengl_2mlx__int_8h.html#aa0259e7d421e5d783b90b81040d094ec',1,'mlx_int.h']]],
-  ['use_5fxshm_6',['use_xshm',['../structs__xvar.html#a045ccb4db44b6583f5187fca20434d16',1,'s_xvar']]],
-  ['usefull_20ressources_7',['Usefull ressources',['../md_doc_2ressources.html',1,'']]],
-  ['utils_2ec_8',['utils.c',['../utils_8c.html',1,'']]],
-  ['utils_2eh_9',['utils.h',['../utils_8h.html',1,'']]]
+  ['underline_5',['UNDERLINE',['../colors_8h.html#aaec1a65734e33bc49e8dc8d90e9546bc',1,'colors.h']]],
+  ['uniq_5fbpp_6',['UNIQ_BPP',['../minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#aa0259e7d421e5d783b90b81040d094ec',1,'UNIQ_BPP:&#160;mlx_int.h'],['../minilibx__opengl_2mlx__int_8h.html#aa0259e7d421e5d783b90b81040d094ec',1,'UNIQ_BPP:&#160;mlx_int.h']]],
+  ['use_5fxshm_7',['use_xshm',['../structs__xvar.html#a045ccb4db44b6583f5187fca20434d16',1,'s_xvar']]],
+  ['usefull_20ressources_8',['Usefull ressources',['../md_doc_2ressources.html',1,'']]],
+  ['utils_2ec_9',['utils.c',['../utils_8c.html',1,'']]],
+  ['utils_2eh_10',['utils.h',['../utils_8h.html',1,'']]]
 ];

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['d_0',['d',['../structs__keys.html#a93708748949217aa030025ac392c5dab',1,'s_keys']]],
+  ['d_0',['d',['../structs__keys.html#a6142fa515442009a18c0e6d9b077ea8b',1,'s_keys']]],
   ['data_1',['data',['../structs__img.html#a392633b08ef261593c868cf31c008db1',1,'s_img']]],
   ['data1_2',['data1',['../minilibx-linux_2test_2main_8c.html#a7eaa1c386b730cfc6babf509f8c11986',1,'main.c']]],
   ['data2_3',['data2',['../minilibx-linux_2test_2main_8c.html#aede9ac839213f0fc0c5ebb0ef1752c57',1,'main.c']]],
@@ -26,16 +26,20 @@ var searchData=
   ['dir_5fx_23',['dir_x',['../structs__player.html#a77cdab11a7dbcc0d2ec7f26f01a60a8e',1,'s_player']]],
   ['dir_5fy_24',['dir_y',['../structs__player.html#ac216ba66bf15929b9803b4202ffc421f',1,'s_player']]],
   ['display_25',['display',['../structs__xvar.html#a59a5db0a0e02b20f3eefebe352474f0b',1,'s_xvar']]],
-  ['display_5flog_26',['display_log',['../mlx__shaders_8c.html#a40435f87eda9aecc3e1456c7807d9314',1,'mlx_shaders.c']]],
+  ['display_5flog_26',['display_log',['../minilibx__opengl__20191021_2mlx__shaders_8c.html#a40435f87eda9aecc3e1456c7807d9314',1,'display_log(GLuint object, void(*param_func)(), void(*getlog_func)()):&#160;mlx_shaders.c'],['../mlx__shaders_8c.html#a40435f87eda9aecc3e1456c7807d9314',1,'display_log(GLuint object, void(*param_func)(), void(*getlog_func)()):&#160;mlx_shaders.c']]],
   ['distance_27',['distance',['../structs__sprite.html#a50842bd21e503338325c29b2dfde4550',1,'s_sprite']]],
   ['do_5fflush_28',['do_flush',['../structs__xvar.html#a3cb781011159033a63fdbf55aac8982a',1,'s_xvar']]],
-  ['do_5floop_5fflush_29',['do_loop_flush',['../mlx__init__loop_8m.html#a32fe88ebe389176fdd7095f92238bf45',1,'mlx_init_loop.m']]],
-  ['do_5floop_5fhook2_30',['do_loop_hook2',['../mlx__init__loop_8m.html#accecacc4289eefc00582068499e247dd',1,'mlx_init_loop.m']]],
+  ['do_5floop_5fflush_29',['do_loop_flush',['../minilibx__opengl__20191021_2mlx__init__loop_8m.html#a32fe88ebe389176fdd7095f92238bf45',1,'do_loop_flush(CFRunLoopObserverRef observer, CFRunLoopActivity activity, void *info):&#160;mlx_init_loop.m'],['../mlx__init__loop_8m.html#a32fe88ebe389176fdd7095f92238bf45',1,'do_loop_flush(CFRunLoopObserverRef observer, CFRunLoopActivity activity, void *info):&#160;mlx_init_loop.m']]],
+  ['do_5floop_5fhook2_30',['do_loop_hook2',['../minilibx__opengl__20191021_2mlx__init__loop_8m.html#accecacc4289eefc00582068499e247dd',1,'do_loop_hook2(CFRunLoopTimerRef observer, void *info):&#160;mlx_init_loop.m'],['../mlx__init__loop_8m.html#accecacc4289eefc00582068499e247dd',1,'do_loop_hook2(CFRunLoopTimerRef observer, void *info):&#160;mlx_init_loop.m']]],
   ['door_5fcount_31',['door_count',['../structs__data.html#a3090027357f0bb59d68e9e846b0313c5',1,'s_data']]],
   ['door_5ftexture_32',['door_texture',['../structs__map.html#a54b7fa2d28d23304e25ecb8ff5d92c84',1,'s_map::door_texture'],['../structs__data.html#a1d6bfd767cd1180e79f73e31bc4b4ace',1,'s_data::door_texture']]],
   ['door_5ftype_33',['door_type',['../structs__door.html#ad88c6b801589bc54e3656c1da252d27c',1,'s_door']]],
   ['doors_34',['doors',['../structs__data.html#aa6e6458e43b57b5bee2a16008423dc6d',1,'s_data']]],
   ['doors_2ec_35',['doors.c',['../doors_8c.html',1,'']]],
-  ['draw_5fend_36',['draw_end',['../structs__ray.html#a667166588d372445aa7a20f46fbb4dfb',1,'s_ray']]],
-  ['draw_5fstart_37',['draw_start',['../structs__ray.html#a0c5836353a39b1dcac03d4c5cfb04b15',1,'s_ray']]]
+  ['draw_5fdirection_36',['draw_direction',['../libs_2render2d_2render__2d_8c.html#affbc63fa44a480be4ab5c84d33141250',1,'draw_direction(t_render2d *ctx):&#160;render_2d.c'],['../render__2d_8h.html#affbc63fa44a480be4ab5c84d33141250',1,'draw_direction(t_render2d *ctx):&#160;render_2d.c']]],
+  ['draw_5fend_37',['draw_end',['../structs__ray.html#a667166588d372445aa7a20f46fbb4dfb',1,'s_ray']]],
+  ['draw_5fmap_5f2d_38',['draw_map_2d',['../libs_2render2d_2render__2d_8c.html#a274d1d2f33cff72a58f62436733ea9c4',1,'draw_map_2d(t_render2d *ctx):&#160;render_2d.c'],['../render__2d_8h.html#a274d1d2f33cff72a58f62436733ea9c4',1,'draw_map_2d(t_render2d *ctx):&#160;render_2d.c']]],
+  ['draw_5fplayer_39',['draw_player',['../libs_2render2d_2render__2d_8c.html#a9103834daa8f81154d2c7774c95a7a8b',1,'draw_player(t_render2d *ctx):&#160;render_2d.c'],['../render__2d_8h.html#a9103834daa8f81154d2c7774c95a7a8b',1,'draw_player(t_render2d *ctx):&#160;render_2d.c']]],
+  ['draw_5fsquare_40',['draw_square',['../libs_2render2d_2render__2d_8c.html#a704d64bf5e05bbc65dc21b81cdd00fe7',1,'draw_square(t_render2d *ctx, int x, int y, int color):&#160;render_2d.c'],['../render__2d_8h.html#a704d64bf5e05bbc65dc21b81cdd00fe7',1,'draw_square(t_render2d *ctx, int x, int y, int color):&#160;render_2d.c']]],
+  ['draw_5fstart_41',['draw_start',['../structs__ray.html#a0c5836353a39b1dcac03d4c5cfb04b15',1,'s_ray']]]
 ];
