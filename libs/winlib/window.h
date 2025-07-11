@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/14 11:44:24 by raphalme          #+#    #+#             */
-/*   Updated: 2025/07/06 11:20:35 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/11 12:29:44 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,13 +27,9 @@
 
 # if defined(__APPLE__)
 #  include "../../minilibx_opengl/mlx.h"
-
-#  define mlx_get_screen_size(x) ((void)x)
-
-# elif defined(__linux__)
-#  include "../../minilibx-linux/mlx.h"
+#  define mlx_get_screen_size(x, y, z) ((void)(x), (void)(y), (void)(z), 0)
 # else
-#  error "Unsupported platform: Only macOS and Linux are supported"
+#  include "../../minilibx-linux/mlx.h"
 # endif
 typedef struct s_window
 {

@@ -92,7 +92,7 @@ $(function(){ initResizable(false); });
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;<a class="el" href="mlx__new__window_8h_source.html">mlx_new_window.h</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="minilibx__opengl__20191021_2mlx__new__window_8h_source.html">mlx_new_window.h</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for MlxWin:</div>
 <div class="dyncontent">
@@ -100,7 +100,8 @@ Inheritance diagram for MlxWin:</div>
 <map name="aMlxWin_inherit__map" id="aMlxWin_inherit__map">
 <area shape="rect" title=" " alt="" coords="31,79,96,105"/>
 <area shape="rect" title=" " alt="" coords="5,5,122,31"/>
-<area shape="poly" title=" " alt="" coords="66,46,66,79,61,79,61,46"/>
+<area shape="poly" title=" " alt="" coords="57,46,59,78,54,79,52,46"/>
+<area shape="poly" title=" " alt="" coords="75,46,73,79,68,78,70,46"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
@@ -108,15 +109,17 @@ Collaboration diagram for MlxWin:</div>
 <div class="dyncontent">
 <div class="center"><img src="interfaceMlxWin__coll__graph.png" border="0" usemap="#aMlxWin_coll__map" alt="Collaboration graph"/></div>
 <map name="aMlxWin_coll__map" id="aMlxWin_coll__map">
-<area shape="rect" title=" " alt="" coords="174,169,239,195"/>
+<area shape="rect" title=" " alt="" coords="82,169,147,195"/>
 <area shape="rect" title=" " alt="" coords="5,80,122,106"/>
-<area shape="poly" title=" " alt="" coords="98,112,187,166,185,171,95,117"/>
+<area shape="poly" title=" " alt="" coords="73,119,103,167,98,170,68,122"/>
+<area shape="poly" title=" " alt="" coords="88,118,116,167,111,170,84,120"/>
 <area shape="rect" href="interfaceNSWindowEvent.html" title=" " alt="" coords="146,80,267,106"/>
-<area shape="poly" title=" " alt="" coords="209,122,209,169,204,169,204,122"/>
+<area shape="poly" title=" " alt="" coords="184,119,129,171,125,167,180,115"/>
 <area shape="rect" title=" " alt="" coords="162,5,250,31"/>
-<area shape="poly" title=" " alt="" coords="209,46,209,80,204,80,204,46"/>
+<area shape="poly" title=" " alt="" coords="200,46,202,80,197,80,195,47"/>
+<area shape="poly" title=" " alt="" coords="218,47,216,80,210,80,212,46"/>
 <area shape="rect" href="structglsl__info__s.html" title=" " alt="" coords="291,80,374,106"/>
-<area shape="poly" title=" " alt="" coords="304,117,226,171,223,166,301,113"/>
+<area shape="poly" title=" " alt="" coords="289,115,146,171,144,166,287,110"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -146,14 +149,38 @@ Instance Methods</h2></td></tr>
 <tr class="separator:a9ab55dcdef72eae7652fd8cf3c4d5abd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5e755156391f19d61e22e10a384fcab1" id="r_a5e755156391f19d61e22e10a384fcab1"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a5e755156391f19d61e22e10a384fcab1">ctxNeedsUpdate</a></td></tr>
 <tr class="separator:a5e755156391f19d61e22e10a384fcab1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4b8fdcf90de19be1bba21a762af7199" id="r_aa4b8fdcf90de19be1bba21a762af7199"><td class="memItemLeft" align="right" valign="top">(id)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#aa4b8fdcf90de19be1bba21a762af7199">initWithRect:andTitle:pfaAttrs:</a></td></tr>
+<tr class="separator:aa4b8fdcf90de19be1bba21a762af7199"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a873e8f2b612930fd8fc67030b90ee9a6" id="r_a873e8f2b612930fd8fc67030b90ee9a6"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a873e8f2b612930fd8fc67030b90ee9a6">selectGLContext</a></td></tr>
+<tr class="separator:a873e8f2b612930fd8fc67030b90ee9a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a063613b43bf2f9708c12346a5ea3474e" id="r_a063613b43bf2f9708c12346a5ea3474e"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a063613b43bf2f9708c12346a5ea3474e">flushGLContext</a></td></tr>
+<tr class="separator:a063613b43bf2f9708c12346a5ea3474e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3034d5ccedf6978a02868acb167c5be4" id="r_a3034d5ccedf6978a02868acb167c5be4"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a3034d5ccedf6978a02868acb167c5be4">pixelPutColor:X:Y:</a></td></tr>
+<tr class="separator:a3034d5ccedf6978a02868acb167c5be4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3ee5e1198f3a20cbf3f901068d95b585" id="r_a3ee5e1198f3a20cbf3f901068d95b585"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a3ee5e1198f3a20cbf3f901068d95b585">mlx_gl_draw</a></td></tr>
+<tr class="separator:a3ee5e1198f3a20cbf3f901068d95b585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65abc3eadd9b4c1417c989c2794aa718" id="r_a65abc3eadd9b4c1417c989c2794aa718"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a65abc3eadd9b4c1417c989c2794aa718">mlx_gl_draw_img:andCtx:andX:andY:</a></td></tr>
+<tr class="separator:a65abc3eadd9b4c1417c989c2794aa718"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc9d69e8a6737b369054fcea0b385142" id="r_acc9d69e8a6737b369054fcea0b385142"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#acc9d69e8a6737b369054fcea0b385142">mlx_gl_draw_font:andCtx:andX:andY:andColor:glyphX:glyphY:</a></td></tr>
+<tr class="separator:acc9d69e8a6737b369054fcea0b385142"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab932686d025b95de926d7e17ec66d83b" id="r_ab932686d025b95de926d7e17ec66d83b"><td class="memItemLeft" align="right" valign="top">(NSOpenGLContext *)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#ab932686d025b95de926d7e17ec66d83b">ctx</a></td></tr>
+<tr class="separator:ab932686d025b95de926d7e17ec66d83b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6434726d5a387f4d14fa1781f279b537" id="r_a6434726d5a387f4d14fa1781f279b537"><td class="memItemLeft" align="right" valign="top">(<a class="el" href="interfaceNSWindowEvent.html">NSWindowEvent</a> *)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a6434726d5a387f4d14fa1781f279b537">win</a></td></tr>
+<tr class="separator:a6434726d5a387f4d14fa1781f279b537"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe6e06ed71587be84cfd952587503539" id="r_abe6e06ed71587be84cfd952587503539"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#abe6e06ed71587be84cfd952587503539">setEvent:andFunc:andParam:</a></td></tr>
+<tr class="separator:abe6e06ed71587be84cfd952587503539"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9ab55dcdef72eae7652fd8cf3c4d5abd" id="r_a9ab55dcdef72eae7652fd8cf3c4d5abd"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a9ab55dcdef72eae7652fd8cf3c4d5abd">setKeyRepeat:</a></td></tr>
+<tr class="separator:a9ab55dcdef72eae7652fd8cf3c4d5abd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e755156391f19d61e22e10a384fcab1" id="r_a5e755156391f19d61e22e10a384fcab1"><td class="memItemLeft" align="right" valign="top">(void)&#160;</td><td class="memItemRight" valign="bottom">- <a class="el" href="#a5e755156391f19d61e22e10a384fcab1">ctxNeedsUpdate</a></td></tr>
+<tr class="separator:a5e755156391f19d61e22e10a384fcab1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
 Protected Attributes</h2></td></tr>
-<tr class="memitem:af81449242c2f097e8c3d40b4092ad4b4" id="r_af81449242c2f097e8c3d40b4092ad4b4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceNSWindowEvent.html">NSWindowEvent</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af81449242c2f097e8c3d40b4092ad4b4">win</a></td></tr>
-<tr class="separator:af81449242c2f097e8c3d40b4092ad4b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a285ad1e77e4c656fb9fbe687080b9687" id="r_a285ad1e77e4c656fb9fbe687080b9687"><td class="memItemLeft" align="right" valign="top">NSOpenGLContext *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a285ad1e77e4c656fb9fbe687080b9687">ctx</a></td></tr>
-<tr class="separator:a285ad1e77e4c656fb9fbe687080b9687"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aed670bb5c8129e42fef774d78ed1b460" id="r_aed670bb5c8129e42fef774d78ed1b460"><td class="memItemLeft" align="right" valign="top"><a class="el" href="minilibx__opengl_2mlx__int_8h.html#abbf7354bb29171ea84f45759eba07d58">glsl_info_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed670bb5c8129e42fef774d78ed1b460">glsl</a></td></tr>
+<tr class="memitem:a385bc103d17ecccbb1db324d6a6a36ed" id="r_a385bc103d17ecccbb1db324d6a6a36ed"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceNSWindowEvent.html">NSWindowEvent</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a385bc103d17ecccbb1db324d6a6a36ed">win</a></td></tr>
+<tr class="separator:a385bc103d17ecccbb1db324d6a6a36ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41c9cbd2e497d1e8a9099c5dfcaeb31f" id="r_a41c9cbd2e497d1e8a9099c5dfcaeb31f"><td class="memItemLeft" align="right" valign="top">NSOpenGLContext *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41c9cbd2e497d1e8a9099c5dfcaeb31f">ctx</a></td></tr>
+<tr class="separator:a41c9cbd2e497d1e8a9099c5dfcaeb31f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed670bb5c8129e42fef774d78ed1b460" id="r_aed670bb5c8129e42fef774d78ed1b460"><td class="memItemLeft" align="right" valign="top"><a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#abbf7354bb29171ea84f45759eba07d58">glsl_info_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed670bb5c8129e42fef774d78ed1b460">glsl</a></td></tr>
 <tr class="separator:aed670bb5c8129e42fef774d78ed1b460"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5f67d223e6c8c49abbc62c5f48728dd" id="r_aa5f67d223e6c8c49abbc62c5f48728dd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5f67d223e6c8c49abbc62c5f48728dd">openglwin</a></td></tr>
 <tr class="separator:aa5f67d223e6c8c49abbc62c5f48728dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -167,12 +194,12 @@ Protected Attributes</h2></td></tr>
 <tr class="separator:a3f60a6c4ba6314e0a2953356dd65e3a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab16a3d081f61e6f810b78649d64703ea" id="r_ab16a3d081f61e6f810b78649d64703ea"><td class="memItemLeft" align="right" valign="top">GLuint&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab16a3d081f61e6f810b78649d64703ea">pixel_texture</a></td></tr>
 <tr class="separator:ab16a3d081f61e6f810b78649d64703ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab64160a281a0403a6f43474987f3db61" id="r_ab64160a281a0403a6f43474987f3db61"><td class="memItemLeft" align="right" valign="top">unsigned int *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab64160a281a0403a6f43474987f3db61">pixtexbuff</a></td></tr>
-<tr class="separator:ab64160a281a0403a6f43474987f3db61"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8705cf3b33ddf54d9b563ccf2a95a6b" id="r_aa8705cf3b33ddf54d9b563ccf2a95a6b"><td class="memItemLeft" align="right" valign="top">unsigned int *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8705cf3b33ddf54d9b563ccf2a95a6b">pixtexbuff</a></td></tr>
+<tr class="separator:aa8705cf3b33ddf54d9b563ccf2a95a6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Method Documentation</h2>
 <a id="ab932686d025b95de926d7e17ec66d83b" name="ab932686d025b95de926d7e17ec66d83b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab932686d025b95de926d7e17ec66d83b">&#9670;&#160;</a></span>ctx</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab932686d025b95de926d7e17ec66d83b">&#9670;&#160;</a></span>ctx <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -186,14 +213,31 @@ Protected Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">  485</span>{</div>
-<div class="line"><span class="lineno">  486</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#a285ad1e77e4c656fb9fbe687080b9687">ctx</a>);</div>
+<div class="line"><span class="lineno">  486</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#a41c9cbd2e497d1e8a9099c5dfcaeb31f">ctx</a>);</div>
 <div class="line"><span class="lineno">  487</span>}</div>
-<div class="ttc" id="ainterfaceMlxWin_html_a285ad1e77e4c656fb9fbe687080b9687"><div class="ttname"><a href="#a285ad1e77e4c656fb9fbe687080b9687">MlxWin::ctx</a></div><div class="ttdeci">NSOpenGLContext * ctx</div><div class="ttdef"><b>Definition</b> mlx_new_window.m:484</div></div>
+<div class="ttc" id="ainterfaceMlxWin_html_a41c9cbd2e497d1e8a9099c5dfcaeb31f"><div class="ttname"><a href="#a41c9cbd2e497d1e8a9099c5dfcaeb31f">MlxWin::ctx</a></div><div class="ttdeci">NSOpenGLContext * ctx</div><div class="ttdef"><b>Definition</b> mlx_new_window.m:484</div></div>
 </div><!-- fragment -->
 </div>
 </div>
+<a id="ab932686d025b95de926d7e17ec66d83b" name="ab932686d025b95de926d7e17ec66d83b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab932686d025b95de926d7e17ec66d83b">&#9670;&#160;</a></span>ctx <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (NSOpenGLContext *) ctx </td>
+          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a5e755156391f19d61e22e10a384fcab1" name="a5e755156391f19d61e22e10a384fcab1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5e755156391f19d61e22e10a384fcab1">&#9670;&#160;</a></span>ctxNeedsUpdate</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e755156391f19d61e22e10a384fcab1">&#9670;&#160;</a></span>ctxNeedsUpdate <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -231,8 +275,34 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a5e755156391f19d61e22e10a384fcab1" name="a5e755156391f19d61e22e10a384fcab1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e755156391f19d61e22e10a384fcab1">&#9670;&#160;</a></span>ctxNeedsUpdate <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) ctxNeedsUpdate </td>
+          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="interfaceMlxWin_a5e755156391f19d61e22e10a384fcab1_cgraph.png" border="0" usemap="#ainterfaceMlxWin_a5e755156391f19d61e22e10a384fcab1_cgraph" alt=""/></div>
+<map name="ainterfaceMlxWin_a5e755156391f19d61e22e10a384fcab1_cgraph" id="ainterfaceMlxWin_a5e755156391f19d61e22e10a384fcab1_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,185,55"/>
+<area shape="poly" title=" " alt="" coords="65,30,59,21,62,11,75,5,95,3,117,5,128,12,125,16,115,10,95,8,76,10,66,15,64,20,69,28"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a063613b43bf2f9708c12346a5ea3474e" name="a063613b43bf2f9708c12346a5ea3474e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a063613b43bf2f9708c12346a5ea3474e">&#9670;&#160;</a></span>flushGLContext</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a063613b43bf2f9708c12346a5ea3474e">&#9670;&#160;</a></span>flushGLContext <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -269,8 +339,34 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a063613b43bf2f9708c12346a5ea3474e" name="a063613b43bf2f9708c12346a5ea3474e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a063613b43bf2f9708c12346a5ea3474e">&#9670;&#160;</a></span>flushGLContext <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) flushGLContext </td>
+          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="interfaceMlxWin_a063613b43bf2f9708c12346a5ea3474e_cgraph.png" border="0" usemap="#ainterfaceMlxWin_a063613b43bf2f9708c12346a5ea3474e_cgraph" alt=""/></div>
+<map name="ainterfaceMlxWin_a063613b43bf2f9708c12346a5ea3474e_cgraph" id="ainterfaceMlxWin_a063613b43bf2f9708c12346a5ea3474e_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,178,55"/>
+<area shape="poly" title=" " alt="" coords="62,30,57,21,60,11,72,5,92,3,112,5,123,12,121,16,111,10,91,8,74,10,64,15,62,20,67,28"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="aa4b8fdcf90de19be1bba21a762af7199" name="aa4b8fdcf90de19be1bba21a762af7199"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa4b8fdcf90de19be1bba21a762af7199">&#9670;&#160;</a></span>initWithRect:andTitle:pfaAttrs:</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4b8fdcf90de19be1bba21a762af7199">&#9670;&#160;</a></span>initWithRect:andTitle:pfaAttrs: <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -300,7 +396,7 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">  346</span>    {</div>
 <div class="line"><span class="lineno">  347</span>      NSUInteger windowStyle = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable;</div>
 <div class="line"><span class="lineno">  348</span> </div>
-<div class="line"><span class="lineno">  349</span>      <a class="code hl_variable" href="#af81449242c2f097e8c3d40b4092ad4b4">win</a> = [[<a class="code hl_class" href="interfaceNSWindowEvent.html">NSWindowEvent</a> alloc] initWithContentRect:rect</div>
+<div class="line"><span class="lineno">  349</span>      <a class="code hl_variable" href="#a385bc103d17ecccbb1db324d6a6a36ed">win</a> = [[<a class="code hl_class" href="interfaceNSWindowEvent.html">NSWindowEvent</a> alloc] initWithContentRect:rect</div>
 <div class="line"><span class="lineno">  350</span>                   styleMask:windowStyle</div>
 <div class="line"><span class="lineno">  351</span>                   backing:NSBackingStoreBuffered   <span class="comment">// NSBackingStoreNonretained</span></div>
 <div class="line"><span class="lineno">  352</span>                   defer:NO];</div>
@@ -355,8 +451,8 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">  401</span>  <span class="keywordflow">return</span> (<span class="keyword">self</span>);</div>
 <div class="line"><span class="lineno">  402</span>}</div>
 <div class="ttc" id="ainterfaceMlxWin_html_a1d07f5c14793df9646e09cdd3c2bc90c"><div class="ttname"><a href="#a1d07f5c14793df9646e09cdd3c2bc90c">MlxWin::size_y</a></div><div class="ttdeci">int size_y</div><div class="ttdef"><b>Definition</b> mlx_new_window.h:37</div></div>
+<div class="ttc" id="ainterfaceMlxWin_html_a385bc103d17ecccbb1db324d6a6a36ed"><div class="ttname"><a href="#a385bc103d17ecccbb1db324d6a6a36ed">MlxWin::win</a></div><div class="ttdeci">NSWindowEvent * win</div><div class="ttdef"><b>Definition</b> mlx_new_window.m:489</div></div>
 <div class="ttc" id="ainterfaceMlxWin_html_ac65ad6a3f7d05f9194911dab3a77da6d"><div class="ttname"><a href="#ac65ad6a3f7d05f9194911dab3a77da6d">MlxWin::size_x</a></div><div class="ttdeci">int size_x</div><div class="ttdef"><b>Definition</b> mlx_new_window.h:36</div></div>
-<div class="ttc" id="ainterfaceMlxWin_html_af81449242c2f097e8c3d40b4092ad4b4"><div class="ttname"><a href="#af81449242c2f097e8c3d40b4092ad4b4">MlxWin::win</a></div><div class="ttdeci">NSWindowEvent * win</div><div class="ttdef"><b>Definition</b> mlx_new_window.m:489</div></div>
 <div class="ttc" id="ainterfaceNSWindowEvent_html"><div class="ttname"><a href="interfaceNSWindowEvent.html">NSWindowEvent</a></div><div class="ttdef"><b>Definition</b> mlx_new_window.h:13</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -371,8 +467,34 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="aa4b8fdcf90de19be1bba21a762af7199" name="aa4b8fdcf90de19be1bba21a762af7199"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4b8fdcf90de19be1bba21a762af7199">&#9670;&#160;</a></span>initWithRect:andTitle:pfaAttrs: <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (id) initWithRect: </td>
+          <td></td>
+          <td class="paramtype">(NSRect)</td>          <td class="paramname"><span class="paramname"><em>rect</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andTitle:</td>
+          <td></td>
+          <td class="paramtype">(NSString *)</td>          <td class="paramname"><span class="paramname"><em>title</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">pfaAttrs:</td>
+          <td></td>
+          <td class="paramtype">(NSOpenGLPixelFormatAttribute *)</td>          <td class="paramname"><span class="paramname"><em>attrs</em></span>&#160;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a3ee5e1198f3a20cbf3f901068d95b585" name="a3ee5e1198f3a20cbf3f901068d95b585"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ee5e1198f3a20cbf3f901068d95b585">&#9670;&#160;</a></span>mlx_gl_draw</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ee5e1198f3a20cbf3f901068d95b585">&#9670;&#160;</a></span>mlx_gl_draw <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -407,14 +529,14 @@ Here is the call graph for this function:</div>
 <div class="line"><span class="lineno">  633</span>  glDisableVertexAttribArray(0);</div>
 <div class="line"><span class="lineno">  634</span> </div>
 <div class="line"><span class="lineno">  635</span>  <a class="code hl_variable" href="#a148c6a54c97aa8c644b4672910cbf575">pixel_nb</a> = <a class="code hl_variable" href="#ac65ad6a3f7d05f9194911dab3a77da6d">size_x</a>*<a class="code hl_variable" href="#a1d07f5c14793df9646e09cdd3c2bc90c">size_y</a>;</div>
-<div class="line"><span class="lineno">  636</span>  <span class="keywordflow">while</span> (<a class="code hl_variable" href="#a148c6a54c97aa8c644b4672910cbf575">pixel_nb</a>--) <a class="code hl_variable" href="#ab64160a281a0403a6f43474987f3db61">pixtexbuff</a>[pixel_nb] = 0xFF000000;</div>
-<div class="line"><span class="lineno">  637</span>  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, <a class="code hl_variable" href="#ac65ad6a3f7d05f9194911dab3a77da6d">size_x</a>, <a class="code hl_variable" href="#a1d07f5c14793df9646e09cdd3c2bc90c">size_y</a>, 0, GL_BGRA, GL_UNSIGNED_BYTE, <a class="code hl_variable" href="#ab64160a281a0403a6f43474987f3db61">pixtexbuff</a>);</div>
+<div class="line"><span class="lineno">  636</span>  <span class="keywordflow">while</span> (<a class="code hl_variable" href="#a148c6a54c97aa8c644b4672910cbf575">pixel_nb</a>--) <a class="code hl_variable" href="#aa8705cf3b33ddf54d9b563ccf2a95a6b">pixtexbuff</a>[pixel_nb] = 0xFF000000;</div>
+<div class="line"><span class="lineno">  637</span>  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, <a class="code hl_variable" href="#ac65ad6a3f7d05f9194911dab3a77da6d">size_x</a>, <a class="code hl_variable" href="#a1d07f5c14793df9646e09cdd3c2bc90c">size_y</a>, 0, GL_BGRA, GL_UNSIGNED_BYTE, <a class="code hl_variable" href="#aa8705cf3b33ddf54d9b563ccf2a95a6b">pixtexbuff</a>);</div>
 <div class="line"><span class="lineno">  638</span>  <a class="code hl_variable" href="#a148c6a54c97aa8c644b4672910cbf575">pixel_nb</a> = 0;</div>
 <div class="line"><span class="lineno">  639</span>  </div>
 <div class="line"><span class="lineno">  640</span>}</div>
 <div class="ttc" id="ainterfaceMlxWin_html_a148c6a54c97aa8c644b4672910cbf575"><div class="ttname"><a href="#a148c6a54c97aa8c644b4672910cbf575">MlxWin::pixel_nb</a></div><div class="ttdeci">int pixel_nb</div><div class="ttdef"><b>Definition</b> mlx_new_window.h:39</div></div>
 <div class="ttc" id="ainterfaceMlxWin_html_a3f60a6c4ba6314e0a2953356dd65e3a6"><div class="ttname"><a href="#a3f60a6c4ba6314e0a2953356dd65e3a6">MlxWin::pixel_vbuffer</a></div><div class="ttdeci">GLuint pixel_vbuffer</div><div class="ttdef"><b>Definition</b> mlx_new_window.h:40</div></div>
-<div class="ttc" id="ainterfaceMlxWin_html_ab64160a281a0403a6f43474987f3db61"><div class="ttname"><a href="#ab64160a281a0403a6f43474987f3db61">MlxWin::pixtexbuff</a></div><div class="ttdeci">unsigned int * pixtexbuff</div><div class="ttdef"><b>Definition</b> mlx_new_window.h:42</div></div>
+<div class="ttc" id="ainterfaceMlxWin_html_aa8705cf3b33ddf54d9b563ccf2a95a6b"><div class="ttname"><a href="#aa8705cf3b33ddf54d9b563ccf2a95a6b">MlxWin::pixtexbuff</a></div><div class="ttdeci">unsigned int * pixtexbuff</div><div class="ttdef"><b>Definition</b> mlx_new_window.h:42</div></div>
 <div class="ttc" id="ainterfaceMlxWin_html_aed670bb5c8129e42fef774d78ed1b460"><div class="ttname"><a href="#aed670bb5c8129e42fef774d78ed1b460">MlxWin::glsl</a></div><div class="ttdeci">glsl_info_t glsl</div><div class="ttdef"><b>Definition</b> mlx_new_window.h:33</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -443,8 +565,34 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a3ee5e1198f3a20cbf3f901068d95b585" name="a3ee5e1198f3a20cbf3f901068d95b585"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ee5e1198f3a20cbf3f901068d95b585">&#9670;&#160;</a></span>mlx_gl_draw <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) mlx_gl_draw </td>
+          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="interfaceMlxWin_a3ee5e1198f3a20cbf3f901068d95b585_cgraph.png" border="0" usemap="#ainterfaceMlxWin_a3ee5e1198f3a20cbf3f901068d95b585_cgraph" alt=""/></div>
+<map name="ainterfaceMlxWin_a3ee5e1198f3a20cbf3f901068d95b585_cgraph" id="ainterfaceMlxWin_a3ee5e1198f3a20cbf3f901068d95b585_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,160,55"/>
+<area shape="poly" title=" " alt="" coords="56,30,51,21,54,11,65,5,83,3,101,5,111,12,108,16,100,10,82,8,67,10,58,15,56,20,61,28"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="acc9d69e8a6737b369054fcea0b385142" name="acc9d69e8a6737b369054fcea0b385142"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc9d69e8a6737b369054fcea0b385142">&#9670;&#160;</a></span>mlx_gl_draw_font:andCtx:andX:andY:andColor:glyphX:glyphY:</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acc9d69e8a6737b369054fcea0b385142">&#9670;&#160;</a></span>mlx_gl_draw_font:andCtx:andX:andY:andColor:glyphX:glyphY: <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -452,12 +600,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">- (void) mlx_gl_draw_font: </td>
           <td></td>
-          <td class="paramtype">(<a class="el" href="minilibx__opengl_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>img</em></span></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>img</em></span></td>
         </tr>
         <tr>
           <td class="paramkey">andCtx:</td>
           <td></td>
-          <td class="paramtype">(<a class="el" href="minilibx__opengl_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>imgctx</em></span></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>imgctx</em></span></td>
         </tr>
         <tr>
           <td class="paramkey">andX:</td>
@@ -486,7 +634,7 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">  576</span>                         :(<a class="code hl_typedef" href="minilibx__opengl_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)img andCtx:(<a class="code hl_typedef" href="minilibx__opengl_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)imgctx andX:(int)x andY:(int)y andColor:(int)color glyphX:(int)gx glyphY:(int)gy</div>
+<div class="fragment"><div class="line"><span class="lineno">  576</span>                         :(<a class="code hl_typedef" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)img andCtx:(<a class="code hl_typedef" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)imgctx andX:(int)x andY:(int)y andColor:(int)color glyphX:(int)gx glyphY:(int)gy</div>
 <div class="line"><span class="lineno">  577</span>{</div>
 <div class="line"><span class="lineno">  578</span>  GLfloat color_tab[4];</div>
 <div class="line"><span class="lineno">  579</span> </div>
@@ -522,8 +670,8 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">  609</span> </div>
 <div class="line"><span class="lineno">  610</span>}</div>
 <div class="ttc" id="ainterfaceMlxWin_html_a3ee5e1198f3a20cbf3f901068d95b585"><div class="ttname"><a href="#a3ee5e1198f3a20cbf3f901068d95b585">-[MlxWin mlx_gl_draw]</a></div><div class="ttdeci">void mlx_gl_draw()</div><div class="ttdef"><b>Definition</b> mlx_new_window.m:613</div></div>
-<div class="ttc" id="aminilibx__opengl_2mlx__int_8h_html_a64777807269a5126816c255b82a9bf89"><div class="ttname"><a href="minilibx__opengl_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a></div><div class="ttdeci">struct mlx_img_ctx_s mlx_img_ctx_t</div></div>
-<div class="ttc" id="aminilibx__opengl_2mlx__int_8h_html_a8383c0e210740a7b47604b3a33623782"><div class="ttname"><a href="minilibx__opengl_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a></div><div class="ttdeci">struct mlx_img_list_s mlx_img_list_t</div></div>
+<div class="ttc" id="aminilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h_html_a64777807269a5126816c255b82a9bf89"><div class="ttname"><a href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a></div><div class="ttdeci">struct mlx_img_ctx_s mlx_img_ctx_t</div></div>
+<div class="ttc" id="aminilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h_html_a8383c0e210740a7b47604b3a33623782"><div class="ttname"><a href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a></div><div class="ttdeci">struct mlx_img_list_s mlx_img_list_t</div></div>
 <div class="ttc" id="astructmlx__img__ctx__s_html_a3f0c7409e284debf81080ecef6552369"><div class="ttname"><a href="structmlx__img__ctx__s.html#a3f0c7409e284debf81080ecef6552369">mlx_img_ctx_s::texture</a></div><div class="ttdeci">GLuint texture</div><div class="ttdef"><b>Definition</b> mlx_int.h:65</div></div>
 <div class="ttc" id="astructmlx__img__ctx__s_html_a9ba62f6c89edf7706270e06b7a16aff5"><div class="ttname"><a href="structmlx__img__ctx__s.html#a9ba62f6c89edf7706270e06b7a16aff5">mlx_img_ctx_s::vbuffer</a></div><div class="ttdeci">GLuint vbuffer</div><div class="ttdef"><b>Definition</b> mlx_int.h:66</div></div>
 <div class="ttc" id="astructmlx__img__list__s_html_a3c9790a1b3cde1562b9ad2c002053d96"><div class="ttname"><a href="structmlx__img__list__s.html#a3c9790a1b3cde1562b9ad2c002053d96">mlx_img_list_s::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> mlx_int.h:55</div></div>
@@ -542,8 +690,54 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="acc9d69e8a6737b369054fcea0b385142" name="acc9d69e8a6737b369054fcea0b385142"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc9d69e8a6737b369054fcea0b385142">&#9670;&#160;</a></span>mlx_gl_draw_font:andCtx:andX:andY:andColor:glyphX:glyphY: <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) mlx_gl_draw_font: </td>
+          <td></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>img</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andCtx:</td>
+          <td></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>imgctx</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andX:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andY:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>y</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andColor:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>color</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">glyphX:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>gx</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">glyphY:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>gy</em></span>&#160;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a65abc3eadd9b4c1417c989c2794aa718" name="a65abc3eadd9b4c1417c989c2794aa718"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a65abc3eadd9b4c1417c989c2794aa718">&#9670;&#160;</a></span>mlx_gl_draw_img:andCtx:andX:andY:</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a65abc3eadd9b4c1417c989c2794aa718">&#9670;&#160;</a></span>mlx_gl_draw_img:andCtx:andX:andY: <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -551,12 +745,12 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="memname">- (void) mlx_gl_draw_img: </td>
           <td></td>
-          <td class="paramtype">(<a class="el" href="minilibx__opengl_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>img</em></span></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>img</em></span></td>
         </tr>
         <tr>
           <td class="paramkey">andCtx:</td>
           <td></td>
-          <td class="paramtype">(<a class="el" href="minilibx__opengl_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>imgctx</em></span></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>imgctx</em></span></td>
         </tr>
         <tr>
           <td class="paramkey">andX:</td>
@@ -570,7 +764,7 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">  546</span>                        :(<a class="code hl_typedef" href="minilibx__opengl_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)img andCtx:(<a class="code hl_typedef" href="minilibx__opengl_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)imgctx andX:(int)x andY:(int)y</div>
+<div class="fragment"><div class="line"><span class="lineno">  546</span>                        :(<a class="code hl_typedef" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)img andCtx:(<a class="code hl_typedef" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)imgctx andX:(int)x andY:(int)y</div>
 <div class="line"><span class="lineno">  547</span>{</div>
 <div class="line"><span class="lineno">  548</span> </div>
 <div class="line"><span class="lineno">  549</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a148c6a54c97aa8c644b4672910cbf575">pixel_nb</a> &gt;0)</div>
@@ -612,8 +806,39 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a65abc3eadd9b4c1417c989c2794aa718" name="a65abc3eadd9b4c1417c989c2794aa718"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65abc3eadd9b4c1417c989c2794aa718">&#9670;&#160;</a></span>mlx_gl_draw_img:andCtx:andX:andY: <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) mlx_gl_draw_img: </td>
+          <td></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a8383c0e210740a7b47604b3a33623782">mlx_img_list_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>img</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andCtx:</td>
+          <td></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a64777807269a5126816c255b82a9bf89">mlx_img_ctx_t</a> *)</td>          <td class="paramname"><span class="paramname"><em>imgctx</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andX:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andY:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a3034d5ccedf6978a02868acb167c5be4" name="a3034d5ccedf6978a02868acb167c5be4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3034d5ccedf6978a02868acb167c5be4">&#9670;&#160;</a></span>pixelPutColor:X:Y:</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3034d5ccedf6978a02868acb167c5be4">&#9670;&#160;</a></span>pixelPutColor:X:Y: <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -642,10 +867,10 @@ Here is the call graph for this function:</div>
 <div class="line"><span class="lineno">  499</span>  glBindTexture(GL_TEXTURE_2D, <a class="code hl_variable" href="#a3f60a6c4ba6314e0a2953356dd65e3a6">pixel_vbuffer</a>);</div>
 <div class="line"><span class="lineno">  500</span>  glTexSubImage2D(GL_TEXTURE_2D, 0, x, y, 1, 1, GL_BGRA, GL_UNSIGNED_BYTE, (GLvoid *)(&amp;color));</div>
 <div class="line"><span class="lineno">  501</span> </div>
-<div class="line"><span class="lineno">  502</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a148c6a54c97aa8c644b4672910cbf575">pixel_nb</a> &gt;= <a class="code hl_define" href="minilibx__opengl_2mlx__int_8h.html#acd021124e5324cfb6703c5057608e0ac">MAX_PIXEL_NB</a>)</div>
+<div class="line"><span class="lineno">  502</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="#a148c6a54c97aa8c644b4672910cbf575">pixel_nb</a> &gt;= <a class="code hl_define" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#acd021124e5324cfb6703c5057608e0ac">MAX_PIXEL_NB</a>)</div>
 <div class="line"><span class="lineno">  503</span>    [<span class="keyword">self</span> mlx_gl_draw];</div>
 <div class="line"><span class="lineno">  504</span>}</div>
-<div class="ttc" id="aminilibx__opengl_2mlx__int_8h_html_acd021124e5324cfb6703c5057608e0ac"><div class="ttname"><a href="minilibx__opengl_2mlx__int_8h.html#acd021124e5324cfb6703c5057608e0ac">MAX_PIXEL_NB</a></div><div class="ttdeci">#define MAX_PIXEL_NB</div><div class="ttdef"><b>Definition</b> mlx_int.h:11</div></div>
+<div class="ttc" id="aminilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h_html_acd021124e5324cfb6703c5057608e0ac"><div class="ttname"><a href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#acd021124e5324cfb6703c5057608e0ac">MAX_PIXEL_NB</a></div><div class="ttdeci">#define MAX_PIXEL_NB</div><div class="ttdef"><b>Definition</b> mlx_int.h:11</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -660,8 +885,34 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a3034d5ccedf6978a02868acb167c5be4" name="a3034d5ccedf6978a02868acb167c5be4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3034d5ccedf6978a02868acb167c5be4">&#9670;&#160;</a></span>pixelPutColor:X:Y: <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) pixelPutColor: </td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>color</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">X:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">Y:</td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a873e8f2b612930fd8fc67030b90ee9a6" name="a873e8f2b612930fd8fc67030b90ee9a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a873e8f2b612930fd8fc67030b90ee9a6">&#9670;&#160;</a></span>selectGLContext</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a873e8f2b612930fd8fc67030b90ee9a6">&#9670;&#160;</a></span>selectGLContext <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -702,8 +953,34 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a873e8f2b612930fd8fc67030b90ee9a6" name="a873e8f2b612930fd8fc67030b90ee9a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a873e8f2b612930fd8fc67030b90ee9a6">&#9670;&#160;</a></span>selectGLContext <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) selectGLContext </td>
+          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="interfaceMlxWin_a873e8f2b612930fd8fc67030b90ee9a6_cgraph.png" border="0" usemap="#ainterfaceMlxWin_a873e8f2b612930fd8fc67030b90ee9a6_cgraph" alt=""/></div>
+<map name="ainterfaceMlxWin_a873e8f2b612930fd8fc67030b90ee9a6_cgraph" id="ainterfaceMlxWin_a873e8f2b612930fd8fc67030b90ee9a6_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,185,55"/>
+<area shape="poly" title=" " alt="" coords="65,30,59,21,62,11,75,5,95,3,117,5,128,12,125,16,115,10,95,8,76,10,66,15,64,20,69,28"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="abe6e06ed71587be84cfd952587503539" name="abe6e06ed71587be84cfd952587503539"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abe6e06ed71587be84cfd952587503539">&#9670;&#160;</a></span>setEvent:andFunc:andParam:</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#abe6e06ed71587be84cfd952587503539">&#9670;&#160;</a></span>setEvent:andFunc:andParam: <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -716,7 +993,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey">andFunc:</td>
           <td></td>
-          <td class="paramtype">(<a class="el" href="minilibx__opengl_2mlx__int_8h.html#a3f33525cd233cdb7ce53d3409c2724af">func_t</a>)</td>          <td class="paramname"><span class="paramname"><em>func</em></span></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a3f33525cd233cdb7ce53d3409c2724af">func_t</a>)</td>          <td class="paramname"><span class="paramname"><em>func</em></span></td>
         </tr>
         <tr>
           <td class="paramkey">andParam:</td>
@@ -725,11 +1002,11 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">  530</span>                 :(int)event andFunc:(<a class="code hl_typedef" href="minilibx__opengl_2mlx__int_8h.html#a3f33525cd233cdb7ce53d3409c2724af">func_t</a>)func andParam:(void *)param</div>
+<div class="fragment"><div class="line"><span class="lineno">  530</span>                 :(int)event andFunc:(<a class="code hl_typedef" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a3f33525cd233cdb7ce53d3409c2724af">func_t</a>)func andParam:(void *)param</div>
 <div class="line"><span class="lineno">  531</span>{</div>
 <div class="line"><span class="lineno">  532</span>  [win setEvent:event andFunc:func andParam:param];</div>
 <div class="line"><span class="lineno">  533</span>}</div>
-<div class="ttc" id="aminilibx__opengl_2mlx__int_8h_html_a3f33525cd233cdb7ce53d3409c2724af"><div class="ttname"><a href="minilibx__opengl_2mlx__int_8h.html#a3f33525cd233cdb7ce53d3409c2724af">func_t</a></div><div class="ttdeci">int(* func_t)()</div><div class="ttdef"><b>Definition</b> mlx_int.h:18</div></div>
+<div class="ttc" id="aminilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h_html_a3f33525cd233cdb7ce53d3409c2724af"><div class="ttname"><a href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a3f33525cd233cdb7ce53d3409c2724af">func_t</a></div><div class="ttdeci">int(* func_t)()</div><div class="ttdef"><b>Definition</b> mlx_int.h:18</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -743,8 +1020,34 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="abe6e06ed71587be84cfd952587503539" name="abe6e06ed71587be84cfd952587503539"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe6e06ed71587be84cfd952587503539">&#9670;&#160;</a></span>setEvent:andFunc:andParam: <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) setEvent: </td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>event</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andFunc:</td>
+          <td></td>
+          <td class="paramtype">(<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a3f33525cd233cdb7ce53d3409c2724af">func_t</a>)</td>          <td class="paramname"><span class="paramname"><em>func</em></span></td>
+        </tr>
+        <tr>
+          <td class="paramkey">andParam:</td>
+          <td></td>
+          <td class="paramtype">(void *)</td>          <td class="paramname"><span class="paramname"><em>param</em></span>&#160;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a9ab55dcdef72eae7652fd8cf3c4d5abd" name="a9ab55dcdef72eae7652fd8cf3c4d5abd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9ab55dcdef72eae7652fd8cf3c4d5abd">&#9670;&#160;</a></span>setKeyRepeat:</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ab55dcdef72eae7652fd8cf3c4d5abd">&#9670;&#160;</a></span>setKeyRepeat: <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -774,8 +1077,25 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a9ab55dcdef72eae7652fd8cf3c4d5abd" name="a9ab55dcdef72eae7652fd8cf3c4d5abd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ab55dcdef72eae7652fd8cf3c4d5abd">&#9670;&#160;</a></span>setKeyRepeat: <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (void) setKeyRepeat: </td>
+          <td></td>
+          <td class="paramtype">(int)</td>          <td class="paramname"><span class="paramname"><em>mode</em></span></td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a6434726d5a387f4d14fa1781f279b537" name="a6434726d5a387f4d14fa1781f279b537"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6434726d5a387f4d14fa1781f279b537">&#9670;&#160;</a></span>win</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6434726d5a387f4d14fa1781f279b537">&#9670;&#160;</a></span>win <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -789,14 +1109,31 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">  490</span>{</div>
-<div class="line"><span class="lineno">  491</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#af81449242c2f097e8c3d40b4092ad4b4">win</a>);</div>
+<div class="line"><span class="lineno">  491</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#a385bc103d17ecccbb1db324d6a6a36ed">win</a>);</div>
 <div class="line"><span class="lineno">  492</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
+<a id="a6434726d5a387f4d14fa1781f279b537" name="a6434726d5a387f4d14fa1781f279b537"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6434726d5a387f4d14fa1781f279b537">&#9670;&#160;</a></span>win <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">- (<a class="el" href="interfaceNSWindowEvent.html">NSWindowEvent</a> *) win </td>
+          <td></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="a285ad1e77e4c656fb9fbe687080b9687" name="a285ad1e77e4c656fb9fbe687080b9687"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a285ad1e77e4c656fb9fbe687080b9687">&#9670;&#160;</a></span>ctx</h2>
+<a id="a41c9cbd2e497d1e8a9099c5dfcaeb31f" name="a41c9cbd2e497d1e8a9099c5dfcaeb31f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41c9cbd2e497d1e8a9099c5dfcaeb31f">&#9670;&#160;</a></span>ctx</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -805,7 +1142,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">- (NSOpenGLContext*) ctx</td>
+          <td class="memname">- (NSOpenGLContext *) ctx</td>
         </tr>
       </table>
   </td>
@@ -815,7 +1152,7 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">  485</span>{</div>
-<div class="line"><span class="lineno">  486</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#a285ad1e77e4c656fb9fbe687080b9687">ctx</a>);</div>
+<div class="line"><span class="lineno">  486</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#a41c9cbd2e497d1e8a9099c5dfcaeb31f">ctx</a>);</div>
 <div class="line"><span class="lineno">  487</span>}</div>
 </div><!-- fragment -->
 </div>
@@ -830,7 +1167,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">- (<a class="el" href="minilibx__opengl_2mlx__int_8h.html#abbf7354bb29171ea84f45759eba07d58">glsl_info_t</a>) glsl</td>
+          <td class="memname">- (<a class="el" href="minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#abbf7354bb29171ea84f45759eba07d58">glsl_info_t</a>) glsl</td>
         </tr>
       </table>
   </td>
@@ -930,8 +1267,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="ab64160a281a0403a6f43474987f3db61" name="ab64160a281a0403a6f43474987f3db61"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab64160a281a0403a6f43474987f3db61">&#9670;&#160;</a></span>pixtexbuff</h2>
+<a id="aa8705cf3b33ddf54d9b563ccf2a95a6b" name="aa8705cf3b33ddf54d9b563ccf2a95a6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8705cf3b33ddf54d9b563ccf2a95a6b">&#9670;&#160;</a></span>pixtexbuff</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -940,7 +1277,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">- (unsigned int*) pixtexbuff</td>
+          <td class="memname">- (unsigned int *) pixtexbuff</td>
         </tr>
       </table>
   </td>
@@ -996,8 +1333,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="af81449242c2f097e8c3d40b4092ad4b4" name="af81449242c2f097e8c3d40b4092ad4b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af81449242c2f097e8c3d40b4092ad4b4">&#9670;&#160;</a></span>win</h2>
+<a id="a385bc103d17ecccbb1db324d6a6a36ed" name="a385bc103d17ecccbb1db324d6a6a36ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a385bc103d17ecccbb1db324d6a6a36ed">&#9670;&#160;</a></span>win</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1006,7 +1343,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">- (<a class="el" href="interfaceNSWindowEvent.html">NSWindowEvent</a>*) win</td>
+          <td class="memname">- (<a class="el" href="interfaceNSWindowEvent.html">NSWindowEvent</a> *) win</td>
         </tr>
       </table>
   </td>
@@ -1016,13 +1353,15 @@ Here is the call graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">  490</span>{</div>
-<div class="line"><span class="lineno">  491</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#af81449242c2f097e8c3d40b4092ad4b4">win</a>);</div>
+<div class="line"><span class="lineno">  491</span>  <span class="keywordflow">return</span> (<a class="code hl_variable" href="#a385bc103d17ecccbb1db324d6a6a36ed">win</a>);</div>
 <div class="line"><span class="lineno">  492</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
+<li>minilibx_opengl/minilibx_opengl_20191021/<a class="el" href="minilibx__opengl__20191021_2mlx__new__window_8h_source.html">mlx_new_window.h</a></li>
 <li>minilibx_opengl/<a class="el" href="mlx__new__window_8h_source.html">mlx_new_window.h</a></li>
+<li>minilibx_opengl/minilibx_opengl_20191021/<a class="el" href="minilibx__opengl__20191021_2mlx__new__window_8m.html">mlx_new_window.m</a></li>
 <li>minilibx_opengl/<a class="el" href="mlx__new__window_8m.html">mlx_new_window.m</a></li>
 </ul>
 </div><!-- contents -->

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 13:20:32 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 13:20:37 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/09 20:28:21 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 20:28:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	validate_no_trailing_content(char *file_path)
 	{
 		if (process_trailing_content(line, &found_map_end))
 			non_empty_after_map = 1;
-		free(line);
+		safe_free((void **)&line);
 	}
 	close(fd);
 	return (non_empty_after_map);

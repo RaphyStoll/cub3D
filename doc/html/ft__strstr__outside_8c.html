@@ -178,7 +178,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   34</span>        <span class="keywordflow">if</span> (!quotes)</div>
 <div class="line"><span class="lineno">   35</span>        {</div>
 <div class="line"><span class="lineno">   36</span>            <span class="keywordflow">if</span> ((!brackets || ignore_brackets) &amp;&amp; \</div>
-<div class="line"><span class="lineno">   37</span>            !<a class="code hl_function" href="libft_8h.html#a9d2fe792187aa4ed08e5864fb2c4d6dc">ft_strncmp</a>(str, needle, <a class="code hl_function" href="libft_8h.html#abbb8c6c4ed85d892e7f1509f65f5768a">ft_strlen</a>(needle)))</div>
+<div class="line"><span class="lineno">   37</span>            !<a class="code hl_function" href="libft_8h.html#a9d2fe792187aa4ed08e5864fb2c4d6dc">ft_strncmp</a>(str, needle, <a class="code hl_function" href="test__ft__strlen_8c.html#a828402378653640f545a4be2e00e92f9">ft_strlen</a>(needle)))</div>
 <div class="line"><span class="lineno">   38</span>                <span class="keywordflow">return</span> (str);</div>
 <div class="line"><span class="lineno">   39</span>            <span class="keywordflow">if</span> (*str == <span class="charliteral">&#39;(&#39;</span>)</div>
 <div class="line"><span class="lineno">   40</span>                brackets++;</div>
@@ -194,7 +194,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   50</span>}</div>
 <div class="ttc" id="alibft_8h_html_a1591b44ed06ea2453327dbdf6882f963"><div class="ttname"><a href="libft_8h.html#a1591b44ed06ea2453327dbdf6882f963">ft_manage_quotes</a></div><div class="ttdeci">void ft_manage_quotes(char *str, int *quotes)</div><div class="ttdoc">helper function for functions that keep track of quotes while looping over a string</div><div class="ttdef"><b>Definition</b> ft_quotes.c:46</div></div>
 <div class="ttc" id="alibft_8h_html_a9d2fe792187aa4ed08e5864fb2c4d6dc"><div class="ttname"><a href="libft_8h.html#a9d2fe792187aa4ed08e5864fb2c4d6dc">ft_strncmp</a></div><div class="ttdeci">int ft_strncmp(const char *s1, const char *s2, size_t n)</div><div class="ttdef"><b>Definition</b> ft_strncmp.c:15</div></div>
-<div class="ttc" id="alibft_8h_html_abbb8c6c4ed85d892e7f1509f65f5768a"><div class="ttname"><a href="libft_8h.html#abbb8c6c4ed85d892e7f1509f65f5768a">ft_strlen</a></div><div class="ttdeci">size_t ft_strlen(const char *s)</div><div class="ttdef"><b>Definition</b> ft_strlen.c:15</div></div>
+<div class="ttc" id="atest__ft__strlen_8c_html_a828402378653640f545a4be2e00e92f9"><div class="ttname"><a href="test__ft__strlen_8c.html#a828402378653640f545a4be2e00e92f9">ft_strlen</a></div><div class="ttdeci">size_t ft_strlen(const char *str)</div><div class="ttdef"><b>Definition</b> ft_strlen.c:15</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -269,7 +269,7 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   98</span>    <span class="keywordflow">while</span> (str &gt;= begin)</div>
 <div class="line"><span class="lineno">   99</span>    {</div>
 <div class="line"><span class="lineno">  100</span>        <span class="keywordflow">if</span> ((!brackets || ignore_brackets) &amp;&amp; !quotes &amp;&amp; \</div>
-<div class="line"><span class="lineno">  101</span>        !<a class="code hl_function" href="libft_8h.html#a9d2fe792187aa4ed08e5864fb2c4d6dc">ft_strncmp</a>(str, needle, <a class="code hl_function" href="libft_8h.html#abbb8c6c4ed85d892e7f1509f65f5768a">ft_strlen</a>(needle)))</div>
+<div class="line"><span class="lineno">  101</span>        !<a class="code hl_function" href="libft_8h.html#a9d2fe792187aa4ed08e5864fb2c4d6dc">ft_strncmp</a>(str, needle, <a class="code hl_function" href="test__ft__strlen_8c.html#a828402378653640f545a4be2e00e92f9">ft_strlen</a>(needle)))</div>
 <div class="line"><span class="lineno">  102</span>            <span class="keywordflow">return</span> (str);</div>
 <div class="line"><span class="lineno">  103</span>        <span class="keywordflow">if</span> (*str == <span class="charliteral">&#39;(&#39;</span> &amp;&amp; !quotes)</div>
 <div class="line"><span class="lineno">  104</span>            brackets++;</div>

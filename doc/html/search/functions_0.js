@@ -1,7 +1,7 @@
 var searchData=
 [
   ['add_5fdoor_5fat_5fposition_0',['add_door_at_position',['../doors_8c.html#a2372917327cd0849f2d6a73e2d7be5f8',1,'doors.c']]],
-  ['add_5fimg_5fto_5fctx_1',['add_img_to_ctx',['../mlx__new__image_8m.html#ad5264393d1ca9d9765ca4b4bc3de5c47',1,'mlx_new_image.m']]],
+  ['add_5fimg_5fto_5fctx_1',['add_img_to_ctx',['../minilibx__opengl__20191021_2mlx__new__image_8m.html#ad5264393d1ca9d9765ca4b4bc3de5c47',1,'add_img_to_ctx(mlx_img_list_t *img, mlx_win_list_t *win):&#160;mlx_new_image.m'],['../mlx__new__image_8m.html#ad5264393d1ca9d9765ca4b4bc3de5c47',1,'add_img_to_ctx(mlx_img_list_t *img, mlx_win_list_t *win):&#160;mlx_new_image.m']]],
   ['add_5fnew_5fspec_5flist_5fitem_2',['add_new_spec_list_item',['../split__format__str_8c.html#a7e53652b6a995d3e4e0ad05db28181ff',1,'split_format_str.c']]],
   ['add_5fsprite_5fat_5fposition_3',['add_sprite_at_position',['../sprites_8c.html#a936c8b255ea4229feaf6932cd05b0a3e',1,'sprites.c']]],
   ['add_5fsprite_5fconfig_4',['add_sprite_config',['../map__door__sprite_8c.html#a31b34269fdfbf41457f26326833a0492',1,'map_door_sprite.c']]],

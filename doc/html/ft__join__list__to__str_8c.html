@@ -152,11 +152,11 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   29</span>    <span class="keywordflow">if</span> (!start)</div>
 <div class="line"><span class="lineno">   30</span>        <span class="keywordflow">return</span> (<a class="code hl_function" href="libft_8h.html#aebe73f27c70c56ac5053f860ef5436c9">ft_strdup</a>(<span class="stringliteral">&quot;&quot;</span>));</div>
 <div class="line"><span class="lineno">   31</span>    i = start;</div>
-<div class="line"><span class="lineno">   32</span>    length = <a class="code hl_function" href="libft_8h.html#abbb8c6c4ed85d892e7f1509f65f5768a">ft_strlen</a>(start-&gt;<a class="code hl_variable" href="structs__str__list.html#ac4acab57499d067c33a1194bc1301b40">str</a>);</div>
+<div class="line"><span class="lineno">   32</span>    length = <a class="code hl_function" href="test__ft__strlen_8c.html#a828402378653640f545a4be2e00e92f9">ft_strlen</a>(start-&gt;<a class="code hl_variable" href="structs__str__list.html#ac4acab57499d067c33a1194bc1301b40">str</a>);</div>
 <div class="line"><span class="lineno">   33</span>    <span class="keywordflow">while</span> (i-&gt;<a class="code hl_variable" href="structs__str__list.html#a6689e9b72054fbe68eadb0a095804dcf">next</a>)</div>
 <div class="line"><span class="lineno">   34</span>    {</div>
 <div class="line"><span class="lineno">   35</span>        i = i-&gt;<a class="code hl_variable" href="structs__str__list.html#a6689e9b72054fbe68eadb0a095804dcf">next</a>;</div>
-<div class="line"><span class="lineno">   36</span>        length += <a class="code hl_function" href="libft_8h.html#abbb8c6c4ed85d892e7f1509f65f5768a">ft_strlen</a>(i-&gt;<a class="code hl_variable" href="structs__str__list.html#ac4acab57499d067c33a1194bc1301b40">str</a>);</div>
+<div class="line"><span class="lineno">   36</span>        length += <a class="code hl_function" href="test__ft__strlen_8c.html#a828402378653640f545a4be2e00e92f9">ft_strlen</a>(i-&gt;<a class="code hl_variable" href="structs__str__list.html#ac4acab57499d067c33a1194bc1301b40">str</a>);</div>
 <div class="line"><span class="lineno">   37</span>    }</div>
 <div class="line"><span class="lineno">   38</span>    str = malloc(<span class="keyword">sizeof</span>(<span class="keywordtype">char</span>) * (length + 1));</div>
 <div class="line"><span class="lineno">   39</span>    <span class="keywordflow">if</span> (!str)</div>
@@ -171,11 +171,11 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   48</span>    <span class="keywordflow">return</span> (str - length);</div>
 <div class="line"><span class="lineno">   49</span>}</div>
 <div class="ttc" id="alibft_8h_html_a87b41179fb7b095049d23f55ac8a6cc7"><div class="ttname"><a href="libft_8h.html#a87b41179fb7b095049d23f55ac8a6cc7">ft_stpcpy</a></div><div class="ttdeci">char * ft_stpcpy(char *dst, const char *s)</div><div class="ttdef"><b>Definition</b> ft_stpcpy.c:13</div></div>
-<div class="ttc" id="alibft_8h_html_abbb8c6c4ed85d892e7f1509f65f5768a"><div class="ttname"><a href="libft_8h.html#abbb8c6c4ed85d892e7f1509f65f5768a">ft_strlen</a></div><div class="ttdeci">size_t ft_strlen(const char *s)</div><div class="ttdef"><b>Definition</b> ft_strlen.c:15</div></div>
 <div class="ttc" id="alibft_8h_html_ad526db851dfb261b1a0a11320ed33d6f"><div class="ttname"><a href="libft_8h.html#ad526db851dfb261b1a0a11320ed33d6f">t_str_list</a></div><div class="ttdeci">struct s_str_list t_str_list</div></div>
 <div class="ttc" id="alibft_8h_html_aebe73f27c70c56ac5053f860ef5436c9"><div class="ttname"><a href="libft_8h.html#aebe73f27c70c56ac5053f860ef5436c9">ft_strdup</a></div><div class="ttdeci">char * ft_strdup(const char *s)</div><div class="ttdef"><b>Definition</b> ft_strdup.c:16</div></div>
 <div class="ttc" id="astructs__str__list_html_a6689e9b72054fbe68eadb0a095804dcf"><div class="ttname"><a href="structs__str__list.html#a6689e9b72054fbe68eadb0a095804dcf">s_str_list::next</a></div><div class="ttdeci">struct s_str_list * next</div><div class="ttdef"><b>Definition</b> libft.h:32</div></div>
 <div class="ttc" id="astructs__str__list_html_ac4acab57499d067c33a1194bc1301b40"><div class="ttname"><a href="structs__str__list.html#ac4acab57499d067c33a1194bc1301b40">s_str_list::str</a></div><div class="ttdeci">char * str</div><div class="ttdef"><b>Definition</b> libft.h:31</div></div>
+<div class="ttc" id="atest__ft__strlen_8c_html_a828402378653640f545a4be2e00e92f9"><div class="ttname"><a href="test__ft__strlen_8c.html#a828402378653640f545a4be2e00e92f9">ft_strlen</a></div><div class="ttdeci">size_t ft_strlen(const char *str)</div><div class="ttdef"><b>Definition</b> ft_strlen.c:15</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -238,7 +238,7 @@ Here is the caller graph for this function:</div>
 <area shape="poly" title=" " alt="" coords="441,187,382,187,382,182,441,182"/>
 <area shape="rect" href="map__parser_8c.html#adecbe79f928c41f2d6eb464c7b40918e" title=" " alt="" coords="103,172,188,197"/>
 <area shape="poly" title=" " alt="" coords="220,187,189,187,189,182,220,182"/>
-<area shape="rect" href="src_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,172,55,197"/>
+<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,172,55,197"/>
 <area shape="poly" title=" " alt="" coords="87,187,55,187,55,182,87,182"/>
 <area shape="rect" href="parsing_8c.html#a458cdf66327abd183d4c8da366eea9df" title=" " alt="" coords="451,492,574,517"/>
 <area shape="poly" title=" " alt="" coords="639,492,575,500,574,495,638,487"/>

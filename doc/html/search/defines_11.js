@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['x_5fshmattach_0',['X_ShmAttach',['../mlx__new__image_8c.html#a2d1c7554c1d0558bffdc06bec6624ee0',1,'mlx_new_image.c']]]
+  ['tile_5fsize_0',['TILE_SIZE',['../render__2d_8h.html#a62ecd70800687eb2d625af180c4210d7',1,'TILE_SIZE:&#160;render_2d.h'],['../window_8h.html#a62ecd70800687eb2d625af180c4210d7',1,'TILE_SIZE:&#160;window.h']]]
 ];

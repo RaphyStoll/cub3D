@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/07/10 00:52:04 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/11 12:29:17 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,7 @@ typedef struct s_keys
 	bool			m;
 	bool			e;
 	bool			v;
-
-}					t_keys;
+}	t_keys;
 
 typedef struct s_img
 {
@@ -42,8 +41,7 @@ typedef struct s_img
 	int				endian;
 	int				width;
 	int				height;
-}
-t_img;
+}	t_img;
 
 typedef struct s_player
 {
@@ -55,7 +53,7 @@ typedef struct s_player
 	double			plane_y;
 	double			movespeed;
 	double			rotspeed;
-}					t_player;
+}	t_player;
 
 typedef struct s_ray
 {
@@ -146,7 +144,7 @@ typedef enum e_mode
 	MODE_3D,
 	MODE_2D,
 	MODE_HYBRID
-}					t_mode;
+}	t_mode;
 
 typedef struct s_data
 {
@@ -171,7 +169,7 @@ typedef struct s_data
 	t_sprite		*sprites;
 	int				sprite_count;
 	int				max_sprites;
-	t_sprite_config sprite_configs[8]; // For sprites 2-9
+	t_sprite_config	sprite_configs[8];
 	int				sprite_config_count;
 }					t_data;
 

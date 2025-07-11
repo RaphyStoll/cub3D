@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/25 18:35:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 18:35:00 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/10 22:59:39 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/10 22:59:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,9 @@
 
 # ifndef DEBUG_MODE
 #  define DEBUG_MODE 1
+# endif
+# ifndef DEBUG_PARSER
+#  define DEBUG_PARSER 1
 # endif
 
 #endif

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/26 19:17:31 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:18:14 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/09 20:37:17 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 20:37:17 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	validate_colors(t_data *data)
 	}
 	else
 		debug_color_values(data->map.ceiling_color, "ceiling");
-	if (data->map.floor_color == data->map.ceiling_color 
+	if (data->map.floor_color == data->map.ceiling_color
 		&& data->map.floor_color != -1)
 	{
 		if (DEBUG_MODE)

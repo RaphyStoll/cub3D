@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 15:24:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/10 19:41:05 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/11 12:29:00 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@
 # endif
 
 # ifndef SPRINT_FACTOR
-#  define SPRINT_FACTOR 2
+#  define SPRINT_FACTOR 1.4
 # endif
 
 int				main(int argc, char **argv);

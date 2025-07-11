@@ -1,394 +1,665 @@
-CUB3D Map Testing Suite - Jeu  3 jul 2025 14:15:27 CEST
+CUB3D Map Testing Suite - Jeu 10 jul 2025 23:04:46 CEST
 ======================================
 
 Compilation: SUCCESS
-[2025-07-03 14:15:28] TEST: PASS - cheese_maze.cub
+[2025-07-10 23:04:47] TEST: PASS - cheese_maze.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/cheese_maze.cub' ===
+  1: NO textures/simonkraft/wet_sponge.xpm
+  2: SO textures/simonkraft/wet_sponge.xpm
+  3: WE textures/simonkraft/wet_sponge.xpm
+  4: EA textures/simonkraft/wet_sponge.xpm
+  5: 
+  6: F 164,169,20
+  7: C 153,204,255
+  8: 
+  9: 111111111111111111111
+ 10: 101000001000000000001
+ 11: 101010101011111110001
+ 12: 100010100010000010001
+ 13: 111110101111101011101
+ 14: 100000101000101000001
+ 15: 101111101011101111111
+ 16: 101000001010100000101
+ 17: 101011111010111110101
+ 18: 101010001010100010101
+ 19: 101110101010101010101
+ 20: 100000101010001010001
+ 21: 111111101011111011101
+ 22: 100000101000100010001
+ 23: 101110101110101110111
+ 24: 101000100000100010101
+ 25: 101011111111111010101
+ 26: 100010000000000010001
+ 27: 101010111011111111101
+ 28: 1N1000001000000000001
+ 29: 111111111111111111111
+ 30: 
+=== End of file ===
 
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  164,169,20
+
+Parsing color line: '164,169,20'
+Creating RGB color: R=164, G=169, B=20
+Resulting color: 0xA4A914
+Color parsed: R:164 G:169 B:20 => 0xA4A914
+Creating RGB color: R=164, G=169, B=20
+Resulting color: 0xA4A914
+token received : C
+Start parsing line :  153,204,255
+
+Parsing color line: '153,204,255'
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Color parsed: R:153 G:204 B:255 => 0x99CCFF
+Creating RGB color: R=153, G=204, B=255
+Resulting color: 0x99CCFF
+Found start of map at line: 111111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 21 x 22
+ LOADING [loading] - Line 1: '111111111111111111111'
+ LOADING [loading] - Line 2: '101000001000000000001'
+ LOADING [loading] - Line 3: '101010101011111110001'
+ LOADING [loading] - Line 4: '100010100010000010001'
+ LOADING [loading] - Line 5: '111110101111101011101'
+ LOADING [loading] - Line 6: '100000101000101000001'
+ LOADING [loading] - Line 7: '101111101011101111111'
+ LOADING [loading] - Line 8: '101000001010100000101'
+ LOADING [loading] - Line 9: '101011111010111110101'
+ LOADING [loading] - Line 10: '101010001010100010101'
+ LOADING [loading] - Line 11: '101110101010101010101'
+ LOADING [loading] - Line 12: '100000101010001010001'
+ LOADING [loading] - Line 13: '111111101011111011101'
+ LOADING [loading] - Line 14: '100000101000100010001'
+ LOADING [loading] - Line 15: '101110101110101110111'
+ LOADING [loading] - Line 16: '101000100000100010101'
+ LOADING [loading] - Line 17: '101011111111111010101'
+ LOADING [loading] - Line 18: '100010000000000010001'
+ LOADING [loading] - Line 19: '101010111011111111101'
+ LOADING [loading] - Line 20: '1N1000001000000000001'
+ LOADING [loading] - Line 21: '111111111111111111111'
+ LOADING [loading] - Line 22: ''
+=== Map Info ===
+Map dimensions: 21 x 22
+Map content:
+  1: 111111111111111111111
+  2: 101000001000000000001
+  3: 101010101011111110001
+  4: 100010100010000010001
+  5: 111110101111101011101
+  6: 100000101000101000001
+  7: 101111101011101111111
+  8: 101000001010100000101
+  9: 101011111010111110101
+ 10: 101010001010100010101
+ 11: 101110101010101010101
+ 12: 100000101010001010001
+ 13: 111111101011111011101
+ 14: 100000101000100010001
+ 15: 101110101110101110111
+ 16: 101000100000100010101
+ 17: 101011111111111010101
+ 18: 100010000000000010001
+ 19: 101010111011111111101
+ 20: 101000001000000000001
+ 21: 111111111111111111111
+ 22:                      
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111111111
+1V1VVVVV1VVVVVVVVVVV1
+1V1V1V1V1V1111111VVV1
+1VVV1V1VVV1VVVVV1VVV1
+11111V1V11111V1V111V1
+1VVVVV1V1VVV1V1VVVVV1
+1V11111V1V111V1111111
+1V1VVVVV1V1V1VVVVV1V1
+1V1V11111V1V11111V1V1
+1V1V1VVV1V1V1VVV1V1V1
+1V111V1V1V1V1V1V1V1V1
+1VVVVV1V1V1VVV1V1VVV1
+1111111V1V11111V111V1
+1VVVVV1V1VVV1VVV1VVV1
+1V111V1V111V1V111V111
+1V1VVV1VVVVV1VVV1V1V1
+1V1V11111111111V1V1V1
+1VVV1VVVVVVVVVVV1VVV1
+1V1V1V111V111111111V1
+1V1VVVVV1VVVVVVVVVVV1
+111111111111111111111
+                     
+Player position: (1.50, 19.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+Loading texture: textures/simonkraft/wet_sponge.xpm
+Successfully loaded texture textures/simonkraft/wet_sponge.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111111111
+1V1VVVVV1VVVVVVVVVVV1
+1V1V1V1V1V1111111VVV1
+1VVV1V1VVV1VVVVV1VVV1
+11111V1V11111V1V111V1
+1VVVVV1V1VVV1V1VVVVV1
+1V11111V1V111V1111111
+1V1VVVVV1V1V1VVVVV1V1
+1V1V11111V1V11111V1V1
+1V1V1VVV1V1V1VVV1V1V1
+1V111V1V1V1V1V1V1V1V1
+1VVVVV1V1V1VVV1V1VVV1
+1111111V1V11111V111V1
+1VVVVV1V1VVV1VVV1VVV1
+1V111V1V111V1V111V111
+1V1VVV1VVVVV1VVV1V1V1
+1V1V11111111111V1V1V1
+1VVV1VVVVVVVVVVV1VVV1
+1V1V1V111V111111111V1
+1V1VVVVV1VVVVVVVVVVV1
+111111111111111111111
+                     
+Player position: (1.50, 19.50)
+Player direction: (0.00, -1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:29] TEST: PASS - creepy.cub
+[2025-07-10 23:04:48] TEST: PASS - creepy.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/creepy.cub' ===
+  1: NO textures/simonkraft/respawn_anchor_side0.xpm
+  2: EA textures/simonkraft/respawn_anchor_side2.xpm
+  3: SO textures/simonkraft/respawn_anchor_side4.xpm
+  4: WE textures/simonkraft/respawn_anchor_side3.xpm
+  5: 
+  6: C 35,19,73
+  7: F 15,6,40
+  8: 
+  9: 111111111111111
+ 10: 111111000111111
+ 11: 111110000011111
+ 12: 1111000N0001111
+ 13: 111000000000111
+ 14: 110000000000011
+ 15: 100001111100001
+ 16: 110000111000011
+ 17: 111000010000111
+ 18: 111100000001111
+ 19: 111110000011111
+ 20: 111111000111111
+ 21: 111111111111111
+ 22: 
+=== End of file ===
 
+Start config parsing
+token received : NO
+token received : EA
+token received : SO
+token received : WE
+token received : C
+Start parsing line :  35,19,73
+
+Parsing color line: '35,19,73'
+Creating RGB color: R=35, G=19, B=73
+Resulting color: 0x231349
+Color parsed: R:35 G:19 B:73 => 0x231349
+Creating RGB color: R=35, G=19, B=73
+Resulting color: 0x231349
+token received : F
+Start parsing line :  15,6,40
+
+Parsing color line: '15,6,40'
+Creating RGB color: R=15, G=6, B=40
+Resulting color: 0xF0628
+Color parsed: R:15 G:6 B:40 => 0xF0628
+Creating RGB color: R=15, G=6, B=40
+Resulting color: 0xF0628
+Found start of map at line: 111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 15 x 14
+ LOADING [loading] - Line 1: '111111111111111'
+ LOADING [loading] - Line 2: '111111000111111'
+ LOADING [loading] - Line 3: '111110000011111'
+ LOADING [loading] - Line 4: '1111000N0001111'
+ LOADING [loading] - Line 5: '111000000000111'
+ LOADING [loading] - Line 6: '110000000000011'
+ LOADING [loading] - Line 7: '100001111100001'
+ LOADING [loading] - Line 8: '110000111000011'
+ LOADING [loading] - Line 9: '111000010000111'
+ LOADING [loading] - Line 10: '111100000001111'
+ LOADING [loading] - Line 11: '111110000011111'
+ LOADING [loading] - Line 12: '111111000111111'
+ LOADING [loading] - Line 13: '111111111111111'
+ LOADING [loading] - Line 14: ''
+=== Map Info ===
+Map dimensions: 15 x 14
+Map content:
+  1: 111111111111111
+  2: 111111000111111
+  3: 111110000011111
+  4: 111100000001111
+  5: 111000000000111
+  6: 110000000000011
+  7: 100001111100001
+  8: 110000111000011
+  9: 111000010000111
+ 10: 111100000001111
+ 11: 111110000011111
+ 12: 111111000111111
+ 13: 111111111111111
+ 14:                
+
+Map after floodfill
+
+=== MAP DEBUG ===
+111111111111111
+111111VVV111111
+11111VVVVV11111
+1111VVVVVVV1111
+111VVVVVVVVV111
+11VVVVVVVVVVV11
+1VVVV11111VVVV1
+11VVVV111VVVV11
+111VVVV1VVVV111
+1111VVVVVVV1111
+11111VVVVV11111
+111111VVV111111
+111111111111111
+               
+Player position: (7.50, 3.50)
+Player direction: (0.00, -1.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/respawn_anchor_side0.xpm
+Successfully loaded texture textures/simonkraft/respawn_anchor_side0.xpm (64x64)
+Loading texture: textures/simonkraft/respawn_anchor_side4.xpm
+Successfully loaded texture textures/simonkraft/respawn_anchor_side4.xpm (64x64)
+Loading texture: textures/simonkraft/respawn_anchor_side3.xpm
+Successfully loaded texture textures/simonkraft/respawn_anchor_side3.xpm (64x64)
+Loading texture: textures/simonkraft/respawn_anchor_side2.xpm
+Successfully loaded texture textures/simonkraft/respawn_anchor_side2.xpm (64x64)
+
+=== MAP DEBUG ===
+111111111111111
+111111VVV111111
+11111VVVVV11111
+1111VVVVVVV1111
+111VVVVVVVVV111
+11VVVVVVVVVVV11
+1VVVV11111VVVV1
+11VVVV111VVVV11
+111VVVV1VVVV111
+1111VVVVVVV1111
+11111VVVVV11111
+111111VVV111111
+111111111111111
+               
+Player position: (7.50, 3.50)
+Player direction: (0.00, -1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:30] TEST: PASS - dungeon.cub
+[2025-07-10 23:04:49] TEST: PASS - dungeon.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/dungeon.cub' ===
+  1: F 76,76,76
+  2: C 99,99,99
+  3: 
+  4: NO textures/simonkraft/cobblestone.xpm
+  5: SO textures/simonkraft/cobblestone_01.xpm
+  6: WE textures/simonkraft/mossy_cobblestone1.xpm
+  7: EA textures/simonkraft/cobblestone_02.xpm
+  8: 
+  9: 1111111111111111111
+ 10: 10W1001001001000001
+ 11: 1011000001000001001
+ 12: 1001001001111101111
+ 13: 1001111000001001001
+ 14: 1000000000000001001
+ 15: 1001111111111001001
+ 16: 1111000000000001011
+ 17: 1000000001000000001
+ 18: 1111111111111111111
+ 19: 
+=== End of file ===
 
+Start config parsing
+token received : F
+Start parsing line :  76,76,76
+
+Parsing color line: '76,76,76'
+Creating RGB color: R=76, G=76, B=76
+Resulting color: 0x4C4C4C
+Color parsed: R:76 G:76 B:76 => 0x4C4C4C
+Creating RGB color: R=76, G=76, B=76
+Resulting color: 0x4C4C4C
+token received : C
+Start parsing line :  99,99,99
+
+Parsing color line: '99,99,99'
+Creating RGB color: R=99, G=99, B=99
+Resulting color: 0x636363
+Color parsed: R:99 G:99 B:99 => 0x636363
+Creating RGB color: R=99, G=99, B=99
+Resulting color: 0x636363
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+Found start of map at line: 1111111111111111111
+
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 19 x 11
+ LOADING [loading] - Line 1: '1111111111111111111'
+ LOADING [loading] - Line 2: '10W1001001001000001'
+ LOADING [loading] - Line 3: '1011000001000001001'
+ LOADING [loading] - Line 4: '1001001001111101111'
+ LOADING [loading] - Line 5: '1001111000001001001'
+ LOADING [loading] - Line 6: '1000000000000001001'
+ LOADING [loading] - Line 7: '1001111111111001001'
+ LOADING [loading] - Line 8: '1111000000000001011'
+ LOADING [loading] - Line 9: '1000000001000000001'
+ LOADING [loading] - Line 10: '1111111111111111111'
+ LOADING [loading] - Line 11: ''
+=== Map Info ===
+Map dimensions: 19 x 11
+Map content:
+  1: 1111111111111111111
+  2: 1001001001001000001
+  3: 1011000001000001001
+  4: 1001001001111101111
+  5: 1001111000001001001
+  6: 1000000000000001001
+  7: 1001111111111001001
+  8: 1111000000000001011
+  9: 1000000001000000001
+ 10: 1111111111111111111
+ 11:                    
+
+Map after floodfill
+
+=== MAP DEBUG ===
+1111111111111111111
+1VV1VV1VV1VV1VVVVV1
+1V11VVVVV1VVVVV1VV1
+1VV1VV1VV11111V1111
+1VV1111VVVVV1VV1VV1
+1VVVVVVVVVVVVVV1VV1
+1VV1111111111VV1VV1
+1111VVVVVVVVVVV1V11
+1VVVVVVVV1VVVVVVVV1
+1111111111111111111
+                   
+Player position: (2.50, 1.50)
+Player direction: (-1.00, 0.00)
+================
+
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/simonkraft/cobblestone.xpm
+Successfully loaded texture textures/simonkraft/cobblestone.xpm (64x64)
+Loading texture: textures/simonkraft/cobblestone_01.xpm
+Successfully loaded texture textures/simonkraft/cobblestone_01.xpm (64x64)
+Loading texture: textures/simonkraft/mossy_cobblestone1.xpm
+Successfully loaded texture textures/simonkraft/mossy_cobblestone1.xpm (64x64)
+Loading texture: textures/simonkraft/cobblestone_02.xpm
+Successfully loaded texture textures/simonkraft/cobblestone_02.xpm (64x64)
+
+=== MAP DEBUG ===
+1111111111111111111
+1VV1VV1VV1VV1VVVVV1
+1V11VVVVV1VVVVV1VV1
+1VV1VV1VV11111V1111
+1VV1111VVVVV1VV1VV1
+1VVVVVVVVVVVVVV1VV1
+1VV1111111111VV1VV1
+1111VVVVVVVVVVV1V11
+1VVVVVVVV1VVVVVVVV1
+1111111111111111111
+                   
+Player position: (2.50, 1.50)
+Player direction: (-1.00, 0.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:31] TEST: PASS - file_letter_end.cub
+[2025-07-10 23:04:50] TEST: PASS - file_letter_end.cub
 Expected: PASS
 Result: PASS
 Exit Code: 0
 Output:
+Data initialized successfully
+=== Debug: File content 'maps/good/file_letter_end.cub' ===
+  1: NO textures/test/north.xpm
+  2: SO textures/test/south.xpm
+  3: WE textures/test/west.xpm
+  4: EA textures/test/east.xpm
+  5: 
+  6: F 20,20,20
+  7: C 200,200,200
+  8: 
+  9: 11111
+ 10: 10001
+ 11: 10S01
+ 12: 10001
+ 13: 10001
+ 14: 10001
+ 15: 11001
+ 16: 10001
+ 17: 10001
+ 18: 10001
+ 19: 10001
+ 20: 10001
+ 21: 11111
+ 22: 
+ 23: 
+ 24: 
+ 25: 
+ 26: 
+ 27: 
+ 28: 
+ 29: 
+ 30: 
+ 31: 
+ 32: 
+ 33: 
+ 34: 
+ 35: 1=== End of file ===
 
-----------------------------------------
-[2025-07-03 14:15:32] TEST: PASS - library.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+Start config parsing
+token received : NO
+token received : SO
+token received : WE
+token received : EA
+token received : F
+Start parsing line :  20,20,20
 
-----------------------------------------
-[2025-07-03 14:15:33] TEST: PASS - little.cub
-Expected: PASS
-Result: FAIL
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:34] TEST: PASS - matrix.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+Parsing color line: '20,20,20'
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+Color parsed: R:20 G:20 B:20 => 0x141414
+Creating RGB color: R=20, G=20, B=20
+Resulting color: 0x141414
+token received : C
+Start parsing line :  200,200,200
 
-----------------------------------------
-[2025-07-03 14:15:36] TEST: PASS - sad_face.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+Parsing color line: '200,200,200'
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Color parsed: R:200 G:200 B:200 => 0xC8C8C8
+Creating RGB color: R=200, G=200, B=200
+Resulting color: 0xC8C8C8
+Found start of map at line: 11111
 
-----------------------------------------
-[2025-07-03 14:15:37] TEST: PASS - square_map.cub
-Expected: PASS
-Result: FAIL
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:38] TEST: PASS - subject_map.cub
-Expected: PASS
-Result: FAIL
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:39] TEST: PASS - test_map_hole.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+End of config parsing - all required elements found :D
+Start map grid parsing
+Map dimensions detected: 5 x 27
+ LOADING [loading] - Line 1: '11111'
+ LOADING [loading] - Line 2: '10001'
+ LOADING [loading] - Line 3: '10S01'
+ LOADING [loading] - Line 4: '10001'
+ LOADING [loading] - Line 5: '10001'
+ LOADING [loading] - Line 6: '10001'
+ LOADING [loading] - Line 7: '11001'
+ LOADING [loading] - Line 8: '10001'
+ LOADING [loading] - Line 9: '10001'
+ LOADING [loading] - Line 10: '10001'
+ LOADING [loading] - Line 11: '10001'
+ LOADING [loading] - Line 12: '10001'
+ LOADING [loading] - Line 13: '11111'
+ LOADING [loading] - Line 14: ''
+ LOADING [loading] - Line 15: ''
+ LOADING [loading] - Line 16: ''
+ LOADING [loading] - Line 17: ''
+ LOADING [loading] - Line 18: ''
+ LOADING [loading] - Line 19: ''
+ LOADING [loading] - Line 20: ''
+ LOADING [loading] - Line 21: ''
+ LOADING [loading] - Line 22: ''
+ LOADING [loading] - Line 23: ''
+ LOADING [loading] - Line 24: ''
+ LOADING [loading] - Line 25: ''
+ LOADING [loading] - Line 26: ''
+ LOADING [loading] - Line 27: '1'
+=== Map Info ===
+Map dimensions: 5 x 27
+Map content:
+  1: 11111
+  2: 10001
+  3: 10001
+  4: 10001
+  5: 10001
+  6: 10001
+  7: 11001
+  8: 10001
+  9: 10001
+ 10: 10001
+ 11: 10001
+ 12: 10001
+ 13: 11111
+ 14:      
+ 15:      
+ 16:      
+ 17:      
+ 18:      
+ 19:      
+ 20:      
+ 21:      
+ 22:      
+ 23:      
+ 24:      
+ 25:      
+ 26:      
+ 27: 1    
 
-----------------------------------------
-[2025-07-03 14:15:40] TEST: PASS - test_map.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+Map after floodfill
 
-----------------------------------------
-[2025-07-03 14:15:41] TEST: PASS - test_pos_bottom.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+=== MAP DEBUG ===
+11111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+1    
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 
-----------------------------------------
-[2025-07-03 14:15:42] TEST: PASS - test_pos_left.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
+Detected 0 doors
+=== Processing map for sprites ===
+Processed 0 sprites
+Loading texture: textures/test/north.xpm
+Successfully loaded texture textures/test/north.xpm (64x64)
+Loading texture: textures/test/south.xpm
+Successfully loaded texture textures/test/south.xpm (64x64)
+Loading texture: textures/test/west.xpm
+Successfully loaded texture textures/test/west.xpm (64x64)
+Loading texture: textures/test/east.xpm
+Successfully loaded texture textures/test/east.xpm (64x64)
 
+=== MAP DEBUG ===
+11111
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11VV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+1VVV1
+11111
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+     
+1    
+Player position: (2.50, 2.50)
+Player direction: (0.00, 1.00)
+================
 ----------------------------------------
-[2025-07-03 14:15:43] TEST: PASS - test_pos_right.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:44] TEST: PASS - test_pos_top.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:45] TEST: PASS - test_textures.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:46] TEST: PASS - test_whitespace.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:47] TEST: PASS - test.cub
-Expected: PASS
-Result: FAIL
-Exit Code: 1
-Output:
-Invalid identifier in map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:48] TEST: PASS - tester.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:49] TEST: PASS - works.cub
-Expected: PASS
-Result: PASS
-Exit Code: 0
-Output:
-
-----------------------------------------
-[2025-07-03 14:15:50] TEST: FAIL - color_invalid_rgb.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Color values must be between 0 and 255
-Invalid identifier in map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:51] TEST: FAIL - color_missing_ceiling_rgb.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Invalid color format, expected 'R,G,B'
-Invalid identifier in map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:52] TEST: FAIL - color_missing_floor_rgb.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Invalid color format, expected 'R,G,B'
-Invalid identifier in map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:53] TEST: FAIL - color_missing.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Floor color or texture definition missing
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:54] TEST: FAIL - color_none.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Floor color or texture definition missing
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:55] TEST: FAIL - empty.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Missing required map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:56] TEST: FAIL - filetype_missing
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Invalid map file extension (must be .cub)
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:57] TEST: FAIL - filetype_wrong.buc
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Invalid map file extension (must be .cub)
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:58] TEST: FAIL - forbidden.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:15:59] TEST: FAIL - map_first.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Configuration found after map data
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:00] TEST: FAIL - map_middle.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Configuration found after map data
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:01] TEST: FAIL - map_missing.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Invalid map grid - player position not found or map validation failed
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:02] TEST: FAIL - map_only.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Missing required map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:03] TEST: FAIL - map_too_small.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Invalid map grid - player position not found or map validation failed
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:04] TEST: FAIL - player_multiple.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Multiple players found in map
-Error: Invalid map grid - player position not found or map validation failed
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:05] TEST: FAIL - player_none.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Invalid map grid - player position not found or map validation failed
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:07] TEST: FAIL - player_on_edge.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:08] TEST: FAIL - textures_dir.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Texture must have .xpm extension: textures/test/
-Missing required map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:09] TEST: FAIL - textures_duplicates.cub
-Expected: FAIL
-Result: FAIL
-Exit Code: 0
-Output:
-Error: Duplicate texture definition: EA
-----------------------------------------
-[2025-07-03 14:16:10] TEST: FAIL - textures_invalid.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Texture must have .xpm extension: textures/test/x
-Missing required map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:11] TEST: FAIL - textures_missing.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Missing required map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:12] TEST: FAIL - textures_none.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Missing required map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:13] TEST: FAIL - textures_not_xpm.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Texture must have .xpm extension: textures/test/north
-Missing required map configuration
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:14] TEST: FAIL - wall_hole_east.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:15] TEST: FAIL - wall_hole_north.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:16] TEST: FAIL - wall_hole_south.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:17] TEST: FAIL - wall_hole_west.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-[2025-07-03 14:16:18] TEST: FAIL - wall_none.cub
-Expected: FAIL
-Result: PASS
-Exit Code: 1
-Output:
-Error: Map is not properly enclosed by walls
-Failed to parse map file
-----------------------------------------
-
-=== FINAL STATISTICS ===
-Total tests: 49
-Passed: 44
-Failed: 5
-Good maps passed: 17
-Good maps failed: 4
-Bad maps correctly failed: 27
-Bad maps incorrectly passed: 1
-Success rate: 89%

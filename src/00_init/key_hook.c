@@ -40,7 +40,7 @@ int	handle_key(int keycode, t_data *data)
 	else if (keycode == KEY_ESC)
 		exit_handler(data);
 	else
-		printf("key not mapped [%d]", keycode);
+		printf("key not mapped [%d]\n", keycode);
 	return (0);
 }
 

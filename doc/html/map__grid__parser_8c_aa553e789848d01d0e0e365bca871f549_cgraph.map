@@ -1,11 +1,15 @@
 <map id="calculate_map_dimensions" name="calculate_map_dimensions">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,357,184,383"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,325,184,351"/>
 <area shape="rect" id="Node000002" href="$get__next__line_8c.html#a78d68a5f50a6eec0380ce25b4a1bd5b7" title=" " alt="" coords="262,247,360,272"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,354,270,277,272,282,123,359"/>
-<area shape="rect" id="Node000013" href="$map__grid__parser_8c.html#aecea65f3203e4dfe5a16d065ff60605d" title=" " alt="" coords="232,408,391,434"/>
-<area shape="poly" id="edge25_Node000001_Node000013" title=" " alt="" coords="153,381,239,401,238,407,152,386"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,322,231,285,257,276,259,281,233,290,132,327"/>
+<area shape="rect" id="Node000013" href="$memory__cleanup_8c.html#aed44639c6ffd699236c3d72ec395e6b2" title="Safely free a pointer and set it to NULL." alt="" coords="274,300,349,326"/>
+<area shape="poly" id="edge25_Node000001_Node000013" title=" " alt="" coords="184,325,258,316,259,322,184,330"/>
+<area shape="rect" id="Node000014" href="$set_8c.html#a6c091071bf986b5dc0b4283320cbf25e" title=" " alt="" coords="292,349,331,375"/>
+<area shape="poly" id="edge26_Node000001_Node000014" title=" " alt="" coords="184,345,276,356,276,361,184,351"/>
+<area shape="rect" id="Node000015" href="$map__grid__parser_8c.html#aecea65f3203e4dfe5a16d065ff60605d" title=" " alt="" coords="232,407,391,432"/>
+<area shape="poly" id="edge27_Node000001_Node000015" title=" " alt="" coords="132,349,262,398,260,403,130,354"/>
 <area shape="rect" id="Node000003" href="$get__next__line_8c.html#a69b8292d41108b539155da7b16c8a97e" title=" " alt="" coords="644,322,779,362"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="346,270,440,301,537,320,629,332,628,337,537,325,438,306,345,275"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="351,270,440,301,537,320,629,332,628,337,537,325,438,306,349,275"/>
 <area shape="rect" id="Node000004" href="$ft__lstclear_8c.html#a6e900cfaea2857bbf490f3105e38da93" title=" " alt="" coords="856,265,934,291"/>
 <area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="361,258,840,274,840,279,361,264"/>
 <area shape="rect" id="Node000007" href="$get__next__line_8c.html#a38266edaacc10b8b0acb49d8222f6043" title=" " alt="" coords="629,106,794,146"/>
@@ -37,10 +41,10 @@
 <area shape="poly" id="edge24_Node000012_Node000007" title=" " alt="" coords="532,219,628,162,650,151,653,156,631,167,534,223"/>
 <area shape="poly" id="edge21_Node000012_Node000009" title=" " alt="" coords="516,219,532,191,556,155,588,120,628,92,674,73,722,60,772,52,821,48,912,50,984,58,984,63,911,55,821,54,772,57,723,65,676,78,631,97,592,124,560,159,536,194,520,222"/>
 <area shape="poly" id="edge23_Node000012_Node000010" title=" " alt="" coords="563,222,629,213,711,210,794,213,827,214,826,219,794,218,711,215,630,218,563,227"/>
-<area shape="rect" id="Node000014" href="$map__grid__parser_8c.html#af7a7c4de70e31fb7cb56c2818102b4dc" title=" " alt="" coords="439,457,581,483"/>
-<area shape="poly" id="edge26_Node000013_Node000014" title=" " alt="" coords="367,432,441,450,440,456,366,437"/>
-<area shape="rect" id="Node000015" href="$map__grid__parser_8c.html#a20517eccc93976b1ca758ab6c26baab8" title=" " alt="" coords="460,408,560,434"/>
-<area shape="poly" id="edge27_Node000013_Node000015" title=" " alt="" coords="391,418,444,418,444,424,391,424"/>
-<area shape="rect" id="Node000016" href="$ft__strncmp_8c.html#a9d2fe792187aa4ed08e5864fb2c4d6dc" title=" " alt="" coords="670,437,753,463"/>
-<area shape="poly" id="edge28_Node000015_Node000016" title=" " alt="" coords="561,425,655,439,654,445,560,431"/>
+<area shape="rect" id="Node000016" href="$map__grid__parser_8c.html#af7a7c4de70e31fb7cb56c2818102b4dc" title=" " alt="" coords="439,456,581,482"/>
+<area shape="poly" id="edge28_Node000015_Node000016" title=" " alt="" coords="367,430,441,449,440,454,366,436"/>
+<area shape="rect" id="Node000017" href="$map__grid__parser_8c.html#a20517eccc93976b1ca758ab6c26baab8" title=" " alt="" coords="460,407,560,432"/>
+<area shape="poly" id="edge29_Node000015_Node000017" title=" " alt="" coords="391,417,444,417,444,422,391,422"/>
+<area shape="rect" id="Node000018" href="$ft__strncmp_8c.html#a9d2fe792187aa4ed08e5864fb2c4d6dc" title=" " alt="" coords="670,437,753,463"/>
+<area shape="poly" id="edge30_Node000017_Node000018" title=" " alt="" coords="561,424,655,439,654,444,560,430"/>
 </map>

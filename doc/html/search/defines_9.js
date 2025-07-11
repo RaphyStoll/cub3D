@@ -1,14 +1,19 @@
 var searchData=
 [
-  ['max_0',['MAX',['../utils_8h.html#afa99ec4acc4ecb2dc3c2d05da15d0e3f',1,'utils.h']]],
-  ['max_5fdoors_1',['MAX_DOORS',['../types_8h.html#a2ca8a6ecda1fc43a400b80dc26a35184',1,'types.h']]],
-  ['max_5fevent_2',['MAX_EVENT',['../minilibx__opengl_2mlx__int_8h.html#a7ca6e01a1aa8d5ec6f0f066fe7fd84af',1,'mlx_int.h']]],
-  ['max_5fnumber_5fbreakpoints_3',['MAX_NUMBER_BREAKPOINTS',['../stop__time_8c.html#a07fd15c159cef5e53b979703333f1a02',1,'stop_time.c']]],
-  ['max_5fpixel_5fnb_4',['MAX_PIXEL_NB',['../minilibx__opengl_2mlx__int_8h.html#acd021124e5324cfb6703c5057608e0ac',1,'mlx_int.h']]],
-  ['min_5',['MIN',['../utils_8h.html#a3acffbd305ee72dcd4593c0d8af64a4f',1,'utils.h']]],
-  ['mlx_5fmax_5fevent_6',['MLX_MAX_EVENT',['../minilibx-linux_2mlx__int_8h.html#abd398e8b73d8cbaf292e75c8d682b21c',1,'mlx_int.h']]],
-  ['mlx_5ftype_5fshm_7',['MLX_TYPE_SHM',['../minilibx-linux_2mlx__int_8h.html#aac77e0bbee3c109698c937c71b41955c',1,'mlx_int.h']]],
-  ['mlx_5ftype_5fshm_5fpixmap_8',['MLX_TYPE_SHM_PIXMAP',['../minilibx-linux_2mlx__int_8h.html#a95e9acdf20214aa7d36a68a3171e619c',1,'mlx_int.h']]],
-  ['mlx_5ftype_5fximage_9',['MLX_TYPE_XIMAGE',['../minilibx-linux_2mlx__int_8h.html#a4a639d96c690afc0eca054d69501103c',1,'mlx_int.h']]],
-  ['move_5fspeed_10',['MOVE_SPEED',['../cub3d_8h.html#a1701ac0f424440a3abf2e2fbea71d9e8',1,'cub3d.h']]]
+  ['key_5fa_0',['KEY_A',['../keycodes_8h.html#a024e62650f02bfd64a4ce2b158ec2dd7',1,'keycodes.h']]],
+  ['key_5fctrl_1',['KEY_CTRL',['../keycodes_8h.html#a72f24de339b05a64f39eea897c6564a8',1,'keycodes.h']]],
+  ['key_5fd_2',['KEY_D',['../keycodes_8h.html#ad2017b35fcff527a10050ab7c9af2d5c',1,'keycodes.h']]],
+  ['key_5fdown_3',['KEY_DOWN',['../keycodes_8h.html#a203163bc0189184a1de6ca8d1e53c6bf',1,'keycodes.h']]],
+  ['key_5fe_4',['KEY_E',['../keycodes_8h.html#a76fcab7ae716facf6eefcee03457fe7d',1,'keycodes.h']]],
+  ['key_5fesc_5',['KEY_ESC',['../keycodes_8h.html#a86b2b2d4eda22067d85d2287c118e2d8',1,'keycodes.h']]],
+  ['key_5fleft_6',['KEY_LEFT',['../keycodes_8h.html#af4d1b8a2912354646c74cf36c69f8223',1,'keycodes.h']]],
+  ['key_5fm_7',['KEY_M',['../keycodes_8h.html#ae2552d156f2ef6dff240456f7c648beb',1,'keycodes.h']]],
+  ['key_5fright_8',['KEY_RIGHT',['../keycodes_8h.html#a004194639b9ad76cea01d9e93716d4d6',1,'keycodes.h']]],
+  ['key_5fs_9',['KEY_S',['../keycodes_8h.html#a6f09e2899747f5db41369ce1dae11ebd',1,'keycodes.h']]],
+  ['key_5fshift_10',['KEY_SHIFT',['../keycodes_8h.html#a32b1b0083eadb6355056a9cc1dacb60f',1,'keycodes.h']]],
+  ['key_5fspace_11',['KEY_SPACE',['../keycodes_8h.html#a8a5ff83d21dfa704c1c3eff56d5b3a4b',1,'keycodes.h']]],
+  ['key_5ftab_12',['KEY_TAB',['../keycodes_8h.html#a4fa9fbcc86d5ee884a821459a87f3a54',1,'keycodes.h']]],
+  ['key_5fup_13',['KEY_UP',['../keycodes_8h.html#afa086fc916a81e7fd348ec00cf786916',1,'keycodes.h']]],
+  ['key_5fv_14',['KEY_V',['../keycodes_8h.html#a1b4a450ef7e51ae0b691dd5489f74535',1,'keycodes.h']]],
+  ['key_5fw_15',['KEY_W',['../keycodes_8h.html#afdebd5d771ee260c703a74f459767c09',1,'keycodes.h']]]
 ];

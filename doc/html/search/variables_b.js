@@ -1,7 +1,7 @@
 var searchData=
 [
   ['last_5fkeycode_0',['last_keycode',['../structs__data.html#abe0c2ebd3292ae300f7420e855fe42a3',1,'s_data']]],
-  ['left_1',['left',['../structs__keys.html#ac9d7b8487ba7e4827f470ad665717c05',1,'s_keys']]],
+  ['left_1',['left',['../structs__keys.html#ae9feb3920b091cfc9f08719877e7dcb7',1,'s_keys']]],
   ['length_5fmodifier_2',['length_modifier',['../structs__format__info.html#ab490c81c1a1bac8f3ce064a3dabefc7f',1,'s_format_info']]],
   ['line_5fheight_3',['line_height',['../structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a',1,'s_ray']]],
   ['line_5flength_4',['line_length',['../structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c',1,'s_img']]],
@@ -22,9 +22,9 @@ var searchData=
   ['loc_5fpixel_5ftexture_19',['loc_pixel_texture',['../structglsl__info__s.html#a130ce4e196fa78337e36e78ec7236b5e',1,'glsl_info_s']]],
   ['loc_5fpixel_5fwinhalfsize_20',['loc_pixel_winhalfsize',['../structglsl__info__s.html#addc5db6506375b13ed97e44da69afba8',1,'glsl_info_s']]],
   ['local_5fendian_21',['local_endian',['../minilibx-linux_2test_2main_8c.html#a37fe31f8792ad2124e84daba31f65258',1,'main.c']]],
-  ['loop_5fhook_22',['loop_hook',['../structs__xvar.html#a875044cd52ccc6f8696d3837fb64cb13',1,'s_xvar::loop_hook'],['../structmlx__ptr__s.html#ae5f567bf58cc36a8150cef3480e8f11f',1,'mlx_ptr_s::loop_hook']]],
-  ['loop_5fhook_5fdata_23',['loop_hook_data',['../structmlx__ptr__s.html#a5f66d24797b7e4ea5fbcf49fb850433a',1,'mlx_ptr_s']]],
+  ['loop_5fhook_22',['loop_hook',['../structs__xvar.html#a875044cd52ccc6f8696d3837fb64cb13',1,'s_xvar::loop_hook'],['../structmlx__ptr__s.html#ae36880a318b9af49fee0d39a6d4176b7',1,'mlx_ptr_s::loop_hook']]],
+  ['loop_5fhook_5fdata_23',['loop_hook_data',['../structmlx__ptr__s.html#ab486a47741eedee4b2cb213ba3f65153',1,'mlx_ptr_s']]],
   ['loop_5fparam_24',['loop_param',['../structs__xvar.html#a57f5d2e5c2f23cfd86b354f669a14c33',1,'s_xvar']]],
-  ['loop_5ftimer_25',['loop_timer',['../structmlx__ptr__s.html#ae2f1044546681da15288a70aebc6cba4',1,'mlx_ptr_s']]],
+  ['loop_5ftimer_25',['loop_timer',['../structmlx__ptr__s.html#a44003477cc676e8eb4020270f7fe4b0e',1,'mlx_ptr_s']]],
   ['lval_26',['lval',['../unionu__value.html#a8537483f3e827603fecaaa5acff74a2a',1,'u_value']]]
 ];

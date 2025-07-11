@@ -6,6 +6,6 @@ var searchData=
   ['bpp2_3',['bpp2',['../minilibx-linux_2test_2main_8c.html#a5e9c24da9ab4393e80404c1eb2773e0c',1,'main.c']]],
   ['bpp3_4',['bpp3',['../minilibx-linux_2test_2main_8c.html#a9a3bf4785a703848dc3145a1ed75c8db',1,'main.c']]],
   ['bpp4_5',['bpp4',['../minilibx-linux_2test_2main_8c.html#ae417fd12575563348912cae507aa580a',1,'main.c']]],
-  ['buffer_6',['buffer',['../structmlx__img__list__s.html#aba084014b9ec7de785c0bec4ee5d85dc',1,'mlx_img_list_s']]],
-  ['bytes_5fper_5fpixel_7',['bytes_per_pixel',['../font_8c.html#a6682c6bd965e44d2880453dd6ea872ce',1,'font.c']]]
+  ['buffer_6',['buffer',['../structmlx__img__list__s.html#a94d80caffe7d2414807fc363e8783144',1,'mlx_img_list_s']]],
+  ['bytes_5fper_5fpixel_7',['bytes_per_pixel',['../font_8c.html#a6682c6bd965e44d2880453dd6ea872ce',1,'bytes_per_pixel:&#160;font.c'],['../minilibx__opengl__20191021_2font_8c.html#a6682c6bd965e44d2880453dd6ea872ce',1,'bytes_per_pixel:&#160;font.c']]]
 ];

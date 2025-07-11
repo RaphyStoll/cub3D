@@ -80,7 +80,7 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 
 $(NAME_DYNAMIC): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@
+	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@
 
 $(NAME_MACOS): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
