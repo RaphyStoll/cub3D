@@ -5,7 +5,7 @@ static void	sync_player_vectors_after_2d(t_data *data);
 bool	rendering(t_data *data)
 {
 	static int	previous_mode = MODE_3D;
-
+	data->render_mode = MODE_3D;
 	if (data->keys.v == true)
 		data->render_mode = MODE_2D;
 	else
