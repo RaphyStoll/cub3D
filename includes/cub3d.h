@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 15:24:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/10 01:11:13 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/10 19:41:05 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -150,11 +150,19 @@ int				handle_key_release(int keycode, t_data *data);
 int				render_key(t_data *data);
 void			setup_ray(t_ray *ray, const t_data *data, double cam_x);
 void			init_dda(t_ray *ray, const t_player *player);
-void			perform_dda(t_ray *ray, char **grid);
+void			perform_dda(t_ray *ray, t_map *map);
 int				compute_line_height(double perp_dist, int screen_height);
 double			compute_perp_dist(t_ray *ray, t_player *player);
 void			compute_draw_limits(int line_height, int screen_height, int *draw_start, int *draw_end);
 int				select_wall_color(t_data *data, t_ray *ray, int y, int line_height);
 int				shade_color(int color, int side);
+void			move_player(t_data *data);
+void			rotate_camera(t_data *data, double angle);
+int				is_valid_position(t_data *data, double x, double y);
+void			debug_player_position(t_data *data);
+bool			player_move_forward(t_data *data);
+bool			player_move_backward(t_data *data);
+bool			player_strafe_left(t_data *data);
+bool			player_strafe_right(t_data *data);
 
 #endif

@@ -27,9 +27,17 @@ static void render_column(t_data *data, t_ray *ray, int x)
 	int     draw_end;
 
 	setup_ray(ray, data, 2 * x / (double)data->img.width - 1);
-	perform_dda(ray, data->map.grid);
+	perform_dda(ray, &data->map);
 	line_height = compute_line_height(compute_perp_dist(ray, &data->player), data->img.height);
 	compute_draw_limits(line_height, data->img.height, &draw_start, &draw_end);
+	
+	// Debug pour le rayon du milieu de l'écran
+	if (x == data->img.width / 2 && data->debug_mode)
+	{
+		printf("Center ray: dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n", 
+			ray->perp_wall_dist, line_height, draw_start, draw_end, ray->map_x, ray->map_y);
+	}
+	
 	y = draw_start;
 	while (y <= draw_end)
 	{
@@ -58,6 +66,7 @@ static void	clear_image(t_data *data)
 	}
 }
 
+
 static t_ray	*init_ray(t_data *data)
 {
 	t_ray	*ray;
@@ -83,6 +92,7 @@ bool	render_3d(t_data *data)
 		return (false);
 	clear_image(data);
 	x = 0;
+	move_player(data);
 	while (x < data->img.width)
 	{
 		render_column(data, ray, x);

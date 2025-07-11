@@ -107,7 +107,14 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/perform_dda.c \
 		   03_game_engine/shade_utils.c \
 		   03_game_engine/textures_utils.c \
-		   03_game_engine/compute.c
+		   03_game_engine/compute.c \
+		   03_game_engine/move_player.c \
+		   03_game_engine/player_collision.c \
+		   03_game_engine/player_debug.c \
+		   03_game_engine/player_movement.c \
+		   03_game_engine/player_rotation.c \
+		   03_game_engine/player_strafe.c
+
 
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
