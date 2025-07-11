@@ -17,6 +17,10 @@ var searchData=
   ['alternate_14',['alternate',['../structt__spec.html#abd25eaeac8ffdc4d4717e02ee05f9ba3',1,'t_spec']]],
   ['alternate_5fform_15',['alternate_form',['../structs__format__info.html#a120d8a4423be323706006ab94b909195',1,'s_format_info']]],
   ['appid_16',['appid',['../structmlx__ptr__s.html#aa6d3c227ed284896a915e1e61ddba0c2',1,'mlx_ptr_s']]],
-  ['array_5fcleanup_2ec_17',['array_cleanup.c',['../array__cleanup_8c.html',1,'']]],
-  ['array_5fmemory_2ec_18',['array_memory.c',['../array__memory_8c.html',1,'']]]
+  ['apply_5fdirection_5frotation_17',['apply_direction_rotation',['../player__rotation_012_8c.html#a7ac3d544cbf0ea429999c1c16a12ebd6',1,'apply_direction_rotation(t_data *data, double angle, double old_dir_x):&#160;player_rotation 2.c'],['../player__rotation_8c.html#a7ac3d544cbf0ea429999c1c16a12ebd6',1,'apply_direction_rotation(t_data *data, double angle, double old_dir_x):&#160;player_rotation.c']]],
+  ['apply_5fmovement_18',['apply_movement',['../player__movement_012_8c.html#a502f749bda955cab778c5d099c1f13a6',1,'apply_movement(t_data *data, double new_x, double new_y):&#160;player_movement 2.c'],['../player__movement_8c.html#a502f749bda955cab778c5d099c1f13a6',1,'apply_movement(t_data *data, double new_x, double new_y):&#160;player_movement.c']]],
+  ['apply_5fplane_5frotation_19',['apply_plane_rotation',['../player__rotation_012_8c.html#af6e8a2c4b082c378a52cf8aefb02b686',1,'apply_plane_rotation(t_data *data, double angle, double old_plane_x):&#160;player_rotation 2.c'],['../player__rotation_8c.html#af6e8a2c4b082c378a52cf8aefb02b686',1,'apply_plane_rotation(t_data *data, double angle, double old_plane_x):&#160;player_rotation.c']]],
+  ['apply_5fstrafe_5fmovement_20',['apply_strafe_movement',['../player__strafe_012_8c.html#aff033e424b4d7708176707e2b6446023',1,'apply_strafe_movement(t_data *data, double new_x, double new_y):&#160;player_strafe 2.c'],['../player__strafe_8c.html#aff033e424b4d7708176707e2b6446023',1,'apply_strafe_movement(t_data *data, double new_x, double new_y):&#160;player_strafe.c']]],
+  ['array_5fcleanup_2ec_21',['array_cleanup.c',['../array__cleanup_8c.html',1,'']]],
+  ['array_5fmemory_2ec_22',['array_memory.c',['../array__memory_8c.html',1,'']]]
 ];

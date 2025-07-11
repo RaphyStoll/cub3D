@@ -68,5 +68,7 @@ var searchData=
   ['mlx_5fset_5ffont_2ec_65',['mlx_set_font.c',['../mlx__set__font_8c.html',1,'']]],
   ['mlx_5fshaders_2ec_66',['mlx_shaders.c',['../minilibx__opengl__20191021_2mlx__shaders_8c.html',1,'(Global Namespace)'],['../mlx__shaders_8c.html',1,'(Global Namespace)']]],
   ['mlx_5fstring_5fput_2ec_67',['mlx_string_put.c',['../mlx__string__put_8c.html',1,'']]],
-  ['mlx_5fxpm_2ec_68',['mlx_xpm.c',['../minilibx-linux_2mlx__xpm_8c.html',1,'(Global Namespace)'],['../minilibx__opengl_2minilibx__opengl__20191021_2mlx__xpm_8c.html',1,'(Global Namespace)'],['../minilibx__opengl_2mlx__xpm_8c.html',1,'(Global Namespace)']]]
+  ['mlx_5fxpm_2ec_68',['mlx_xpm.c',['../minilibx-linux_2mlx__xpm_8c.html',1,'(Global Namespace)'],['../minilibx__opengl_2minilibx__opengl__20191021_2mlx__xpm_8c.html',1,'(Global Namespace)'],['../minilibx__opengl_2mlx__xpm_8c.html',1,'(Global Namespace)']]],
+  ['move_5fplayer_202_2ec_69',['move_player 2.c',['../move__player_012_8c.html',1,'']]],
+  ['move_5fplayer_2ec_70',['move_player.c',['../move__player_8c.html',1,'']]]
 ];

@@ -209,8 +209,12 @@ var searchData=
   ['move_5fbackward_206',['move_backward',['../cub3d_8h.html#a1772b32adc6c2d7702df4f539a3eff59',1,'move_backward(t_movectx *ctx):&#160;player_move.c'],['../player__move_8c.html#a1772b32adc6c2d7702df4f539a3eff59',1,'move_backward(t_movectx *ctx):&#160;player_move.c'],['../player__move_8h.html#a1772b32adc6c2d7702df4f539a3eff59',1,'move_backward(t_movectx *ctx):&#160;player_move.c']]],
   ['move_5fforward_207',['move_forward',['../cub3d_8h.html#ad083564a814ac3af0ef22aad0d459555',1,'move_forward(t_movectx *ctx):&#160;player_move.c'],['../player__move_8c.html#ad083564a814ac3af0ef22aad0d459555',1,'move_forward(t_movectx *ctx):&#160;player_move.c'],['../player__move_8h.html#ad083564a814ac3af0ef22aad0d459555',1,'move_forward(t_movectx *ctx):&#160;player_move.c']]],
   ['move_5fleft_208',['move_left',['../cub3d_8h.html#adac611d112fd7980c91399d880c2df8a',1,'move_left(t_movectx *ctx):&#160;player_move.c'],['../player__move_8c.html#adac611d112fd7980c91399d880c2df8a',1,'move_left(t_movectx *ctx):&#160;player_move.c'],['../player__move_8h.html#adac611d112fd7980c91399d880c2df8a',1,'move_left(t_movectx *ctx):&#160;player_move.c']]],
-  ['move_5fright_209',['move_right',['../cub3d_8h.html#a6b6ca6abde49e313c5e0553e4795c55d',1,'move_right(t_movectx *ctx):&#160;player_move.c'],['../player__move_8c.html#a6b6ca6abde49e313c5e0553e4795c55d',1,'move_right(t_movectx *ctx):&#160;player_move.c'],['../player__move_8h.html#a6b6ca6abde49e313c5e0553e4795c55d',1,'move_right(t_movectx *ctx):&#160;player_move.c']]],
-  ['move_5fspeed_210',['MOVE_SPEED',['../cub3d_8h.html#a1701ac0f424440a3abf2e2fbea71d9e8',1,'cub3d.h']]],
-  ['movespeed_211',['movespeed',['../structs__player.html#a99bcf6b6c7edff3887e9685837e522f8',1,'s_player']]],
-  ['muted_5fbreakpoints_212',['MUTED_BREAKPOINTS',['../stop__time_8c.html#a9c83474bc9ff2461c62b93986148e454',1,'stop_time.c']]]
+  ['move_5fplayer_209',['move_player',['../cub3d_8h.html#a085b259c72c5f7d083bfe3bb3ef357d7',1,'move_player(t_data *data):&#160;move_player 2.c'],['../move__player_012_8c.html#a085b259c72c5f7d083bfe3bb3ef357d7',1,'move_player(t_data *data):&#160;move_player 2.c'],['../move__player_8c.html#a085b259c72c5f7d083bfe3bb3ef357d7',1,'move_player(t_data *data):&#160;move_player.c']]],
+  ['move_5fplayer_202_2ec_210',['move_player 2.c',['../move__player_012_8c.html',1,'']]],
+  ['move_5fplayer_2ec_211',['move_player.c',['../move__player_8c.html',1,'']]],
+  ['move_5fright_212',['move_right',['../cub3d_8h.html#a6b6ca6abde49e313c5e0553e4795c55d',1,'move_right(t_movectx *ctx):&#160;player_move.c'],['../player__move_8c.html#a6b6ca6abde49e313c5e0553e4795c55d',1,'move_right(t_movectx *ctx):&#160;player_move.c'],['../player__move_8h.html#a6b6ca6abde49e313c5e0553e4795c55d',1,'move_right(t_movectx *ctx):&#160;player_move.c']]],
+  ['move_5fspeed_213',['MOVE_SPEED',['../cub3d_8h.html#a1701ac0f424440a3abf2e2fbea71d9e8',1,'cub3d.h']]],
+  ['movespeed_214',['movespeed',['../structs__player.html#a99bcf6b6c7edff3887e9685837e522f8',1,'s_player']]],
+  ['muted_5fbreakpoints_215',['MUTED_BREAKPOINTS',['../stop__time_8c.html#a9c83474bc9ff2461c62b93986148e454',1,'stop_time.c']]],
+  ['my_5fmlx_5fpixel_5fput_216',['my_mlx_pixel_put',['../render__3d_8c.html#ad332b8970bd2f163140200f794312b49',1,'render_3d.c']]]
 ];

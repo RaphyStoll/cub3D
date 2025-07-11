@@ -1,7 +1,7 @@
 var searchData=
 [
   ['win_0',['win',['../interfaceMlxWin.html#a6434726d5a387f4d14fa1781f279b537',1,'MlxWin::win()'],['../interfaceMlxWin.html#a6434726d5a387f4d14fa1781f279b537',1,'MlxWin::win()']]],
-  ['win_5fclear_1',['win_clear',['../win__utils_8c.html#ad17f6ceb01614e8771ba5f78c7971770',1,'win_clear(t_window *win):&#160;win_utils.c'],['../window_8h.html#ad17f6ceb01614e8771ba5f78c7971770',1,'win_clear(t_window *win):&#160;win_utils.c']]],
+  ['win_5fclear_1',['win_clear',['../win__utils_8c.html#a0821516a8639fe18b0a694cd4020ed87',1,'win_clear(void *mlx_ptr, void *win_ptr):&#160;win_utils.c'],['../window_8h.html#a0821516a8639fe18b0a694cd4020ed87',1,'win_clear(void *mlx_ptr, void *win_ptr):&#160;win_utils.c']]],
   ['win_5fcount_2',['win_count',['../mlx__loop_8c.html#a9274179ba06881dc0bbb3cb96d2a47ac',1,'mlx_loop.c']]],
   ['win_5fdestroy_3',['win_destroy',['../win__utils_8c.html#a82a64e299dfad4a8fd8a3361d144b9d5',1,'win_destroy(t_window *win):&#160;win_utils.c'],['../window_8h.html#a82a64e299dfad4a8fd8a3361d144b9d5',1,'win_destroy(t_window *win):&#160;win_utils.c']]],
   ['win_5fput_5fimage_4',['win_put_image',['../window_8h.html#a7e0c08db346d0fc4c4455d307d86b498',1,'window.h']]],
