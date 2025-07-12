@@ -5,24 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 19:12:39 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 19:14:11 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 20:40:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 20:40:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "../libs/player_move/player_move.h"
-# include "../libs/render2d/render_2d.h"
-# include "../libs/winlib/window.h"
-# include "debug.h"
-# include "error_string.h"
-# include "ft_debug.h"
-# include "keycodes.h"
-# include "libft.h"
-# include "platform.h"
-# include "types.h"
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
@@ -36,6 +26,17 @@
 # include <time.h>
 # include <unistd.h>
 
+# include "debug.h"
+# include "error_string.h"
+# include "ft_debug.h"
+# include "keycodes.h"
+# include "libft.h"
+# include "platform.h"
+# include "types.h"
+# include "../libs/player_move/player_move.h"
+# include "../libs/render2d/render_2d.h"
+# include "../libs/winlib/window.h"
+
 # if OS_MAC
 #  include "../minilibx_opengl/mlx.h"
 # else
@@ -45,23 +46,18 @@
 # ifndef WIN_WIDTH
 #  define WIN_WIDTH 1600
 # endif
-
 # ifndef WIN_HEIGHT
 #  define WIN_HEIGHT 1200
 # endif
-
 # ifndef MOVE_SPEED
 #  define MOVE_SPEED 0.1
 # endif
-
 # ifndef ROT_SPEED
 #  define ROT_SPEED 0.1
 # endif
-
 # ifndef TILE_SIZE
 #  define TILE_SIZE 16
 # endif
-
 # ifndef SPRINT_FACTOR
 #  define SPRINT_FACTOR 1.4
 # endif
@@ -88,8 +84,7 @@ int				check_duplicate_textures(t_data *data);
 int				parse_identifier(t_data *data, char *line);
 int				parse_map_config(t_data *data, int fd);
 int				validate_no_content_after_map_config(int fd);
-int				check_duplicate_texture_definitions(t_data *data,
-					char *identifier);
+int				check_duplicate_texture_definitions(t_data *data, char *identifier);
 int				validate_file_content_order(char *file_path);
 int				validate_file_characters(char *file_path);
 int				validate_no_trailing_content(char *file_path);
@@ -145,6 +140,10 @@ int				flood_fill_count(t_data *data, int x, int y);
 void			put_pixel(t_img *img, int x, int y, int color);
 void			draw_ceiling_floor(t_data *data);
 void			draw_ceiling_color(t_data *data);
+void			draw_ceiling_texture(t_data *data);
+void			draw_floor_texture(t_data *data);
+void			draw_floor_color(t_data *data);
+void			draw_floor_and_ceiling(t_data *data);
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
@@ -185,8 +184,10 @@ void			apply_minimap_fade(t_data *data);
 void			merge_minimap_to_main_image(t_data *data);
 int				is_valid_map_position(t_data *data, int x, int y, int view_radius);
 double			get_alpha_from_color(int color);
-
-
-
+t_rect			calculate_rotated_corners(double corners[4][2], int center_x, int center_y, double angle, double half_size);
+int				is_point_inside_rect(double corners[4][2], int px, int py);
+double			calculate_pixel_opacity(double dist_center, double radius, double cell_dist, int view_radius);
+void			rotate_point(double x, double y, double angle, double *rx, double *ry);
+void			fill_rotated_cell(t_data *data, t_rect bbox, double corners[4][2], t_cell_params params);
 
 #endif

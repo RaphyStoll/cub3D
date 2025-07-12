@@ -1,34 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   draw_floor_color.c                                 :+:      :+:    :+:   */
+/*   rotate_point.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 16:46:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 16:46:47 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 20:23:50 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 20:23:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void
-draw_floor_color(t_data *data)
+void	rotate_point(double x, double y, double angle, double *rx, double *ry)
 {
-	int x;
-	int y;
-	int start_y;
-
-	start_y = WIN_HEIGHT / 2;
-	y = start_y;
-	while (y < WIN_HEIGHT)
-	{
-		x = 0;
-		while (x < WIN_WIDTH)
-		{
-			my_mlx_pixel_put(&data->img, x, y, data->map.floor_color);
-			x++;
-		}
-		y++;
-	}
+	*rx = x * cos(angle) - (-y) * sin(angle);
+	*ry = x * sin(angle) + (-y) * cos(angle);
+	*ry = -*ry;
 }

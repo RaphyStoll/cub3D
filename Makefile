@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/12 19:16:52 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/12 20:36:22 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -117,15 +117,25 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/player_movement.c \
 		   03_game_engine/player_rotation.c \
 		   03_game_engine/player_strafe.c \
-		   03_game_engine/draw_floor_ceiling.c \
-		   03_game_engine/minimap/minimap.c \
+		   03_game_engine/floor_ceiling/draw_ceiling_color.c \
+		   03_game_engine/floor_ceiling/draw_ceiling_texture.c \
+		   03_game_engine/floor_ceiling/draw_floor_and_ceiling.c \
+		   03_game_engine/floor_ceiling/draw_floor_ceiling.c \
+		   03_game_engine/floor_ceiling/draw_floor_color.c \
+		   03_game_engine/floor_ceiling/draw_floor_texture.c \
 		   03_game_engine/minimap/clear_minimap.c \
 		   03_game_engine/minimap/draw_minimap.c \
 		   03_game_engine/minimap/draw_player_marker.c \
 		   03_game_engine/minimap/draw_rotated_cell.c \
 		   03_game_engine/minimap/apply_minimap_fade.c \
 		   03_game_engine/minimap/merge_minimap_to_main_image.c \
-		   03_game_engine/minimap/is_valid_map_pos.c
+		   03_game_engine/minimap/is_valid_map_pos.c \
+		   03_game_engine/minimap/fill_rotated_cell.c \
+		   03_game_engine/minimap/utils/rotate_point.c \
+		   03_game_engine/minimap/utils/calculate_rotated_corners.c \
+		   03_game_engine/minimap/utils/is_point_inside_rect.c \
+		   03_game_engine/minimap/utils/calculate_pixel_opacity.c \
+
 
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)

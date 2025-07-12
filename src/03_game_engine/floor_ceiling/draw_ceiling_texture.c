@@ -5,16 +5,15 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 16:45:29 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 16:45:35 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 20:33:01 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 20:33:01 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include <math.h>
 
-void
-draw_ceiling_texture(t_data *data)
+void	draw_ceiling_texture(t_data *data)
 {
 	int		x;
 	int		y;
