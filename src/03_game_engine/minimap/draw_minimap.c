@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 18:49:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 18:49:33 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 19:21:05 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 19:21:08 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,8 @@ static int	get_cell_color(char cell_type)
 	return (0xFF000FFF);
 }
 
-static void	draw_minimap_cells(t_data *data, int view_radius, double player_x, double player_y)
+static void	draw_minimap_cells(t_data *data, int view_radius,
+		double player_x, double player_y)
 {
 	int		x;
 	int		y;

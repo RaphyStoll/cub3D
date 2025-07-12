@@ -1,33 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   merge_minimap.c                                    :+:      :+:    :+:   */
+/*   merge_minimap_to_main_image.c                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 18:51:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 18:51:57 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 19:13:14 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 19:13:56 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int	get_minimap_pixel_color(t_data *data, int i, int j)
+static int get_minimap_pixel_color(t_data *data, int i, int j)
 {
-	int	index;
-
+	int index;
 	index = j * data->minimap_img.line_length
 		+ i * (data->minimap_img.bits_per_pixel / 8);
 	return (*(unsigned int *)(data->minimap_img.addr + index));
 }
 
-static void	blend_minimap_pixel(t_data *data, int i, int j)
+static void blend_minimap_pixel(t_data *data, int i, int j)
 {
-	int		dest_x;
-	int		dest_y;
-	int		color;
-	double	alpha;
-
+	int dest_x;
+	int dest_y;
+	int color;
+	double alpha;
 	dest_x = WIN_WIDTH - MINIMAP_SIZE - 10 + i;
 	dest_y = 10 + j;
 	color = get_minimap_pixel_color(data, i, j);
@@ -36,11 +34,10 @@ static void	blend_minimap_pixel(t_data *data, int i, int j)
 		my_mlx_pixel_put_blend(&data->img, dest_x, dest_y, color, alpha);
 }
 
-void	merge_minimap_to_main_image(t_data *data)
+void merge_minimap_to_main_image(t_data *data)
 {
-	int	i;
-	int	j;
-
+	int i;
+	int j;
 	i = -1;
 	while (++i < MINIMAP_SIZE)
 	{

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 14:30:56 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 14:31:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 19:09:26 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 19:14:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,46 @@
 # include <stdbool.h>
 # define MAX_DOORS 50
 
+
+typedef struct s_bounds
+{
+	int min_x;
+	int max_x;
+	int min_y;
+	int max_y;
+	int i;
+	int j;
+}	t_bounds;
+typedef struct s_point
+{
+	double x;
+	double y;
+}	t_point;
+
+typedef struct s_triangle
+{
+	t_point a;
+	t_point b;
+	t_point c;
+}	t_triangle;
+
+typedef struct s_triangle_params
+{
+	int center_x;
+	int center_y;
+	double angle;
+	int triangle_height;
+	int triangle_base;
+}	t_triangle_params;
+
+typedef struct s_fade
+{
+	int		center_x;
+	int		center_y;
+	double	max_dist;
+	double	fade_ratio;
+	double	fade_start;
+}	t_fade;
 typedef struct s_keys
 {
 	bool			w;

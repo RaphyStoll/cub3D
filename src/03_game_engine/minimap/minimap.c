@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 19:03:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 19:03:54 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/12 19:15:44 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -217,51 +217,4 @@ void	fill_rotated_cell(t_data *data, t_rect bbox, double corners[4][2], \
 		while (++py <= (int)bbox.max_y)
 			process_cell_pixel(data, px, py, params, corners);
 	}
-}
-
-/**
- * @brief Draws a single cell on the rotated minimap with proper rotation
- *
- * Creates a rotated representation of a map cell accounting for player
- * orientation and distance fade effects.
- *
- * @param data Game data structure
- * @param map_x Map X coordinate
- * @param map_y Map Y coordinate
- * @param color Cell color
- * @param view_radius The radius of the view circle
- */
-void	draw_rotated_cell(t_data *data, int map_x, int map_y, int color,
-		int view_radius)
-{
-	t_cell_params	params;
-	int				cell_size;
-	int				center_x;
-	int				center_y;
-	double			angle;
-	double			rx;
-	double			ry;
-	double			rotated_corners[4][2];
-	double			enlarged_cell_size;
-	int				screen_center_x;
-	int				screen_center_y;
-	t_rect			bbox;
-
-	cell_size = MINIMAP_SCALE;
-	enlarged_cell_size = cell_size * MINIMAP_TILE_MULTIPLIER;
-	center_x = MINIMAP_SIZE / 2;
-	center_y = MINIMAP_SIZE / 2;
-	params.radius = MINIMAP_SIZE / 2.0;
-	angle = atan2(-data->player.dir_x, data->player.dir_y);
-	rotate_point(-(map_x - floor(data->player.pos_x)),
-		- (map_y - floor(data->player.pos_y)), angle, &rx, &ry);
-	screen_center_x = center_x + (rx * cell_size);
-	screen_center_y = center_y + (ry * cell_size);
-	bbox = calculate_rotated_corners(rotated_corners, screen_center_x,
-			screen_center_y, angle, enlarged_cell_size / 2.0);
-	params.cell_dist = sqrt(pow(map_x - data->player.pos_x, 2)
-			+ pow(map_y - data->player.pos_y, 2));
-	params.view_radius = view_radius;
-	params.color = color;
-	fill_rotated_cell(data, bbox, rotated_corners, params);
 }

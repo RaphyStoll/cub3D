@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/12 14:47:16 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/12 19:16:52 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -100,6 +100,7 @@ SRCFILES = 00_init/main.c \
 		   utils/safe_memory.c \
 		   utils/is_empty_line.c \
 		   utils/pixel_utils.c \
+		   utils/get_alpha.c \
 		   03_game_engine/render.c \
 		   03_game_engine/render_2d.c \
 		   03_game_engine/render_3d.c \
@@ -117,8 +118,14 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/player_rotation.c \
 		   03_game_engine/player_strafe.c \
 		   03_game_engine/draw_floor_ceiling.c \
-		   03_game_engine/minimap.c
-
+		   03_game_engine/minimap/minimap.c \
+		   03_game_engine/minimap/clear_minimap.c \
+		   03_game_engine/minimap/draw_minimap.c \
+		   03_game_engine/minimap/draw_player_marker.c \
+		   03_game_engine/minimap/draw_rotated_cell.c \
+		   03_game_engine/minimap/apply_minimap_fade.c \
+		   03_game_engine/minimap/merge_minimap_to_main_image.c \
+		   03_game_engine/minimap/is_valid_map_pos.c
 
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)

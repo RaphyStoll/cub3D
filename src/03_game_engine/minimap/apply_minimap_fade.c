@@ -1,12 +1,13 @@
+
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minimap_fade.c                                     :+:      :+:    :+:   */
+/*   apply_minimap_fade.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 18:59:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 18:59:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 19:20:32 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 19:20:51 by blucken          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +20,7 @@ static double	get_minimap_dist(int i, int j, int center_x, int center_y)
 
 static int	get_pixel_color(t_img *img, int i, int j)
 {
-	int	index;
+	int index;
 
 	index = j * img->line_length + i * (img->bits_per_pixel / 8);
 	return (*(unsigned int *)(img->addr + index));

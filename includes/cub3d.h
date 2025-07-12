@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 16:11:39 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 16:12:47 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 19:12:39 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 19:14:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,6 +78,7 @@ int				main(int argc, char **argv);
 int				exit_handler(t_data *data);
 void			init_data(t_data *data);
 void			cleanup(t_data *data);
+void			cleanup_mlx(t_data *data);
 void			init_doors(t_data *data);
 int				parse_map(t_data *data, char *file_path);
 int				parse_color(char *line);
@@ -177,6 +178,13 @@ void			my_mlx_pixel_put(t_img *img, int x, int y, int color);
 void			my_mlx_pixel_put_blend(t_img *img, int x, int y, int new_color, double alpha);
 void			init_minimap(t_data *data);
 void			draw_minimap(t_data *data);
+void			clear_minimap(t_data *data);
+void			draw_player_marker(t_data *data);
+void			draw_rotated_cell(t_data *data, int map_x, int map_y, int color, int view_radius);
+void			apply_minimap_fade(t_data *data);
+void			merge_minimap_to_main_image(t_data *data);
+int				is_valid_map_position(t_data *data, int x, int y, int view_radius);
+double			get_alpha_from_color(int color);
 
 
 
