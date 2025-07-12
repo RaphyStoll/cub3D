@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:28:29 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 18:57:58 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/12 19:00:57 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,6 @@
 
 int	render_key(t_data *data)
 {
-	rendering(data);
+	render_3d(data);
 	return (0);
 }
