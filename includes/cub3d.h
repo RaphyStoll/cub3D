@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 15:24:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/11 12:29:00 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/12 18:47:14 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,8 +145,8 @@ void			move_left(t_movectx *ctx);
 void			move_right(t_movectx *ctx);
 void			rotate_player(t_movectx *ctx, double angle);
 void			key_hook(t_data *data);
-int				handle_key(int keycode, t_data *data);
-int				handle_key_release(int keycode, t_data *data);
+int				handle_key(const int keycode, t_data *data);
+int				handle_key_release(const int keycode, t_data *data);
 int				render_key(t_data *data);
 void			setup_ray(t_ray *ray, const t_data *data, double cam_x);
 void			init_dda(t_ray *ray, const t_player *player);
