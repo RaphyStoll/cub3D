@@ -54,7 +54,7 @@
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="183,93,151,93,151,87,183,87"/>
 <area shape="rect" id="Node000008" href="$alloc__check_8c.html#ab406e1fd4bec1949d412fe55962e4f8e" title="Check if allocation was successful, exit with cleanup if not." alt="" coords="834,311,924,336"/>
 <area shape="poly" id="edge5_Node000007_Node000008" title=" " alt="" coords="1040,326,924,326,924,321,1040,321"/>
-<area shape="rect" id="Node000009" href="$key__hook_8c.html#ad004ce927f0fd86cc152913832a5401f" title=" " alt="" coords="833,412,924,438"/>
+<area shape="rect" id="Node000009" href="$exit__handler_8c.html#ad004ce927f0fd86cc152913832a5401f" title="Handles the exit event of the game." alt="" coords="833,412,924,438"/>
 <area shape="poly" id="edge6_Node000007_Node000009" title=" " alt="" coords="1054,347,963,395,919,414,917,409,961,390,1051,342"/>
 <area shape="rect" id="Node000006" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="231,387,280,412"/>
 <area shape="poly" id="edge12_Node000007_Node000006" title=" " alt="" coords="1041,337,962,351,871,360,793,364,661,362,529,361,451,366,360,377,281,395,280,389,360,371,451,361,528,356,661,357,793,358,870,355,962,346,1040,332"/>
@@ -66,7 +66,7 @@
 <area shape="poly" id="edge16_Node000007_Node000026" title=" " alt="" coords="1051,305,961,256,917,238,919,233,963,252,1054,300"/>
 <area shape="rect" id="Node000029" href="$array__memory_8c.html#a78cf0d46a587f150975a2ce091c9d8f3" title="Safe malloc for arrays with overflow protection." alt="" coords="603,177,731,203"/>
 <area shape="poly" id="edge27_Node000007_Node000029" title=" " alt="" coords="1069,299,1025,245,995,219,961,199,903,182,841,175,783,176,731,181,731,176,782,171,842,170,904,177,963,194,998,215,1029,242,1074,296"/>
-<area shape="rect" id="Node000010" href="$key__hook_8c.html#ad42d738261411cdca0fbb753db9c7f86" title=" " alt="" coords="623,412,711,438"/>
+<area shape="rect" id="Node000010" href="$handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="623,412,711,438"/>
 <area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="818,427,711,427,711,422,818,422"/>
 <area shape="rect" id="Node000011" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="410,387,488,412"/>
 <area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="818,413,747,402,604,396,488,400,488,394,604,391,748,397,819,408"/>

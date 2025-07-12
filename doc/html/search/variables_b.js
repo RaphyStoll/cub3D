@@ -3,7 +3,7 @@ var searchData=
   ['last_5fkeycode_0',['last_keycode',['../structs__data.html#abe0c2ebd3292ae300f7420e855fe42a3',1,'s_data']]],
   ['left_1',['left',['../structs__keys.html#ae9feb3920b091cfc9f08719877e7dcb7',1,'s_keys']]],
   ['length_5fmodifier_2',['length_modifier',['../structs__format__info.html#ab490c81c1a1bac8f3ce064a3dabefc7f',1,'s_format_info']]],
-  ['line_5fheight_3',['line_height',['../structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a',1,'s_ray']]],
+  ['line_5fheight_3',['line_height',['../structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a',1,'s_ray::line_height'],['../structs__draw__params.html#a35fc208a6bc08f38d4af4900c1a1bdd7',1,'s_draw_params::line_height']]],
   ['line_5flength_4',['line_length',['../structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c',1,'s_img']]],
   ['llval_5',['llval',['../unionu__value.html#a3a7453dcb3683b7fda400a16c3f9dc67',1,'u_value']]],
   ['loc_5ffont_5fatlassize_6',['loc_font_atlassize',['../structglsl__info__s.html#a43af2d97274dbd2b4eb4aa6393643d92',1,'glsl_info_s']]],

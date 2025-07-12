@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   key_hook.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 18:27:34 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 18:32:53 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/12 21:05:21 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 21:05:34 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

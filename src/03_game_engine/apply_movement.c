@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   apply_movement.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 20:29:18 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:30:31 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/12 21:01:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

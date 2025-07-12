@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['i_0',['i',['../structt__arg.html#ada3b11f7006b76612c0b917d1d0a9541',1,'t_arg']]],
+  ['i_0',['i',['../structs__point__in__rect__vars.html#aced231deb7ae2856b46ed38dd90e6cec',1,'s_point_in_rect_vars::i'],['../structs__bounds.html#a9037e82dfacae7ec3318ab591305c096',1,'s_bounds::i'],['../structt__arg.html#ada3b11f7006b76612c0b917d1d0a9541',1,'t_arg::i']]],
   ['id_1',['id',['../structs__sprite__config.html#adad458eddf3bb3df638d47755b1f3076',1,'s_sprite_config']]],
   ['im1_2',['im1',['../minilibx-linux_2test_2main_8c.html#ac6d7e1891b23c819456785fd504fc291',1,'main.c']]],
   ['im2_3',['im2',['../minilibx-linux_2test_2main_8c.html#a131350eeca2f96e9d1c824667f7ddace',1,'main.c']]],

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2012/07/20 19:07:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 19:21:12 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 21:52:04 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 21:52:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,9 +73,9 @@ void	draw_player_marker(t_data *data)
 
 	p.center_x = MINIMAP_SIZE / 2;
 	p.center_y = MINIMAP_SIZE / 2;
-	p.triangle_height = 7;
-	p.triangle_base = 6;
+	p.triangle_height = MINIMAP_SIZE / 20;
+	p.triangle_base = MINIMAP_SIZE / 25;
 	p.angle = 0;
 	get_triangle_points(&p, &t);
-	draw_filled_triangle(&data->minimap_img, &t, 0xFFFF0000);
+	draw_filled_triangle(&data->minimap_img, &t, PLAYER_COLOR);
 }

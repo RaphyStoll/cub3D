@@ -7,8 +7,9 @@ var searchData=
   ['ulval_4',['ulval',['../unionu__value.html#a8138f2544a0b25384cd14ccfedc8e688',1,'u_value']]],
   ['underline_5',['UNDERLINE',['../colors_8h.html#aaec1a65734e33bc49e8dc8d90e9546bc',1,'colors.h']]],
   ['uniq_5fbpp_6',['UNIQ_BPP',['../minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#aa0259e7d421e5d783b90b81040d094ec',1,'UNIQ_BPP:&#160;mlx_int.h'],['../minilibx__opengl_2mlx__int_8h.html#aa0259e7d421e5d783b90b81040d094ec',1,'UNIQ_BPP:&#160;mlx_int.h']]],
-  ['use_5fxshm_7',['use_xshm',['../structs__xvar.html#a045ccb4db44b6583f5187fca20434d16',1,'s_xvar']]],
-  ['usefull_20ressources_8',['Usefull ressources',['../md_doc_2ressources.html',1,'']]],
-  ['utils_2ec_9',['utils.c',['../utils_8c.html',1,'']]],
-  ['utils_2eh_10',['utils.h',['../utils_8h.html',1,'']]]
+  ['update_5fbbox_7',['update_bbox',['../minimap__utils_8c.html#ac402921c8b2e6f081070ce10d4c07480',1,'update_bbox(t_rect *bbox, double x, double y):&#160;minimap_utils.c'],['../calculate__rotated__corners_8c.html#ac402921c8b2e6f081070ce10d4c07480',1,'update_bbox(t_rect *bbox, double x, double y):&#160;calculate_rotated_corners.c']]],
+  ['use_5fxshm_8',['use_xshm',['../structs__xvar.html#a045ccb4db44b6583f5187fca20434d16',1,'s_xvar']]],
+  ['usefull_20ressources_9',['Usefull ressources',['../md_doc_2ressources.html',1,'']]],
+  ['utils_2ec_10',['utils.c',['../utils_8c.html',1,'']]],
+  ['utils_2eh_11',['utils.h',['../utils_8h.html',1,'']]]
 ];

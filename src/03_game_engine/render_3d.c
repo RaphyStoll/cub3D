@@ -9,6 +9,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
+{
+	printf("Center ray: "
+		"dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n",
+		ray->perp_wall_dist, l_h, d_s, d_e, ray->map_x, ray->map_y);
+}
 static void render_column(t_data *data, t_ray *ray, int x)
 {
 	int	y;
@@ -36,12 +42,6 @@ static void render_column(t_data *data, t_ray *ray, int x)
 	data->z_buffer[x] = ray->perp_wall_dist;
 }
 
-static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
-{
-	printf("Center ray: "
-		"dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n",
-		ray->perp_wall_dist, l_h, d_s, d_e, ray->map_x, ray->map_y);
-}
 
 static void	clear_image(t_data *data)
 {

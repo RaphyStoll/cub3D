@@ -21,6 +21,6 @@ var searchData=
   ['door_5ftexture_18',['door_texture',['../structs__map.html#a54b7fa2d28d23304e25ecb8ff5d92c84',1,'s_map::door_texture'],['../structs__data.html#a1d6bfd767cd1180e79f73e31bc4b4ace',1,'s_data::door_texture']]],
   ['door_5ftype_19',['door_type',['../structs__door.html#ad88c6b801589bc54e3656c1da252d27c',1,'s_door']]],
   ['doors_20',['doors',['../structs__data.html#aa6e6458e43b57b5bee2a16008423dc6d',1,'s_data']]],
-  ['draw_5fend_21',['draw_end',['../structs__ray.html#a667166588d372445aa7a20f46fbb4dfb',1,'s_ray']]],
-  ['draw_5fstart_22',['draw_start',['../structs__ray.html#a0c5836353a39b1dcac03d4c5cfb04b15',1,'s_ray']]]
+  ['draw_5fend_21',['draw_end',['../structs__ray.html#a667166588d372445aa7a20f46fbb4dfb',1,'s_ray::draw_end'],['../structs__draw__params.html#abeb94b11c84ea0183ac0e4c4faa3a51c',1,'s_draw_params::draw_end']]],
+  ['draw_5fstart_22',['draw_start',['../structs__ray.html#a0c5836353a39b1dcac03d4c5cfb04b15',1,'s_ray::draw_start'],['../structs__draw__params.html#ad1206389cf49f99e0a77170be99c4e80',1,'s_draw_params::draw_start']]]
 ];

@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/12 20:56:13 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/12 21:05:53 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -106,8 +106,6 @@ SRCFILES = 00_init/main.c \
 		   utils/is_empty_line.c \
 		   utils/pixel_utils.c \
 		   utils/get_alpha.c \
-		   03_game_engine/render.c \
-		   03_game_engine/render_2d.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/init_dda.c \
 		   03_game_engine/setup_ray.c \
@@ -115,6 +113,10 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/shade_utils.c \
 		   03_game_engine/textures_utils.c \
 		   03_game_engine/compute_line_height.c \
+		   03_game_engine/compute_draw_limits.c \
+		   03_game_engine/compute_perp_dist.c \
+		   03_game_engine/move_player.c \
+		   03_game_engine/apply_movement.c \
 		   03_game_engine/player_move_backward.c \
 		   03_game_engine/player_move_forward.c \
 		   03_game_engine/player_collision.c \

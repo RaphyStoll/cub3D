@@ -1,0 +1,17 @@
+<map id="player_move_backward" name="player_move_backward">
+<area shape="rect" id="Node000001" title="Moves the player backward in the direction they are facing." alt="" coords="5,60,164,86"/>
+<area shape="rect" id="Node000002" href="$apply__movement_8c.html#a447aa60450ff1b1abbeb5aa93372acc8" title="Applies the movement to the player if the new position is valid." alt="" coords="220,31,340,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,58,204,52,204,57,165,64"/>
+<area shape="rect" id="Node000008" href="$player__move__backward_8c.html#a45b5a72b699119acc8a36ea320fa4fe1" title=" " alt="" coords="212,80,348,121"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="165,82,197,86,196,92,164,87"/>
+<area shape="rect" id="Node000003" href="$player__collision_8c.html#a130a6bd5874695314c90123e5b780d2f" title="Checks if the player&#39;s position is valid (not colliding with walls)." alt="" coords="396,31,513,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="340,41,381,41,381,46,340,46"/>
+<area shape="rect" id="Node000004" href="$player__collision_8c.html#a65993a83bd3b17a8ff5ac0b2d474f182" title=" " alt="" coords="561,31,725,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="514,41,545,41,545,46,514,46"/>
+<area shape="rect" id="Node000005" href="$player__collision_8c.html#a83635f538a499f9cfddbcdd7f6dafeb3" title=" " alt="" coords="773,31,926,56"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="725,41,757,41,757,46,725,46"/>
+<area shape="rect" id="Node000006" href="$player__collision_8c.html#a557cf91fe03b85c1122c604ba5ea3217" title=" " alt="" coords="990,5,1079,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="926,30,975,24,976,29,927,36"/>
+<area shape="rect" id="Node000007" href="$player__collision_8c.html#a665444805a62814e653601d32310094a" title=" " alt="" coords="974,55,1095,80"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="927,51,959,55,958,60,926,56"/>
+</map>

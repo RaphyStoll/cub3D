@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['a_0',['a',['../structs__keys.html#a193990277d5ea665370bbe600c926053',1,'s_keys']]],
+  ['a_0',['a',['../structs__triangle.html#ad73d2e1a79b76f3c58aa097d1f23b1b5',1,'s_triangle::a'],['../structs__keys.html#a193990277d5ea665370bbe600c926053',1,'s_keys::a']]],
   ['add_5fdoor_5fat_5fposition_1',['add_door_at_position',['../doors_8c.html#a2372917327cd0849f2d6a73e2d7be5f8',1,'doors.c']]],
   ['add_5fimg_5fto_5fctx_2',['add_img_to_ctx',['../minilibx__opengl__20191021_2mlx__new__image_8m.html#ad5264393d1ca9d9765ca4b4bc3de5c47',1,'add_img_to_ctx(mlx_img_list_t *img, mlx_win_list_t *win):&#160;mlx_new_image.m'],['../mlx__new__image_8m.html#ad5264393d1ca9d9765ca4b4bc3de5c47',1,'add_img_to_ctx(mlx_img_list_t *img, mlx_win_list_t *win):&#160;mlx_new_image.m']]],
   ['add_5fnew_5fspec_5flist_5fitem_3',['add_new_spec_list_item',['../split__format__str_8c.html#a7e53652b6a995d3e4e0ad05db28181ff',1,'split_format_str.c']]],
@@ -16,11 +16,18 @@ var searchData=
   ['allowed_5fdelimiters_13',['ALLOWED_DELIMITERS',['../split__format__str_8c.html#ab2e86308a01a6ddf249fdb758e6bbea8',1,'split_format_str.c']]],
   ['alternate_14',['alternate',['../structt__spec.html#abd25eaeac8ffdc4d4717e02ee05f9ba3',1,'t_spec']]],
   ['alternate_5fform_15',['alternate_form',['../structs__format__info.html#a120d8a4423be323706006ab94b909195',1,'s_format_info']]],
-  ['appid_16',['appid',['../structmlx__ptr__s.html#aa6d3c227ed284896a915e1e61ddba0c2',1,'mlx_ptr_s']]],
-  ['apply_5fdirection_5frotation_17',['apply_direction_rotation',['../player__rotation_012_8c.html#a7ac3d544cbf0ea429999c1c16a12ebd6',1,'apply_direction_rotation(t_data *data, double angle, double old_dir_x):&#160;player_rotation 2.c'],['../player__rotation_8c.html#a7ac3d544cbf0ea429999c1c16a12ebd6',1,'apply_direction_rotation(t_data *data, double angle, double old_dir_x):&#160;player_rotation.c']]],
-  ['apply_5fmovement_18',['apply_movement',['../player__movement_012_8c.html#a502f749bda955cab778c5d099c1f13a6',1,'apply_movement(t_data *data, double new_x, double new_y):&#160;player_movement 2.c'],['../player__movement_8c.html#a502f749bda955cab778c5d099c1f13a6',1,'apply_movement(t_data *data, double new_x, double new_y):&#160;player_movement.c']]],
-  ['apply_5fplane_5frotation_19',['apply_plane_rotation',['../player__rotation_012_8c.html#af6e8a2c4b082c378a52cf8aefb02b686',1,'apply_plane_rotation(t_data *data, double angle, double old_plane_x):&#160;player_rotation 2.c'],['../player__rotation_8c.html#af6e8a2c4b082c378a52cf8aefb02b686',1,'apply_plane_rotation(t_data *data, double angle, double old_plane_x):&#160;player_rotation.c']]],
-  ['apply_5fstrafe_5fmovement_20',['apply_strafe_movement',['../player__strafe_012_8c.html#aff033e424b4d7708176707e2b6446023',1,'apply_strafe_movement(t_data *data, double new_x, double new_y):&#160;player_strafe 2.c'],['../player__strafe_8c.html#aff033e424b4d7708176707e2b6446023',1,'apply_strafe_movement(t_data *data, double new_x, double new_y):&#160;player_strafe.c']]],
-  ['array_5fcleanup_2ec_21',['array_cleanup.c',['../array__cleanup_8c.html',1,'']]],
-  ['array_5fmemory_2ec_22',['array_memory.c',['../array__memory_8c.html',1,'']]]
+  ['angle_16',['angle',['../structs__rotated__cell__ctx.html#a9312e2777ba9b95f085aa8191e7727d0',1,'s_rotated_cell_ctx::angle'],['../structs__triangle__params.html#aaedd1d44305ef6c01d3812aedf503336',1,'s_triangle_params::angle']]],
+  ['appid_17',['appid',['../structmlx__ptr__s.html#aa6d3c227ed284896a915e1e61ddba0c2',1,'mlx_ptr_s']]],
+  ['apply_5fdirection_5frotation_18',['apply_direction_rotation',['../player__rotation_8c.html#a7ac3d544cbf0ea429999c1c16a12ebd6',1,'player_rotation.c']]],
+  ['apply_5ffade_5fpixel_19',['apply_fade_pixel',['../apply__minimap__fade_8c.html#a441d8245b5997566d4e91a06db0868be',1,'apply_minimap_fade.c']]],
+  ['apply_5fminimap_5ffade_20',['apply_minimap_fade',['../cub3d_8h.html#a8bee9c83b9052d5d0e9bf97ab06b572b',1,'apply_minimap_fade(t_data *data):&#160;apply_minimap_fade.c'],['../apply__minimap__fade_8c.html#a8bee9c83b9052d5d0e9bf97ab06b572b',1,'apply_minimap_fade(t_data *data):&#160;apply_minimap_fade.c']]],
+  ['apply_5fminimap_5ffade_2ec_21',['apply_minimap_fade.c',['../apply__minimap__fade_8c.html',1,'']]],
+  ['apply_5fmovement_22',['apply_movement',['../cub3d_8h.html#a447aa60450ff1b1abbeb5aa93372acc8',1,'apply_movement(t_data *data, double new_x, double new_y):&#160;apply_movement.c'],['../apply__movement_8c.html#a447aa60450ff1b1abbeb5aa93372acc8',1,'apply_movement(t_data *data, double new_x, double new_y):&#160;apply_movement.c']]],
+  ['apply_5fmovement_2ec_23',['apply_movement.c',['../apply__movement_8c.html',1,'']]],
+  ['apply_5fplane_5frotation_24',['apply_plane_rotation',['../player__rotation_8c.html#af6e8a2c4b082c378a52cf8aefb02b686',1,'player_rotation.c']]],
+  ['apply_5fstrafe_5fmovement_25',['apply_strafe_movement',['../player__strafe_8c.html#aff033e424b4d7708176707e2b6446023',1,'player_strafe.c']]],
+  ['array_5fcleanup_2ec_26',['array_cleanup.c',['../array__cleanup_8c.html',1,'']]],
+  ['array_5fmemory_2ec_27',['array_memory.c',['../array__memory_8c.html',1,'']]],
+  ['arrow_5fkeys_28',['arrow_keys',['../handle__key_8c.html#a946f85ecbab083ae22db8aa28d4b0749',1,'handle_key.c']]],
+  ['arrow_5fkeys_5frelease_29',['arrow_keys_release',['../handle__key__release_8c.html#aca10ab6914111c0ac42694c5ffe51afc',1,'handle_key_release.c']]]
 ];

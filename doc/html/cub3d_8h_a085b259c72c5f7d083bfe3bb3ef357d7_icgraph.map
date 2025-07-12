@@ -1,15 +1,13 @@
 <map id="move_player" name="move_player">
-<area shape="rect" id="Node000001" title=" " alt="" coords="610,31,705,56"/>
-<area shape="rect" id="Node000002" href="$render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="484,31,562,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="594,46,562,46,562,41,594,41"/>
-<area shape="rect" id="Node000003" href="$render_8c.html#a28d885c4b7a03fe40434261e1e5e8e49" title=" " alt="" coords="361,31,436,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="468,46,436,46,436,41,468,41"/>
-<area shape="rect" id="Node000004" href="$key__hook_8c.html#a6ee6b124b10b8eea92b6875408bac940" title=" " alt="" coords="228,31,313,56"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="346,46,314,46,314,41,346,41"/>
-<area shape="rect" id="Node000005" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="103,31,180,56"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="213,46,181,46,181,41,213,41"/>
-<area shape="rect" id="Node000006" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,55,31"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="87,34,55,26,56,21,88,29"/>
-<area shape="rect" id="Node000007" href="$platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,55,55,80"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="88,58,56,65,55,60,87,52"/>
+<area shape="rect" id="Node000001" title="Moves the player based on the current key states." alt="" coords="488,31,583,56"/>
+<area shape="rect" id="Node000002" href="$render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="361,31,440,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="472,46,440,46,440,41,472,41"/>
+<area shape="rect" id="Node000003" href="$key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="228,31,313,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="346,46,314,46,314,41,346,41"/>
+<area shape="rect" id="Node000004" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="103,31,180,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="213,46,181,46,181,41,213,41"/>
+<area shape="rect" id="Node000005" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,55,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="87,34,55,26,56,21,88,29"/>
+<area shape="rect" id="Node000006" href="$platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,55,55,80"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="88,58,56,65,55,60,87,52"/>
 </map>

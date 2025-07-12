@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['c_0',['c',['../structt__arg.html#adda59bf8944340cf166f4dc1c352f926',1,'t_arg']]],
+  ['c_0',['c',['../structs__triangle.html#a52a0a725ecc641b72b0d384cd058d144',1,'s_triangle::c'],['../structt__arg.html#adda59bf8944340cf166f4dc1c352f926',1,'t_arg::c']]],
   ['cam_5fx_5fl_1',['cam_x_l',['../structs__ray.html#a0b281729bbc7aed7930bd5ec59db54f2',1,'s_ray']]],
   ['cam_5fx_5fm_2',['cam_x_m',['../structs__ray.html#a1aade05a070415a7f53db82a02990f86',1,'s_ray']]],
   ['cam_5fx_5fq1_3',['cam_x_q1',['../structs__ray.html#ab78eca368b94bfbf12f716dc4f48b5a9',1,'s_ray']]],
@@ -9,11 +9,17 @@ var searchData=
   ['ceiling_6',['ceiling',['../structs__textures.html#a30d9fa188b49f9b5b3ba64b6de20e96b',1,'s_textures']]],
   ['ceiling_5fcolor_7',['ceiling_color',['../structs__map.html#a569ba0469bdeef2b8a2e17f39905550d',1,'s_map::ceiling_color'],['../structs__data.html#aac4b0d04a92d264cbd35bb2e514c1572',1,'s_data::ceiling_color']]],
   ['ceiling_5ftexture_8',['ceiling_texture',['../structs__map.html#ad6372613bf1f43314a221b16b4436524',1,'s_map']]],
-  ['cmap_9',['cmap',['../structs__xvar.html#a3d2ef017746451a78318c57ff7fe3a38',1,'s_xvar']]],
-  ['col_10',['col',['../structs__xpm__col.html#a2e64165367376d62768b271140048527',1,'s_xpm_col']]],
-  ['color_11',['color',['../structs__col__name.html#a994337a5c9b74d1ae1ead5cf5df09d6f',1,'s_col_name::color'],['../structpng__info__s.html#add5980f533f27183c8c92253885a7734',1,'png_info_s::color']]],
-  ['content_12',['content',['../structs__list.html#a887c5bef2e49ae67ac16e27166bb789a',1,'s_list::content'],['../structs__spec__list.html#a8858ffa532110d0b575b2b6cd51e2791',1,'s_spec_list::content']]],
-  ['conv_13',['conv',['../structt__spec.html#a54058236a7b23bdf5fa5d4bd4b62af2f',1,'t_spec']]],
-  ['crc_5ftable_14',['crc_table',['../minilibx__opengl__20191021_2mlx__png_8c.html#a41bc12f8538bfbf118f69b129b994a7e',1,'crc_table:&#160;mlx_png.c'],['../mlx__png_8c.html#a41bc12f8538bfbf118f69b129b994a7e',1,'crc_table:&#160;mlx_png.c']]],
-  ['ctx_15',['ctx',['../interfaceMlxWin.html#a41c9cbd2e497d1e8a9099c5dfcaeb31f',1,'MlxWin']]]
+  ['cell_5fdist_9',['cell_dist',['../structs__cell__params.html#ad1b4add6a1cfe3a47e6f0b0e45f50d10',1,'s_cell_params']]],
+  ['cell_5fsize_10',['cell_size',['../structs__rotated__cell__ctx.html#a0ccc1d88be9e2220a767c0470415f642',1,'s_rotated_cell_ctx']]],
+  ['center_5fx_11',['center_x',['../structs__rotated__cell__ctx.html#ae861afe589305e1961e889e603bed426',1,'s_rotated_cell_ctx::center_x'],['../structs__triangle__params.html#a9fcc1bdcfb73deffe4ecae4943d1af0e',1,'s_triangle_params::center_x'],['../structs__fade.html#a82411f22033233fce7b8bb5f1fde9f9b',1,'s_fade::center_x']]],
+  ['center_5fy_12',['center_y',['../structs__rotated__cell__ctx.html#a896937d912c1159af4a900eddf4adc72',1,'s_rotated_cell_ctx::center_y'],['../structs__triangle__params.html#a458a9f492502f40fb63f469d27d5d2dc',1,'s_triangle_params::center_y'],['../structs__fade.html#acd1665ecc03c9b0025fe2573ae216cba',1,'s_fade::center_y']]],
+  ['cmap_13',['cmap',['../structs__xvar.html#a3d2ef017746451a78318c57ff7fe3a38',1,'s_xvar']]],
+  ['col_14',['col',['../structs__xpm__col.html#a2e64165367376d62768b271140048527',1,'s_xpm_col']]],
+  ['color_15',['color',['../structs__cell__params.html#af4fece4092e8422b93f7c9b9de6428b6',1,'s_cell_params::color'],['../structs__col__name.html#a994337a5c9b74d1ae1ead5cf5df09d6f',1,'s_col_name::color'],['../structpng__info__s.html#add5980f533f27183c8c92253885a7734',1,'png_info_s::color']]],
+  ['content_16',['content',['../structs__list.html#a887c5bef2e49ae67ac16e27166bb789a',1,'s_list::content'],['../structs__spec__list.html#a8858ffa532110d0b575b2b6cd51e2791',1,'s_spec_list::content']]],
+  ['conv_17',['conv',['../structt__spec.html#a54058236a7b23bdf5fa5d4bd4b62af2f',1,'t_spec']]],
+  ['corners_18',['corners',['../structs__cell__point.html#ae2e2ba3315454fae6d3ccb80cc044e98',1,'s_cell_point']]],
+  ['crc_5ftable_19',['crc_table',['../minilibx__opengl__20191021_2mlx__png_8c.html#a41bc12f8538bfbf118f69b129b994a7e',1,'crc_table:&#160;mlx_png.c'],['../mlx__png_8c.html#a41bc12f8538bfbf118f69b129b994a7e',1,'crc_table:&#160;mlx_png.c']]],
+  ['cross_5fproduct_20',['cross_product',['../structs__point__in__rect__vars.html#aa712db3a880568188c52f6fe789960bd',1,'s_point_in_rect_vars']]],
+  ['ctx_21',['ctx',['../interfaceMlxWin.html#a41c9cbd2e497d1e8a9099c5dfcaeb31f',1,'MlxWin']]]
 ];

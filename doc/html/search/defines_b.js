@@ -5,9 +5,16 @@ var searchData=
   ['max_5fevent_2',['MAX_EVENT',['../minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#a7ca6e01a1aa8d5ec6f0f066fe7fd84af',1,'MAX_EVENT:&#160;mlx_int.h'],['../minilibx__opengl_2mlx__int_8h.html#a7ca6e01a1aa8d5ec6f0f066fe7fd84af',1,'MAX_EVENT:&#160;mlx_int.h']]],
   ['max_5fnumber_5fbreakpoints_3',['MAX_NUMBER_BREAKPOINTS',['../stop__time_8c.html#a07fd15c159cef5e53b979703333f1a02',1,'stop_time.c']]],
   ['max_5fpixel_5fnb_4',['MAX_PIXEL_NB',['../minilibx__opengl_2minilibx__opengl__20191021_2mlx__int_8h.html#acd021124e5324cfb6703c5057608e0ac',1,'MAX_PIXEL_NB:&#160;mlx_int.h'],['../minilibx__opengl_2mlx__int_8h.html#acd021124e5324cfb6703c5057608e0ac',1,'MAX_PIXEL_NB:&#160;mlx_int.h']]],
-  ['mlx_5fmax_5fevent_5',['MLX_MAX_EVENT',['../minilibx-linux_2mlx__int_8h.html#abd398e8b73d8cbaf292e75c8d682b21c',1,'mlx_int.h']]],
-  ['mlx_5ftype_5fshm_6',['MLX_TYPE_SHM',['../minilibx-linux_2mlx__int_8h.html#aac77e0bbee3c109698c937c71b41955c',1,'mlx_int.h']]],
-  ['mlx_5ftype_5fshm_5fpixmap_7',['MLX_TYPE_SHM_PIXMAP',['../minilibx-linux_2mlx__int_8h.html#a95e9acdf20214aa7d36a68a3171e619c',1,'mlx_int.h']]],
-  ['mlx_5ftype_5fximage_8',['MLX_TYPE_XIMAGE',['../minilibx-linux_2mlx__int_8h.html#a4a639d96c690afc0eca054d69501103c',1,'mlx_int.h']]],
-  ['move_5fspeed_9',['MOVE_SPEED',['../cub3d_8h.html#a1701ac0f424440a3abf2e2fbea71d9e8',1,'cub3d.h']]]
+  ['minimap_5fbase_5fopacity_5',['MINIMAP_BASE_OPACITY',['../cub3d_8h.html#a9680eeb59684d9e8d41e3605787aa094',1,'cub3d.h']]],
+  ['minimap_5ffade_5fratio_6',['MINIMAP_FADE_RATIO',['../cub3d_8h.html#a80d0fda8b7ecea2bb5e2ecb271e68974',1,'cub3d.h']]],
+  ['minimap_5finner_5fopacity_7',['MINIMAP_INNER_OPACITY',['../cub3d_8h.html#aea9c2ad52356d6dbc98cb9d22f33b2fd',1,'cub3d.h']]],
+  ['minimap_5fradius_8',['MINIMAP_RADIUS',['../cub3d_8h.html#adf3fdaa943bec32a8871874c7c21867a',1,'cub3d.h']]],
+  ['minimap_5fscale_9',['MINIMAP_SCALE',['../cub3d_8h.html#ae5a7257cbf092372441b3312f113c1dc',1,'cub3d.h']]],
+  ['minimap_5fsize_10',['MINIMAP_SIZE',['../cub3d_8h.html#a0c6924741c71ffd61435b740c19918f4',1,'cub3d.h']]],
+  ['minimap_5ftile_5fmultiplier_11',['MINIMAP_TILE_MULTIPLIER',['../cub3d_8h.html#a4b7ae061afd0f5616bab726be470682b',1,'cub3d.h']]],
+  ['mlx_5fmax_5fevent_12',['MLX_MAX_EVENT',['../minilibx-linux_2mlx__int_8h.html#abd398e8b73d8cbaf292e75c8d682b21c',1,'mlx_int.h']]],
+  ['mlx_5ftype_5fshm_13',['MLX_TYPE_SHM',['../minilibx-linux_2mlx__int_8h.html#aac77e0bbee3c109698c937c71b41955c',1,'mlx_int.h']]],
+  ['mlx_5ftype_5fshm_5fpixmap_14',['MLX_TYPE_SHM_PIXMAP',['../minilibx-linux_2mlx__int_8h.html#a95e9acdf20214aa7d36a68a3171e619c',1,'mlx_int.h']]],
+  ['mlx_5ftype_5fximage_15',['MLX_TYPE_XIMAGE',['../minilibx-linux_2mlx__int_8h.html#a4a639d96c690afc0eca054d69501103c',1,'mlx_int.h']]],
+  ['move_5fspeed_16',['MOVE_SPEED',['../cub3d_8h.html#a1701ac0f424440a3abf2e2fbea71d9e8',1,'cub3d.h']]]
 ];

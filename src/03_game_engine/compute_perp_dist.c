@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   compute_perp_dist.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:16:39 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:17:56 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/12 21:03:54 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 21:04:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

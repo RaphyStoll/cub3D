@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:56:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:56:56 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 21:52:28 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 21:53:30 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,13 +62,14 @@
 #  define SPRINT_FACTOR 1.4
 # endif
 
-# define MINIMAP_SCALE 8
-# define MINIMAP_SIZE 126
-# define MINIMAP_RADIUS 20
+# define MINIMAP_SCALE 15
+# define MINIMAP_SIZE 256
+# define MINIMAP_RADIUS 45
 # define MINIMAP_TILE_MULTIPLIER 1.2
 # define MINIMAP_FADE_RATIO 0.7
 # define MINIMAP_BASE_OPACITY 0.9
-# define MINIMAP_INNER_OPACITY 0xE0
+# define MINIMAP_INNER_OPACITY 0xFF
+# define PLAYER_COLOR 0xFFFF0000
 
 int				main(int argc, char **argv);
 int				exit_handler(t_data *data);
@@ -143,7 +144,7 @@ void			draw_ceiling_color(t_data *data);
 void			draw_ceiling_texture(t_data *data);
 void			draw_floor_texture(t_data *data);
 void			draw_floor_color(t_data *data);
-void			draw_floor_and_ceiling(t_data *data);t_ray			*init_ray(t_data *data);
+void			draw_floor_and_ceiling(t_data *data);
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);

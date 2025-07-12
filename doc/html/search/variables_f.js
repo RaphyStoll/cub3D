@@ -31,5 +31,7 @@ var searchData=
   ['pshm_5fformat_28',['pshm_format',['../structs__xvar.html#aa8d070427bb568897cb73ca2972af8c4',1,'s_xvar']]],
   ['ptr_5fmalloc_29',['ptr_malloc',['../structs__typed__ptr.html#a3bbeb078c75db86bce2da6f615a4936b',1,'s_typed_ptr']]],
   ['ptr_5fstorage_30',['ptr_storage',['../structs__typed__ptr.html#a9debc9e31765ddbcbfb62e5141a3367b',1,'s_typed_ptr']]],
-  ['pval_31',['pval',['../unionu__value.html#a5c701f5c814792a8a93e4d39f591ebf7',1,'u_value']]]
+  ['pval_31',['pval',['../unionu__value.html#a5c701f5c814792a8a93e4d39f591ebf7',1,'u_value']]],
+  ['px_32',['px',['../structs__cell__point.html#aaa41af933640252ecad8bc444364ca06',1,'s_cell_point']]],
+  ['py_33',['py',['../structs__cell__point.html#ac74f90208456f660b046b8260510b41f',1,'s_cell_point']]]
 ];

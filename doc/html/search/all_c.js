@@ -15,7 +15,7 @@ var searchData=
   ['light_5fred_12',['LIGHT_RED',['../colors_8h.html#a664c8f5b9d90f79a49a16960b9ccedba',1,'colors.h']]],
   ['light_5fwhite_13',['LIGHT_WHITE',['../colors_8h.html#abb735fb8c356b29b50009c6e7c65a4cf',1,'colors.h']]],
   ['light_5fyellow_14',['LIGHT_YELLOW',['../colors_8h.html#ad7da59b014179135247b7e8786c0c2f4',1,'colors.h']]],
-  ['line_5fheight_15',['line_height',['../structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a',1,'s_ray']]],
+  ['line_5fheight_15',['line_height',['../structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a',1,'s_ray::line_height'],['../structs__draw__params.html#a35fc208a6bc08f38d4af4900c1a1bdd7',1,'s_draw_params::line_height']]],
   ['line_5flength_16',['line_length',['../structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c',1,'s_img']]],
   ['linux_5foutput_5fptr_5fnull_17',['LINUX_OUTPUT_PTR_NULL',['../null__str_8h.html#a42f56fcfed3f203ef126af7c48abb2e8',1,'null_str.h']]],
   ['linux_5foutput_5fstr_5fnull_18',['LINUX_OUTPUT_STR_NULL',['../null__str_8h.html#a17a18acdb3a6e57e2e98051c466279f1',1,'null_str.h']]],

@@ -29,6 +29,7 @@ var searchData=
   ['vbuffer_26',['vbuffer',['../structmlx__img__ctx__s.html#a9ba62f6c89edf7706270e06b7a16aff5',1,'mlx_img_ctx_s']]],
   ['verify_5fcolors_27',['verify_colors',['../cub3d_8h.html#aa4f0fe7a2e7e6e4ce5e33ca7751dd351',1,'cub3d.h']]],
   ['vertexes_28',['vertexes',['../structmlx__img__list__s.html#a538ae95a305829ce72d995ed1ba6669e',1,'mlx_img_list_s']]],
-  ['view_5flength_29',['VIEW_LENGTH',['../libs_2render2d_2render__2d_8c.html#a06db85516293e74c43354949da7d9f30',1,'render_2d.c']]],
-  ['visual_30',['visual',['../structs__xvar.html#a240e6e61d2fcd530b572b42618820fd4',1,'s_xvar']]]
+  ['view_5flength_29',['VIEW_LENGTH',['../render__2d_8c.html#a06db85516293e74c43354949da7d9f30',1,'render_2d.c']]],
+  ['view_5fradius_30',['view_radius',['../structs__cell__params.html#a7de183e3a8c34a1487efe19df5b92983',1,'s_cell_params']]],
+  ['visual_31',['visual',['../structs__xvar.html#a240e6e61d2fcd530b572b42618820fd4',1,'s_xvar']]]
 ];
