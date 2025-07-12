@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/09 15:24:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/11 12:29:00 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/12 16:11:39 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 16:12:47 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,14 @@
 # ifndef SPRINT_FACTOR
 #  define SPRINT_FACTOR 1.4
 # endif
+
+# define MINIMAP_SCALE 8
+# define MINIMAP_SIZE 126
+# define MINIMAP_RADIUS 20
+# define MINIMAP_TILE_MULTIPLIER 1.2
+# define MINIMAP_FADE_RATIO 0.7
+# define MINIMAP_BASE_OPACITY 0.9
+# define MINIMAP_INNER_OPACITY 0xE0
 
 int				main(int argc, char **argv);
 int				exit_handler(t_data *data);
@@ -133,8 +141,9 @@ char			*get_first_map_line(int fd);
 void			initialize_map_data(t_data *data);
 int				count_total_zeros(t_data *data, int *out_x, int *out_y);
 int				flood_fill_count(t_data *data, int x, int y);
-
-
+void			put_pixel(t_img *img, int x, int y, int color);
+void			draw_ceiling_floor(t_data *data);
+void			draw_ceiling_color(t_data *data);
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
@@ -164,5 +173,12 @@ bool			player_move_forward(t_data *data);
 bool			player_move_backward(t_data *data);
 bool			player_strafe_left(t_data *data);
 bool			player_strafe_right(t_data *data);
+void			my_mlx_pixel_put(t_img *img, int x, int y, int color);
+void			my_mlx_pixel_put_blend(t_img *img, int x, int y, int new_color, double alpha);
+void			init_minimap(t_data *data);
+void			draw_minimap(t_data *data);
+
+
+
 
 #endif

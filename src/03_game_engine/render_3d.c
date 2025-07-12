@@ -9,16 +9,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static void my_mlx_pixel_put(t_img *img, int x, int y, int color)
-{
-    char *dst;
-
-    dst = img->addr + (y * img->line_length
-                       + x * (img->bits_per_pixel / 8));
-    *(unsigned int *)dst = color;
-}
-
-
 static void render_column(t_data *data, t_ray *ray, int x)
 {
 	int     y;
@@ -93,11 +83,14 @@ bool	render_3d(t_data *data)
 	clear_image(data);
 	x = 0;
 	move_player(data);
+	draw_ceiling_floor(data);
 	while (x < data->img.width)
 	{
 		render_column(data, ray, x);
 		x++;
 	}
+	
+	draw_minimap(data);
 	mlx_put_image_to_window(data->mlx, data->win,
 		data->img.img, 0, 0);
 	return (true);

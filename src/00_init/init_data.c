@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/10 23:01:28 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/10 23:04:45 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 14:37:20 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 14:37:25 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	init_data(t_data *data)
 	data->player.movespeed = MOVE_SPEED;
 	data->player.rotspeed = ROT_SPEED;
 	init_z_buffer(data);
+	init_minimap(data);
 	if (DEBUG_MODE)
 		data->debug_mode = 1;
 	printf_debug("Data initialized successfully\n");

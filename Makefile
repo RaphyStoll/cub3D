@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/09 15:18:08 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/12 14:47:16 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -56,6 +56,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
 		   00_init/cleanup.c \
 		   00_init/cleanup_mlx.c \
+		   00_init/minimap_init.c \
 		   00_init/init_doors.c \
 		   00_init/init_sprites.c \
 		   00_init/create_rgb.c \
@@ -98,6 +99,7 @@ SRCFILES = 00_init/main.c \
 		   utils/memory_cleanup.c \
 		   utils/safe_memory.c \
 		   utils/is_empty_line.c \
+		   utils/pixel_utils.c \
 		   03_game_engine/render.c \
 		   03_game_engine/render_2d.c \
 		   03_game_engine/render_3d.c \
@@ -113,7 +115,9 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/player_debug.c \
 		   03_game_engine/player_movement.c \
 		   03_game_engine/player_rotation.c \
-		   03_game_engine/player_strafe.c
+		   03_game_engine/player_strafe.c \
+		   03_game_engine/draw_floor_ceiling.c \
+		   03_game_engine/minimap.c
 
 
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/07/11 12:29:17 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/12 14:30:56 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 14:31:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,27 @@ typedef struct s_ray
 	int				draw_end;		// y de fin du dessin
 } t_ray;
 
+typedef struct s_cell_params
+{
+	int		color;
+	double	radius;
+	double	cell_dist;
+	int		view_radius;
+}	t_cell_params;
+
+/**
+ * @brief Parameters for door drawing
+ */
+typedef struct s_draw_params
+{
+	int		draw_start;
+	int		draw_end;
+	int		line_height;
+	int		tex_x;
+	double	shadingFactor;
+	double	open_percentage;
+}	t_draw_params;
+
 typedef struct s_map
 {
 	char			**grid;
@@ -146,6 +167,14 @@ typedef enum e_mode
 	MODE_HYBRID
 }	t_mode;
 
+typedef struct s_rect
+{
+	double	min_x;
+	double	min_y;
+	double	max_x;
+	double	max_y;
+}	t_rect;
+
 typedef struct s_data
 {
 	void			*mlx;
@@ -171,6 +200,8 @@ typedef struct s_data
 	int				max_sprites;
 	t_sprite_config	sprite_configs[8];
 	int				sprite_config_count;
+	int				minimap_enabled;
+	t_img			minimap_img;
 }					t_data;
 
 #endif

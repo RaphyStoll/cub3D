@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   window.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/14 11:44:24 by raphalme          #+#    #+#             */
-/*   Updated: 2025/07/11 12:29:44 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/12 16:04:28 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 16:04:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 # define WINDOW_H
 
 # ifndef WIN_WIDTH
-#  define WIN_WIDTH 1600
+#  define WIN_WIDTH 800
 # endif
 
 # ifndef TILE_SIZE
@@ -22,7 +22,7 @@
 # endif
 
 # ifndef WIN_HEIGHT
-#  define WIN_HEIGHT 1200
+#  define WIN_HEIGHT 600
 # endif
 
 # if defined(__APPLE__)
