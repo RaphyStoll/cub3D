@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 15:24:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 18:47:14 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/12 20:31:46 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,7 +134,7 @@ void			initialize_map_data(t_data *data);
 int				count_total_zeros(t_data *data, int *out_x, int *out_y);
 int				flood_fill_count(t_data *data, int x, int y);
 
-
+t_ray			*init_ray(t_data *data);
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
@@ -153,8 +153,10 @@ void			init_dda(t_ray *ray, const t_player *player);
 void			perform_dda(t_ray *ray, t_map *map);
 int				compute_line_height(double perp_dist, int screen_height);
 double			compute_perp_dist(t_ray *ray, t_player *player);
-void			compute_draw_limits(int line_height, int screen_height, int *draw_start, int *draw_end);
-int				select_wall_color(t_data *data, t_ray *ray, int y, int line_height);
+void			compute_draw_limits(int line_height, int screen_height,
+					int *draw_start, int *draw_end);
+int				select_wall_color(t_data *data, t_ray *ray,
+					int y, int line_height);
 int				shade_color(int color, int side);
 void			move_player(t_data *data);
 void			rotate_camera(t_data *data, double angle);
@@ -164,5 +166,5 @@ bool			player_move_forward(t_data *data);
 bool			player_move_backward(t_data *data);
 bool			player_strafe_left(t_data *data);
 bool			player_strafe_right(t_data *data);
-
+bool			apply_movement(t_data *data, double new_x, double new_y);
 #endif

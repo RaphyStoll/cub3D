@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:17 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 18:56:21 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/12 20:00:59 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 #include "../../libs/render2d/render_2d.h"
 #include "cub3d.h"
 
-static void move_key_release(const int keycode, t_data* data);
-static void arrow_keys_release(const int keycode, t_data *data);
-static void player_action_key_release(const int keycode, t_data *data);
-static void other_key_release(const int keycode, t_data *data);
+static void	move_key_release(const int keycode, t_data *data);
+static void	arrow_keys_release(const int keycode, t_data *data);
+static void	player_action_key_release(const int keycode, t_data *data);
+static void	other_key_release(const int keycode, t_data *data);
 
 /**
  * @brief Handles key release events from the user and
@@ -33,12 +33,10 @@ int	handle_key_release(const int keycode, t_data *data)
 	arrow_keys_release(keycode, data);
 	player_action_key_release(keycode, data);
 	other_key_release(keycode, data);
-	
-
 	return (0);
 }
 
-static void move_key_release(const int keycode, t_data* data)
+static void	move_key_release(const int keycode, t_data *data)
 {
 	if (keycode == KEY_W)
 		data->keys.w = false;
@@ -50,7 +48,7 @@ static void move_key_release(const int keycode, t_data* data)
 		data->keys.d = false;
 }
 
-static void arrow_keys_release(const int keycode, t_data *data)
+static void	arrow_keys_release(const int keycode, t_data *data)
 {
 	if (keycode == KEY_UP)
 		data->keys.w = false;
@@ -62,7 +60,7 @@ static void arrow_keys_release(const int keycode, t_data *data)
 		data->keys.left = false;
 }
 
-static void player_action_key_release(const int keycode, t_data *data)
+static void	player_action_key_release(const int keycode, t_data *data)
 {
 	if (keycode == KEY_SPACE)
 		data->keys.space = false;
@@ -70,7 +68,7 @@ static void player_action_key_release(const int keycode, t_data *data)
 		data->keys.shift = false;
 }
 
-static void other_key_release(const int keycode, t_data *data)
+static void	other_key_release(const int keycode, t_data *data)
 {
 	if (keycode == KEY_TAB)
 		data->keys.tab = false;

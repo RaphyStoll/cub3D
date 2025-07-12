@@ -62,6 +62,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/texture_loader.c \
 		   00_init/texture_manager.c \
 		   00_init/time.c \
+		   00_init/init_ray.c \
 		   00_init/doors.c \
 		   00_init/sprites.c \
 		   00_init/key_hook.c \
@@ -102,21 +103,23 @@ SRCFILES = 00_init/main.c \
 		   utils/memory_cleanup.c \
 		   utils/safe_memory.c \
 		   utils/is_empty_line.c \
-		   03_game_engine/render_2d.c \
 		   03_game_engine/render_3d.c \
-		   03_game_engine/render_hybride.c \
 		   03_game_engine/init_dda.c \
-		   03_game_engine/init_ray.c \
+		   03_game_engine/setup_ray.c \
 		   03_game_engine/perform_dda.c \
 		   03_game_engine/shade_utils.c \
 		   03_game_engine/textures_utils.c \
-		   03_game_engine/compute.c \
-		   03_game_engine/move_player.c \
+		   03_game_engine/compute_line_height.c \
+		   03_game_engine/player_move_backward.c \
+		   03_game_engine/player_move_forward.c \
 		   03_game_engine/player_collision.c \
 		   03_game_engine/player_debug.c \
-		   03_game_engine/player_movement.c \
 		   03_game_engine/player_rotation.c \
-		   03_game_engine/player_strafe.c
+		   03_game_engine/player_strafe.c \
+		   03_game_engine/compute_perp_dist.c \
+		   03_game_engine/apply_movement.c \
+		   03_game_engine/move_player.c \
+		   03_game_engine/compute_draw_limits.c 
 
 
 

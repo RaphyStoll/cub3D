@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   player_debug.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/12 19:56:42 by raphaelferr       #+#    #+#             */
+/*   Updated: 2025/07/12 20:24:57 by raphaelferr      ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "types.h"
 #include "cub3d.h"
 #include <stdio.h>
@@ -7,6 +19,11 @@ static void	print_player_info(t_data *data, int map_x, int map_y);
 static void	print_map_row(t_data *data, int map_x, int y);
 static char	get_map_char(t_data *data, int x, int y);
 
+/**
+ * @brief Prints the player's position and the surrounding map in debug mode.
+ *
+ * @param data Pointer to the game data structure.
+ */
 void	debug_player_position(t_data *data)
 {
 	int	map_x;

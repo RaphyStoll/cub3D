@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: Invalid date        by                   #+#    #+#             */
-/*   Updated: 2025/07/11 12:29:17 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/12 20:04:17 by raphaelferr       #+#    #+#             */
+/*   Updated: 2025/07/12 20:05:10 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,8 @@ typedef struct s_ray
 	double			ray_dir_y;		// dir Y du rayon
 	int				map_x;			// case X de la map où passe le rayon
 	int				map_y;			// case Y de la map où passe le rayon
-	double			side_dist_x;	// dist de la cam à la prochaine grille verticale
-	double			side_dist_y;	// dist de la cam à la prochaine grille horizontale
+	double			side_dist_x;	// dist cam à la prochaine grille verticale
+	double			side_dist_y;	// dist cam à la next grille horizontale
 	double			delta_dist_x;	// dist pour traverser une case en X
 	double			delta_dist_y;	// dist pour traverser une case en Y
 	double			perp_wall_dist;	// dist perpendiculaire jusqu’au mur touché
@@ -78,7 +78,7 @@ typedef struct s_ray
 	int				line_height;	// hauteur de la tranche mur
 	int				draw_start;		// y de début du dessin
 	int				draw_end;		// y de fin du dessin
-} t_ray;
+}	t_ray;
 
 typedef struct s_map
 {

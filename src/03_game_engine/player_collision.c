@@ -1,11 +1,32 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   player_collision.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/12 19:46:46 by raphaelferr       #+#    #+#             */
+/*   Updated: 2025/07/12 20:19:17 by raphaelferr      ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "types.h"
 #include "cub3d.h"
 
-static int	check_margin_collisions(t_data *data, double x, double y, double margin);
+static int	check_margin_collisions(t_data *data, double x,
+				double y, double margin);
 static int	check_corner_collision(t_data *data, int check_x, int check_y);
 static int	is_within_bounds(t_data *data, int x, int y);
 static int	is_wall_cell(t_data *data, int x, int y);
 
+/**
+ * @brief Checks if the player's position is valid (not colliding with walls).
+ *
+ * @param data Pointer to the game data structure.
+ * @param x The x-coordinate of the player's position.
+ * @param y The y-coordinate of the player's position.
+ * @return int 1 if the position is valid, 0 otherwise.
+ */
 int	is_valid_position(t_data *data, double x, double y)
 {
 	int		map_x;
@@ -15,8 +36,8 @@ int	is_valid_position(t_data *data, double x, double y)
 
 	map_x = (int)x;
 	map_y = (int)y;
-	if (map_x < 0 || map_x >= data->map.width || 
-		map_y < 0 || map_y >= data->map.height)
+	if (map_x < 0 || map_x >= data->map.width
+		|| map_y < 0 || map_y >= data->map.height)
 		return (0);
 	cell = data->map.grid[map_y][map_x];
 	if (cell == '1' || cell == 'D')
@@ -25,7 +46,8 @@ int	is_valid_position(t_data *data, double x, double y)
 	return (check_margin_collisions(data, x, y, margin));
 }
 
-static int	check_margin_collisions(t_data *data, double x, double y, double margin)
+static int	check_margin_collisions(t_data *data, double x,
+			double y, double margin)
 {
 	int	check_x1;
 	int	check_x2;

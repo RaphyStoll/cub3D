@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   perform_dda.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/12 19:58:47 by raphaelferr       #+#    #+#             */
+/*   Updated: 2025/07/12 20:18:58 by raphaelferr      ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../includes/types.h"
 #include <stdio.h>
 
@@ -5,6 +17,13 @@ static int	check_map_bounds(t_ray *ray, t_map *map);
 static int	check_wall_hit(t_ray *ray, t_map *map);
 static void	step_dda_algorithm(t_ray *ray);
 
+/**
+ * @brief Performs the DDA (Digital Differential Analyzer) algorithm to find
+ *        the point of intersection between a ray and a wall.
+ *
+ * @param ray The ray structure containing ray information
+ * @param map The map structure containing the game map information
+ */
 void	perform_dda(t_ray *ray, t_map *map)
 {
 	int	steps;
@@ -17,13 +36,13 @@ void	perform_dda(t_ray *ray, t_map *map)
 		{
 			printf("DDA: too many steps, breaking\n");
 			ray->hit = 1;
-			break;
+			break ;
 		}
 		step_dda_algorithm(ray);
 		if (check_map_bounds(ray, map))
 		{
 			ray->hit = 1;
-			break;
+			break ;
 		}
 		if (check_wall_hit(ray, map))
 			ray->hit = 1;
@@ -48,8 +67,8 @@ static void	step_dda_algorithm(t_ray *ray)
 
 static int	check_map_bounds(t_ray *ray, t_map *map)
 {
-	if (ray->map_x < 0 || ray->map_x >= map->width || 
-		ray->map_y < 0 || ray->map_y >= map->height)
+	if (ray->map_x < 0 || ray->map_x >= map->width
+		|| ray->map_y < 0 || ray->map_y >= map->height)
 		return (1);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 18:56:59 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/12 20:01:32 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,10 @@
 #include "../../libs/render2d/render_2d.h"
 #include "cub3d.h"
 
-static void move_key(const int keycode, t_data *data);
-static void arrow_keys(const int keycode, t_data *data);
-static void player_action_key(const int keycode, t_data *data);
-static void other_key(const int keycode, t_data *data);
+static void	move_key(const int keycode, t_data *data);
+static void	arrow_keys(const int keycode, t_data *data);
+static void	player_action_key(const int keycode, t_data *data);
+static void	other_key(const int keycode, t_data *data);
 
 /**
  * @brief Handles key press events from the user and updates the keys structure
@@ -38,7 +38,7 @@ int	handle_key(const int keycode, t_data *data)
 	return (0);
 }
 
-static void move_key(const int keycode, t_data *data)
+static void	move_key(const int keycode, t_data *data)
 {
 	if (keycode == KEY_W)
 		data->keys.w = true;
@@ -50,7 +50,7 @@ static void move_key(const int keycode, t_data *data)
 		data->keys.d = true;
 }
 
-static void arrow_keys(const int keycode, t_data *data)
+static void	arrow_keys(const int keycode, t_data *data)
 {
 	if (keycode == KEY_UP)
 		data->keys.w = true;
@@ -62,7 +62,7 @@ static void arrow_keys(const int keycode, t_data *data)
 		data->keys.left = true;
 }
 
-static void player_action_key(const int keycode, t_data *data)
+static void	player_action_key(const int keycode, t_data *data)
 {
 	if (keycode == KEY_SPACE)
 		data->keys.space = true;
@@ -70,7 +70,7 @@ static void player_action_key(const int keycode, t_data *data)
 		data->keys.shift = true;
 }
 
-static void other_key(const int keycode, t_data *data)
+static void	other_key(const int keycode, t_data *data)
 {
 	if (keycode == KEY_TAB)
 		data->keys.tab = true;

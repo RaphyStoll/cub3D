@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   move_player.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/12 19:34:25 by raphaelferr       #+#    #+#             */
+/*   Updated: 2025/07/12 20:18:30 by raphaelferr      ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "types.h"
 #include "cub3d.h"
 #include <math.h>
@@ -7,6 +19,11 @@ static bool	handle_forward_backward(t_data *data);
 static bool	handle_strafe(t_data *data);
 static bool	handle_rotation(t_data *data);
 
+/**
+ * @brief Moves the player based on the current key states.
+ * 
+ * @param data Pointer to the game data structure.
+ */
 void	move_player(t_data *data)
 {
 	bool	moved;
