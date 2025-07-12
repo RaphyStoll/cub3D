@@ -26,7 +26,7 @@ RUN apt-get update && \
         pkg-config \
         tree \
         python3-pip && \
-    pip3 install requests && \
+    pip3 install requests norminette && \
     sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended && \
     chsh -s $(which zsh) && \
     rm -rf /var/lib/apt/lists/*

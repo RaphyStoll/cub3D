@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map_config.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 20:14:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 20:14:40 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/12 20:01:57 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 static int	process_config_line(t_data *data, char *line,
-	int *valid_identifier);
+				int *valid_identifier);
 static int	handle_empty_line(char *line);
 static int	handle_map_line(char *line);
 static int	handle_identifier_line(t_data *data, char *line,
-	int *valid_identifier);
+				int *valid_identifier);
 
 int	parse_map_config(t_data *data, int fd)
 {

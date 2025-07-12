@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   player_strafe.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/12 19:57:48 by raphaelferr       #+#    #+#             */
+/*   Updated: 2025/07/12 20:25:13 by raphaelferr      ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "types.h"
 #include "cub3d.h"
 #include <stdbool.h>
@@ -6,6 +18,13 @@ static bool	apply_strafe_movement(t_data *data, double new_x, double new_y);
 static void	calculate_left_strafe(t_data *data, double *new_x, double *new_y);
 static void	calculate_right_strafe(t_data *data, double *new_x, double *new_y);
 
+/**
+ * @brief Moves the player left (strafes) in the direction perpendicular
+ * to their facing direction.
+ *
+ * @param data Pointer to the game data structure.
+ * @return true if the player moved successfully, false otherwise.
+ */
 bool	player_strafe_left(t_data *data)
 {
 	double	new_x;

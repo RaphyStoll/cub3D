@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/12 20:36:22 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/12 20:56:13 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -63,9 +63,14 @@ SRCFILES = 00_init/main.c \
 		   00_init/texture_loader.c \
 		   00_init/texture_manager.c \
 		   00_init/time.c \
+		   00_init/init_ray.c \
 		   00_init/doors.c \
 		   00_init/sprites.c \
 		   00_init/key_hook.c \
+		   00_init/key_render.c \
+		   00_init/exit_handler.c \
+		   00_init/handle_key.c \
+		   00_init/handle_key_release.c \
 		   01_parser/map_color_parser.c \
 		   01_parser/map_texture_parser.c \
 		   01_parser/map_texture_validation.c \
@@ -104,17 +109,16 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/render.c \
 		   03_game_engine/render_2d.c \
 		   03_game_engine/render_3d.c \
-		   03_game_engine/render_hybride.c \
 		   03_game_engine/init_dda.c \
-		   03_game_engine/init_ray.c \
+		   03_game_engine/setup_ray.c \
 		   03_game_engine/perform_dda.c \
 		   03_game_engine/shade_utils.c \
 		   03_game_engine/textures_utils.c \
-		   03_game_engine/compute.c \
-		   03_game_engine/move_player.c \
+		   03_game_engine/compute_line_height.c \
+		   03_game_engine/player_move_backward.c \
+		   03_game_engine/player_move_forward.c \
 		   03_game_engine/player_collision.c \
 		   03_game_engine/player_debug.c \
-		   03_game_engine/player_movement.c \
 		   03_game_engine/player_rotation.c \
 		   03_game_engine/player_strafe.c \
 		   03_game_engine/floor_ceiling/draw_ceiling_color.c \

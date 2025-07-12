@@ -1,12 +1,14 @@
+
+
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   error_string.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:46:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 21:07:30 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/07/12 20:06:41 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +34,8 @@
 # define ERROR_TEXTURES_LOAD "Error: Failed to load one or more textures\n"
 # define ERROR_MAP_VALID "Error: No valid map section found after configuration\n"
 # define ERROR_PATH_EMPTY "Error: Empty texture path\n"
-# define ERROR_INVALID_CHAR "Error: Invalid character (ASCII %d) found at line % d, position % d\n "
+# define ERROR_INVALID_CHAR "Error: Invalid character (ASCII %d) " \
+			"found at line % d, position % d\n "
 # define ERROR_TOO_MANY_SPRITE "Error: Too many sprite configurations (max 8)\n"
 # define ERROR_DUP_FLOOR "Error: Duplicate floor definition\n"
 # define ERROR_DUP_CEILING "Error: Duplicate ceiling definition\n"
