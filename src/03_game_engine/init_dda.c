@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/09 15:23:30 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 13:43:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 15:03:09 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 15:03:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	compute_y_distances(t_ray *ray, double start_x, double start_y);
  */
 void	init_dda(t_ray *ray, const t_player *player)
 {
-	(void)player; // Unused parameter
+	(void)player;
 	ray->map_x = (int)ray->ray_start_x;
 	ray->map_y = (int)ray->ray_start_y;
 	ray->hit = 0;
@@ -62,7 +62,7 @@ void	init_dda_from_point(t_ray *ray, double start_x, double start_y)
 
 static void	compute_x_distances(t_ray *ray, double start_x, double start_y)
 {
-	(void)start_y; // Unused parameter
+	(void)start_y;
 	if (ray->ray_dir_x < 0)
 	{
 		ray->step_x = -1;
@@ -78,7 +78,7 @@ static void	compute_x_distances(t_ray *ray, double start_x, double start_y)
 
 static void	compute_y_distances(t_ray *ray, double start_x, double start_y)
 {
-	(void)start_x; // Unused parameter
+	(void)start_x;
 	if (ray->ray_dir_y < 0)
 	{
 		ray->step_y = -1;

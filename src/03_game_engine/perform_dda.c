@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 19:58:47 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/13 14:02:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 15:07:44 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 15:08:02 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	perform_dda(t_ray *ray, t_data *data)
 		total_steps++;
 		if (steps > 100 || total_steps > 500)
 		{
-			printf("DDA: too many steps (steps:%d, total:%d, reflections:%d), breaking\n", 
+			printf_debug("DDA: too many steps (steps:%d, total:%d, reflections:%d), breaking\n", 
 				steps, total_steps, ray->reflection_count);
 			ray->hit = 1;
 			break ;
@@ -53,22 +53,19 @@ void	perform_dda(t_ray *ray, t_data *data)
 		{
 			if (ray->hit_type == 'M')
 			{
-				// Handle mirror reflection
 				if (handle_mirror_reflection(ray, &data->player))
 				{
-					steps = 0; // Reset step counter for reflected ray
-					continue; // Continue DDA with reflected ray
+					steps = 0;
+					continue ;
 				}
 				else
 				{
-					// Max reflections reached, treat as normal wall
 					ray->final_wall_type = 'M';
 					ray->hit = 1;
 				}
 			}
 			else
 			{
-				// Normal wall hit
 				ray->final_wall_type = ray->hit_type;
 				ray->hit = 1;
 			}

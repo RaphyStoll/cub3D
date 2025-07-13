@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 23:15:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 14:02:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 14:56:25 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 14:57:07 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -213,6 +213,8 @@ t_img			*create_blur_filter(t_data *data, double radius, double gradient);
 t_img			*allocate_filter_image(t_data *data);
 void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc *calc);
 void			merge_filter_with_image(t_data *data, t_img *filter);
+void			debug_mirror_ray(t_ray *ray, int x);
+void			debug_texture_calculation(t_ray *ray, double wall_x, int tex_x);
 
 
 #endif

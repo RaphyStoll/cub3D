@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   compute_line_height.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 19:36:31 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:17:18 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/13 15:02:50 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

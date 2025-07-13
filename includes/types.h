@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 13:32:16 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 14:02:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 14:40:27 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 14:56:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,6 +164,7 @@ typedef struct s_ray
 	double	delta_dist_x;
 	double	delta_dist_y;
 	double	perp_wall_dist;
+	double	segment_dist;
 	double	total_dist;
 	int		step_x;
 	int		step_y;
