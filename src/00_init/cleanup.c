@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:45:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/10 22:52:03 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 20:30:58 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ void	cleanup(t_data *data)
 	cleanup_map_grid(data);
 	cleanup_map_textures(data);
 	cleanup_texture_images(data);
+	cleanup_blur_filter(data);
 	if (data->img.img)
 		mlx_destroy_image(data->mlx, data->img.img);
 	if (data->win)

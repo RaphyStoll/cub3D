@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 23:02:43 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 20:36:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,11 +84,11 @@ static void	other_key(const int keycode, t_data *data)
 	else if (keycode == KEY_V)
 		data->keys.v = true;
 	else if (keycode == KEY_7)
-		set_blur_params(data, data->blur_radius, data->blur_gradient - 0.05);
+		set_blur_params(data, data->blur_radius, data->blur_gradient - 0.02);
 	else if (keycode == KEY_8)
-		set_blur_params(data, data->blur_radius, data->blur_gradient + 0.05);
+		set_blur_params(data, data->blur_radius, data->blur_gradient + 0.02);
 	else if (keycode == KEY_9)
-		set_blur_params(data, data->blur_radius - 0.05, data->blur_gradient);
+		set_blur_params(data, data->blur_radius - 0.02, data->blur_gradient);
 	else if (keycode == KEY_0)
-		set_blur_params(data, data->blur_radius + 0.05, data->blur_gradient);
+		set_blur_params(data, data->blur_radius + 0.02, data->blur_gradient);
 }

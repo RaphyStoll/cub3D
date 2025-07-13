@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 14:37:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 20:31:02 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 20:31:18 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,15 +29,13 @@ void	init_data(t_data *data)
 	data->player.rotspeed = ROT_SPEED;
 	init_z_buffer(data);
 	init_minimap(data);
-	
-	// Initialiser les sprites et ennemis
 	data->max_sprites = 100;
 	data->sprite_count = 0;
 	data->sprites = NULL;
 	data->max_enemies = 50;
 	data->enemy_count = 0;
 	data->enemies = NULL;
-	
+	data->blur_dirty = false;
 	if (DEBUG_MODE)
 		data->debug_mode = 1;
 	printf_debug("Data initialized successfully\n");
