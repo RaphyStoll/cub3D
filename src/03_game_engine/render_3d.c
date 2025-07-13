@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 19:07:37 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:22:46 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/13 16:18:13 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,17 +36,16 @@ static void		print_ray(t_ray *ray, const int l_h,
 bool	render_3d(t_data *data)
 {
 	int		x;
-	t_ray	*ray;
 
-	ray = init_ray(data);
-	if (!ray)
+	init_ray(data);
+	if (!data->ray)
 		return (false);
 	clear_image(data);
 	x = 0;
 	move_player(data);
 	while (x < data->img.width)
 	{
-		render_column(data, ray, x);
+		render_column(data, data->ray, x);
 		x++;
 	}
 	mlx_put_image_to_window(data->mlx, data->win,
