@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 14:56:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 14:57:07 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@
 #  define SPRINT_FACTOR 1.4
 # endif
 
-# define MAX_REFLECTIONS 5
+# define MAX_REFLECTIONS 100
 
 # define MINIMAP_SCALE 15
 # define MINIMAP_SIZE 256
@@ -72,6 +72,20 @@
 # define MINIMAP_BASE_OPACITY 0.9
 # define MINIMAP_INNER_OPACITY 0xFF
 # define PLAYER_COLOR 0xFFFF0000
+
+# define ENEMY_DEFAULT_HEIGHT 64
+# define ENEMY_DEFAULT_WIDTH 64
+# define ENEMY_Z_OFFSET 0
+# define ENEMY_SCALE 1.0
+
+# define DELTA_X 0
+# define DELTA_Y 0
+# define ENEMY_TYPE_SMALL 0.5
+# define ENEMY_TYPE_NORMAL 1.0
+# define ENEMY_TYPE_LARGE 1.5
+# define ENEMY_TYPE_BOSS 2.0
+# define ENTITY_TYPE_SPRITE 0
+# define ENTITY_TYPE_ENEMY 1
 
 int				main(int argc, char **argv);
 int				exit_handler(t_data *data);
@@ -215,6 +229,13 @@ void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc
 void			merge_filter_with_image(t_data *data, t_img *filter);
 void			debug_mirror_ray(t_ray *ray, int x);
 void			debug_texture_calculation(t_ray *ray, double wall_x, int tex_x);
+void			draw_sprites(t_data *data);
+void			draw_enemies(t_data *data);
+void			draw_all_entities(t_data *data);
+void			draw_sprite_from_texture(t_data *data, t_sprite *sprite);
+void			draw_sprite(t_data *data, t_enemy *enemy);
+void			init_enemies(t_data *data);
+int				add_enemy(t_data *data, int x, int y);
 
 
 #endif

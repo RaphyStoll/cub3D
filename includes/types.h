@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 14:40:27 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 14:56:16 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 17:13:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,56 @@
 # include <stdbool.h>
 
 # define MAX_DOORS 50
+
+typedef struct s_entity
+{
+	int		type;
+	int		index;
+	double	distance;
+	double	pos_x;
+	double	pos_y;
+} t_entity;
+
+typedef struct s_enemy
+{
+	double	pos_x;
+	double	pos_y;
+	int		is_active;
+	double	distance;
+	double	angle;
+	double	scale;
+	int		z_offset;
+}	t_enemy;
+
+typedef struct s_sprite
+{
+	double	pos_x;
+	double	pos_y;
+	char	type;
+	double	distance;
+	double	angle;
+	double	scale;
+	int		z_offset;
+	int		is_active;
+}	t_sprite;
+
+typedef enum e_door_state
+{
+	DOOR_CLOSED,
+	DOOR_OPENING,
+	DOOR_OPEN,
+	DOOR_CLOSING
+}	t_door_state;
+
+typedef struct s_door_hit
+{
+	int		door_index;
+	double	distance;
+	double	wall_x;
+	int		hit_side;
+	int		map_x;
+	int		map_y;
+}	t_door_hit;
 
 typedef struct s_cell_point
 {
@@ -212,6 +262,8 @@ typedef struct s_map
 	char	*ceiling_texture;
 	char	*door_texture;
 	int		floor_color;
+	char	*enemy_texture;
+	char	*sprite_textures[8];
 	int		ceiling_color;
 	int		has_floor_texture;
 	int		has_ceiling_texture;
@@ -225,6 +277,8 @@ typedef struct s_textures
 	t_img	west;
 	t_img	floor;
 	t_img	ceiling;
+	t_img	enemy;
+	t_img	sprites[8];
 }	t_textures;
 
 typedef struct s_debug
@@ -242,15 +296,6 @@ typedef struct s_door
 	int		door_type;
 	int		player_side;
 }	t_door;
-
-typedef struct s_sprite
-{
-	double	x;
-	double	y;
-	int		texture_id;
-	double	distance;
-	char	*texture_path;
-}	t_sprite;
 
 typedef struct s_sprite_config
 {
@@ -281,9 +326,6 @@ typedef struct s_data
 	int				ceiling_color;
 	unsigned long	tv;
 	double			*z_buffer;
-	int				door_count;
-	t_door			doors[MAX_DOORS];
-	t_img			door_texture;
 	unsigned long	frameid;
 	t_sprite		*sprites;
 	int				sprite_count;
@@ -297,6 +339,13 @@ typedef struct s_data
 	double			blur_gradient;
 	double			fps;
 	unsigned long	last_frame_time;
+	t_door			doors[MAX_DOORS];
+	int				door_count;
+	t_img			door_texture;
+	int				door_open_timer;
+	t_enemy			*enemies;
+	int				enemy_count;
+	int				max_enemies;
 }	t_data;
 
 #endif

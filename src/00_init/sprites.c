@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 20:34:43 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/09 20:34:48 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,10 +42,11 @@ static int	initialize_sprites_array(t_data *data)
 
 static void	add_sprite_at_position(t_data *data, int x, int y)
 {
-	data->sprites[data->sprite_count].x = x + 0.5;
-	data->sprites[data->sprite_count].y = y + 0.5;
-	data->sprites[data->sprite_count].texture_id = 0;
+	data->sprites[data->sprite_count].pos_x = x + 0.5;
+	data->sprites[data->sprite_count].pos_y = y + 0.5;
+	data->sprites[data->sprite_count].type = 'A';
 	data->sprites[data->sprite_count].distance = 0.0;
+	data->sprites[data->sprite_count].is_active = 1;
 	data->sprite_count++;
 }
 
@@ -65,7 +66,7 @@ static void	process_map_row(t_data *data, int y)
 	}
 }
 
-int	process_map_for_sprites(t_data *data)
+int	process_map_for_sprites_old(t_data *data)
 {
 	int	y;
 

@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/13 15:11:11 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/13 17:14:21 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -62,6 +62,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/create_rgb.c \
 		   00_init/texture_loader.c \
 		   00_init/texture_manager.c \
+		   00_init/init_enemies.c \
 		   00_init/time.c \
 		   00_init/init_ray.c \
 		   00_init/doors.c \
@@ -148,7 +149,10 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/blur_effect/blur_init.c \
 		   03_game_engine/blur_effect/blur_filter_utils.c \
 		   03_game_engine/blur_effect/blur_filter_create.c \
-		   03_game_engine/blur_effect/blur_merge.c
+		   03_game_engine/blur_effect/blur_merge.c \
+		   03_game_engine/sprites/enemies.c \
+		   03_game_engine/sprites/sprites.c \
+		   03_game_engine/sprites/entity_renderer.c
 
 
 

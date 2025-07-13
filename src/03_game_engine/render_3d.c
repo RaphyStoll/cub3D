@@ -129,6 +129,7 @@ bool	render_3d(t_data *data)
 		render_column(data, ray, x);
 		x++;
 	}
+	draw_all_entities(data);
 	draw_minimap(data);
 	apply_blur(data);
 	mlx_put_image_to_window(data->mlx, data->win,

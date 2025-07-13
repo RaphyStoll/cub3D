@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 21:56:12 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 13:43:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 16:46:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 16:46:50 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static int	get_cell_color(char cell_type)
 	else if (cell_type == 'D')
 		return (0xFFFF22FF);
 	else if (cell_type == 'M')
-		return (0xFF808080); // Gray color for mirrors
+		return (0xFFFF8080);
 	return (0xFFFF22FF);
 }
 
@@ -41,7 +41,8 @@ static void	draw_minimap_cells(t_data *data, int view_radius,
 			if (!is_valid_map_position(data, x, y, view_radius))
 				continue ;
 			cell_type = data->map.grid[y][x];
-			if (cell_type == '1' || cell_type == '0' || cell_type == 'D' || cell_type == 'M')
+			if (cell_type == '1' || cell_type == '0'
+				|| cell_type == 'D' || cell_type == 'M')
 				draw_rotated_cell(data, x, y, get_cell_color(cell_type),
 					view_radius);
 		}
