@@ -6,17 +6,11 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 18:15:59 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:16:12 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 18:24:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-static void	process_sprite_movement(t_data *data, t_sprite *sprite)
-{
-	(void)data;
-	(void)sprite;
-}
 
 static void	calculate_sprite_distance_and_angle(t_data *data, t_sprite *sprite)
 {

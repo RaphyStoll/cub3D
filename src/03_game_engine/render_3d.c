@@ -114,7 +114,7 @@ static void	draw_fps_counter(t_data *data)
 
 bool	render_3d(t_data *data)
 {
-	int     x;
+	int		x;
 	t_ray	*ray;
 
 	ray = init_ray(data);
