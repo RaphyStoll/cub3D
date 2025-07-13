@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 19:57:55 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 22:59:57 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 19:20:42 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 19:21:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 #include "cub3d.h"
 #include <stdbool.h>
 
-static void	calculate_forward_movement(t_data *data, double *new_x,
-				double *new_y);
+static void		calculate_forward_movement(t_data *data, double *new_x,
+					double *new_y);
 static double	get_effective_speed(t_data *data);
 
 /**

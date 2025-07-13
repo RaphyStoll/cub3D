@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_debug.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 19:56:42 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:24:57 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/13 19:15:44 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 19:15:52 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

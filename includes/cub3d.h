@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:11:53 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 19:17:44 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,10 @@
 # define ENEMY_TYPE_BOSS 2.0
 # define ENTITY_TYPE_SPRITE 0
 # define ENTITY_TYPE_ENEMY 1
+
+// Macros de transparence pour les sprites
+# define SPRITE_2_TRANSPARENCY 0.75  // 75% de transparence
+# define SPRITE_3_TRANSPARENCY 0.25  // 25% de transparence
 
 int				main(int argc, char **argv);
 int				exit_handler(t_data *data);
