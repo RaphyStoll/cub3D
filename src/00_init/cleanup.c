@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:45:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/10 22:52:03 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 18:07:12 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ void	cleanup(t_data *data)
 		mlx_destroy_display(data->mlx);
 		safe_free((void **)&data->mlx);
 	}
+	cleanup_aa(data);
+	cleanup_ray(data);
 	printf_debug("Cleanup complete\n");
 	if (DEBUG_MODE)
 		close_debug_fd();

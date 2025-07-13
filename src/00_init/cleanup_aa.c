@@ -1,0 +1,25 @@
+#include "cub3d.h"
+#include "types.h"
+#include <stdlib.h>
+
+void cleanup_aa(t_data *data)
+{
+	if (data->aa.tmp_buf.img)
+	{
+		mlx_destroy_image(data->mlx, data->aa.tmp_buf.img);
+		data->aa.tmp_buf.img = NULL;
+		data->aa.tmp_buf.addr = NULL;
+	}
+	if (data->aa.config.taa.history_buffer.img)
+	{
+		mlx_destroy_image(data->mlx, data->aa.config.taa.history_buffer.img);
+		data->aa.config.taa.history_buffer.img = NULL;
+		data->aa.config.taa.history_buffer.addr = NULL;
+	}
+	if (data->aa.config.msaa.sample_buffer.img)
+	{
+		mlx_destroy_image(data->mlx, data->aa.config.msaa.sample_buffer.img);
+		data->aa.config.msaa.sample_buffer.img = NULL;
+		data->aa.config.msaa.sample_buffer.addr = NULL;
+	}
+}
