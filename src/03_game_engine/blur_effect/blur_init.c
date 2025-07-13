@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 23:15:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 23:20:42 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 12:44:33 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 12:44:48 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	update_blur_filter(t_data *data, double radius, double gradient)
 	if (data->blur_filter)
 	{
 		mlx_destroy_image(data->mlx, data->blur_filter->img);
-		free(data->blur_filter);
+		safe_free((void **)&data->blur_filter);
 	}
 	data->blur_filter = create_blur_filter(data, radius, gradient);
 	data->blur_radius = radius;
@@ -47,7 +47,7 @@ void	cleanup_blur_filter(t_data *data)
 	if (data && data->blur_filter)
 	{
 		mlx_destroy_image(data->mlx, data->blur_filter->img);
-		free(data->blur_filter);
+		safe_free((void **)&data->blur_filter);
 		data->blur_filter = NULL;
 	}
 }
@@ -69,7 +69,7 @@ void	set_blur_params(t_data *data, double radius, double gradient)
 		if (data->blur_filter)
 		{
 			mlx_destroy_image(data->mlx, data->blur_filter->img);
-			free(data->blur_filter);
+			safe_free((void **)&data->blur_filter);
 			data->blur_filter = NULL;
 		}
 		data->blur_radius = radius;

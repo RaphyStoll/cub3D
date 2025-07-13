@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   blur_filter_utils.c                               :+:      :+:    :+:   */
+/*   blur_filter_utils.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 23:15:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 23:15:00 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 12:43:58 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 12:44:08 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,10 +66,7 @@ t_img	*allocate_filter_image(t_data *data)
 		return (NULL);
 	filter->img = mlx_new_image(data->mlx, data->img.width, data->img.height);
 	if (!filter->img)
-	{
-		free(filter);
-		return (NULL);
-	}
+		return (safe_free((void **)&filter), NULL);
 	filter->addr = mlx_get_data_addr(filter->img, &filter->bits_per_pixel,
 			&filter->line_length, &filter->endian);
 	filter->width = data->img.width;

@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/13 02:02:17 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/13 12:46:59 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -110,6 +110,8 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/init_dda.c \
 		   03_game_engine/setup_ray.c \
 		   03_game_engine/perform_dda.c \
+		   03_game_engine/mirror_reflection.c \
+		   03_game_engine/mirror_camera.c \
 		   03_game_engine/shade_utils.c \
 		   03_game_engine/textures_utils.c \
 		   03_game_engine/compute_line_height.c \
@@ -145,7 +147,8 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/blur_effect/blur_init.c \
 		   03_game_engine/blur_effect/blur_filter_utils.c \
 		   03_game_engine/blur_effect/blur_filter_create.c \
-		   03_game_engine/blur_effect/blur_merge.c
+		   03_game_engine/blur_effect/blur_merge.c \
+		   03_game_engine/miror/miror.c
 
 
 

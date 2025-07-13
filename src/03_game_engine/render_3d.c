@@ -24,7 +24,7 @@ static void render_column(t_data *data, t_ray *ray, int x)
 	int	color;
 
 	setup_ray(ray, data, 2 * x / (double)data->img.width - 1);
-	perform_dda(ray, &data->map);
+	perform_dda(ray, data);
 	line_height = compute_line_height(compute_perp_dist(ray, &data->player),
 			data->img.height);
 	compute_draw_limits(line_height, data->img.height, &draw_start, &draw_end);
@@ -134,6 +134,6 @@ bool	render_3d(t_data *data)
 	mlx_put_image_to_window(data->mlx, data->win,
 		data->img.img, 0, 0);
 	draw_fps_counter(data);
-	free(ray);
+	safe_free((void **)&ray);
 	return (true);
 }

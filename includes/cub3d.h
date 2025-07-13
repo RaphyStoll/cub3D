@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 23:15:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 23:26:05 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 14:02:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,8 @@
 # ifndef SPRINT_FACTOR
 #  define SPRINT_FACTOR 1.4
 # endif
+
+# define MAX_REFLECTIONS 5
 
 # define MINIMAP_SCALE 15
 # define MINIMAP_SIZE 256
@@ -160,7 +162,15 @@ int				handle_key_release(const int keycode, t_data *data);
 int				render_key(t_data *data);
 void			setup_ray(t_ray *ray, const t_data *data, double cam_x);
 void			init_dda(t_ray *ray, const t_player *player);
-void			perform_dda(t_ray *ray, t_map *map);
+void			init_dda_from_point(t_ray *ray, double start_x, double start_y);
+void			perform_dda(t_ray *ray, t_data *data);
+int				handle_mirror_reflection(t_ray *ray, const t_player *player);
+void			calculate_virtual_camera(double player_x, double player_y,
+				double mirror_x, double mirror_y, int side,
+				double *camera_x, double *camera_y);
+double			calculate_mirror_distance(double player_x, double player_y,
+				double mirror_x, double mirror_y,
+				double final_x, double final_y);
 int				compute_line_height(double perp_dist, int screen_height);
 double			compute_perp_dist(t_ray *ray, t_player *player);
 void			compute_draw_limits(int line_height, int screen_height,
