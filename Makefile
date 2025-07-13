@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/13 17:14:21 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/13 17:40:42 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -150,9 +150,20 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/blur_effect/blur_filter_utils.c \
 		   03_game_engine/blur_effect/blur_filter_create.c \
 		   03_game_engine/blur_effect/blur_merge.c \
-		   03_game_engine/sprites/enemies.c \
-		   03_game_engine/sprites/sprites.c \
-		   03_game_engine/sprites/entity_renderer.c
+		   03_game_engine/sprites/sprite_manager.c \
+		   03_game_engine/sprites/sprite_drawer.c \
+		   03_game_engine/sprites/sprite_drawer_helper.c \
+		   03_game_engine/sprites/sprite_processor.c \
+		   03_game_engine/sprites/sprite_renderer.c \
+		   03_game_engine/sprites/sprite_position_calculator.c \
+		   03_game_engine/sprites/sprite_texture_manager.c \
+		   03_game_engine/sprites/sprite_pixel_drawer.c \
+		   03_game_engine/sprites/enemy_manager.c \
+		   03_game_engine/sprites/enemy_drawer.c \
+		   03_game_engine/sprites/enemy_renderer.c \
+		   03_game_engine/sprites/enemy_properties.c \
+		   03_game_engine/sprites/entity_manager.c \
+		   03_game_engine/sprites/entity_sorter.c
 
 
 

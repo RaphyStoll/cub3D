@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 18:11:53 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -236,6 +236,21 @@ void			draw_sprite_from_texture(t_data *data, t_sprite *sprite);
 void			draw_sprite(t_data *data, t_enemy *enemy);
 void			init_enemies(t_data *data);
 int				add_enemy(t_data *data, int x, int y);
+int				add_sprite(t_data *data, double x, double y, char type);
+void			calculate_sprite_positions(t_data *data);
+t_img			*get_sprite_texture(t_data *data, char type);
+void			draw_sprite_pixels(t_data *data, t_img *texture, 
+					t_sprite_params *params, double transform_y);
+void			set_enemy_size(t_data *data, int index, double scale, int z_offset);
+void			sort_entities_by_distance(t_entity *entities, int entity_count);
+int				collect_entities(t_data *data, t_entity *entities);
+void			process_sprite_movement(t_data *data, t_sprite *sprite);
+void			calculate_sprite_transform(t_data *data, t_sprite *sprite,
+					double *transform_x, double *transform_y);
+void			calculate_sprite_dimensions(t_sprite *sprite, double transform_y,
+					int *sprite_height, int *sprite_width);
+void			setup_draw_params(t_sprite *sprite, double transform_x,
+					double transform_y, int *draw_params);
 
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:13:20 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 18:11:53 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,21 @@
 # include <stdbool.h>
 
 # define MAX_DOORS 50
+
+# define ENTITY_TYPE_SPRITE 0
+# define ENTITY_TYPE_ENEMY 1
+
+typedef struct s_sprite_params
+{
+	int		sprite_screen_x;
+	int		sprite_height;
+	int		sprite_width;
+	int		v_move_screen;
+	int		draw_start_y;
+	int		draw_end_y;
+	int		draw_start_x;
+	int		draw_end_x;
+}	t_sprite_params;
 
 typedef struct s_entity
 {
