@@ -11,9 +11,13 @@ var searchData=
   ['endian2_8',['endian2',['../minilibx-linux_2test_2main_8c.html#a0f57057a48134d0c877ef890259424cb',1,'main.c']]],
   ['endian3_9',['endian3',['../minilibx-linux_2test_2main_8c.html#aafd159506f14fe8f8bb6742ac26b985f',1,'main.c']]],
   ['endian4_10',['endian4',['../minilibx-linux_2test_2main_8c.html#a6086b327666a3356355ffa93a36e48fb',1,'main.c']]],
-  ['enlarged_5fcell_5fsize_11',['enlarged_cell_size',['../structs__rotated__cell__ctx.html#aa5949e83071c723ee345703838d8ac3f',1,'s_rotated_cell_ctx']]],
-  ['event_5ffunct_12',['event_funct',['../interfaceNSWindowEvent.html#a66ee342544dc2f079f3b75994825f4d0',1,'NSWindowEvent']]],
-  ['event_5fparam_13',['event_param',['../interfaceNSWindowEvent.html#a2474678f43ff3fd924475b7320a76906',1,'NSWindowEvent']]],
-  ['expose_5fhook_14',['expose_hook',['../structs__win__list.html#a8b1daf1b26d3c84c574c2ca573bd33fc',1,'s_win_list']]],
-  ['expose_5fparam_15',['expose_param',['../structs__win__list.html#a36ef4de78375de910ed7370d16e14e7f',1,'s_win_list']]]
+  ['enemies_11',['enemies',['../structs__data.html#a4f656d77df9b12fad3fa77cb252949f5',1,'s_data']]],
+  ['enemy_12',['enemy',['../structs__textures.html#aa541a5184c28173ea59041536071c83a',1,'s_textures']]],
+  ['enemy_5fcount_13',['enemy_count',['../structs__data.html#aa99d7606c8d7943169cb23d773083528',1,'s_data']]],
+  ['enemy_5ftexture_14',['enemy_texture',['../structs__map.html#a3f004fd09bfb2467d37dcd9bdb2b7f4b',1,'s_map']]],
+  ['enlarged_5fcell_5fsize_15',['enlarged_cell_size',['../structs__rotated__cell__ctx.html#aa5949e83071c723ee345703838d8ac3f',1,'s_rotated_cell_ctx']]],
+  ['event_5ffunct_16',['event_funct',['../interfaceNSWindowEvent.html#a66ee342544dc2f079f3b75994825f4d0',1,'NSWindowEvent']]],
+  ['event_5fparam_17',['event_param',['../interfaceNSWindowEvent.html#a2474678f43ff3fd924475b7320a76906',1,'NSWindowEvent']]],
+  ['expose_5fhook_18',['expose_hook',['../structs__win__list.html#a8b1daf1b26d3c84c574c2ca573bd33fc',1,'s_win_list']]],
+  ['expose_5fparam_19',['expose_param',['../structs__win__list.html#a36ef4de78375de910ed7370d16e14e7f',1,'s_win_list']]]
 ];

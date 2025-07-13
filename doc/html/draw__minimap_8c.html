@@ -220,28 +220,28 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   57</span>{</div>
-<div class="line"><span class="lineno">   58</span>    <span class="keywordtype">int</span>     view_radius;</div>
-<div class="line"><span class="lineno">   59</span>    <span class="keywordtype">double</span>  player_x;</div>
-<div class="line"><span class="lineno">   60</span>    <span class="keywordtype">double</span>  player_y;</div>
-<div class="line"><span class="lineno">   61</span> </div>
-<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">if</span> (!data-&gt;<a class="code hl_variable" href="structs__data.html#a32a409fc51b214fa086be64e0e72e0c1">minimap_enabled</a>)</div>
-<div class="line"><span class="lineno">   63</span>        return ;</div>
-<div class="line"><span class="lineno">   64</span>    view_radius = <a class="code hl_define" href="cub3d_8h.html#adf3fdaa943bec32a8871874c7c21867a">MINIMAP_RADIUS</a>;</div>
-<div class="line"><span class="lineno">   65</span>    <a class="code hl_function" href="cub3d_8h.html#a014d9985c85852d4d56f4101e6063f73">clear_minimap</a>(data);</div>
-<div class="line"><span class="lineno">   66</span>    player_x = floor(data-&gt;<a class="code hl_variable" href="structs__data.html#a446faee463ab2336804d50d38eb8f092">player</a>.<a class="code hl_variable" href="structs__player.html#aba814df13e83dbe77689e4c74735d701">pos_x</a>);</div>
-<div class="line"><span class="lineno">   67</span>    player_y = floor(data-&gt;<a class="code hl_variable" href="structs__data.html#a446faee463ab2336804d50d38eb8f092">player</a>.<a class="code hl_variable" href="structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9">pos_y</a>);</div>
-<div class="line"><span class="lineno">   68</span>    <a class="code hl_function" href="#ac6d59686db2c4456816bf32d067fbab5">draw_minimap_cells</a>(data, view_radius, player_x, player_y);</div>
-<div class="line"><span class="lineno">   69</span>    <a class="code hl_function" href="#a47260e5ee12598d534e27be0f7ce39d0">draw_minimap_elements</a>(data);</div>
-<div class="line"><span class="lineno">   70</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   60</span>{</div>
+<div class="line"><span class="lineno">   61</span>    <span class="keywordtype">int</span>     view_radius;</div>
+<div class="line"><span class="lineno">   62</span>    <span class="keywordtype">double</span>  player_x;</div>
+<div class="line"><span class="lineno">   63</span>    <span class="keywordtype">double</span>  player_y;</div>
+<div class="line"><span class="lineno">   64</span> </div>
+<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">if</span> (!data-&gt;<a class="code hl_variable" href="structs__data.html#a32a409fc51b214fa086be64e0e72e0c1">minimap_enabled</a>)</div>
+<div class="line"><span class="lineno">   66</span>        return ;</div>
+<div class="line"><span class="lineno">   67</span>    view_radius = <a class="code hl_define" href="cub3d_8h.html#adf3fdaa943bec32a8871874c7c21867a">MINIMAP_RADIUS</a>;</div>
+<div class="line"><span class="lineno">   68</span>    <a class="code hl_function" href="cub3d_8h.html#a014d9985c85852d4d56f4101e6063f73">clear_minimap</a>(data);</div>
+<div class="line"><span class="lineno">   69</span>    player_x = floor(data-&gt;<a class="code hl_variable" href="structs__data.html#a446faee463ab2336804d50d38eb8f092">player</a>.<a class="code hl_variable" href="structs__player.html#aba814df13e83dbe77689e4c74735d701">pos_x</a>);</div>
+<div class="line"><span class="lineno">   70</span>    player_y = floor(data-&gt;<a class="code hl_variable" href="structs__data.html#a446faee463ab2336804d50d38eb8f092">player</a>.<a class="code hl_variable" href="structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9">pos_y</a>);</div>
+<div class="line"><span class="lineno">   71</span>    <a class="code hl_function" href="#ac6d59686db2c4456816bf32d067fbab5">draw_minimap_cells</a>(data, view_radius, player_x, player_y);</div>
+<div class="line"><span class="lineno">   72</span>    <a class="code hl_function" href="#a47260e5ee12598d534e27be0f7ce39d0">draw_minimap_elements</a>(data);</div>
+<div class="line"><span class="lineno">   73</span>}</div>
 <div class="ttc" id="acub3d_8h_html_a014d9985c85852d4d56f4101e6063f73"><div class="ttname"><a href="cub3d_8h.html#a014d9985c85852d4d56f4101e6063f73">clear_minimap</a></div><div class="ttdeci">void clear_minimap(t_data *data)</div><div class="ttdoc">Clear the minimap image by filling with transparent black.</div><div class="ttdef"><b>Definition</b> clear_minimap.c:23</div></div>
-<div class="ttc" id="acub3d_8h_html_adf3fdaa943bec32a8871874c7c21867a"><div class="ttname"><a href="cub3d_8h.html#adf3fdaa943bec32a8871874c7c21867a">MINIMAP_RADIUS</a></div><div class="ttdeci">#define MINIMAP_RADIUS</div><div class="ttdef"><b>Definition</b> cub3d.h:67</div></div>
-<div class="ttc" id="adraw__minimap_8c_html_a47260e5ee12598d534e27be0f7ce39d0"><div class="ttname"><a href="#a47260e5ee12598d534e27be0f7ce39d0">draw_minimap_elements</a></div><div class="ttdeci">static void draw_minimap_elements(t_data *data)</div><div class="ttdef"><b>Definition</b> draw_minimap.c:49</div></div>
-<div class="ttc" id="adraw__minimap_8c_html_ac6d59686db2c4456816bf32d067fbab5"><div class="ttname"><a href="#ac6d59686db2c4456816bf32d067fbab5">draw_minimap_cells</a></div><div class="ttdeci">static void draw_minimap_cells(t_data *data, int view_radius, double player_x, double player_y)</div><div class="ttdef"><b>Definition</b> draw_minimap.c:26</div></div>
-<div class="ttc" id="astructs__data_html_a32a409fc51b214fa086be64e0e72e0c1"><div class="ttname"><a href="structs__data.html#a32a409fc51b214fa086be64e0e72e0c1">s_data::minimap_enabled</a></div><div class="ttdeci">int minimap_enabled</div><div class="ttdef"><b>Definition</b> types.h:278</div></div>
-<div class="ttc" id="astructs__data_html_a446faee463ab2336804d50d38eb8f092"><div class="ttname"><a href="structs__data.html#a446faee463ab2336804d50d38eb8f092">s_data::player</a></div><div class="ttdeci">t_player player</div><div class="ttdef"><b>Definition</b> types.h:258</div></div>
-<div class="ttc" id="astructs__player_html_aba814df13e83dbe77689e4c74735d701"><div class="ttname"><a href="structs__player.html#aba814df13e83dbe77689e4c74735d701">s_player::pos_x</a></div><div class="ttdeci">double pos_x</div><div class="ttdef"><b>Definition</b> types.h:131</div></div>
-<div class="ttc" id="astructs__player_html_ac380ccd2e9a6a1f5afd919eb5f3406a9"><div class="ttname"><a href="structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9">s_player::pos_y</a></div><div class="ttdeci">double pos_y</div><div class="ttdef"><b>Definition</b> types.h:132</div></div>
+<div class="ttc" id="acub3d_8h_html_adf3fdaa943bec32a8871874c7c21867a"><div class="ttname"><a href="cub3d_8h.html#adf3fdaa943bec32a8871874c7c21867a">MINIMAP_RADIUS</a></div><div class="ttdeci">#define MINIMAP_RADIUS</div><div class="ttdef"><b>Definition</b> cub3d.h:69</div></div>
+<div class="ttc" id="adraw__minimap_8c_html_a47260e5ee12598d534e27be0f7ce39d0"><div class="ttname"><a href="#a47260e5ee12598d534e27be0f7ce39d0">draw_minimap_elements</a></div><div class="ttdeci">static void draw_minimap_elements(t_data *data)</div><div class="ttdef"><b>Definition</b> draw_minimap.c:52</div></div>
+<div class="ttc" id="adraw__minimap_8c_html_ac6d59686db2c4456816bf32d067fbab5"><div class="ttname"><a href="#ac6d59686db2c4456816bf32d067fbab5">draw_minimap_cells</a></div><div class="ttdeci">static void draw_minimap_cells(t_data *data, int view_radius, double player_x, double player_y)</div><div class="ttdef"><b>Definition</b> draw_minimap.c:28</div></div>
+<div class="ttc" id="astructs__data_html_a32a409fc51b214fa086be64e0e72e0c1"><div class="ttname"><a href="structs__data.html#a32a409fc51b214fa086be64e0e72e0c1">s_data::minimap_enabled</a></div><div class="ttdeci">int minimap_enabled</div><div class="ttdef"><b>Definition</b> types.h:350</div></div>
+<div class="ttc" id="astructs__data_html_a446faee463ab2336804d50d38eb8f092"><div class="ttname"><a href="structs__data.html#a446faee463ab2336804d50d38eb8f092">s_data::player</a></div><div class="ttdeci">t_player player</div><div class="ttdef"><b>Definition</b> types.h:333</div></div>
+<div class="ttc" id="astructs__player_html_aba814df13e83dbe77689e4c74735d701"><div class="ttname"><a href="structs__player.html#aba814df13e83dbe77689e4c74735d701">s_player::pos_x</a></div><div class="ttdeci">double pos_x</div><div class="ttdef"><b>Definition</b> types.h:204</div></div>
+<div class="ttc" id="astructs__player_html_ac380ccd2e9a6a1f5afd919eb5f3406a9"><div class="ttname"><a href="structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9">s_player::pos_y</a></div><div class="ttdeci">double pos_y</div><div class="ttdef"><b>Definition</b> types.h:205</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -374,31 +374,32 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   28</span>{</div>
-<div class="line"><span class="lineno">   29</span>    <span class="keywordtype">int</span>     x;</div>
-<div class="line"><span class="lineno">   30</span>    <span class="keywordtype">int</span>     y;</div>
-<div class="line"><span class="lineno">   31</span>    <span class="keywordtype">char</span>    cell_type;</div>
-<div class="line"><span class="lineno">   32</span> </div>
-<div class="line"><span class="lineno">   33</span>    y = (int)player_y - view_radius - 1;</div>
-<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">while</span> (++y &lt;= (<span class="keywordtype">int</span>)player_y + view_radius)</div>
-<div class="line"><span class="lineno">   35</span>    {</div>
-<div class="line"><span class="lineno">   36</span>        x = (int)player_x - view_radius - 1;</div>
-<div class="line"><span class="lineno">   37</span>        <span class="keywordflow">while</span> (++x &lt;= (<span class="keywordtype">int</span>)player_x + view_radius)</div>
-<div class="line"><span class="lineno">   38</span>        {</div>
-<div class="line"><span class="lineno">   39</span>            <span class="keywordflow">if</span> (!<a class="code hl_function" href="cub3d_8h.html#a2fffb01da3ce817238c8f1aa5e8dac60">is_valid_map_position</a>(data, x, y, view_radius))</div>
-<div class="line"><span class="lineno">   40</span>                continue ;</div>
-<div class="line"><span class="lineno">   41</span>            cell_type = data-&gt;<a class="code hl_variable" href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">map</a>.<a class="code hl_variable" href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">grid</a>[y][x];</div>
-<div class="line"><span class="lineno">   42</span>            <span class="keywordflow">if</span> (cell_type == <span class="charliteral">&#39;1&#39;</span> || cell_type == <span class="charliteral">&#39;0&#39;</span> || cell_type == <span class="charliteral">&#39;D&#39;</span>)</div>
-<div class="line"><span class="lineno">   43</span>                <a class="code hl_function" href="cub3d_8h.html#a7d1a76e740af77b46843ce4aa44dc9d9">draw_rotated_cell</a>(data, x, y, <a class="code hl_function" href="#a437de6b5c59505c7e1c88b28b87efaed">get_cell_color</a>(cell_type),</div>
-<div class="line"><span class="lineno">   44</span>                    view_radius);</div>
-<div class="line"><span class="lineno">   45</span>        }</div>
-<div class="line"><span class="lineno">   46</span>    }</div>
-<div class="line"><span class="lineno">   47</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   30</span>{</div>
+<div class="line"><span class="lineno">   31</span>    <span class="keywordtype">int</span>     x;</div>
+<div class="line"><span class="lineno">   32</span>    <span class="keywordtype">int</span>     y;</div>
+<div class="line"><span class="lineno">   33</span>    <span class="keywordtype">char</span>    cell_type;</div>
+<div class="line"><span class="lineno">   34</span> </div>
+<div class="line"><span class="lineno">   35</span>    y = (int)player_y - view_radius - 1;</div>
+<div class="line"><span class="lineno">   36</span>    <span class="keywordflow">while</span> (++y &lt;= (<span class="keywordtype">int</span>)player_y + view_radius)</div>
+<div class="line"><span class="lineno">   37</span>    {</div>
+<div class="line"><span class="lineno">   38</span>        x = (int)player_x - view_radius - 1;</div>
+<div class="line"><span class="lineno">   39</span>        <span class="keywordflow">while</span> (++x &lt;= (<span class="keywordtype">int</span>)player_x + view_radius)</div>
+<div class="line"><span class="lineno">   40</span>        {</div>
+<div class="line"><span class="lineno">   41</span>            <span class="keywordflow">if</span> (!<a class="code hl_function" href="cub3d_8h.html#a2fffb01da3ce817238c8f1aa5e8dac60">is_valid_map_position</a>(data, x, y, view_radius))</div>
+<div class="line"><span class="lineno">   42</span>                continue ;</div>
+<div class="line"><span class="lineno">   43</span>            cell_type = data-&gt;<a class="code hl_variable" href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">map</a>.<a class="code hl_variable" href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">grid</a>[y][x];</div>
+<div class="line"><span class="lineno">   44</span>            <span class="keywordflow">if</span> (cell_type == <span class="charliteral">&#39;1&#39;</span> || cell_type == <span class="charliteral">&#39;0&#39;</span></div>
+<div class="line"><span class="lineno">   45</span>                || cell_type == <span class="charliteral">&#39;D&#39;</span> || cell_type == <span class="charliteral">&#39;M&#39;</span>)</div>
+<div class="line"><span class="lineno">   46</span>                <a class="code hl_function" href="cub3d_8h.html#a7d1a76e740af77b46843ce4aa44dc9d9">draw_rotated_cell</a>(data, x, y, <a class="code hl_function" href="#a437de6b5c59505c7e1c88b28b87efaed">get_cell_color</a>(cell_type),</div>
+<div class="line"><span class="lineno">   47</span>                    view_radius);</div>
+<div class="line"><span class="lineno">   48</span>        }</div>
+<div class="line"><span class="lineno">   49</span>    }</div>
+<div class="line"><span class="lineno">   50</span>}</div>
 <div class="ttc" id="acub3d_8h_html_a2fffb01da3ce817238c8f1aa5e8dac60"><div class="ttname"><a href="cub3d_8h.html#a2fffb01da3ce817238c8f1aa5e8dac60">is_valid_map_position</a></div><div class="ttdeci">int is_valid_map_position(t_data *data, int x, int y, int view_radius)</div><div class="ttdoc">Check if a map position is valid and within view radius.</div><div class="ttdef"><b>Definition</b> is_valid_map_pos.c:27</div></div>
 <div class="ttc" id="acub3d_8h_html_a7d1a76e740af77b46843ce4aa44dc9d9"><div class="ttname"><a href="cub3d_8h.html#a7d1a76e740af77b46843ce4aa44dc9d9">draw_rotated_cell</a></div><div class="ttdeci">void draw_rotated_cell(t_data *data, int map_x, int map_y, int color, int view_radius)</div><div class="ttdef"><b>Definition</b> draw_rotated_cell.c:15</div></div>
 <div class="ttc" id="adraw__minimap_8c_html_a437de6b5c59505c7e1c88b28b87efaed"><div class="ttname"><a href="#a437de6b5c59505c7e1c88b28b87efaed">get_cell_color</a></div><div class="ttdeci">static int get_cell_color(char cell_type)</div><div class="ttdef"><b>Definition</b> draw_minimap.c:15</div></div>
-<div class="ttc" id="astructs__data_html_af8fc8ca251ecdf9089f30d3cdc912052"><div class="ttname"><a href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">s_data::map</a></div><div class="ttdeci">t_map map</div><div class="ttdef"><b>Definition</b> types.h:259</div></div>
-<div class="ttc" id="astructs__map_html_a7aa707016bcfcfd63bf8af8e36c25039"><div class="ttname"><a href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">s_map::grid</a></div><div class="ttdeci">char ** grid</div><div class="ttdef"><b>Definition</b> types.h:189</div></div>
+<div class="ttc" id="astructs__data_html_af8fc8ca251ecdf9089f30d3cdc912052"><div class="ttname"><a href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">s_data::map</a></div><div class="ttdeci">t_map map</div><div class="ttdef"><b>Definition</b> types.h:334</div></div>
+<div class="ttc" id="astructs__map_html_a7aa707016bcfcfd63bf8af8e36c25039"><div class="ttname"><a href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">s_map::grid</a></div><div class="ttdeci">char ** grid</div><div class="ttdef"><b>Definition</b> types.h:269</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -481,11 +482,11 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   50</span>{</div>
-<div class="line"><span class="lineno">   51</span>    <a class="code hl_function" href="cub3d_8h.html#a99d0f2430d437296393effbdd7693587">draw_player_marker</a>(data);</div>
-<div class="line"><span class="lineno">   52</span>    <a class="code hl_function" href="cub3d_8h.html#a8bee9c83b9052d5d0e9bf97ab06b572b">apply_minimap_fade</a>(data);</div>
-<div class="line"><span class="lineno">   53</span>    <a class="code hl_function" href="cub3d_8h.html#aa0b9012bb0355fc9c0c5aa8f4762792b">merge_minimap_to_main_image</a>(data);</div>
-<div class="line"><span class="lineno">   54</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   53</span>{</div>
+<div class="line"><span class="lineno">   54</span>    <a class="code hl_function" href="cub3d_8h.html#a99d0f2430d437296393effbdd7693587">draw_player_marker</a>(data);</div>
+<div class="line"><span class="lineno">   55</span>    <a class="code hl_function" href="cub3d_8h.html#a8bee9c83b9052d5d0e9bf97ab06b572b">apply_minimap_fade</a>(data);</div>
+<div class="line"><span class="lineno">   56</span>    <a class="code hl_function" href="cub3d_8h.html#aa0b9012bb0355fc9c0c5aa8f4762792b">merge_minimap_to_main_image</a>(data);</div>
+<div class="line"><span class="lineno">   57</span>}</div>
 <div class="ttc" id="acub3d_8h_html_a8bee9c83b9052d5d0e9bf97ab06b572b"><div class="ttname"><a href="cub3d_8h.html#a8bee9c83b9052d5d0e9bf97ab06b572b">apply_minimap_fade</a></div><div class="ttdeci">void apply_minimap_fade(t_data *data)</div><div class="ttdef"><b>Definition</b> apply_minimap_fade.c:63</div></div>
 <div class="ttc" id="acub3d_8h_html_a99d0f2430d437296393effbdd7693587"><div class="ttname"><a href="cub3d_8h.html#a99d0f2430d437296393effbdd7693587">draw_player_marker</a></div><div class="ttdeci">void draw_player_marker(t_data *data)</div><div class="ttdef"><b>Definition</b> draw_player_marker.c:69</div></div>
 <div class="ttc" id="acub3d_8h_html_aa0b9012bb0355fc9c0c5aa8f4762792b"><div class="ttname"><a href="cub3d_8h.html#aa0b9012bb0355fc9c0c5aa8f4762792b">merge_minimap_to_main_image</a></div><div class="ttdeci">void merge_minimap_to_main_image(t_data *data)</div><div class="ttdef"><b>Definition</b> merge_minimap_to_main_image.c:39</div></div>
@@ -581,8 +582,10 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   20</span>        <span class="keywordflow">return</span> (0xFFFF22FF);</div>
 <div class="line"><span class="lineno">   21</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (cell_type == <span class="charliteral">&#39;D&#39;</span>)</div>
 <div class="line"><span class="lineno">   22</span>        <span class="keywordflow">return</span> (0xFFFF22FF);</div>
-<div class="line"><span class="lineno">   23</span>    <span class="keywordflow">return</span> (0xFFFF22FF);</div>
-<div class="line"><span class="lineno">   24</span>}</div>
+<div class="line"><span class="lineno">   23</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (cell_type == <span class="charliteral">&#39;M&#39;</span>)</div>
+<div class="line"><span class="lineno">   24</span>        <span class="keywordflow">return</span> (0xFFFF8080);</div>
+<div class="line"><span class="lineno">   25</span>    <span class="keywordflow">return</span> (0xFFFF22FF);</div>
+<div class="line"><span class="lineno">   26</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

@@ -238,17 +238,17 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   74</span>{</div>
-<div class="line"><span class="lineno">   75</span>    <span class="keywordtype">int</span> tex_x;</div>
-<div class="line"><span class="lineno">   76</span> </div>
-<div class="line"><span class="lineno">   77</span>    tex_x = (int)(wall_x * (<span class="keywordtype">double</span>)tex-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>);</div>
-<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">if</span> (tex_x &lt; 0)</div>
-<div class="line"><span class="lineno">   79</span>        tex_x = 0;</div>
-<div class="line"><span class="lineno">   80</span>    <span class="keywordflow">if</span> (tex_x &gt;= tex-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>)</div>
-<div class="line"><span class="lineno">   81</span>        tex_x = tex-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a> - 1;</div>
-<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">return</span> (tex_x);</div>
-<div class="line"><span class="lineno">   83</span>}</div>
-<div class="ttc" id="astructs__img_html_a7c8c39ef02abd2fae33a20749d23b97b"><div class="ttname"><a href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">s_img::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> types.h:125</div></div>
+<div class="fragment"><div class="line"><span class="lineno">  117</span>{</div>
+<div class="line"><span class="lineno">  118</span>    <span class="keywordtype">int</span> tex_x;</div>
+<div class="line"><span class="lineno">  119</span> </div>
+<div class="line"><span class="lineno">  120</span>    tex_x = (int)(wall_x * (<span class="keywordtype">double</span>)tex-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>);</div>
+<div class="line"><span class="lineno">  121</span>    <span class="keywordflow">if</span> (tex_x &lt; 0)</div>
+<div class="line"><span class="lineno">  122</span>        tex_x = 0;</div>
+<div class="line"><span class="lineno">  123</span>    <span class="keywordflow">if</span> (tex_x &gt;= tex-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>)</div>
+<div class="line"><span class="lineno">  124</span>        tex_x = tex-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a> - 1;</div>
+<div class="line"><span class="lineno">  125</span>    <span class="keywordflow">return</span> (tex_x);</div>
+<div class="line"><span class="lineno">  126</span>}</div>
+<div class="ttc" id="astructs__img_html_a7c8c39ef02abd2fae33a20749d23b97b"><div class="ttname"><a href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">s_img::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> types.h:198</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -310,18 +310,18 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   87</span>{</div>
-<div class="line"><span class="lineno">   88</span>    <span class="keywordtype">int</span> tex_y;</div>
-<div class="line"><span class="lineno">   89</span> </div>
-<div class="line"><span class="lineno">   90</span>    tex_y = (int)(((<span class="keywordtype">double</span>)(y - (screen_height - line_height) / 2)</div>
-<div class="line"><span class="lineno">   91</span>                / (<span class="keywordtype">double</span>)line_height) * tex-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>);</div>
-<div class="line"><span class="lineno">   92</span>    <span class="keywordflow">if</span> (tex_y &lt; 0)</div>
-<div class="line"><span class="lineno">   93</span>        tex_y = 0;</div>
-<div class="line"><span class="lineno">   94</span>    <span class="keywordflow">if</span> (tex_y &gt;= tex-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>)</div>
-<div class="line"><span class="lineno">   95</span>        tex_y = tex-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a> - 1;</div>
-<div class="line"><span class="lineno">   96</span>    <span class="keywordflow">return</span> (tex_y);</div>
-<div class="line"><span class="lineno">   97</span>}</div>
-<div class="ttc" id="astructs__img_html_ab3b33c4f1d3399614a21f7ec8a15a8c0"><div class="ttname"><a href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">s_img::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> types.h:126</div></div>
+<div class="fragment"><div class="line"><span class="lineno">  130</span>{</div>
+<div class="line"><span class="lineno">  131</span>    <span class="keywordtype">int</span> tex_y;</div>
+<div class="line"><span class="lineno">  132</span> </div>
+<div class="line"><span class="lineno">  133</span>    tex_y = (int)(((<span class="keywordtype">double</span>)(y - (screen_height - line_height) / 2)</div>
+<div class="line"><span class="lineno">  134</span>                / (<span class="keywordtype">double</span>)line_height) * tex-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>);</div>
+<div class="line"><span class="lineno">  135</span>    <span class="keywordflow">if</span> (tex_y &lt; 0)</div>
+<div class="line"><span class="lineno">  136</span>        tex_y = 0;</div>
+<div class="line"><span class="lineno">  137</span>    <span class="keywordflow">if</span> (tex_y &gt;= tex-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>)</div>
+<div class="line"><span class="lineno">  138</span>        tex_y = tex-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a> - 1;</div>
+<div class="line"><span class="lineno">  139</span>    <span class="keywordflow">return</span> (tex_y);</div>
+<div class="line"><span class="lineno">  140</span>}</div>
+<div class="ttc" id="astructs__img_html_ab3b33c4f1d3399614a21f7ec8a15a8c0"><div class="ttname"><a href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">s_img::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> types.h:199</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -373,22 +373,29 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   63</span>{</div>
-<div class="line"><span class="lineno">   64</span>    <span class="keywordtype">double</span>  wall_x;</div>
-<div class="line"><span class="lineno">   65</span> </div>
-<div class="line"><span class="lineno">   66</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a> == 0)</div>
-<div class="line"><span class="lineno">   67</span>        wall_x = data-&gt;<a class="code hl_variable" href="structs__data.html#a446faee463ab2336804d50d38eb8f092">player</a>.<a class="code hl_variable" href="structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9">pos_y</a> + ray-&gt;<a class="code hl_variable" href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">perp_wall_dist</a> * ray-&gt;<a class="code hl_variable" href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">ray_dir_y</a>;</div>
-<div class="line"><span class="lineno">   68</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   69</span>        wall_x = data-&gt;<a class="code hl_variable" href="structs__data.html#a446faee463ab2336804d50d38eb8f092">player</a>.<a class="code hl_variable" href="structs__player.html#aba814df13e83dbe77689e4c74735d701">pos_x</a> + ray-&gt;<a class="code hl_variable" href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">perp_wall_dist</a> * ray-&gt;<a class="code hl_variable" href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">ray_dir_x</a>;</div>
-<div class="line"><span class="lineno">   70</span>    <span class="keywordflow">return</span> (wall_x - floor(wall_x));</div>
-<div class="line"><span class="lineno">   71</span>}</div>
-<div class="ttc" id="astructs__data_html_a446faee463ab2336804d50d38eb8f092"><div class="ttname"><a href="structs__data.html#a446faee463ab2336804d50d38eb8f092">s_data::player</a></div><div class="ttdeci">t_player player</div><div class="ttdef"><b>Definition</b> types.h:258</div></div>
-<div class="ttc" id="astructs__player_html_aba814df13e83dbe77689e4c74735d701"><div class="ttname"><a href="structs__player.html#aba814df13e83dbe77689e4c74735d701">s_player::pos_x</a></div><div class="ttdeci">double pos_x</div><div class="ttdef"><b>Definition</b> types.h:131</div></div>
-<div class="ttc" id="astructs__player_html_ac380ccd2e9a6a1f5afd919eb5f3406a9"><div class="ttname"><a href="structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9">s_player::pos_y</a></div><div class="ttdeci">double pos_y</div><div class="ttdef"><b>Definition</b> types.h:132</div></div>
-<div class="ttc" id="astructs__ray_html_a4f328ebc162467b017ee86c30c368ae6"><div class="ttname"><a href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">s_ray::side</a></div><div class="ttdeci">int side</div><div class="ttdef"><b>Definition</b> types.h:160</div></div>
-<div class="ttc" id="astructs__ray_html_a61683272a82f1b37d3fc7c4d7057480c"><div class="ttname"><a href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">s_ray::ray_dir_y</a></div><div class="ttdeci">double ray_dir_y</div><div class="ttdef"><b>Definition</b> types.h:149</div></div>
-<div class="ttc" id="astructs__ray_html_a63b53c7a08bf8f498f30f0711074c7ee"><div class="ttname"><a href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">s_ray::perp_wall_dist</a></div><div class="ttdeci">double perp_wall_dist</div><div class="ttdef"><b>Definition</b> types.h:156</div></div>
-<div class="ttc" id="astructs__ray_html_ac25a3b5ba28c409d405ca9009a33c2df"><div class="ttname"><a href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">s_ray::ray_dir_x</a></div><div class="ttdeci">double ray_dir_x</div><div class="ttdef"><b>Definition</b> types.h:148</div></div>
+<div class="fragment"><div class="line"><span class="lineno">   98</span>{</div>
+<div class="line"><span class="lineno">   99</span>    <span class="keywordtype">double</span>  wall_x;</div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordtype">double</span>  hit_point_x, hit_point_y;</div>
+<div class="line"><span class="lineno">  101</span> </div>
+<div class="line"><span class="lineno">  102</span>    (void)data;</div>
+<div class="line"><span class="lineno">  103</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a> == 0)</div>
+<div class="line"><span class="lineno">  104</span>    {</div>
+<div class="line"><span class="lineno">  105</span>        hit_point_y = ray-&gt;<a class="code hl_variable" href="structs__ray.html#adc328292e954733540fef19da2d9acf5">ray_start_y</a> + ray-&gt;<a class="code hl_variable" href="structs__ray.html#ac5b2107cdcd6af0f8dd5cefc2e8b5160">segment_dist</a> * ray-&gt;<a class="code hl_variable" href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">ray_dir_y</a>;</div>
+<div class="line"><span class="lineno">  106</span>        wall_x = hit_point_y - floor(hit_point_y);</div>
+<div class="line"><span class="lineno">  107</span>    }</div>
+<div class="line"><span class="lineno">  108</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  109</span>    {</div>
+<div class="line"><span class="lineno">  110</span>        hit_point_x = ray-&gt;<a class="code hl_variable" href="structs__ray.html#a1b34e24bb46d31041a7543ae06810d6e">ray_start_x</a> + ray-&gt;<a class="code hl_variable" href="structs__ray.html#ac5b2107cdcd6af0f8dd5cefc2e8b5160">segment_dist</a> * ray-&gt;<a class="code hl_variable" href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">ray_dir_x</a>;</div>
+<div class="line"><span class="lineno">  111</span>        wall_x = hit_point_x - floor(hit_point_x);</div>
+<div class="line"><span class="lineno">  112</span>    }</div>
+<div class="line"><span class="lineno">  113</span>    <span class="keywordflow">return</span> (wall_x);</div>
+<div class="line"><span class="lineno">  114</span>}</div>
+<div class="ttc" id="astructs__ray_html_a1b34e24bb46d31041a7543ae06810d6e"><div class="ttname"><a href="structs__ray.html#a1b34e24bb46d31041a7543ae06810d6e">s_ray::ray_start_x</a></div><div class="ttdeci">double ray_start_x</div><div class="ttdef"><b>Definition</b> types.h:223</div></div>
+<div class="ttc" id="astructs__ray_html_a4f328ebc162467b017ee86c30c368ae6"><div class="ttname"><a href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">s_ray::side</a></div><div class="ttdeci">int side</div><div class="ttdef"><b>Definition</b> types.h:237</div></div>
+<div class="ttc" id="astructs__ray_html_a61683272a82f1b37d3fc7c4d7057480c"><div class="ttname"><a href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">s_ray::ray_dir_y</a></div><div class="ttdeci">double ray_dir_y</div><div class="ttdef"><b>Definition</b> types.h:222</div></div>
+<div class="ttc" id="astructs__ray_html_ac25a3b5ba28c409d405ca9009a33c2df"><div class="ttname"><a href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">s_ray::ray_dir_x</a></div><div class="ttdeci">double ray_dir_x</div><div class="ttdef"><b>Definition</b> types.h:221</div></div>
+<div class="ttc" id="astructs__ray_html_ac5b2107cdcd6af0f8dd5cefc2e8b5160"><div class="ttname"><a href="structs__ray.html#ac5b2107cdcd6af0f8dd5cefc2e8b5160">s_ray::segment_dist</a></div><div class="ttdeci">double segment_dist</div><div class="ttdef"><b>Definition</b> types.h:232</div></div>
+<div class="ttc" id="astructs__ray_html_adc328292e954733540fef19da2d9acf5"><div class="ttname"><a href="structs__ray.html#adc328292e954733540fef19da2d9acf5">s_ray::ray_start_y</a></div><div class="ttdeci">double ray_start_y</div><div class="ttdef"><b>Definition</b> types.h:224</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -440,30 +447,37 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   42</span>{</div>
-<div class="line"><span class="lineno">   43</span>    <a class="code hl_typedef" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a>  *tex;</div>
-<div class="line"><span class="lineno">   44</span> </div>
-<div class="line"><span class="lineno">   45</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a> == 0)</div>
-<div class="line"><span class="lineno">   46</span>    {</div>
-<div class="line"><span class="lineno">   47</span>        <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">ray_dir_x</a> &lt; 0)</div>
-<div class="line"><span class="lineno">   48</span>            tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#ae778e0a5a8d82968d631760749df8269">west</a>;</div>
-<div class="line"><span class="lineno">   49</span>        <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   50</span>            tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#ac5c81709c75205b1afcfa4b8f34a7345">east</a>;</div>
-<div class="line"><span class="lineno">   51</span>    }</div>
-<div class="line"><span class="lineno">   52</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   53</span>    {</div>
-<div class="line"><span class="lineno">   54</span>        <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">ray_dir_y</a> &lt; 0)</div>
-<div class="line"><span class="lineno">   55</span>            tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#adcf088c3ea36dede0e60ee4f10e91bf0">north</a>;</div>
-<div class="line"><span class="lineno">   56</span>        <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   57</span>            tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#a85dec740fd68d581cf5cbcb24206bc63">south</a>;</div>
-<div class="line"><span class="lineno">   58</span>    }</div>
-<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">return</span> (tex);</div>
-<div class="line"><span class="lineno">   60</span>}</div>
-<div class="ttc" id="astructs__data_html_af04c9f200703460f8c0a35a87d9f96e7"><div class="ttname"><a href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">s_data::textures</a></div><div class="ttdeci">t_textures textures</div><div class="ttdef"><b>Definition</b> types.h:260</div></div>
-<div class="ttc" id="astructs__textures_html_a85dec740fd68d581cf5cbcb24206bc63"><div class="ttname"><a href="structs__textures.html#a85dec740fd68d581cf5cbcb24206bc63">s_textures::south</a></div><div class="ttdeci">t_img south</div><div class="ttdef"><b>Definition</b> types.h:208</div></div>
-<div class="ttc" id="astructs__textures_html_ac5c81709c75205b1afcfa4b8f34a7345"><div class="ttname"><a href="structs__textures.html#ac5c81709c75205b1afcfa4b8f34a7345">s_textures::east</a></div><div class="ttdeci">t_img east</div><div class="ttdef"><b>Definition</b> types.h:209</div></div>
-<div class="ttc" id="astructs__textures_html_adcf088c3ea36dede0e60ee4f10e91bf0"><div class="ttname"><a href="structs__textures.html#adcf088c3ea36dede0e60ee4f10e91bf0">s_textures::north</a></div><div class="ttdeci">t_img north</div><div class="ttdef"><b>Definition</b> types.h:207</div></div>
-<div class="ttc" id="astructs__textures_html_ae778e0a5a8d82968d631760749df8269"><div class="ttname"><a href="structs__textures.html#ae778e0a5a8d82968d631760749df8269">s_textures::west</a></div><div class="ttdeci">t_img west</div><div class="ttdef"><b>Definition</b> types.h:210</div></div>
+<div class="fragment"><div class="line"><span class="lineno">   71</span>{</div>
+<div class="line"><span class="lineno">   72</span>    <a class="code hl_typedef" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a>  *tex;</div>
+<div class="line"><span class="lineno">   73</span> </div>
+<div class="line"><span class="lineno">   74</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4647fa5bd6750ff6c59017a5803b3083">hit_type</a> == <span class="charliteral">&#39;M&#39;</span>)</div>
+<div class="line"><span class="lineno">   75</span>    {</div>
+<div class="line"><span class="lineno">   76</span>        tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#adcf088c3ea36dede0e60ee4f10e91bf0">north</a>;</div>
+<div class="line"><span class="lineno">   77</span>        <span class="keywordflow">return</span> (tex);</div>
+<div class="line"><span class="lineno">   78</span>    }</div>
+<div class="line"><span class="lineno">   79</span> </div>
+<div class="line"><span class="lineno">   80</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a> == 0)</div>
+<div class="line"><span class="lineno">   81</span>    {</div>
+<div class="line"><span class="lineno">   82</span>        <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">ray_dir_x</a> &lt; 0)</div>
+<div class="line"><span class="lineno">   83</span>            tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#ae778e0a5a8d82968d631760749df8269">west</a>;</div>
+<div class="line"><span class="lineno">   84</span>        <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   85</span>            tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#ac5c81709c75205b1afcfa4b8f34a7345">east</a>;</div>
+<div class="line"><span class="lineno">   86</span>    }</div>
+<div class="line"><span class="lineno">   87</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   88</span>    {</div>
+<div class="line"><span class="lineno">   89</span>        <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">ray_dir_y</a> &lt; 0)</div>
+<div class="line"><span class="lineno">   90</span>            tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#adcf088c3ea36dede0e60ee4f10e91bf0">north</a>;</div>
+<div class="line"><span class="lineno">   91</span>        <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   92</span>            tex = &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">textures</a>.<a class="code hl_variable" href="structs__textures.html#a85dec740fd68d581cf5cbcb24206bc63">south</a>;</div>
+<div class="line"><span class="lineno">   93</span>    }</div>
+<div class="line"><span class="lineno">   94</span>    <span class="keywordflow">return</span> (tex);</div>
+<div class="line"><span class="lineno">   95</span>}</div>
+<div class="ttc" id="astructs__data_html_af04c9f200703460f8c0a35a87d9f96e7"><div class="ttname"><a href="structs__data.html#af04c9f200703460f8c0a35a87d9f96e7">s_data::textures</a></div><div class="ttdeci">t_textures textures</div><div class="ttdef"><b>Definition</b> types.h:335</div></div>
+<div class="ttc" id="astructs__ray_html_a4647fa5bd6750ff6c59017a5803b3083"><div class="ttname"><a href="structs__ray.html#a4647fa5bd6750ff6c59017a5803b3083">s_ray::hit_type</a></div><div class="ttdeci">char hit_type</div><div class="ttdef"><b>Definition</b> types.h:242</div></div>
+<div class="ttc" id="astructs__textures_html_a85dec740fd68d581cf5cbcb24206bc63"><div class="ttname"><a href="structs__textures.html#a85dec740fd68d581cf5cbcb24206bc63">s_textures::south</a></div><div class="ttdeci">t_img south</div><div class="ttdef"><b>Definition</b> types.h:290</div></div>
+<div class="ttc" id="astructs__textures_html_ac5c81709c75205b1afcfa4b8f34a7345"><div class="ttname"><a href="structs__textures.html#ac5c81709c75205b1afcfa4b8f34a7345">s_textures::east</a></div><div class="ttdeci">t_img east</div><div class="ttdef"><b>Definition</b> types.h:291</div></div>
+<div class="ttc" id="astructs__textures_html_adcf088c3ea36dede0e60ee4f10e91bf0"><div class="ttname"><a href="structs__textures.html#adcf088c3ea36dede0e60ee4f10e91bf0">s_textures::north</a></div><div class="ttdeci">t_img north</div><div class="ttdef"><b>Definition</b> types.h:289</div></div>
+<div class="ttc" id="astructs__textures_html_ae778e0a5a8d82968d631760749df8269"><div class="ttname"><a href="structs__textures.html#ae778e0a5a8d82968d631760749df8269">s_textures::west</a></div><div class="ttdeci">t_img west</div><div class="ttdef"><b>Definition</b> types.h:292</div></div>
 <div class="ttc" id="atypes_8h_html_aa2823d71a465849891fd044a6371f982"><div class="ttname"><a href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a></div><div class="ttdeci">struct s_img t_img</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -525,24 +539,55 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   28</span>    <span class="keywordtype">char</span>    *pixel_ptr;</div>
 <div class="line"><span class="lineno">   29</span>    <span class="keywordtype">int</span>     color;</div>
 <div class="line"><span class="lineno">   30</span> </div>
-<div class="line"><span class="lineno">   31</span>    tex = <a class="code hl_function" href="#af1b37ede470bd42a434b428b22899a21">get_wall_texture</a>(data, ray);</div>
-<div class="line"><span class="lineno">   32</span>    tex_x = <a class="code hl_function" href="#aa946856c407592ba7d51070ee7f569cb">calculate_tex_x</a>(tex, <a class="code hl_function" href="#a870acb5618a455769e1110f54403adbc">calculate_wall_x</a>(data, ray));</div>
-<div class="line"><span class="lineno">   33</span>    tex_y = <a class="code hl_function" href="#ab3e6ef5ec612656eb92a656271b59c9b">calculate_tex_y</a>(tex, y, line_height, data-&gt;<a class="code hl_variable" href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">img</a>.<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>);</div>
-<div class="line"><span class="lineno">   34</span>    pixel_ptr = tex-&gt;<a class="code hl_variable" href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">addr</a></div>
-<div class="line"><span class="lineno">   35</span>        + (tex_y * tex-&gt;<a class="code hl_variable" href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">line_length</a>)</div>
-<div class="line"><span class="lineno">   36</span>        + (tex_x * (tex-&gt;<a class="code hl_variable" href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">bits_per_pixel</a> / 8));</div>
-<div class="line"><span class="lineno">   37</span>    color = *(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *)pixel_ptr;</div>
-<div class="line"><span class="lineno">   38</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#adcee50c0dab1e9ca05f69bb77b472f98">shade_color</a>(color, ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a>));</div>
-<div class="line"><span class="lineno">   39</span>}</div>
+<div class="line"><span class="lineno">   31</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a3007401b74179936e44c0a93e8a66cf8">reflection_count</a> &gt; 0)</div>
+<div class="line"><span class="lineno">   32</span>    {</div>
+<div class="line"><span class="lineno">   33</span>        <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#ae4c229406a069dd647eaa604b68d04cf">final_wall_type</a> == <span class="charliteral">&#39;M&#39;</span>)</div>
+<div class="line"><span class="lineno">   34</span>        {</div>
+<div class="line"><span class="lineno">   35</span>            <span class="keywordtype">int</span> base_silver = 0x606060;</div>
+<div class="line"><span class="lineno">   36</span>            <span class="keywordtype">int</span> variation = (y % 3) * 8;</div>
+<div class="line"><span class="lineno">   37</span>            color = base_silver + (variation &lt;&lt; 16) + (variation &lt;&lt; 8) + variation;</div>
+<div class="line"><span class="lineno">   38</span>            <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#adcee50c0dab1e9ca05f69bb77b472f98">shade_color</a>(color, ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a>));</div>
+<div class="line"><span class="lineno">   39</span>        }</div>
+<div class="line"><span class="lineno">   40</span>        <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   41</span>        {</div>
+<div class="line"><span class="lineno">   42</span>            tex = <a class="code hl_function" href="#af1b37ede470bd42a434b428b22899a21">get_wall_texture</a>(data, ray);</div>
+<div class="line"><span class="lineno">   43</span>            tex_x = <a class="code hl_function" href="#aa946856c407592ba7d51070ee7f569cb">calculate_tex_x</a>(tex, <a class="code hl_function" href="#a870acb5618a455769e1110f54403adbc">calculate_wall_x</a>(data, ray));</div>
+<div class="line"><span class="lineno">   44</span>            tex_y = <a class="code hl_function" href="#ab3e6ef5ec612656eb92a656271b59c9b">calculate_tex_y</a>(tex, y, line_height, data-&gt;<a class="code hl_variable" href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">img</a>.<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>);</div>
+<div class="line"><span class="lineno">   45</span>            pixel_ptr = tex-&gt;<a class="code hl_variable" href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">addr</a></div>
+<div class="line"><span class="lineno">   46</span>                + (tex_y * tex-&gt;<a class="code hl_variable" href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">line_length</a>)</div>
+<div class="line"><span class="lineno">   47</span>                + (tex_x * (tex-&gt;<a class="code hl_variable" href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">bits_per_pixel</a> / 8));</div>
+<div class="line"><span class="lineno">   48</span>            color = *(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *)pixel_ptr;</div>
+<div class="line"><span class="lineno">   49</span>            color = ((color &gt;&gt; 1) &amp; 0x7F7F7F) + ((color &gt;&gt; 2) &amp; 0x3F3F3F);</div>
+<div class="line"><span class="lineno">   50</span>            <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#adcee50c0dab1e9ca05f69bb77b472f98">shade_color</a>(color, ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a>));</div>
+<div class="line"><span class="lineno">   51</span>        }</div>
+<div class="line"><span class="lineno">   52</span>    }</div>
+<div class="line"><span class="lineno">   53</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4647fa5bd6750ff6c59017a5803b3083">hit_type</a> == <span class="charliteral">&#39;M&#39;</span>)</div>
+<div class="line"><span class="lineno">   54</span>    {</div>
+<div class="line"><span class="lineno">   55</span>        <span class="keywordtype">int</span> base_silver = 0xA0A0A0;</div>
+<div class="line"><span class="lineno">   56</span>        <span class="keywordtype">int</span> variation = (y % 6) * 4;</div>
+<div class="line"><span class="lineno">   57</span>        color = base_silver + (variation &lt;&lt; 16) + (variation &lt;&lt; 8) + variation;</div>
+<div class="line"><span class="lineno">   58</span>        <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#adcee50c0dab1e9ca05f69bb77b472f98">shade_color</a>(color, ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a>));</div>
+<div class="line"><span class="lineno">   59</span>    }</div>
+<div class="line"><span class="lineno">   60</span>    tex = <a class="code hl_function" href="#af1b37ede470bd42a434b428b22899a21">get_wall_texture</a>(data, ray);</div>
+<div class="line"><span class="lineno">   61</span>    tex_x = <a class="code hl_function" href="#aa946856c407592ba7d51070ee7f569cb">calculate_tex_x</a>(tex, <a class="code hl_function" href="#a870acb5618a455769e1110f54403adbc">calculate_wall_x</a>(data, ray));</div>
+<div class="line"><span class="lineno">   62</span>    tex_y = <a class="code hl_function" href="#ab3e6ef5ec612656eb92a656271b59c9b">calculate_tex_y</a>(tex, y, line_height, data-&gt;<a class="code hl_variable" href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">img</a>.<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>);</div>
+<div class="line"><span class="lineno">   63</span>    pixel_ptr = tex-&gt;<a class="code hl_variable" href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">addr</a></div>
+<div class="line"><span class="lineno">   64</span>        + (tex_y * tex-&gt;<a class="code hl_variable" href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">line_length</a>)</div>
+<div class="line"><span class="lineno">   65</span>        + (tex_x * (tex-&gt;<a class="code hl_variable" href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">bits_per_pixel</a> / 8));</div>
+<div class="line"><span class="lineno">   66</span>    color = *(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *)pixel_ptr;</div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#adcee50c0dab1e9ca05f69bb77b472f98">shade_color</a>(color, ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a>));</div>
+<div class="line"><span class="lineno">   68</span>}</div>
 <div class="ttc" id="acub3d_8h_html_adcee50c0dab1e9ca05f69bb77b472f98"><div class="ttname"><a href="cub3d_8h.html#adcee50c0dab1e9ca05f69bb77b472f98">shade_color</a></div><div class="ttdeci">int shade_color(int color, int side)</div><div class="ttdef"><b>Definition</b> shade_utils.c:16</div></div>
-<div class="ttc" id="astructs__data_html_a4f770d2b4b97f16ef21f045d39e32c33"><div class="ttname"><a href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">s_data::img</a></div><div class="ttdeci">t_img img</div><div class="ttdef"><b>Definition</b> types.h:257</div></div>
-<div class="ttc" id="astructs__img_html_a5cee221e3cc94b24bf2b840b9f7fa6fa"><div class="ttname"><a href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">s_img::bits_per_pixel</a></div><div class="ttdeci">int bits_per_pixel</div><div class="ttdef"><b>Definition</b> types.h:122</div></div>
-<div class="ttc" id="astructs__img_html_ac7d21f11da80c077cf3278fc4f11ec7c"><div class="ttname"><a href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">s_img::line_length</a></div><div class="ttdeci">int line_length</div><div class="ttdef"><b>Definition</b> types.h:123</div></div>
-<div class="ttc" id="astructs__img_html_ae36553751be76c60e0ca07fe7419ff8d"><div class="ttname"><a href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">s_img::addr</a></div><div class="ttdeci">char * addr</div><div class="ttdef"><b>Definition</b> types.h:121</div></div>
-<div class="ttc" id="atextures__utils_8c_html_a870acb5618a455769e1110f54403adbc"><div class="ttname"><a href="#a870acb5618a455769e1110f54403adbc">calculate_wall_x</a></div><div class="ttdeci">static double calculate_wall_x(t_data *data, t_ray *ray)</div><div class="ttdef"><b>Definition</b> textures_utils.c:62</div></div>
-<div class="ttc" id="atextures__utils_8c_html_aa946856c407592ba7d51070ee7f569cb"><div class="ttname"><a href="#aa946856c407592ba7d51070ee7f569cb">calculate_tex_x</a></div><div class="ttdeci">static int calculate_tex_x(t_img *tex, double wall_x)</div><div class="ttdef"><b>Definition</b> textures_utils.c:73</div></div>
-<div class="ttc" id="atextures__utils_8c_html_ab3e6ef5ec612656eb92a656271b59c9b"><div class="ttname"><a href="#ab3e6ef5ec612656eb92a656271b59c9b">calculate_tex_y</a></div><div class="ttdeci">static int calculate_tex_y(t_img *tex, int y, int line_height, int screen_height)</div><div class="ttdef"><b>Definition</b> textures_utils.c:85</div></div>
-<div class="ttc" id="atextures__utils_8c_html_af1b37ede470bd42a434b428b22899a21"><div class="ttname"><a href="#af1b37ede470bd42a434b428b22899a21">get_wall_texture</a></div><div class="ttdeci">static t_img * get_wall_texture(t_data *data, t_ray *ray)</div><div class="ttdef"><b>Definition</b> textures_utils.c:41</div></div>
+<div class="ttc" id="astructs__data_html_a4f770d2b4b97f16ef21f045d39e32c33"><div class="ttname"><a href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">s_data::img</a></div><div class="ttdeci">t_img img</div><div class="ttdef"><b>Definition</b> types.h:332</div></div>
+<div class="ttc" id="astructs__img_html_a5cee221e3cc94b24bf2b840b9f7fa6fa"><div class="ttname"><a href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">s_img::bits_per_pixel</a></div><div class="ttdeci">int bits_per_pixel</div><div class="ttdef"><b>Definition</b> types.h:195</div></div>
+<div class="ttc" id="astructs__img_html_ac7d21f11da80c077cf3278fc4f11ec7c"><div class="ttname"><a href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">s_img::line_length</a></div><div class="ttdeci">int line_length</div><div class="ttdef"><b>Definition</b> types.h:196</div></div>
+<div class="ttc" id="astructs__img_html_ae36553751be76c60e0ca07fe7419ff8d"><div class="ttname"><a href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">s_img::addr</a></div><div class="ttdeci">char * addr</div><div class="ttdef"><b>Definition</b> types.h:194</div></div>
+<div class="ttc" id="astructs__ray_html_a3007401b74179936e44c0a93e8a66cf8"><div class="ttname"><a href="structs__ray.html#a3007401b74179936e44c0a93e8a66cf8">s_ray::reflection_count</a></div><div class="ttdeci">int reflection_count</div><div class="ttdef"><b>Definition</b> types.h:241</div></div>
+<div class="ttc" id="astructs__ray_html_ae4c229406a069dd647eaa604b68d04cf"><div class="ttname"><a href="structs__ray.html#ae4c229406a069dd647eaa604b68d04cf">s_ray::final_wall_type</a></div><div class="ttdeci">char final_wall_type</div><div class="ttdef"><b>Definition</b> types.h:243</div></div>
+<div class="ttc" id="atextures__utils_8c_html_a870acb5618a455769e1110f54403adbc"><div class="ttname"><a href="#a870acb5618a455769e1110f54403adbc">calculate_wall_x</a></div><div class="ttdeci">static double calculate_wall_x(t_data *data, t_ray *ray)</div><div class="ttdef"><b>Definition</b> textures_utils.c:97</div></div>
+<div class="ttc" id="atextures__utils_8c_html_aa946856c407592ba7d51070ee7f569cb"><div class="ttname"><a href="#aa946856c407592ba7d51070ee7f569cb">calculate_tex_x</a></div><div class="ttdeci">static int calculate_tex_x(t_img *tex, double wall_x)</div><div class="ttdef"><b>Definition</b> textures_utils.c:116</div></div>
+<div class="ttc" id="atextures__utils_8c_html_ab3e6ef5ec612656eb92a656271b59c9b"><div class="ttname"><a href="#ab3e6ef5ec612656eb92a656271b59c9b">calculate_tex_y</a></div><div class="ttdeci">static int calculate_tex_y(t_img *tex, int y, int line_height, int screen_height)</div><div class="ttdef"><b>Definition</b> textures_utils.c:128</div></div>
+<div class="ttc" id="atextures__utils_8c_html_af1b37ede470bd42a434b428b22899a21"><div class="ttname"><a href="#af1b37ede470bd42a434b428b22899a21">get_wall_texture</a></div><div class="ttdeci">static t_img * get_wall_texture(t_data *data, t_ray *ray)</div><div class="ttdef"><b>Definition</b> textures_utils.c:70</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

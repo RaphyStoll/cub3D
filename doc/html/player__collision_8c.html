@@ -476,10 +476,10 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   46</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="#a65993a83bd3b17a8ff5ac0b2d474f182">check_margin_collisions</a>(data, x, y, margin));</div>
 <div class="line"><span class="lineno">   47</span>}</div>
 <div class="ttc" id="aplayer__collision_8c_html_a65993a83bd3b17a8ff5ac0b2d474f182"><div class="ttname"><a href="#a65993a83bd3b17a8ff5ac0b2d474f182">check_margin_collisions</a></div><div class="ttdeci">static int check_margin_collisions(t_data *data, double x, double y, double margin)</div><div class="ttdef"><b>Definition</b> player_collision.c:49</div></div>
-<div class="ttc" id="astructs__data_html_af8fc8ca251ecdf9089f30d3cdc912052"><div class="ttname"><a href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">s_data::map</a></div><div class="ttdeci">t_map map</div><div class="ttdef"><b>Definition</b> types.h:259</div></div>
-<div class="ttc" id="astructs__map_html_a50b07a6909effa731a1215b0515d2484"><div class="ttname"><a href="structs__map.html#a50b07a6909effa731a1215b0515d2484">s_map::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> types.h:191</div></div>
-<div class="ttc" id="astructs__map_html_a7aa707016bcfcfd63bf8af8e36c25039"><div class="ttname"><a href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">s_map::grid</a></div><div class="ttdeci">char ** grid</div><div class="ttdef"><b>Definition</b> types.h:189</div></div>
-<div class="ttc" id="astructs__map_html_ad4768adacc3ab19724a77cee481cd105"><div class="ttname"><a href="structs__map.html#ad4768adacc3ab19724a77cee481cd105">s_map::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> types.h:190</div></div>
+<div class="ttc" id="astructs__data_html_af8fc8ca251ecdf9089f30d3cdc912052"><div class="ttname"><a href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">s_data::map</a></div><div class="ttdeci">t_map map</div><div class="ttdef"><b>Definition</b> types.h:334</div></div>
+<div class="ttc" id="astructs__map_html_a50b07a6909effa731a1215b0515d2484"><div class="ttname"><a href="structs__map.html#a50b07a6909effa731a1215b0515d2484">s_map::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> types.h:271</div></div>
+<div class="ttc" id="astructs__map_html_a7aa707016bcfcfd63bf8af8e36c25039"><div class="ttname"><a href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">s_map::grid</a></div><div class="ttdeci">char ** grid</div><div class="ttdef"><b>Definition</b> types.h:269</div></div>
+<div class="ttc" id="astructs__map_html_ad4768adacc3ab19724a77cee481cd105"><div class="ttname"><a href="structs__map.html#ad4768adacc3ab19724a77cee481cd105">s_map::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> types.h:270</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -570,7 +570,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">   87</span>{</div>
-<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">return</span> (data-&gt;<a class="code hl_variable" href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">map</a>.<a class="code hl_variable" href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">grid</a>[y][x] == <span class="charliteral">&#39;1&#39;</span>);</div>
+<div class="line"><span class="lineno">   88</span>    <span class="keywordflow">return</span> (data-&gt;<a class="code hl_variable" href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">map</a>.<a class="code hl_variable" href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">grid</a>[y][x] == <span class="charliteral">&#39;1&#39;</span> || data-&gt;<a class="code hl_variable" href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">map</a>.<a class="code hl_variable" href="structs__map.html#a7aa707016bcfcfd63bf8af8e36c25039">grid</a>[y][x] == <span class="charliteral">&#39;M&#39;</span>);</div>
 <div class="line"><span class="lineno">   89</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>

@@ -12,6 +12,9 @@ var searchData=
   ['image_5fvshader_9',['image_vshader',['../structglsl__info__s.html#accc08a3bc9b236e66845c61976a4186c',1,'glsl_info_s']]],
   ['img_10',['img',['../structs__img.html#a7f748fb0d04de74c571c48fb79cbd393',1,'s_img::img'],['../structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33',1,'s_data::img'],['../structmlx__img__ctx__s.html#ada2f06da279822053fdb9f14a364e08f',1,'mlx_img_ctx_s::img']]],
   ['img_5flist_11',['img_list',['../structmlx__win__list__s.html#a09ec20f74cbaaddfb3c515774dc6fa17',1,'mlx_win_list_s::img_list'],['../structmlx__ptr__s.html#a13114ffd14e711dc58a2532ab3718a41',1,'mlx_ptr_s::img_list']]],
-  ['interlace_12',['interlace',['../structpng__info__s.html#aab2e7b0ec48e73e94f043de1f13954d3',1,'png_info_s']]],
-  ['ival_13',['ival',['../unionu__value.html#a128cc59d391ff27065f2c2fcef68bf06',1,'u_value']]]
+  ['index_12',['index',['../structs__entity.html#a99133356ea8af2afe3388aa6d72d6f99',1,'s_entity']]],
+  ['interlace_13',['interlace',['../structpng__info__s.html#aab2e7b0ec48e73e94f043de1f13954d3',1,'png_info_s']]],
+  ['inv_5fgradient_14',['inv_gradient',['../structs__blur__calc.html#a02175ceba24250df92d89b9b27a43bac',1,'s_blur_calc']]],
+  ['is_5factive_15',['is_active',['../structs__enemy.html#a82b6c6275fe06feea29965157358b87d',1,'s_enemy::is_active'],['../structs__sprite.html#a7867d0ac1cda114a1b92b3e7c907f3e9',1,'s_sprite::is_active']]],
+  ['ival_16',['ival',['../unionu__value.html#a128cc59d391ff27065f2c2fcef68bf06',1,'u_value']]]
 ];

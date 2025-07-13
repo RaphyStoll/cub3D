@@ -222,10 +222,86 @@ Functions</h2></td></tr>
 <tr class="separator:a6f5ce48e9e5f43f5c5026b81a5cd7456"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13c55eed1a165f5c667900928698e90e" id="r_a13c55eed1a165f5c667900928698e90e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13c55eed1a165f5c667900928698e90e">init_ray</a> (<a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *data)</td></tr>
 <tr class="separator:a13c55eed1a165f5c667900928698e90e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a101ccf503de4374476dbb18b3cb91913" id="r_a101ccf503de4374476dbb18b3cb91913"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a101ccf503de4374476dbb18b3cb91913">calculate_fps</a> (<a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *data)</td></tr>
+<tr class="separator:a101ccf503de4374476dbb18b3cb91913"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a723043421c6cd6a397d58325b41f8b" id="r_a7a723043421c6cd6a397d58325b41f8b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a723043421c6cd6a397d58325b41f8b">draw_fps_counter</a> (<a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *data)</td></tr>
+<tr class="separator:a7a723043421c6cd6a397d58325b41f8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af703649969acdb164d9c222b482ac3d7" id="r_af703649969acdb164d9c222b482ac3d7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af703649969acdb164d9c222b482ac3d7">render_3d</a> (<a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *data)</td></tr>
 <tr class="separator:af703649969acdb164d9c222b482ac3d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a101ccf503de4374476dbb18b3cb91913" name="a101ccf503de4374476dbb18b3cb91913"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a101ccf503de4374476dbb18b3cb91913">&#9670;&#160;</a></span>calculate_fps()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void calculate_fps </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="fragment"><div class="line"><span class="lineno">   81</span>{</div>
+<div class="line"><span class="lineno">   82</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>   current_time;</div>
+<div class="line"><span class="lineno">   83</span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">long</span>   frame_time;</div>
+<div class="line"><span class="lineno">   84</span> </div>
+<div class="line"><span class="lineno">   85</span>    current_time = <a class="code hl_function" href="cub3d_8h.html#a8ff1dd60566ae55c868eb7d72dcf4835">get_time_in_ms</a>();</div>
+<div class="line"><span class="lineno">   86</span>    <span class="keywordflow">if</span> (data-&gt;<a class="code hl_variable" href="structs__data.html#a74036795196f0cd28fc8f389496726b1">last_frame_time</a> == 0)</div>
+<div class="line"><span class="lineno">   87</span>        data-&gt;<a class="code hl_variable" href="structs__data.html#a74036795196f0cd28fc8f389496726b1">last_frame_time</a> = current_time;</div>
+<div class="line"><span class="lineno">   88</span>    frame_time = current_time - data-&gt;<a class="code hl_variable" href="structs__data.html#a74036795196f0cd28fc8f389496726b1">last_frame_time</a>;</div>
+<div class="line"><span class="lineno">   89</span>    <span class="keywordflow">if</span> (frame_time &gt; 0)</div>
+<div class="line"><span class="lineno">   90</span>        data-&gt;<a class="code hl_variable" href="structs__data.html#a50a6dd556eb81466c33318a44c1dde38">fps</a> = 1000.0 / frame_time;</div>
+<div class="line"><span class="lineno">   91</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   92</span>        data-&gt;<a class="code hl_variable" href="structs__data.html#a50a6dd556eb81466c33318a44c1dde38">fps</a> = 0.0;</div>
+<div class="line"><span class="lineno">   93</span>    data-&gt;<a class="code hl_variable" href="structs__data.html#a74036795196f0cd28fc8f389496726b1">last_frame_time</a> = current_time;</div>
+<div class="line"><span class="lineno">   94</span>}</div>
+<div class="ttc" id="acub3d_8h_html_a8ff1dd60566ae55c868eb7d72dcf4835"><div class="ttname"><a href="cub3d_8h.html#a8ff1dd60566ae55c868eb7d72dcf4835">get_time_in_ms</a></div><div class="ttdeci">time_t get_time_in_ms(void)</div><div class="ttdef"><b>Definition</b> time.c:26</div></div>
+<div class="ttc" id="astructs__data_html_a50a6dd556eb81466c33318a44c1dde38"><div class="ttname"><a href="structs__data.html#a50a6dd556eb81466c33318a44c1dde38">s_data::fps</a></div><div class="ttdeci">double fps</div><div class="ttdef"><b>Definition</b> types.h:355</div></div>
+<div class="ttc" id="astructs__data_html_a74036795196f0cd28fc8f389496726b1"><div class="ttname"><a href="structs__data.html#a74036795196f0cd28fc8f389496726b1">s_data::last_frame_time</a></div><div class="ttdeci">unsigned long last_frame_time</div><div class="ttdef"><b>Definition</b> types.h:356</div></div>
+</div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="render__3d_8c_a101ccf503de4374476dbb18b3cb91913_cgraph.png" border="0" usemap="#arender__3d_8c_a101ccf503de4374476dbb18b3cb91913_cgraph" alt=""/></div>
+<map name="arender__3d_8c_a101ccf503de4374476dbb18b3cb91913_cgraph" id="arender__3d_8c_a101ccf503de4374476dbb18b3cb91913_cgraph">
+<area shape="rect" title=" " alt="" coords="5,5,104,31"/>
+<area shape="rect" href="time_8c.html#a8ff1dd60566ae55c868eb7d72dcf4835" title=" " alt="" coords="152,5,265,31"/>
+<area shape="poly" title=" " alt="" coords="104,16,136,16,136,21,104,21"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="render__3d_8c_a101ccf503de4374476dbb18b3cb91913_icgraph.png" border="0" usemap="#arender__3d_8c_a101ccf503de4374476dbb18b3cb91913_icgraph" alt=""/></div>
+<map name="arender__3d_8c_a101ccf503de4374476dbb18b3cb91913_icgraph" id="arender__3d_8c_a101ccf503de4374476dbb18b3cb91913_icgraph">
+<area shape="rect" title=" " alt="" coords="660,31,758,56"/>
+<area shape="rect" href="render__3d_8c.html#a7a723043421c6cd6a397d58325b41f8b" title=" " alt="" coords="488,31,612,56"/>
+<area shape="poly" title=" " alt="" coords="644,46,612,46,612,41,644,41"/>
+<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="361,31,440,56"/>
+<area shape="poly" title=" " alt="" coords="472,46,440,46,440,41,472,41"/>
+<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="228,31,313,56"/>
+<area shape="poly" title=" " alt="" coords="346,46,314,46,314,41,346,41"/>
+<area shape="rect" href="key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="103,31,180,56"/>
+<area shape="poly" title=" " alt="" coords="213,46,181,46,181,41,213,41"/>
+<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,55,31"/>
+<area shape="poly" title=" " alt="" coords="87,34,55,26,56,21,88,29"/>
+<area shape="rect" href="platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,55,55,80"/>
+<area shape="poly" title=" " alt="" coords="88,58,56,65,55,60,87,52"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a6f5ce48e9e5f43f5c5026b81a5cd7456" name="a6f5ce48e9e5f43f5c5026b81a5cd7456"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6f5ce48e9e5f43f5c5026b81a5cd7456">&#9670;&#160;</a></span>clear_image()</h2>
 
@@ -265,7 +341,7 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   61</span>    }</div>
 <div class="line"><span class="lineno">   62</span>}</div>
 <div class="ttc" id="acub3d_8h_html_a2731275a04b927edb4719d42e1a182d8"><div class="ttname"><a href="cub3d_8h.html#a2731275a04b927edb4719d42e1a182d8">my_mlx_pixel_put</a></div><div class="ttdeci">void my_mlx_pixel_put(t_img *img, int x, int y, int color)</div><div class="ttdef"><b>Definition</b> pixel_utils.c:27</div></div>
-<div class="ttc" id="astructs__data_html_a4f770d2b4b97f16ef21f045d39e32c33"><div class="ttname"><a href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">s_data::img</a></div><div class="ttdeci">t_img img</div><div class="ttdef"><b>Definition</b> types.h:257</div></div>
+<div class="ttc" id="astructs__data_html_a4f770d2b4b97f16ef21f045d39e32c33"><div class="ttname"><a href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">s_data::img</a></div><div class="ttdeci">t_img img</div><div class="ttdef"><b>Definition</b> types.h:332</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -282,6 +358,89 @@ Here is the caller graph for this function:</div>
 <div class="center"><img src="render__3d_8c_a6f5ce48e9e5f43f5c5026b81a5cd7456_icgraph.png" border="0" usemap="#arender__3d_8c_a6f5ce48e9e5f43f5c5026b81a5cd7456_icgraph" alt=""/></div>
 <map name="arender__3d_8c_a6f5ce48e9e5f43f5c5026b81a5cd7456_icgraph" id="arender__3d_8c_a6f5ce48e9e5f43f5c5026b81a5cd7456_icgraph">
 <area shape="rect" title=" " alt="" coords="488,31,579,56"/>
+<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="361,31,440,56"/>
+<area shape="poly" title=" " alt="" coords="472,46,440,46,440,41,472,41"/>
+<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="228,31,313,56"/>
+<area shape="poly" title=" " alt="" coords="346,46,314,46,314,41,346,41"/>
+<area shape="rect" href="key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="103,31,180,56"/>
+<area shape="poly" title=" " alt="" coords="213,46,181,46,181,41,213,41"/>
+<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,55,31"/>
+<area shape="poly" title=" " alt="" coords="87,34,55,26,56,21,88,29"/>
+<area shape="rect" href="platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,55,55,80"/>
+<area shape="poly" title=" " alt="" coords="88,58,56,65,55,60,87,52"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a7a723043421c6cd6a397d58325b41f8b" name="a7a723043421c6cd6a397d58325b41f8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a723043421c6cd6a397d58325b41f8b">&#9670;&#160;</a></span>draw_fps_counter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void draw_fps_counter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="fragment"><div class="line"><span class="lineno">   97</span>{</div>
+<div class="line"><span class="lineno">   98</span>    <span class="keywordtype">char</span>    fps_str[50];</div>
+<div class="line"><span class="lineno">   99</span>    <span class="keywordtype">char</span>    blur_info[100];</div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordtype">char</span>    minimap_info[50];</div>
+<div class="line"><span class="lineno">  101</span>    <span class="keywordtype">char</span>    sprint_info[50];</div>
+<div class="line"><span class="lineno">  102</span> </div>
+<div class="line"><span class="lineno">  103</span>    <a class="code hl_function" href="#a101ccf503de4374476dbb18b3cb91913">calculate_fps</a>(data);</div>
+<div class="line"><span class="lineno">  104</span>    sprintf(fps_str, <span class="stringliteral">&quot;FPS: %.1f&quot;</span>, data-&gt;<a class="code hl_variable" href="structs__data.html#a50a6dd556eb81466c33318a44c1dde38">fps</a>);</div>
+<div class="line"><span class="lineno">  105</span>    sprintf(blur_info, <span class="stringliteral">&quot;Blur: R=%.2f G=%.2f&quot;</span>, data-&gt;<a class="code hl_variable" href="structs__data.html#aa889e28786d40248a02e4eba0fee169a">blur_radius</a>, data-&gt;<a class="code hl_variable" href="structs__data.html#a6f82c93c0e9cfc2d41ab5cb99350374c">blur_gradient</a>);</div>
+<div class="line"><span class="lineno">  106</span>    sprintf(minimap_info, <span class="stringliteral">&quot;Minimap: %s&quot;</span>, data-&gt;<a class="code hl_variable" href="structs__data.html#a32a409fc51b214fa086be64e0e72e0c1">minimap_enabled</a> ? <span class="stringliteral">&quot;ON&quot;</span> : <span class="stringliteral">&quot;OFF&quot;</span>);</div>
+<div class="line"><span class="lineno">  107</span>    sprintf(sprint_info, <span class="stringliteral">&quot;Sprint: %s&quot;</span>, data-&gt;<a class="code hl_variable" href="structs__data.html#a49431dde49308f7d3a3540f169a3c293">keys</a>.<a class="code hl_variable" href="structs__keys.html#a8fbc24cb63105c0ba03cd58fe816938e">shift</a> ? <span class="stringliteral">&quot;ON&quot;</span> : <span class="stringliteral">&quot;OFF&quot;</span>);</div>
+<div class="line"><span class="lineno">  108</span>    <a class="code hl_function" href="minilibx-linux_2mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0">mlx_string_put</a>(data-&gt;<a class="code hl_variable" href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">mlx</a>, data-&gt;<a class="code hl_variable" href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">win</a>, 10, 20, 0x00FF00, fps_str);</div>
+<div class="line"><span class="lineno">  109</span>    <a class="code hl_function" href="minilibx-linux_2mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0">mlx_string_put</a>(data-&gt;<a class="code hl_variable" href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">mlx</a>, data-&gt;<a class="code hl_variable" href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">win</a>, 10, 40, 0x00FFFF, blur_info);</div>
+<div class="line"><span class="lineno">  110</span>    <a class="code hl_function" href="minilibx-linux_2mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0">mlx_string_put</a>(data-&gt;<a class="code hl_variable" href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">mlx</a>, data-&gt;<a class="code hl_variable" href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">win</a>, 10, 60, 0xFFFF00, minimap_info);</div>
+<div class="line"><span class="lineno">  111</span>    <a class="code hl_function" href="minilibx-linux_2mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0">mlx_string_put</a>(data-&gt;<a class="code hl_variable" href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">mlx</a>, data-&gt;<a class="code hl_variable" href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">win</a>, 10, 80, 0xFF8000, sprint_info);</div>
+<div class="line"><span class="lineno">  112</span>    <a class="code hl_function" href="minilibx-linux_2mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0">mlx_string_put</a>(data-&gt;<a class="code hl_variable" href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">mlx</a>, data-&gt;<a class="code hl_variable" href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">win</a>, 10, 100, 0xFFFFFF, <span class="stringliteral">&quot;7/8: Gradient(±0.05)  9/0: Radius(±0.05)  M: Minimap  SHIFT: Sprint&quot;</span>);</div>
+<div class="line"><span class="lineno">  113</span>}</div>
+<div class="ttc" id="aminilibx-linux_2mlx_8h_html_ac1a8c69575d470e3a69d03bb690884b0"><div class="ttname"><a href="minilibx-linux_2mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0">mlx_string_put</a></div><div class="ttdeci">int mlx_string_put(void *mlx_ptr, void *win_ptr, int x, int y, int color, char *string)</div></div>
+<div class="ttc" id="arender__3d_8c_html_a101ccf503de4374476dbb18b3cb91913"><div class="ttname"><a href="#a101ccf503de4374476dbb18b3cb91913">calculate_fps</a></div><div class="ttdeci">static void calculate_fps(t_data *data)</div><div class="ttdef"><b>Definition</b> render_3d.c:80</div></div>
+<div class="ttc" id="astructs__data_html_a32a409fc51b214fa086be64e0e72e0c1"><div class="ttname"><a href="structs__data.html#a32a409fc51b214fa086be64e0e72e0c1">s_data::minimap_enabled</a></div><div class="ttdeci">int minimap_enabled</div><div class="ttdef"><b>Definition</b> types.h:350</div></div>
+<div class="ttc" id="astructs__data_html_a49431dde49308f7d3a3540f169a3c293"><div class="ttname"><a href="structs__data.html#a49431dde49308f7d3a3540f169a3c293">s_data::keys</a></div><div class="ttdeci">t_keys keys</div><div class="ttdef"><b>Definition</b> types.h:336</div></div>
+<div class="ttc" id="astructs__data_html_a6f82c93c0e9cfc2d41ab5cb99350374c"><div class="ttname"><a href="structs__data.html#a6f82c93c0e9cfc2d41ab5cb99350374c">s_data::blur_gradient</a></div><div class="ttdeci">double blur_gradient</div><div class="ttdef"><b>Definition</b> types.h:354</div></div>
+<div class="ttc" id="astructs__data_html_aa889e28786d40248a02e4eba0fee169a"><div class="ttname"><a href="structs__data.html#aa889e28786d40248a02e4eba0fee169a">s_data::blur_radius</a></div><div class="ttdeci">double blur_radius</div><div class="ttdef"><b>Definition</b> types.h:353</div></div>
+<div class="ttc" id="astructs__data_html_aae1c1c3c06f4f15a43304e7cf69e00e9"><div class="ttname"><a href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">s_data::win</a></div><div class="ttdeci">void * win</div><div class="ttdef"><b>Definition</b> types.h:331</div></div>
+<div class="ttc" id="astructs__data_html_afaa7001f37043d06facc73c7eb3323ae"><div class="ttname"><a href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">s_data::mlx</a></div><div class="ttdeci">void * mlx</div><div class="ttdef"><b>Definition</b> types.h:330</div></div>
+<div class="ttc" id="astructs__keys_html_a8fbc24cb63105c0ba03cd58fe816938e"><div class="ttname"><a href="structs__keys.html#a8fbc24cb63105c0ba03cd58fe816938e">s_keys::shift</a></div><div class="ttdeci">bool shift</div><div class="ttdef"><b>Definition</b> types.h:185</div></div>
+</div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="render__3d_8c_a7a723043421c6cd6a397d58325b41f8b_cgraph.png" border="0" usemap="#arender__3d_8c_a7a723043421c6cd6a397d58325b41f8b_cgraph" alt=""/></div>
+<map name="arender__3d_8c_a7a723043421c6cd6a397d58325b41f8b_cgraph" id="arender__3d_8c_a7a723043421c6cd6a397d58325b41f8b_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,130,56"/>
+<area shape="rect" href="render__3d_8c.html#a101ccf503de4374476dbb18b3cb91913" title=" " alt="" coords="182,5,280,31"/>
+<area shape="poly" title=" " alt="" coords="130,31,166,25,167,31,130,36"/>
+<area shape="rect" href="minilibx-linux_2mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0" title=" " alt="" coords="178,55,284,80"/>
+<area shape="poly" title=" " alt="" coords="130,50,163,55,162,60,130,55"/>
+<area shape="rect" href="time_8c.html#a8ff1dd60566ae55c868eb7d72dcf4835" title=" " alt="" coords="332,5,445,31"/>
+<area shape="poly" title=" " alt="" coords="280,16,316,16,316,21,280,21"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="render__3d_8c_a7a723043421c6cd6a397d58325b41f8b_icgraph.png" border="0" usemap="#arender__3d_8c_a7a723043421c6cd6a397d58325b41f8b_icgraph" alt=""/></div>
+<map name="arender__3d_8c_a7a723043421c6cd6a397d58325b41f8b_icgraph" id="arender__3d_8c_a7a723043421c6cd6a397d58325b41f8b_icgraph">
+<area shape="rect" title=" " alt="" coords="488,31,612,56"/>
 <area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="361,31,440,56"/>
 <area shape="poly" title=" " alt="" coords="472,46,440,46,440,41,472,41"/>
 <area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="228,31,313,56"/>
@@ -333,9 +492,9 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   77</span>    <span class="keywordflow">return</span> (ray);</div>
 <div class="line"><span class="lineno">   78</span>}</div>
 <div class="ttc" id="alibft_8h_html_a55cb9602200ccf92a7f43e58c6ee2679"><div class="ttname"><a href="libft_8h.html#a55cb9602200ccf92a7f43e58c6ee2679">ft_calloc</a></div><div class="ttdeci">void * ft_calloc(size_t nmemb, size_t size)</div><div class="ttdef"><b>Definition</b> ft_calloc.c:17</div></div>
-<div class="ttc" id="astructs__ray_html_a0b281729bbc7aed7930bd5ec59db54f2"><div class="ttname"><a href="structs__ray.html#a0b281729bbc7aed7930bd5ec59db54f2">s_ray::cam_x_l</a></div><div class="ttdeci">double cam_x_l</div><div class="ttdef"><b>Definition</b> types.h:144</div></div>
-<div class="ttc" id="astructs__ray_html_ab78eca368b94bfbf12f716dc4f48b5a9"><div class="ttname"><a href="structs__ray.html#ab78eca368b94bfbf12f716dc4f48b5a9">s_ray::cam_x_q1</a></div><div class="ttdeci">double cam_x_q1</div><div class="ttdef"><b>Definition</b> types.h:145</div></div>
-<div class="ttc" id="astructs__ray_html_afbf10da61aeb2bb7b1d19b7c0097bc88"><div class="ttname"><a href="structs__ray.html#afbf10da61aeb2bb7b1d19b7c0097bc88">s_ray::cam_x_q3</a></div><div class="ttdeci">double cam_x_q3</div><div class="ttdef"><b>Definition</b> types.h:147</div></div>
+<div class="ttc" id="astructs__ray_html_a0b281729bbc7aed7930bd5ec59db54f2"><div class="ttname"><a href="structs__ray.html#a0b281729bbc7aed7930bd5ec59db54f2">s_ray::cam_x_l</a></div><div class="ttdeci">double cam_x_l</div><div class="ttdef"><b>Definition</b> types.h:217</div></div>
+<div class="ttc" id="astructs__ray_html_ab78eca368b94bfbf12f716dc4f48b5a9"><div class="ttname"><a href="structs__ray.html#ab78eca368b94bfbf12f716dc4f48b5a9">s_ray::cam_x_q1</a></div><div class="ttdeci">double cam_x_q1</div><div class="ttdef"><b>Definition</b> types.h:218</div></div>
+<div class="ttc" id="astructs__ray_html_afbf10da61aeb2bb7b1d19b7c0097bc88"><div class="ttname"><a href="structs__ray.html#afbf10da61aeb2bb7b1d19b7c0097bc88">s_ray::cam_x_q3</a></div><div class="ttdeci">double cam_x_q3</div><div class="ttdef"><b>Definition</b> types.h:220</div></div>
 <div class="ttc" id="atypes_8h_html_a249ca701a99a7da39d83c6270adac2ec"><div class="ttname"><a href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a></div><div class="ttdeci">struct s_ray t_ray</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -411,9 +570,9 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   15</span>        <span class="stringliteral">&quot;dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n&quot;</span>,</div>
 <div class="line"><span class="lineno">   16</span>        ray-&gt;<a class="code hl_variable" href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">perp_wall_dist</a>, l_h, d_s, d_e, ray-&gt;<a class="code hl_variable" href="structs__ray.html#a10991c22d085099e59074ad9480b3a6f">map_x</a>, ray-&gt;<a class="code hl_variable" href="structs__ray.html#af5fe5b52b091803a6132d22ff5b94c43">map_y</a>);</div>
 <div class="line"><span class="lineno">   17</span>}</div>
-<div class="ttc" id="astructs__ray_html_a10991c22d085099e59074ad9480b3a6f"><div class="ttname"><a href="structs__ray.html#a10991c22d085099e59074ad9480b3a6f">s_ray::map_x</a></div><div class="ttdeci">int map_x</div><div class="ttdef"><b>Definition</b> types.h:150</div></div>
-<div class="ttc" id="astructs__ray_html_a63b53c7a08bf8f498f30f0711074c7ee"><div class="ttname"><a href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">s_ray::perp_wall_dist</a></div><div class="ttdeci">double perp_wall_dist</div><div class="ttdef"><b>Definition</b> types.h:156</div></div>
-<div class="ttc" id="astructs__ray_html_af5fe5b52b091803a6132d22ff5b94c43"><div class="ttname"><a href="structs__ray.html#af5fe5b52b091803a6132d22ff5b94c43">s_ray::map_y</a></div><div class="ttdeci">int map_y</div><div class="ttdef"><b>Definition</b> types.h:151</div></div>
+<div class="ttc" id="astructs__ray_html_a10991c22d085099e59074ad9480b3a6f"><div class="ttname"><a href="structs__ray.html#a10991c22d085099e59074ad9480b3a6f">s_ray::map_x</a></div><div class="ttdeci">int map_x</div><div class="ttdef"><b>Definition</b> types.h:225</div></div>
+<div class="ttc" id="astructs__ray_html_a63b53c7a08bf8f498f30f0711074c7ee"><div class="ttname"><a href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">s_ray::perp_wall_dist</a></div><div class="ttdeci">double perp_wall_dist</div><div class="ttdef"><b>Definition</b> types.h:231</div></div>
+<div class="ttc" id="astructs__ray_html_af5fe5b52b091803a6132d22ff5b94c43"><div class="ttname"><a href="structs__ray.html#af5fe5b52b091803a6132d22ff5b94c43">s_ray::map_y</a></div><div class="ttdeci">int map_y</div><div class="ttdef"><b>Definition</b> types.h:226</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -451,148 +610,153 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   81</span>{</div>
-<div class="line"><span class="lineno">   82</span>    <span class="keywordtype">int</span>     x;</div>
-<div class="line"><span class="lineno">   83</span>    <a class="code hl_typedef" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a>  *ray;</div>
-<div class="line"><span class="lineno">   84</span> </div>
-<div class="line"><span class="lineno">   85</span>    ray = <a class="code hl_function" href="#a13c55eed1a165f5c667900928698e90e">init_ray</a>(data);</div>
-<div class="line"><span class="lineno">   86</span>    <span class="keywordflow">if</span> (!ray)</div>
-<div class="line"><span class="lineno">   87</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   88</span>    <a class="code hl_function" href="#a6f5ce48e9e5f43f5c5026b81a5cd7456">clear_image</a>(data);</div>
-<div class="line"><span class="lineno">   89</span>    x = 0;</div>
-<div class="line"><span class="lineno">   90</span>    <a class="code hl_function" href="cub3d_8h.html#a085b259c72c5f7d083bfe3bb3ef357d7">move_player</a>(data);</div>
-<div class="line"><span class="lineno">   91</span>    <a class="code hl_function" href="cub3d_8h.html#a7452eeac06619134630737d59f05ce1e">draw_ceiling_floor</a>(data);</div>
-<div class="line"><span class="lineno">   92</span>    <span class="keywordflow">while</span> (x &lt; data-&gt;img.width)</div>
-<div class="line"><span class="lineno">   93</span>    {</div>
-<div class="line"><span class="lineno">   94</span>        <a class="code hl_function" href="#a16f7bab226df262ce6d775e8aa0c62a3">render_column</a>(data, ray, x);</div>
-<div class="line"><span class="lineno">   95</span>        x++;</div>
-<div class="line"><span class="lineno">   96</span>    }</div>
-<div class="line"><span class="lineno">   97</span>    </div>
-<div class="line"><span class="lineno">   98</span>    <a class="code hl_function" href="cub3d_8h.html#a632e01bef72dc17091d5fa56c49ab3d3">draw_minimap</a>(data);</div>
-<div class="line"><span class="lineno">   99</span>    <a class="code hl_function" href="minilibx-linux_2mlx_8h.html#a1ad7b1f9c61bda35cb1facec1815ba08">mlx_put_image_to_window</a>(data-&gt;<a class="code hl_variable" href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">mlx</a>, data-&gt;<a class="code hl_variable" href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">win</a>,</div>
-<div class="line"><span class="lineno">  100</span>        data-&gt;<a class="code hl_variable" href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">img</a>.<a class="code hl_variable" href="structs__img.html#a7f748fb0d04de74c571c48fb79cbd393">img</a>, 0, 0);</div>
-<div class="line"><span class="lineno">  101</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">  102</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">  116</span>{</div>
+<div class="line"><span class="lineno">  117</span>    <span class="keywordtype">int</span>     x;</div>
+<div class="line"><span class="lineno">  118</span>    <a class="code hl_typedef" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a>  *ray;</div>
+<div class="line"><span class="lineno">  119</span> </div>
+<div class="line"><span class="lineno">  120</span>    ray = <a class="code hl_function" href="#a13c55eed1a165f5c667900928698e90e">init_ray</a>(data);</div>
+<div class="line"><span class="lineno">  121</span>    <span class="keywordflow">if</span> (!ray)</div>
+<div class="line"><span class="lineno">  122</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">  123</span>    <a class="code hl_function" href="#a6f5ce48e9e5f43f5c5026b81a5cd7456">clear_image</a>(data);</div>
+<div class="line"><span class="lineno">  124</span>    x = 0;</div>
+<div class="line"><span class="lineno">  125</span>    <a class="code hl_function" href="cub3d_8h.html#a085b259c72c5f7d083bfe3bb3ef357d7">move_player</a>(data);</div>
+<div class="line"><span class="lineno">  126</span>    <a class="code hl_function" href="cub3d_8h.html#a7452eeac06619134630737d59f05ce1e">draw_ceiling_floor</a>(data);</div>
+<div class="line"><span class="lineno">  127</span>    <span class="keywordflow">while</span> (x &lt; data-&gt;img.width)</div>
+<div class="line"><span class="lineno">  128</span>    {</div>
+<div class="line"><span class="lineno">  129</span>        <a class="code hl_function" href="#a16f7bab226df262ce6d775e8aa0c62a3">render_column</a>(data, ray, x);</div>
+<div class="line"><span class="lineno">  130</span>        x++;</div>
+<div class="line"><span class="lineno">  131</span>    }</div>
+<div class="line"><span class="lineno">  132</span>    <a class="code hl_function" href="cub3d_8h.html#a307b08558e965e4653b6bae3c75d626b">draw_all_entities</a>(data);</div>
+<div class="line"><span class="lineno">  133</span>    <a class="code hl_function" href="cub3d_8h.html#a632e01bef72dc17091d5fa56c49ab3d3">draw_minimap</a>(data);</div>
+<div class="line"><span class="lineno">  134</span>    <a class="code hl_function" href="cub3d_8h.html#ae80c2b6c6883fd1270244a3659630c7b">apply_blur</a>(data);</div>
+<div class="line"><span class="lineno">  135</span>    <a class="code hl_function" href="minilibx-linux_2mlx_8h.html#a1ad7b1f9c61bda35cb1facec1815ba08">mlx_put_image_to_window</a>(data-&gt;<a class="code hl_variable" href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">mlx</a>, data-&gt;<a class="code hl_variable" href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">win</a>,</div>
+<div class="line"><span class="lineno">  136</span>        data-&gt;<a class="code hl_variable" href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">img</a>.<a class="code hl_variable" href="structs__img.html#a7f748fb0d04de74c571c48fb79cbd393">img</a>, 0, 0);</div>
+<div class="line"><span class="lineno">  137</span>    <a class="code hl_function" href="#a7a723043421c6cd6a397d58325b41f8b">draw_fps_counter</a>(data);</div>
+<div class="line"><span class="lineno">  138</span>    <a class="code hl_function" href="cub3d_8h.html#aed44639c6ffd699236c3d72ec395e6b2">safe_free</a>((<span class="keywordtype">void</span> **)&amp;ray);</div>
+<div class="line"><span class="lineno">  139</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">  140</span>}</div>
 <div class="ttc" id="acub3d_8h_html_a085b259c72c5f7d083bfe3bb3ef357d7"><div class="ttname"><a href="cub3d_8h.html#a085b259c72c5f7d083bfe3bb3ef357d7">move_player</a></div><div class="ttdeci">void move_player(t_data *data)</div><div class="ttdoc">Moves the player based on the current key states.</div><div class="ttdef"><b>Definition</b> move_player.c:27</div></div>
-<div class="ttc" id="acub3d_8h_html_a632e01bef72dc17091d5fa56c49ab3d3"><div class="ttname"><a href="cub3d_8h.html#a632e01bef72dc17091d5fa56c49ab3d3">draw_minimap</a></div><div class="ttdeci">void draw_minimap(t_data *data)</div><div class="ttdef"><b>Definition</b> draw_minimap.c:56</div></div>
+<div class="ttc" id="acub3d_8h_html_a307b08558e965e4653b6bae3c75d626b"><div class="ttname"><a href="cub3d_8h.html#a307b08558e965e4653b6bae3c75d626b">draw_all_entities</a></div><div class="ttdeci">void draw_all_entities(t_data *data)</div><div class="ttdef"><b>Definition</b> entity_manager.c:38</div></div>
+<div class="ttc" id="acub3d_8h_html_a632e01bef72dc17091d5fa56c49ab3d3"><div class="ttname"><a href="cub3d_8h.html#a632e01bef72dc17091d5fa56c49ab3d3">draw_minimap</a></div><div class="ttdeci">void draw_minimap(t_data *data)</div><div class="ttdef"><b>Definition</b> draw_minimap.c:59</div></div>
 <div class="ttc" id="acub3d_8h_html_a7452eeac06619134630737d59f05ce1e"><div class="ttname"><a href="cub3d_8h.html#a7452eeac06619134630737d59f05ce1e">draw_ceiling_floor</a></div><div class="ttdeci">void draw_ceiling_floor(t_data *data)</div><div class="ttdef"><b>Definition</b> draw_floor_ceiling.c:14</div></div>
+<div class="ttc" id="acub3d_8h_html_ae80c2b6c6883fd1270244a3659630c7b"><div class="ttname"><a href="cub3d_8h.html#ae80c2b6c6883fd1270244a3659630c7b">apply_blur</a></div><div class="ttdeci">void apply_blur(t_data *data)</div><div class="ttdef"><b>Definition</b> blur_main.c:15</div></div>
+<div class="ttc" id="acub3d_8h_html_aed44639c6ffd699236c3d72ec395e6b2"><div class="ttname"><a href="cub3d_8h.html#aed44639c6ffd699236c3d72ec395e6b2">safe_free</a></div><div class="ttdeci">void safe_free(void **ptr)</div><div class="ttdoc">Safely free a pointer and set it to NULL.</div><div class="ttdef"><b>Definition</b> memory_cleanup.c:19</div></div>
 <div class="ttc" id="aminilibx-linux_2mlx_8h_html_a1ad7b1f9c61bda35cb1facec1815ba08"><div class="ttname"><a href="minilibx-linux_2mlx_8h.html#a1ad7b1f9c61bda35cb1facec1815ba08">mlx_put_image_to_window</a></div><div class="ttdeci">int mlx_put_image_to_window(void *mlx_ptr, void *win_ptr, void *img_ptr, int x, int y)</div></div>
 <div class="ttc" id="arender__3d_8c_html_a13c55eed1a165f5c667900928698e90e"><div class="ttname"><a href="#a13c55eed1a165f5c667900928698e90e">init_ray</a></div><div class="ttdeci">static t_ray * init_ray(t_data *data)</div><div class="ttdef"><b>Definition</b> render_3d.c:65</div></div>
 <div class="ttc" id="arender__3d_8c_html_a16f7bab226df262ce6d775e8aa0c62a3"><div class="ttname"><a href="#a16f7bab226df262ce6d775e8aa0c62a3">render_column</a></div><div class="ttdeci">static void render_column(t_data *data, t_ray *ray, int x)</div><div class="ttdef"><b>Definition</b> render_3d.c:18</div></div>
 <div class="ttc" id="arender__3d_8c_html_a6f5ce48e9e5f43f5c5026b81a5cd7456"><div class="ttname"><a href="#a6f5ce48e9e5f43f5c5026b81a5cd7456">clear_image</a></div><div class="ttdeci">static void clear_image(t_data *data)</div><div class="ttdef"><b>Definition</b> render_3d.c:46</div></div>
-<div class="ttc" id="astructs__data_html_aae1c1c3c06f4f15a43304e7cf69e00e9"><div class="ttname"><a href="structs__data.html#aae1c1c3c06f4f15a43304e7cf69e00e9">s_data::win</a></div><div class="ttdeci">void * win</div><div class="ttdef"><b>Definition</b> types.h:256</div></div>
-<div class="ttc" id="astructs__data_html_afaa7001f37043d06facc73c7eb3323ae"><div class="ttname"><a href="structs__data.html#afaa7001f37043d06facc73c7eb3323ae">s_data::mlx</a></div><div class="ttdeci">void * mlx</div><div class="ttdef"><b>Definition</b> types.h:255</div></div>
-<div class="ttc" id="astructs__img_html_a7f748fb0d04de74c571c48fb79cbd393"><div class="ttname"><a href="structs__img.html#a7f748fb0d04de74c571c48fb79cbd393">s_img::img</a></div><div class="ttdeci">void * img</div><div class="ttdef"><b>Definition</b> types.h:120</div></div>
+<div class="ttc" id="arender__3d_8c_html_a7a723043421c6cd6a397d58325b41f8b"><div class="ttname"><a href="#a7a723043421c6cd6a397d58325b41f8b">draw_fps_counter</a></div><div class="ttdeci">static void draw_fps_counter(t_data *data)</div><div class="ttdef"><b>Definition</b> render_3d.c:96</div></div>
+<div class="ttc" id="astructs__img_html_a7f748fb0d04de74c571c48fb79cbd393"><div class="ttname"><a href="structs__img.html#a7f748fb0d04de74c571c48fb79cbd393">s_img::img</a></div><div class="ttdeci">void * img</div><div class="ttdef"><b>Definition</b> types.h:193</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="render__3d_8c_af703649969acdb164d9c222b482ac3d7_cgraph.png" border="0" usemap="#arender__3d_8c_af703649969acdb164d9c222b482ac3d7_cgraph" alt=""/></div>
 <map name="arender__3d_8c_af703649969acdb164d9c222b482ac3d7_cgraph" id="arender__3d_8c_af703649969acdb164d9c222b482ac3d7_cgraph">
-<area shape="rect" title=" " alt="" coords="5,512,84,538"/>
-<area shape="rect" href="render__3d_8c.html#a6f5ce48e9e5f43f5c5026b81a5cd7456" title=" " alt="" coords="175,56,266,82"/>
-<area shape="poly" title=" " alt="" coords="46,511,73,388,98,302,129,216,164,148,199,93,204,96,169,151,134,218,103,304,78,389,51,512"/>
-<area shape="rect" href="draw__floor__ceiling_8c.html#a7452eeac06619134630737d59f05ce1e" title=" " alt="" coords="158,229,284,255"/>
-<area shape="poly" title=" " alt="" coords="52,510,201,267,206,269,56,513"/>
-<area shape="rect" href="draw__minimap_8c.html#a632e01bef72dc17091d5fa56c49ab3d3" title=" " alt="" coords="168,428,274,454"/>
-<area shape="poly" title=" " alt="" coords="73,509,177,458,179,463,75,514"/>
-<area shape="rect" href="render__3d_8c.html#a13c55eed1a165f5c667900928698e90e" title=" " alt="" coords="189,512,252,538"/>
-<area shape="poly" title=" " alt="" coords="84,522,174,522,174,527,84,527"/>
-<area shape="rect" href="minilibx-linux_2mlx_8h.html#a1ad7b1f9c61bda35cb1facec1815ba08" title=" " alt="" coords="132,561,310,587"/>
-<area shape="poly" title=" " alt="" coords="85,534,132,547,156,554,155,559,131,553,83,539"/>
-<area shape="rect" href="move__player_8c.html#a085b259c72c5f7d083bfe3bb3ef357d7" title="Moves the player based on the current key states." alt="" coords="173,788,268,814"/>
-<area shape="poly" title=" " alt="" coords="56,537,205,773,201,776,52,539"/>
-<area shape="rect" href="render__3d_8c.html#a16f7bab226df262ce6d775e8aa0c62a3" title=" " alt="" coords="168,1161,274,1187"/>
-<area shape="poly" title=" " alt="" coords="52,537,215,1146,209,1147,47,538"/>
-<area shape="rect" href="pixel__utils_8c.html#a2731275a04b927edb4719d42e1a182d8" title=" " alt="" coords="793,153,919,179"/>
-<area shape="poly" title=" " alt="" coords="260,53,350,28,409,16,474,7,542,3,612,6,680,17,746,40,777,59,804,85,842,138,838,141,800,89,774,64,744,44,679,22,611,11,542,8,474,12,410,21,351,33,261,58"/>
-<area shape="rect" href="draw__floor__and__ceiling_8c.html#ae8c5f52ce87e9ebb419573cb283b0a78" title=" " alt="" coords="368,153,521,179"/>
-<area shape="poly" title=" " alt="" coords="260,226,389,182,390,187,262,231"/>
-<area shape="rect" href="draw__ceiling__color_8c.html#a09cfe1e8ef26b18ccd770c24926bc95e" title=" " alt="" coords="597,55,726,80"/>
-<area shape="poly" title=" " alt="" coords="465,150,515,120,577,89,592,83,594,88,579,94,517,125,467,155"/>
-<area shape="rect" href="draw__ceiling__texture_8c.html#a918547d457c06a2e26df6c1ba010fd3a" title=" " alt="" coords="591,104,732,130"/>
-<area shape="poly" title=" " alt="" coords="504,150,586,131,588,136,505,155"/>
-<area shape="rect" href="draw__floor__color_8c.html#ac3b51c04980312d6588795f6509fc951" title=" " alt="" coords="603,153,720,179"/>
-<area shape="poly" title=" " alt="" coords="521,163,588,163,588,169,521,169"/>
-<area shape="rect" href="draw__floor__texture_8c.html#a5c62193589e1cdfd2a1503280d15d587" title=" " alt="" coords="597,203,726,228"/>
-<area shape="poly" title=" " alt="" coords="505,177,588,196,586,201,504,182"/>
-<area shape="poly" title=" " alt="" coords="718,78,746,89,790,114,828,141,825,145,787,119,744,94,716,83"/>
-<area shape="poly" title=" " alt="" coords="716,128,788,146,787,151,715,133"/>
-<area shape="poly" title=" " alt="" coords="720,163,777,163,777,169,720,169"/>
-<area shape="poly" title=" " alt="" coords="715,199,787,181,788,186,716,204"/>
-<area shape="rect" href="clear__minimap_8c.html#a014d9985c85852d4d56f4101e6063f73" title="Clear the minimap image by filling with transparent black." alt="" coords="392,303,497,328"/>
-<area shape="poly" title=" " alt="" coords="244,425,405,334,408,338,247,430"/>
-<area shape="rect" href="draw__minimap_8c.html#ac6d59686db2c4456816bf32d067fbab5" title=" " alt="" coords="374,379,514,404"/>
-<area shape="poly" title=" " alt="" coords="273,427,367,406,369,411,274,432"/>
-<area shape="rect" href="draw__minimap_8c.html#a47260e5ee12598d534e27be0f7ce39d0" title=" " alt="" coords="362,477,527,503"/>
-<area shape="poly" title=" " alt="" coords="274,450,369,471,367,476,273,455"/>
-<area shape="poly" title=" " alt="" coords="497,302,631,272,697,254,744,238,788,214,825,187,828,191,791,218,746,243,699,259,633,277,498,307"/>
-<area shape="rect" href="draw__rotated__cell_8c.html#a7d1a76e740af77b46843ce4aa44dc9d9" title=" " alt="" coords="600,304,723,330"/>
-<area shape="poly" title=" " alt="" coords="478,375,577,338,597,332,599,337,579,343,479,380"/>
-<area shape="rect" href="draw__minimap_8c.html#a437de6b5c59505c7e1c88b28b87efaed" title=" " alt="" coords="611,353,712,379"/>
-<area shape="poly" title=" " alt="" coords="514,381,595,371,596,376,514,386"/>
-<area shape="rect" href="is__valid__map__pos_8c.html#a2fffb01da3ce817238c8f1aa5e8dac60" title="Check if a map position is valid and within view radius." alt="" coords="587,403,736,428"/>
-<area shape="poly" title=" " alt="" coords="514,396,572,403,571,408,514,402"/>
-<area shape="rect" href="apply__minimap__fade_8c.html#a8bee9c83b9052d5d0e9bf97ab06b572b" title=" " alt="" coords="591,452,732,478"/>
-<area shape="poly" title=" " alt="" coords="527,478,576,472,576,477,528,483"/>
-<area shape="rect" href="draw__player__marker_8c.html#a99d0f2430d437296393effbdd7693587" title=" " alt="" coords="592,501,731,527"/>
-<area shape="poly" title=" " alt="" coords="528,497,577,502,577,507,527,502"/>
-<area shape="rect" href="merge__minimap__to__main__image_8c.html#aa0b9012bb0355fc9c0c5aa8f4762792b" title=" " alt="" coords="578,551,745,592"/>
-<area shape="poly" title=" " alt="" coords="482,501,592,543,590,548,480,506"/>
-<area shape="rect" href="ft__calloc_8c.html#a55cb9602200ccf92a7f43e58c6ee2679" title=" " alt="" coords="409,581,479,607"/>
-<area shape="poly" title=" " alt="" coords="254,530,311,546,395,574,393,579,309,551,252,535"/>
-<area shape="rect" href="ft__bzero_8c.html#a5937ab0d08e31d0e3e4a16ec71e293a1" title=" " alt="" coords="627,616,696,642"/>
-<area shape="poly" title=" " alt="" coords="480,597,612,618,611,624,480,602"/>
-<area shape="rect" href="player__debug_8c.html#a36936d77b8a311bdf9752562e2d021ec" title="Prints the player&#39;s position and the surrounding map in debug mode." alt="" coords="369,715,519,740"/>
-<area shape="poly" title=" " alt="" coords="262,785,387,743,389,748,263,790"/>
-<area shape="rect" href="move__player_8c.html#a2fa3a6525114d1ac7454400b4e429a92" title=" " alt="" coords="358,788,530,814"/>
-<area shape="poly" title=" " alt="" coords="269,798,342,798,342,803,269,803"/>
-<area shape="rect" href="move__player_8c.html#afa8273386ec8d1e309bd206709750153" title=" " alt="" coords="390,849,499,875"/>
-<area shape="poly" title=" " alt="" coords="270,811,381,842,379,847,268,816"/>
-<area shape="rect" href="move__player_8c.html#a5e93e600887c37e2e001bf90e0a14abb" title=" " alt="" coords="394,912,494,938"/>
-<area shape="poly" title=" " alt="" coords="242,812,294,846,359,885,396,903,394,908,357,890,291,851,239,816"/>
-<area shape="rect" href="player__debug_8c.html#a6e246273471d192e020b8ab056a840f3" title=" " alt="" coords="578,665,745,691"/>
-<area shape="poly" title=" " alt="" coords="504,711,586,692,588,697,505,717"/>
-<area shape="rect" href="player__debug_8c.html#a6fbf9a8f45f798a8650b7937acdc1bfe" title=" " alt="" coords="603,715,720,740"/>
-<area shape="poly" title=" " alt="" coords="520,725,588,725,588,730,520,730"/>
-<area shape="rect" href="player__move__backward_8c.html#ac362e20b97b0e1055b51093a4215fbe2" title="Moves the player backward in the direction they are facing." alt="" coords="582,764,741,790"/>
-<area shape="poly" title=" " alt="" coords="531,789,567,784,567,790,531,794"/>
-<area shape="rect" href="player__move__forward_8c.html#a85052cd39b97cd726d43070b6491bb1d" title="Moves the player forward in the direction they are facing." alt="" coords="589,813,734,839"/>
-<area shape="poly" title=" " alt="" coords="531,808,574,813,573,818,531,813"/>
-<area shape="rect" href="player__rotation_8c.html#a15bffa9d60e78899156f6c9465325cca" title="Rotates the camera view by a specified angle." alt="" coords="609,863,714,888"/>
-<area shape="poly" title=" " alt="" coords="499,863,594,869,594,874,499,868"/>
-<area shape="rect" href="player__strafe_8c.html#ab04b18f1d53e4d62d29a72f9ec2e377c" title="Moves the player left (strafes) in the direction perpendicular to their facing direction." alt="" coords="601,912,722,938"/>
-<area shape="poly" title=" " alt="" coords="494,922,586,922,586,927,494,927"/>
-<area shape="rect" href="player__strafe_8c.html#ae3fc93a2c1c6bc12e52581bf23fb37df" title=" " alt="" coords="597,961,726,987"/>
-<area shape="poly" title=" " alt="" coords="495,933,588,955,586,960,494,939"/>
-<area shape="poly" title=" " alt="" coords="230,1159,280,1103,316,1073,357,1048,386,1036,414,1029,468,1026,517,1032,565,1041,610,1047,654,1046,676,1041,698,1031,720,1017,743,998,753,981,763,953,782,868,800,756,815,627,838,371,850,195,855,195,843,371,820,628,805,756,788,869,768,955,758,983,747,1001,723,1021,701,1036,678,1046,655,1051,610,1053,564,1046,517,1037,467,1031,415,1035,388,1041,359,1052,319,1077,283,1107,234,1163"/>
-<area shape="rect" href="compute__draw__limits_8c.html#a08315f1dc8e46fd4d1319521b111cec5" title="Computes the starting and ending limits for drawing a vertical line." alt="" coords="372,1063,516,1088"/>
-<area shape="poly" title=" " alt="" coords="242,1158,293,1128,357,1097,373,1091,375,1096,359,1102,296,1133,244,1163"/>
-<area shape="rect" href="compute__line__height_8c.html#aa37d6be217ea1117c4aebd33199e1057" title="Computes the height of a line to be drawn on the screen." alt="" coords="374,1112,514,1138"/>
-<area shape="poly" title=" " alt="" coords="274,1160,367,1139,369,1144,275,1165"/>
-<area shape="rect" href="compute__perp__dist_8c.html#a6e5050c991cacec1dd71aa02faf2c7b7" title="Computes the perpendicular distance from the player to the wall." alt="" coords="378,1161,510,1187"/>
-<area shape="poly" title=" " alt="" coords="274,1171,363,1171,363,1177,274,1177"/>
-<area shape="rect" href="perform__dda_8c.html#a2813d3e619f160b3100093b44badf41e" title="Performs the DDA (Digital Differential Analyzer) algorithm to find the point of intersection between ..." alt="" coords="398,1211,491,1236"/>
-<area shape="poly" title=" " alt="" coords="275,1183,383,1207,381,1212,274,1188"/>
-<area shape="rect" href="render__3d_8c.html#ad2b14187f9e5a66ce0a1200358eff02a" title=" " alt="" coords="408,1260,480,1286"/>
-<area shape="poly" title=" " alt="" coords="244,1185,296,1215,359,1246,394,1258,393,1263,357,1251,293,1220,242,1190"/>
-<area shape="rect" href="textures__utils_8c.html#a21b6f7a30c3850db927bcb1f387c9d76" title=" " alt="" coords="384,1309,505,1335"/>
-<area shape="poly" title=" " alt="" coords="235,1186,285,1239,320,1270,359,1296,370,1301,368,1306,357,1300,317,1274,281,1243,231,1189"/>
-<area shape="rect" href="setup__ray_8c.html#a84a71e8cf93c2791b11e38f16b10bec9" title=" " alt="" coords="405,1359,483,1384"/>
-<area shape="poly" title=" " alt="" coords="231,1186,249,1218,277,1262,315,1307,359,1345,391,1360,389,1364,357,1350,311,1310,273,1265,245,1221,226,1189"/>
-<area shape="rect" href="perform__dda_8c.html#abb58e055d6daf413911bb60b384c2f3e" title=" " alt="" coords="593,1112,730,1138"/>
-<area shape="poly" title=" " alt="" coords="490,1213,529,1197,543,1185,552,1173,561,1159,577,1147,585,1142,588,1146,580,1151,565,1163,557,1176,547,1189,532,1202,492,1218"/>
-<area shape="rect" href="perform__dda_8c.html#a9095cbd739c1c3d8b5a99f9f4cf66865" title=" " alt="" coords="608,1161,715,1187"/>
-<area shape="poly" title=" " alt="" coords="490,1210,592,1187,593,1192,492,1216"/>
-<area shape="rect" href="perform__dda_8c.html#a7811141f75f54fd3ee462d5738782a24" title=" " alt="" coords="594,1211,729,1236"/>
-<area shape="poly" title=" " alt="" coords="491,1221,579,1221,579,1226,491,1226"/>
-<area shape="rect" href="textures__utils_8c.html#aa946856c407592ba7d51070ee7f569cb" title=" " alt="" coords="605,1260,718,1286"/>
-<area shape="poly" title=" " alt="" coords="504,1306,590,1286,591,1291,505,1311"/>
-<area shape="rect" href="textures__utils_8c.html#ab3e6ef5ec612656eb92a656271b59c9b" title=" " alt="" coords="605,1309,718,1335"/>
-<area shape="poly" title=" " alt="" coords="505,1319,590,1319,590,1325,505,1325"/>
-<area shape="rect" href="textures__utils_8c.html#a870acb5618a455769e1110f54403adbc" title=" " alt="" coords="603,1359,720,1384"/>
-<area shape="poly" title=" " alt="" coords="505,1333,588,1352,587,1357,504,1338"/>
-<area shape="rect" href="textures__utils_8c.html#af1b37ede470bd42a434b428b22899a21" title=" " alt="" coords="603,1408,720,1434"/>
-<area shape="poly" title=" " alt="" coords="506,1332,532,1344,547,1357,557,1370,565,1382,580,1395,590,1400,588,1405,577,1399,561,1386,552,1373,543,1360,529,1348,504,1337"/>
+<area shape="rect" title=" " alt="" coords="5,637,84,663"/>
+<area shape="rect" href="blur__main_8c.html#ae80c2b6c6883fd1270244a3659630c7b" title=" " alt="" coords="181,104,261,130"/>
+<area shape="poly" title=" " alt="" coords="43,637,44,566,53,454,64,390,79,324,101,258,129,197,155,164,184,137,188,141,159,167,134,200,106,260,84,325,69,391,58,455,49,566,48,637"/>
+<area shape="rect" href="memory__cleanup_8c.html#aed44639c6ffd699236c3d72ec395e6b2" title="Safely free a pointer and set it to NULL." alt="" coords="626,203,702,228"/>
+<area shape="poly" title=" " alt="" coords="45,637,55,570,73,473,98,377,113,340,130,314,155,290,183,270,244,238,310,216,378,204,446,198,509,197,611,205,611,210,509,203,446,203,379,209,312,221,246,243,186,274,158,294,134,317,118,342,103,379,78,474,60,570,50,637"/>
+<area shape="rect" href="render__3d_8c.html#a6f5ce48e9e5f43f5c5026b81a5cd7456" title=" " alt="" coords="175,328,266,354"/>
+<area shape="poly" title=" " alt="" coords="47,636,76,550,100,494,129,438,160,397,192,363,196,367,164,400,134,441,104,496,81,552,52,638"/>
+<area shape="rect" href="entity__manager_8c.html#a307b08558e965e4653b6bae3c75d626b" title=" " alt="" coords="162,452,280,478"/>
+<area shape="poly" title=" " alt="" coords="56,635,195,487,199,491,60,639"/>
+<area shape="rect" href="draw__floor__ceiling_8c.html#a7452eeac06619134630737d59f05ce1e" title=" " alt="" coords="158,575,284,600"/>
+<area shape="poly" title=" " alt="" coords="82,634,167,603,169,609,84,639"/>
+<area shape="rect" href="render__3d_8c.html#a7a723043421c6cd6a397d58325b41f8b" title=" " alt="" coords="159,637,283,663"/>
+<area shape="poly" title=" " alt="" coords="84,648,143,648,143,653,84,653"/>
+<area shape="rect" href="draw__minimap_8c.html#a632e01bef72dc17091d5fa56c49ab3d3" title=" " alt="" coords="168,700,274,726"/>
+<area shape="poly" title=" " alt="" coords="84,661,169,692,167,697,82,666"/>
+<area shape="rect" href="render__3d_8c.html#a13c55eed1a165f5c667900928698e90e" title=" " alt="" coords="189,749,252,775"/>
+<area shape="poly" title=" " alt="" coords="57,661,88,699,109,719,133,736,175,752,173,757,130,741,106,723,84,702,53,665"/>
+<area shape="rect" href="minilibx-linux_2mlx_8h.html#a1ad7b1f9c61bda35cb1facec1815ba08" title=" " alt="" coords="132,799,310,824"/>
+<area shape="poly" title=" " alt="" coords="53,662,80,722,104,756,133,785,139,789,136,793,130,790,100,760,76,725,48,665"/>
+<area shape="rect" href="move__player_8c.html#a085b259c72c5f7d083bfe3bb3ef357d7" title="Moves the player based on the current key states." alt="" coords="173,948,268,974"/>
+<area shape="poly" title=" " alt="" coords="53,662,85,737,134,836,168,889,202,934,197,937,164,892,129,838,80,739,48,664"/>
+<area shape="rect" href="render__3d_8c.html#a16f7bab226df262ce6d775e8aa0c62a3" title=" " alt="" coords="168,1247,274,1272"/>
+<area shape="poly" title=" " alt="" coords="51,662,83,794,134,985,213,1231,208,1233,129,987,78,795,46,664"/>
+<area shape="rect" href="blur__init_8c.html#a17f709f06da2ef5ad74586a0bd0130ba" title=" " alt="" coords="386,5,502,31"/>
+<area shape="poly" title=" " alt="" coords="242,101,293,71,357,40,373,34,375,39,359,45,296,76,244,106"/>
+<area shape="rect" href="blur__merge_8c.html#a3db1261ad8d7cc36ef1de8283fe9b0f1" title=" " alt="" coords="363,55,525,80"/>
+<area shape="poly" title=" " alt="" coords="261,105,367,82,368,87,262,111"/>
+<area shape="rect" href="blur__init_8c.html#a04e3556e7928da1860da9cf7f9c9480b" title=" " alt="" coords="380,104,508,130"/>
+<area shape="poly" title=" " alt="" coords="262,114,365,114,365,120,262,120"/>
+<area shape="rect" href="blur__init_8c.html#afd1e17b39e151dfadd61d0a3e9d16cc8" title=" " alt="" coords="384,153,504,179"/>
+<area shape="poly" title=" " alt="" coords="262,123,369,147,368,152,261,128"/>
+<area shape="rect" href="blur__merge_8c.html#a56f7c8d78f1288e1a3380343a561cd38" title=" " alt="" coords="595,55,733,80"/>
+<area shape="poly" title=" " alt="" coords="526,65,580,65,580,70,526,70"/>
+<area shape="rect" href="blur__filter__create_8c.html#ac1dad01054c1c63800bc67a94dd079c8" title=" " alt="" coords="605,104,723,130"/>
+<area shape="poly" title=" " alt="" coords="504,150,589,131,591,136,505,155"/>
+<area shape="rect" href="minilibx-linux_2mlx_8h.html#a55a0bb5848159483529773b18b1f4b40" title=" " alt="" coords="597,153,731,179"/>
+<area shape="poly" title=" " alt="" coords="505,164,581,164,581,169,505,169"/>
+<area shape="poly" title=" " alt="" coords="505,177,612,201,610,206,504,182"/>
+<area shape="rect" href="pixel__utils_8c.html#a2731275a04b927edb4719d42e1a182d8" title=" " alt="" coords="798,627,924,652"/>
+<area shape="poly" title=" " alt="" coords="247,325,339,286,401,266,470,249,543,240,617,241,652,247,687,257,720,271,751,291,786,324,813,364,833,408,847,454,861,543,863,611,858,611,856,543,842,455,828,410,808,366,782,327,748,295,718,276,685,262,651,252,616,246,544,245,471,254,403,271,340,291,249,330"/>
+<area shape="rect" href="entity__manager_8c.html#acd5616dc774e18913316510965eec466" title=" " alt="" coords="386,353,502,379"/>
+<area shape="poly" title=" " alt="" coords="242,449,293,419,357,388,373,382,375,387,359,393,296,424,244,454"/>
+<area shape="rect" href="entity__sorter_8c.html#a8d6df47f110dd29668a1ea27c7f5a4f0" title=" " alt="" coords="390,403,498,428"/>
+<area shape="poly" title=" " alt="" coords="280,449,374,428,375,433,281,454"/>
+<area shape="rect" href="entity__manager_8c.html#a238fb642b76c90498070d568974995d0" title=" " alt="" coords="391,452,497,478"/>
+<area shape="poly" title=" " alt="" coords="280,462,376,462,376,468,280,468"/>
+<area shape="rect" href="entity__sorter_8c.html#a27a78031050cd3f878cb57cb759f1780" title=" " alt="" coords="360,501,529,527"/>
+<area shape="poly" title=" " alt="" coords="281,475,369,495,367,500,280,480"/>
+<area shape="rect" href="entity__sorter_8c.html#a9a910f3bb5bdc7d2aabadeb77753455f" title=" " alt="" coords="581,305,747,331"/>
+<area shape="poly" title=" " alt="" coords="498,403,529,389,543,378,552,365,562,352,577,340,586,335,589,340,580,344,565,356,556,368,547,381,532,394,500,407"/>
+<area shape="rect" href="entity__sorter_8c.html#a1d7d9c01690ea598238200aa7170c974" title=" " alt="" coords="586,355,742,380"/>
+<area shape="poly" title=" " alt="" coords="498,401,586,382,587,387,499,406"/>
+<area shape="rect" href="sprite__position__calculator_8c.html#a8e279e0051039127c8114ac9bc58ecda" title=" " alt="" coords="578,404,750,430"/>
+<area shape="poly" title=" " alt="" coords="499,413,563,414,563,419,499,418"/>
+<area shape="rect" href="enemy__drawer_8c.html#a65f0e1e91735230ccba1ced10fd61d75" title=" " alt="" coords="620,453,708,479"/>
+<area shape="poly" title=" " alt="" coords="498,462,604,463,604,468,498,468"/>
+<area shape="rect" href="sprite__drawer_8c.html#a31a056aa19b419953ea5283fdeaa226a" title=" " alt="" coords="580,503,748,528"/>
+<area shape="poly" title=" " alt="" coords="498,474,591,496,589,501,497,480"/>
+<area shape="rect" href="draw__floor__and__ceiling_8c.html#ae8c5f52ce87e9ebb419573cb283b0a78" title=" " alt="" coords="368,551,521,576"/>
+<area shape="poly" title=" " alt="" coords="283,578,352,571,352,576,284,583"/>
+<area shape="rect" href="draw__ceiling__color_8c.html#a09cfe1e8ef26b18ccd770c24926bc95e" title=" " alt="" coords="600,552,728,578"/>
+<area shape="poly" title=" " alt="" coords="521,561,584,562,584,567,521,567"/>
+<area shape="rect" href="draw__ceiling__texture_8c.html#a918547d457c06a2e26df6c1ba010fd3a" title=" " alt="" coords="594,601,734,627"/>
+<area shape="poly" title=" " alt="" coords="504,574,591,595,590,600,503,580"/>
+<area shape="rect" href="draw__floor__color_8c.html#ac3b51c04980312d6588795f6509fc951" title=" " alt="" coords="606,651,722,676"/>
+<area shape="poly" title=" " alt="" coords="509,575,532,585,547,598,557,612,565,625,580,637,593,644,590,649,577,642,561,629,552,615,543,602,529,590,507,579"/>
+<area shape="poly" title=" " alt="" coords="718,576,751,586,821,617,819,622,749,591,717,581"/>
+<area shape="poly" title=" " alt="" coords="735,621,783,627,782,632,734,626"/>
+<area shape="poly" title=" " alt="" coords="722,654,782,646,783,652,723,659"/>
+<area shape="rect" href="render__3d_8c.html#a101ccf503de4374476dbb18b3cb91913" title=" " alt="" coords="395,600,493,626"/>
+<area shape="poly" title=" " alt="" coords="283,637,379,621,380,626,284,642"/>
+<area shape="rect" href="minilibx-linux_2mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0" title=" " alt="" coords="391,649,497,675"/>
+<area shape="poly" title=" " alt="" coords="284,651,376,656,375,661,283,656"/>
+<area shape="rect" href="clear__minimap_8c.html#a014d9985c85852d4d56f4101e6063f73" title="Clear the minimap image by filling with transparent black." alt="" coords="611,700,717,726"/>
+<area shape="poly" title=" " alt="" coords="274,710,596,710,596,716,274,716"/>
+<area shape="rect" href="draw__minimap_8c.html#ac6d59686db2c4456816bf32d067fbab5" title=" " alt="" coords="374,751,514,776"/>
+<area shape="poly" title=" " alt="" coords="274,722,370,744,369,749,273,727"/>
+<area shape="rect" href="draw__minimap_8c.html#a47260e5ee12598d534e27be0f7ce39d0" title=" " alt="" coords="362,800,527,826"/>
+<area shape="poly" title=" " alt="" coords="275,719,311,735,327,748,336,761,345,774,360,787,368,791,365,796,356,791,341,778,332,764,323,751,309,739,273,724"/>
+<area shape="poly" title=" " alt="" coords="716,697,749,686,818,657,820,662,751,691,718,702"/>
+<area shape="rect" href="ft__calloc_8c.html#a55cb9602200ccf92a7f43e58c6ee2679" title=" " alt="" coords="409,849,479,875"/>
+<area shape="poly" title=" " alt="" coords="254,764,283,771,311,784,327,797,336,811,345,824,359,836,395,851,393,856,357,840,341,827,332,814,323,801,309,788,281,776,252,769"/>
+<area shape="rect" href="player__debug_8c.html#a36936d77b8a311bdf9752562e2d021ec" title="Prints the player&#39;s position and the surrounding map in debug mode." alt="" coords="369,899,519,924"/>
+<area shape="poly" title=" " alt="" coords="268,948,367,926,369,931,270,953"/>
+<area shape="rect" href="move__player_8c.html#a2fa3a6525114d1ac7454400b4e429a92" title=" " alt="" coords="358,948,530,974"/>
+<area shape="poly" title=" " alt="" coords="269,958,342,958,342,964,269,964"/>
+<area shape="rect" href="move__player_8c.html#afa8273386ec8d1e309bd206709750153" title=" " alt="" coords="390,997,499,1023"/>
+<area shape="poly" title=" " alt="" coords="270,969,375,992,374,997,268,974"/>
+<area shape="rect" href="move__player_8c.html#a5e93e600887c37e2e001bf90e0a14abb" title=" " alt="" coords="394,1047,494,1072"/>
+<area shape="poly" title=" " alt="" coords="244,972,296,1002,359,1033,381,1041,379,1046,357,1038,293,1007,242,977"/>
+<area shape="poly" title=" " alt="" coords="231,1244,282,1191,317,1160,357,1133,382,1121,405,1115,445,1110,485,1104,506,1096,529,1083,588,1035,642,980,691,921,735,860,803,747,845,666,850,668,808,750,739,863,696,924,646,984,592,1039,532,1087,508,1101,486,1109,446,1115,406,1120,384,1126,359,1138,320,1164,285,1195,235,1248"/>
+<area shape="rect" href="compute__draw__limits_8c.html#a08315f1dc8e46fd4d1319521b111cec5" title="Computes the starting and ending limits for drawing a vertical line." alt="" coords="372,1148,516,1174"/>
+<area shape="poly" title=" " alt="" coords="242,1244,293,1214,357,1182,373,1176,375,1181,359,1187,296,1218,244,1248"/>
+<area shape="rect" href="compute__line__height_8c.html#aa37d6be217ea1117c4aebd33199e1057" title="Computes the height of a line to be drawn on the screen." alt="" coords="374,1197,514,1223"/>
+<area shape="poly" title=" " alt="" coords="274,1245,367,1224,369,1229,275,1250"/>
+<area shape="rect" href="compute__perp__dist_8c.html#a6e5050c991cacec1dd71aa02faf2c7b7" title="Computes the perpendicular distance from the player to the wall." alt="" coords="378,1247,510,1272"/>
+<area shape="poly" title=" " alt="" coords="274,1257,363,1257,363,1262,274,1262"/>
+<area shape="rect" href="perform__dda_8c.html#aa12ed278e53149ecece7290dfe591924" title="Performs the DDA (Digital Differential Analyzer) algorithm to find the point of intersection between ..." alt="" coords="398,1296,491,1322"/>
+<area shape="poly" title=" " alt="" coords="275,1269,383,1293,381,1298,274,1274"/>
+<area shape="rect" href="render__3d_8c.html#ad2b14187f9e5a66ce0a1200358eff02a" title=" " alt="" coords="408,1345,480,1371"/>
+<area shape="poly" title=" " alt="" coords="244,1271,296,1301,359,1332,394,1344,393,1349,357,1337,293,1305,242,1275"/>
+<area shape="rect" href="textures__utils_8c.html#a21b6f7a30c3850db927bcb1f387c9d76" title=" " alt="" coords="384,1395,505,1420"/>
+<area shape="poly" title=" " alt="" coords="235,1271,285,1325,320,1355,359,1381,370,1387,368,1391,357,1386,317,1359,281,1328,231,1275"/>
+<area shape="rect" href="setup__ray_8c.html#a84a71e8cf93c2791b11e38f16b10bec9" title=" " alt="" coords="405,1444,483,1470"/>
+<area shape="poly" title=" " alt="" coords="231,1271,249,1304,277,1347,315,1392,359,1431,391,1445,389,1450,357,1435,311,1396,273,1350,245,1307,226,1274"/>
 </map>
 </div>
 <div class="dynheader">
@@ -653,7 +817,7 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   24</span>    <span class="keywordtype">int</span> color;</div>
 <div class="line"><span class="lineno">   25</span> </div>
 <div class="line"><span class="lineno">   26</span>    <a class="code hl_function" href="cub3d_8h.html#a84a71e8cf93c2791b11e38f16b10bec9">setup_ray</a>(ray, data, 2 * x / (<span class="keywordtype">double</span>)data-&gt;<a class="code hl_variable" href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">img</a>.<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a> - 1);</div>
-<div class="line"><span class="lineno">   27</span>    <a class="code hl_function" href="cub3d_8h.html#a2813d3e619f160b3100093b44badf41e">perform_dda</a>(ray, &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">map</a>);</div>
+<div class="line"><span class="lineno">   27</span>    <a class="code hl_function" href="cub3d_8h.html#aa12ed278e53149ecece7290dfe591924">perform_dda</a>(ray, data);</div>
 <div class="line"><span class="lineno">   28</span>    line_height = <a class="code hl_function" href="cub3d_8h.html#aa37d6be217ea1117c4aebd33199e1057">compute_line_height</a>(<a class="code hl_function" href="cub3d_8h.html#a6e5050c991cacec1dd71aa02faf2c7b7">compute_perp_dist</a>(ray, &amp;data-&gt;<a class="code hl_variable" href="structs__data.html#a446faee463ab2336804d50d38eb8f092">player</a>),</div>
 <div class="line"><span class="lineno">   29</span>            data-&gt;<a class="code hl_variable" href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">img</a>.<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>);</div>
 <div class="line"><span class="lineno">   30</span>    <a class="code hl_function" href="cub3d_8h.html#a08315f1dc8e46fd4d1319521b111cec5">compute_draw_limits</a>(line_height, data-&gt;<a class="code hl_variable" href="structs__data.html#a4f770d2b4b97f16ef21f045d39e32c33">img</a>.<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>, &amp;draw_start, &amp;draw_end);</div>
@@ -672,63 +836,128 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   43</span>}</div>
 <div class="ttc" id="acub3d_8h_html_a08315f1dc8e46fd4d1319521b111cec5"><div class="ttname"><a href="cub3d_8h.html#a08315f1dc8e46fd4d1319521b111cec5">compute_draw_limits</a></div><div class="ttdeci">void compute_draw_limits(int line_height, int screen_height, int *draw_start, int *draw_end)</div><div class="ttdoc">Computes the starting and ending limits for drawing a vertical line.</div><div class="ttdef"><b>Definition</b> compute_draw_limits.c:24</div></div>
 <div class="ttc" id="acub3d_8h_html_a21b6f7a30c3850db927bcb1f387c9d76"><div class="ttname"><a href="cub3d_8h.html#a21b6f7a30c3850db927bcb1f387c9d76">select_wall_color</a></div><div class="ttdeci">int select_wall_color(t_data *data, t_ray *ray, int y, int line_height)</div><div class="ttdef"><b>Definition</b> textures_utils.c:23</div></div>
-<div class="ttc" id="acub3d_8h_html_a2813d3e619f160b3100093b44badf41e"><div class="ttname"><a href="cub3d_8h.html#a2813d3e619f160b3100093b44badf41e">perform_dda</a></div><div class="ttdeci">void perform_dda(t_ray *ray, t_map *map)</div><div class="ttdoc">Performs the DDA (Digital Differential Analyzer) algorithm to find the point of intersection between ...</div><div class="ttdef"><b>Definition</b> perform_dda.c:27</div></div>
 <div class="ttc" id="acub3d_8h_html_a6e5050c991cacec1dd71aa02faf2c7b7"><div class="ttname"><a href="cub3d_8h.html#a6e5050c991cacec1dd71aa02faf2c7b7">compute_perp_dist</a></div><div class="ttdeci">double compute_perp_dist(t_ray *ray, t_player *player)</div><div class="ttdoc">Computes the perpendicular distance from the player to the wall.</div><div class="ttdef"><b>Definition</b> compute_perp_dist.c:23</div></div>
 <div class="ttc" id="acub3d_8h_html_a84a71e8cf93c2791b11e38f16b10bec9"><div class="ttname"><a href="cub3d_8h.html#a84a71e8cf93c2791b11e38f16b10bec9">setup_ray</a></div><div class="ttdeci">void setup_ray(t_ray *ray, const t_data *data, double cam_x)</div><div class="ttdef"><b>Definition</b> setup_ray.c:27</div></div>
+<div class="ttc" id="acub3d_8h_html_aa12ed278e53149ecece7290dfe591924"><div class="ttname"><a href="cub3d_8h.html#aa12ed278e53149ecece7290dfe591924">perform_dda</a></div><div class="ttdeci">void perform_dda(t_ray *ray, t_data *data)</div><div class="ttdoc">Performs the DDA (Digital Differential Analyzer) algorithm to find the point of intersection between ...</div><div class="ttdef"><b>Definition</b> perform_dda.c:28</div></div>
 <div class="ttc" id="acub3d_8h_html_aa37d6be217ea1117c4aebd33199e1057"><div class="ttname"><a href="cub3d_8h.html#aa37d6be217ea1117c4aebd33199e1057">compute_line_height</a></div><div class="ttdeci">int compute_line_height(double perp_dist, int screen_height)</div><div class="ttdoc">Computes the height of a line to be drawn on the screen.</div><div class="ttdef"><b>Definition</b> compute_line_height.c:23</div></div>
 <div class="ttc" id="arender__3d_8c_html_ad2b14187f9e5a66ce0a1200358eff02a"><div class="ttname"><a href="#ad2b14187f9e5a66ce0a1200358eff02a">print_ray</a></div><div class="ttdeci">static void print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)</div><div class="ttdef"><b>Definition</b> render_3d.c:12</div></div>
-<div class="ttc" id="astructs__data_html_a0bf7b4caa13ed66524e54cc65a7668f9"><div class="ttname"><a href="structs__data.html#a0bf7b4caa13ed66524e54cc65a7668f9">s_data::z_buffer</a></div><div class="ttdeci">double * z_buffer</div><div class="ttdef"><b>Definition</b> types.h:268</div></div>
-<div class="ttc" id="astructs__data_html_a446faee463ab2336804d50d38eb8f092"><div class="ttname"><a href="structs__data.html#a446faee463ab2336804d50d38eb8f092">s_data::player</a></div><div class="ttdeci">t_player player</div><div class="ttdef"><b>Definition</b> types.h:258</div></div>
-<div class="ttc" id="astructs__data_html_ab15cf18b05425952cc5f126e734c2ac5"><div class="ttname"><a href="structs__data.html#ab15cf18b05425952cc5f126e734c2ac5">s_data::debug_mode</a></div><div class="ttdeci">int debug_mode</div><div class="ttdef"><b>Definition</b> types.h:264</div></div>
-<div class="ttc" id="astructs__data_html_af8fc8ca251ecdf9089f30d3cdc912052"><div class="ttname"><a href="structs__data.html#af8fc8ca251ecdf9089f30d3cdc912052">s_data::map</a></div><div class="ttdeci">t_map map</div><div class="ttdef"><b>Definition</b> types.h:259</div></div>
-<div class="ttc" id="astructs__img_html_a7c8c39ef02abd2fae33a20749d23b97b"><div class="ttname"><a href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">s_img::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> types.h:125</div></div>
-<div class="ttc" id="astructs__img_html_ab3b33c4f1d3399614a21f7ec8a15a8c0"><div class="ttname"><a href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">s_img::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> types.h:126</div></div>
+<div class="ttc" id="astructs__data_html_a0bf7b4caa13ed66524e54cc65a7668f9"><div class="ttname"><a href="structs__data.html#a0bf7b4caa13ed66524e54cc65a7668f9">s_data::z_buffer</a></div><div class="ttdeci">double * z_buffer</div><div class="ttdef"><b>Definition</b> types.h:343</div></div>
+<div class="ttc" id="astructs__data_html_a446faee463ab2336804d50d38eb8f092"><div class="ttname"><a href="structs__data.html#a446faee463ab2336804d50d38eb8f092">s_data::player</a></div><div class="ttdeci">t_player player</div><div class="ttdef"><b>Definition</b> types.h:333</div></div>
+<div class="ttc" id="astructs__data_html_ab15cf18b05425952cc5f126e734c2ac5"><div class="ttname"><a href="structs__data.html#ab15cf18b05425952cc5f126e734c2ac5">s_data::debug_mode</a></div><div class="ttdeci">int debug_mode</div><div class="ttdef"><b>Definition</b> types.h:339</div></div>
+<div class="ttc" id="astructs__img_html_a7c8c39ef02abd2fae33a20749d23b97b"><div class="ttname"><a href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">s_img::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> types.h:198</div></div>
+<div class="ttc" id="astructs__img_html_ab3b33c4f1d3399614a21f7ec8a15a8c0"><div class="ttname"><a href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">s_img::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> types.h:199</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="render__3d_8c_a16f7bab226df262ce6d775e8aa0c62a3_cgraph.png" border="0" usemap="#arender__3d_8c_a16f7bab226df262ce6d775e8aa0c62a3_cgraph" alt=""/></div>
 <map name="arender__3d_8c_a16f7bab226df262ce6d775e8aa0c62a3_cgraph" id="arender__3d_8c_a16f7bab226df262ce6d775e8aa0c62a3_cgraph">
-<area shape="rect" title=" " alt="" coords="5,179,112,204"/>
-<area shape="rect" href="compute__draw__limits_8c.html#a08315f1dc8e46fd4d1319521b111cec5" title="Computes the starting and ending limits for drawing a vertical line." alt="" coords="160,5,304,31"/>
-<area shape="poly" title=" " alt="" coords="63,177,96,112,124,74,158,40,163,37,166,41,161,44,128,77,101,115,68,179"/>
-<area shape="rect" href="compute__line__height_8c.html#aa37d6be217ea1117c4aebd33199e1057" title="Computes the height of a line to be drawn on the screen." alt="" coords="162,55,302,80"/>
-<area shape="poly" title=" " alt="" coords="68,176,104,134,130,110,158,89,166,85,169,89,161,94,133,114,108,138,72,180"/>
-<area shape="rect" href="compute__perp__dist_8c.html#a6e5050c991cacec1dd71aa02faf2c7b7" title="Computes the perpendicular distance from the player to the wall." alt="" coords="166,104,298,130"/>
-<area shape="poly" title=" " alt="" coords="83,176,159,138,172,133,174,138,161,143,85,180"/>
-<area shape="rect" href="pixel__utils_8c.html#a2731275a04b927edb4719d42e1a182d8" title=" " alt="" coords="169,153,295,179"/>
-<area shape="poly" title=" " alt="" coords="112,181,153,175,154,180,112,186"/>
-<area shape="rect" href="perform__dda_8c.html#a2813d3e619f160b3100093b44badf41e" title="Performs the DDA (Digital Differential Analyzer) algorithm to find the point of intersection between ..." alt="" coords="185,203,278,228"/>
-<area shape="poly" title=" " alt="" coords="112,196,171,204,170,210,112,201"/>
-<area shape="rect" href="render__3d_8c.html#ad2b14187f9e5a66ce0a1200358eff02a" title=" " alt="" coords="196,252,268,278"/>
-<area shape="poly" title=" " alt="" coords="86,202,161,238,183,247,181,252,159,243,83,207"/>
-<area shape="rect" href="textures__utils_8c.html#a21b6f7a30c3850db927bcb1f387c9d76" title=" " alt="" coords="171,325,292,351"/>
-<area shape="poly" title=" " alt="" coords="73,203,111,242,161,288,198,314,194,319,158,292,108,246,70,206"/>
-<area shape="rect" href="setup__ray_8c.html#a84a71e8cf93c2791b11e38f16b10bec9" title=" " alt="" coords="193,499,271,524"/>
-<area shape="poly" title=" " alt="" coords="69,204,219,483,214,486,65,206"/>
-<area shape="rect" href="perform__dda_8c.html#abb58e055d6daf413911bb60b384c2f3e" title=" " alt="" coords="352,104,489,130"/>
-<area shape="poly" title=" " alt="" coords="278,201,303,189,317,177,326,165,335,152,350,139,358,134,361,139,354,143,339,155,330,168,321,181,305,194,280,206"/>
-<area shape="rect" href="perform__dda_8c.html#a9095cbd739c1c3d8b5a99f9f4cf66865" title=" " alt="" coords="367,153,474,179"/>
-<area shape="poly" title=" " alt="" coords="278,201,354,181,355,186,279,206"/>
-<area shape="rect" href="perform__dda_8c.html#a7811141f75f54fd3ee462d5738782a24" title=" " alt="" coords="354,203,488,228"/>
-<area shape="poly" title=" " alt="" coords="279,213,338,213,338,218,279,218"/>
-<area shape="rect" href="textures__utils_8c.html#aa946856c407592ba7d51070ee7f569cb" title=" " alt="" coords="364,252,477,278"/>
-<area shape="poly" title=" " alt="" coords="263,322,351,286,365,281,367,286,353,291,265,327"/>
-<area shape="rect" href="textures__utils_8c.html#ab3e6ef5ec612656eb92a656271b59c9b" title=" " alt="" coords="364,301,477,327"/>
-<area shape="poly" title=" " alt="" coords="293,328,349,321,349,326,293,333"/>
-<area shape="rect" href="textures__utils_8c.html#a870acb5618a455769e1110f54403adbc" title=" " alt="" coords="362,351,479,376"/>
-<area shape="poly" title=" " alt="" coords="293,344,347,351,346,356,293,349"/>
-<area shape="rect" href="textures__utils_8c.html#af1b37ede470bd42a434b428b22899a21" title=" " alt="" coords="362,400,479,426"/>
-<area shape="poly" title=" " alt="" coords="264,349,353,386,367,392,365,397,351,391,262,354"/>
-<area shape="rect" href="shade__utils_8c.html#adcee50c0dab1e9ca05f69bb77b472f98" title=" " alt="" coords="375,449,466,475"/>
-<area shape="poly" title=" " alt="" coords="248,350,292,391,353,436,362,440,359,445,351,440,289,396,244,354"/>
-<area shape="rect" href="setup__ray_8c.html#a2de5f6048dcc94792a4e93e84927b233" title=" " alt="" coords="362,499,479,524"/>
-<area shape="poly" title=" " alt="" coords="271,509,346,509,346,514,271,514"/>
-<area shape="rect" href="init__dda_8c.html#af4f75f74379421f19b6016a696286e07" title="Computes the initial values for the DDA (Digital Differential Analyzer) algorithm." alt="" coords="388,548,454,574"/>
-<area shape="poly" title=" " alt="" coords="272,519,373,546,372,551,271,524"/>
-<area shape="rect" href="init__dda_8c.html#a8af8f06179d46a1e25c78edd55ad28bd" title=" " alt="" coords="537,523,686,548"/>
-<area shape="poly" title=" " alt="" coords="454,554,522,545,522,550,455,559"/>
-<area shape="rect" href="init__dda_8c.html#ad8b9cae560c32da27a36356c3b9c1a0e" title=" " alt="" coords="537,572,686,598"/>
-<area shape="poly" title=" " alt="" coords="455,562,522,571,522,576,454,568"/>
+<area shape="rect" title=" " alt="" coords="5,393,112,419"/>
+<area shape="rect" href="compute__draw__limits_8c.html#a08315f1dc8e46fd4d1319521b111cec5" title="Computes the starting and ending limits for drawing a vertical line." alt="" coords="160,220,304,246"/>
+<area shape="poly" title=" " alt="" coords="63,392,96,327,124,288,158,255,163,251,166,256,161,259,128,292,101,330,68,394"/>
+<area shape="rect" href="compute__line__height_8c.html#aa37d6be217ea1117c4aebd33199e1057" title="Computes the height of a line to be drawn on the screen." alt="" coords="162,269,302,295"/>
+<area shape="poly" title=" " alt="" coords="68,391,104,349,130,325,158,304,166,299,169,304,161,308,133,329,108,352,72,395"/>
+<area shape="rect" href="compute__perp__dist_8c.html#a6e5050c991cacec1dd71aa02faf2c7b7" title="Computes the perpendicular distance from the player to the wall." alt="" coords="166,319,298,344"/>
+<area shape="poly" title=" " alt="" coords="83,390,159,353,172,348,174,353,161,358,85,395"/>
+<area shape="rect" href="pixel__utils_8c.html#a2731275a04b927edb4719d42e1a182d8" title=" " alt="" coords="169,368,295,394"/>
+<area shape="poly" title=" " alt="" coords="112,396,153,390,154,395,112,401"/>
+<area shape="rect" href="perform__dda_8c.html#aa12ed278e53149ecece7290dfe591924" title="Performs the DDA (Digital Differential Analyzer) algorithm to find the point of intersection between ..." alt="" coords="185,417,278,443"/>
+<area shape="poly" title=" " alt="" coords="112,411,171,419,170,424,112,416"/>
+<area shape="rect" href="render__3d_8c.html#ad2b14187f9e5a66ce0a1200358eff02a" title=" " alt="" coords="196,519,268,544"/>
+<area shape="poly" title=" " alt="" coords="73,417,110,456,161,497,183,510,181,515,158,502,107,460,69,421"/>
+<area shape="rect" href="textures__utils_8c.html#a21b6f7a30c3850db927bcb1f387c9d76" title=" " alt="" coords="171,639,292,664"/>
+<area shape="poly" title=" " alt="" coords="71,418,162,555,213,625,209,628,157,558,66,421"/>
+<area shape="rect" href="setup__ray_8c.html#a84a71e8cf93c2791b11e38f16b10bec9" title=" " alt="" coords="392,516,471,542"/>
+<area shape="poly" title=" " alt="" coords="85,417,161,453,276,490,378,515,377,520,275,495,159,458,82,422"/>
+<area shape="rect" href="perform__dda_8c.html#a99649d5ea6f1a2b2cb914c52ebbd73be" title=" " alt="" coords="363,368,500,394"/>
+<area shape="poly" title=" " alt="" coords="278,416,361,395,362,401,280,421"/>
+<area shape="rect" href="perform__dda_8c.html#a5288541b239fe823c070553701616662" title=" " alt="" coords="378,417,485,443"/>
+<area shape="poly" title=" " alt="" coords="279,428,362,428,362,433,279,433"/>
+<area shape="rect" href="mirror__reflection_8c.html#aaa469c058ce18518a1dbbe6c77ac531f" title="Handle mirror reflection." alt="" coords="352,467,511,492"/>
+<area shape="poly" title=" " alt="" coords="280,439,362,460,361,465,278,444"/>
+<area shape="rect" href="ft__debug_8c.html#ac7b31d82178db1c3e045b892d9076b7f" title="A debug printing function that writes formatted output to a file descriptor." alt="" coords="386,269,478,295"/>
+<area shape="poly" title=" " alt="" coords="278,418,302,404,313,392,319,380,325,355,331,330,339,317,350,304,369,292,372,297,354,308,343,320,336,332,330,357,324,382,317,395,306,408,280,423"/>
+<area shape="rect" href="perform__dda_8c.html#a7811141f75f54fd3ee462d5738782a24" title=" " alt="" coords="364,319,499,344"/>
+<area shape="poly" title=" " alt="" coords="278,416,303,404,317,392,326,379,335,366,350,353,359,349,362,353,354,358,339,370,330,382,321,395,305,408,280,421"/>
+<area shape="rect" href="mirror__reflection_8c.html#acdedadb4a61f6b16421c0fc0a7d057ca" title="Calculate the exact hit point coordinates on the current ray." alt="" coords="562,467,691,492"/>
+<area shape="poly" title=" " alt="" coords="512,477,546,477,546,482,512,482"/>
+<area shape="rect" href="init__dda_8c.html#abd80160a80c9dc896372ef1f57e6382b" title=" " alt="" coords="559,368,694,394"/>
+<area shape="poly" title=" " alt="" coords="488,464,510,453,524,441,533,429,543,416,558,403,565,399,567,403,561,407,547,419,538,432,528,445,513,458,490,469"/>
+<area shape="rect" href="mirror__reflection_8c.html#abcb9529fc51199e30fd055f63cd68d6c" title="Calculate reflection of a ray." alt="" coords="585,417,668,443"/>
+<area shape="poly" title=" " alt="" coords="485,463,570,442,571,447,486,469"/>
+<area shape="rect" href="init__dda_8c.html#a8532c2edb50bacab752de65de0e7a430" title=" " alt="" coords="742,528,890,554"/>
+<area shape="poly" title=" " alt="" coords="675,392,695,403,728,429,757,458,800,514,796,517,752,462,724,433,692,407,673,397"/>
+<area shape="rect" href="init__dda_8c.html#a7e5e8afb46d645610305d1b48405fb79" title=" " alt="" coords="742,405,890,431"/>
+<area shape="poly" title=" " alt="" coords="695,391,733,399,732,404,694,397"/>
+<area shape="rect" href="ft__printf_8c.html#aa9dce60b6115aff15d563fb64e7f834b" title=" " alt="" coords="590,269,663,295"/>
+<area shape="poly" title=" " alt="" coords="478,280,575,280,575,285,478,285"/>
+<area shape="rect" href="ft__printf_8c.html#a4de99b9da38b0ef28b9b93ac8f4ed987" title=" " alt="" coords="776,269,856,295"/>
+<area shape="poly" title=" " alt="" coords="663,280,760,280,760,285,663,285"/>
+<area shape="rect" href="free__spec_8c.html#ae0cf7f5caa7b4480a6dd08a110acc8e0" title=" " alt="" coords="1151,28,1237,54"/>
+<area shape="poly" title=" " alt="" coords="819,268,834,233,858,187,892,138,913,116,937,97,985,71,1038,54,1090,44,1136,39,1136,45,1090,49,1039,59,987,76,939,102,917,120,897,142,863,190,839,236,824,270"/>
+<area shape="rect" href="ft__lstiter_8c.html#a32d8c3b03a3a863f0043426592682515" title=" " alt="" coords="972,319,1040,344"/>
+<area shape="poly" title=" " alt="" coords="857,290,958,316,956,322,855,295"/>
+<area shape="rect" href="split__format__str_8c.html#a12d0ae459d9a193d7872826e0e3c763c" title=" " alt="" coords="938,111,1074,152"/>
+<area shape="poly" title=" " alt="" coords="832,267,966,160,969,164,835,271"/>
+<area shape="rect" href="parse__format__str_8c.html#aa5c98e3e7c3b99ed58b1d4ba23c77d9a" title=" " alt="" coords="962,269,1050,295"/>
+<area shape="poly" title=" " alt="" coords="856,280,946,280,946,285,856,285"/>
+<area shape="rect" href="ft__printf_8c.html#a32ea746dc63641353d9dfd3a5bab1835" title=" " alt="" coords="960,395,1052,420"/>
+<area shape="poly" title=" " alt="" coords="839,293,974,384,971,388,836,298"/>
+<area shape="rect" href="free__spec_8c.html#ab9022737e69db86df5beea53a016d3a2" title=" " alt="" coords="1540,5,1618,31"/>
+<area shape="poly" title=" " alt="" coords="1237,36,1525,19,1525,24,1237,41"/>
+<area shape="rect" href="ft__lstclear_8c.html#a6e900cfaea2857bbf490f3105e38da93" title=" " alt="" coords="1357,55,1435,80"/>
+<area shape="poly" title=" " alt="" coords="1237,44,1342,58,1341,63,1237,49"/>
+<area shape="poly" title=" " alt="" coords="1046,108,1121,70,1148,58,1150,63,1123,75,1048,113"/>
+<area shape="rect" href="split__format__str_8c.html#a7e53652b6a995d3e4e0ad05db28181ff" title=" " alt="" coords="1314,104,1478,130"/>
+<area shape="poly" title=" " alt="" coords="1075,119,1122,114,1213,111,1298,111,1298,117,1213,116,1123,119,1075,124"/>
+<area shape="rect" href="split__format__str_8c.html#a73dfee1c3fdc59756707b2d246b3cf28" title="add new spec if applicable" alt="" coords="1165,129,1223,155"/>
+<area shape="poly" title=" " alt="" coords="1075,133,1150,137,1150,142,1075,138"/>
+<area shape="poly" title=" " alt="" coords="1455,101,1477,91,1491,79,1500,67,1510,54,1524,40,1529,37,1532,41,1528,44,1514,57,1505,70,1495,82,1479,95,1457,106"/>
+<area shape="rect" href="ft__lstadd__back_8c.html#a614ea2c2b56bdff8d8f3610762491bf6" title=" " alt="" coords="1526,153,1632,179"/>
+<area shape="poly" title=" " alt="" coords="1447,128,1515,146,1514,151,1446,133"/>
+<area shape="rect" href="ft__lstnew_8c.html#a8fe4ea6f56f5a2a75ee13d97416b60ed" title=" " alt="" coords="1542,203,1616,228"/>
+<area shape="poly" title=" " alt="" coords="1427,128,1479,156,1527,189,1534,193,1532,198,1525,194,1477,160,1424,133"/>
+<area shape="rect" href="ft__ptr__substr_8c.html#a4dd7e804cce77d620528a901856a5a94" title="returns a substring starting with start and ending at end" alt="" coords="1532,55,1626,80"/>
+<area shape="poly" title=" " alt="" coords="1446,101,1516,82,1518,87,1447,106"/>
+<area shape="rect" href="split__format__str_8c.html#a202881d6525baa9c2cd290b386a5e57d" title=" " alt="" coords="1542,104,1616,130"/>
+<area shape="poly" title=" " alt="" coords="1479,114,1527,114,1527,120,1479,120"/>
+<area shape="poly" title=" " alt="" coords="1223,136,1298,126,1298,132,1223,141"/>
+<area shape="rect" href="ft__strchr_8c.html#aa6d0c2d180f32ee585485e1a1ce3d55d" title=" " alt="" coords="1361,171,1430,196"/>
+<area shape="poly" title=" " alt="" coords="1224,145,1347,171,1346,176,1222,151"/>
+<area shape="rect" href="parse__format__str_8c.html#ae15c7ba41c26f1f9ae0bb4b8d55b46de" title=" " alt="" coords="1122,179,1266,220"/>
+<area shape="poly" title=" " alt="" coords="1037,266,1131,224,1133,229,1039,271"/>
+<area shape="rect" href="ft__atoi_8c.html#add42b4526258474611c3a359785f84eb" title=" " alt="" coords="1367,344,1424,370"/>
+<area shape="poly" title=" " alt="" coords="1049,293,1076,304,1099,318,1123,329,1184,343,1246,351,1352,355,1352,361,1246,356,1183,348,1121,334,1097,322,1073,309,1047,298"/>
+<area shape="rect" href="libft_8h.html#ae4357e3be7375449be803b3e11439124" title=" " alt="" coords="1544,393,1614,419"/>
+<area shape="poly" title=" " alt="" coords="1052,292,1076,304,1091,319,1100,333,1108,347,1124,359,1175,381,1230,397,1287,408,1343,414,1447,416,1528,410,1528,415,1447,421,1342,419,1286,413,1229,402,1174,386,1121,363,1105,350,1095,336,1087,322,1073,308,1050,296"/>
+<area shape="rect" href="ft__strlen_8c.html#abbb8c6c4ed85d892e7f1509f65f5768a" title=" " alt="" coords="1160,244,1228,270"/>
+<area shape="poly" title=" " alt="" coords="1051,274,1144,261,1145,266,1051,279"/>
+<area shape="rect" href="parse__format__str_8c.html#a6e5b4d9f5461d6ea354b0202d5af8a29" title=" " alt="" coords="1137,293,1251,319"/>
+<area shape="poly" title=" " alt="" coords="1051,285,1122,294,1122,300,1051,290"/>
+<area shape="poly" title=" " alt="" coords="1266,191,1345,185,1346,190,1266,196"/>
+<area shape="poly" title=" " alt="" coords="1248,218,1267,229,1329,280,1376,330,1372,334,1325,284,1264,234,1245,223"/>
+<area shape="poly" title=" " alt="" coords="1426,362,1530,390,1528,395,1424,367"/>
+<area shape="rect" href="ft__isspace_8c.html#ac7978b309e3e11366ba16643e447528c" title=" " alt="" coords="1538,344,1620,370"/>
+<area shape="poly" title=" " alt="" coords="1425,354,1523,354,1523,360,1425,360"/>
+<area shape="rect" href="output__general_8c.html#ac5f0b332d59d85e5d3379118aef153f6" title=" " alt="" coords="1127,445,1261,471"/>
+<area shape="poly" title=" " alt="" coords="1054,417,1130,438,1128,443,1052,422"/>
+<area shape="rect" href="output__str__char_8c.html#acf495958764554380d5cbe3a69251f91" title=" " alt="" coords="1361,445,1430,471"/>
+<area shape="poly" title=" " alt="" coords="1262,456,1346,456,1346,461,1262,461"/>
+<area shape="rect" href="textures__utils_8c.html#aa946856c407592ba7d51070ee7f569cb" title=" " alt="" coords="376,664,488,690"/>
+<area shape="poly" title=" " alt="" coords="293,657,360,665,360,670,293,662"/>
+<area shape="rect" href="textures__utils_8c.html#ab3e6ef5ec612656eb92a656271b59c9b" title=" " alt="" coords="376,713,488,739"/>
+<area shape="poly" title=" " alt="" coords="263,662,353,700,370,706,368,711,351,705,261,667"/>
+<area shape="rect" href="textures__utils_8c.html#a870acb5618a455769e1110f54403adbc" title=" " alt="" coords="373,763,490,788"/>
+<area shape="poly" title=" " alt="" coords="247,663,292,705,321,729,353,749,363,754,361,759,351,754,318,733,288,709,244,667"/>
+<area shape="rect" href="textures__utils_8c.html#af1b37ede470bd42a434b428b22899a21" title=" " alt="" coords="374,565,490,591"/>
+<area shape="poly" title=" " alt="" coords="262,636,351,600,368,594,370,599,353,605,264,641"/>
+<area shape="rect" href="shade__utils_8c.html#adcee50c0dab1e9ca05f69bb77b472f98" title=" " alt="" coords="386,615,477,640"/>
+<area shape="poly" title=" " alt="" coords="293,642,370,632,371,637,293,647"/>
+<area shape="rect" href="setup__ray_8c.html#a2de5f6048dcc94792a4e93e84927b233" title=" " alt="" coords="568,516,685,542"/>
+<area shape="poly" title=" " alt="" coords="471,526,553,526,553,532,471,532"/>
+<area shape="rect" href="init__dda_8c.html#af4f75f74379421f19b6016a696286e07" title="Computes the initial values for the DDA (Digital Differential Analyzer) algorithm." alt="" coords="593,565,660,591"/>
+<area shape="poly" title=" " alt="" coords="472,536,579,564,578,569,471,541"/>
+<area shape="poly" title=" " alt="" coords="659,569,732,555,733,560,660,574"/>
+<area shape="poly" title=" " alt="" coords="659,567,692,552,724,526,752,497,796,442,800,445,757,501,728,530,695,556,661,572"/>
 </map>
 </div>
 <div class="dynheader">
