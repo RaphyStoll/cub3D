@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 20:04:17 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:05:10 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/13 17:10:12 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,85 @@
 
 # include <stdbool.h>
 # define MAX_DOORS 50
+typedef struct s_img
+{
+	void			*img;
+	char			*addr;
+	int				bits_per_pixel;
+	int				line_length;
+	int				endian;
+	int				width;
+	int				height;
+}					t_img;
+
+/**
+ * @brief type de AA
+ * classer du plus simple au plus dur (source: Claude Sonnet 4)
+ * 
+ */
+typedef enum e_aa_type
+{
+	NONE,
+	BILINEAR,
+	FXAA,
+	MSAA_2X,
+	TAA,
+	MSAA_4X,
+	SSAA_2X
+}	t_aa_type;
+
+typedef struct s_fxaa
+{
+	float	threshold;	// 0.063 - seuil détection bords
+	float	reduce_min;	// 1.0/128.0 - réduction minimale
+	float	reduce_multi;	// 1.0/8.0 - multiplicateur
+	float	span_max;	// 8.0 - portée maximale
+}			t_fxaa;
+
+typedef struct s_taa
+{
+	float	alpha;			// 0.15 - blend factor
+	float	jitter_scale;	// 0.5 - amplitude jittering
+	t_img	history_buffer;	// frame précédente
+	float	jitter_x;		// offset X actuel
+	float	jitter_y;		// offset Y actuel
+	int		frame_index;	// index pour séquence
+	bool	first_frame;	// première frame
+}			t_taa;
+
+typedef struct s_msaa
+{
+	int		samples;			// 2 ou 4 échantillons
+	float	sample_offsets[8];	// offsets X,Y pour échantillons
+	t_img	sample_buffer;		// buffer haute résolution
+}			t_msaa;
+
+typedef struct s_config
+{
+    t_aa_type		type;
+    bool			enabled;
+    bool			debug_mode;
+    float			intensity;		// 0.0-1.0
+    
+
+    t_fxaa		fxaa;
+    t_taa		taa;
+    t_msaa		msaa;
+}				t_config;
+
+typedef struct s_stats
+{
+	unsigned long	frame_time_us;
+	float			fps_impact;
+	t_aa_type		current_algo;
+}					t_stats;
+
+typedef struct s_antialiasing
+{
+	t_config	config;
+	t_stats		stats;
+	t_img		tmp_buf;
+}				t_aa;
 
 typedef struct s_keys
 {
@@ -30,18 +109,8 @@ typedef struct s_keys
 	bool			m;
 	bool			e;
 	bool			v;
-}	t_keys;
+}					t_keys;
 
-typedef struct s_img
-{
-	void			*img;
-	char			*addr;
-	int				bits_per_pixel;
-	int				line_length;
-	int				endian;
-	int				width;
-	int				height;
-}	t_img;
 
 typedef struct s_player
 {
@@ -53,7 +122,7 @@ typedef struct s_player
 	double			plane_y;
 	double			movespeed;
 	double			rotspeed;
-}	t_player;
+}					t_player;
 
 typedef struct s_ray
 {
@@ -78,7 +147,7 @@ typedef struct s_ray
 	int				line_height;	// hauteur de la tranche mur
 	int				draw_start;		// y de début du dessin
 	int				draw_end;		// y de fin du dessin
-}	t_ray;
+}					t_ray;
 
 typedef struct s_map
 {
@@ -96,7 +165,7 @@ typedef struct s_map
 	int				ceiling_color;
 	int				has_floor_texture;
 	int				has_ceiling_texture;
-}	t_map;
+}					t_map;
 
 typedef struct s_textures
 {
@@ -171,6 +240,8 @@ typedef struct s_data
 	int				max_sprites;
 	t_sprite_config	sprite_configs[8];
 	int				sprite_config_count;
+	t_ray			*ray;
+	t_aa			aa;
 }					t_data;
 
 #endif
