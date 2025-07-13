@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 21:52:28 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 21:53:30 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 23:15:54 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 23:26:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -193,4 +193,16 @@ double			calculate_pixel_opacity(double dist_center, double radius, double cell_
 void			rotate_point(double x, double y, double angle, double *rx, double *ry);
 void			fill_rotated_cell(t_data *data, t_rect bbox, double corners[4][2], t_cell_params params);
 bool			apply_movement(t_data *data, double new_x, double new_y);
+void			apply_blur(t_data *data);
+void			cleanup_blur_filter(t_data *data);
+void			set_blur_params(t_data *data, double radius, double gradient);
+void			init_blur_params(t_data *data);
+bool			need_filter_update(t_data *data, double radius, double gradient);
+void			update_blur_filter(t_data *data, double radius, double gradient);
+t_img			*create_blur_filter(t_data *data, double radius, double gradient);
+t_img			*allocate_filter_image(t_data *data);
+void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc *calc);
+void			merge_filter_with_image(t_data *data, t_img *filter);
+
+
 #endif

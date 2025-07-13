@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 20:57:02 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:57:28 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/12 23:20:42 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,6 +98,14 @@ typedef struct s_fade
 	double	fade_ratio;
 	double	fade_start;
 }	t_fade;
+
+typedef struct s_blur_calc
+{
+	double	center_x;
+	double	center_y;
+	double	max_distance;
+	double	inv_gradient;
+}	t_blur_calc;
 
 typedef struct s_keys
 {
@@ -277,6 +285,11 @@ typedef struct s_data
 	int				sprite_config_count;
 	int				minimap_enabled;
 	t_img			minimap_img;
+	t_img			*blur_filter;
+	double			blur_radius;
+	double			blur_gradient;
+	double			fps;
+	unsigned long	last_frame_time;
 }	t_data;
 
 #endif

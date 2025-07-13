@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:28:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:29:05 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/12 23:17:23 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 23:17:25 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ double	calculate_pixel_opacity(double dist_center, double radius,
 		edge_fade = base_opacity;
 	else
 		edge_fade = base_opacity * (1.0 - ((dist_center - fade_start)
-				/ (radius - fade_start)));
+					/ (radius - fade_start)));
 	cell_fade = 1.0 - (cell_dist / (view_radius * 1.0));
 	if (cell_fade < 0.4)
 		cell_fade = 0.4;
