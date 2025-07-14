@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_collision.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 19:46:46 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:19:17 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/13 19:15:40 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 19:15:44 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,5 +85,5 @@ static int	is_within_bounds(t_data *data, int x, int y)
 
 static int	is_wall_cell(t_data *data, int x, int y)
 {
-	return (data->map.grid[y][x] == '1');
+	return (data->map.grid[y][x] == '1' || data->map.grid[y][x] == 'M');
 }

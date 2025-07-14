@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   compute_perp_dist.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:16:39 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:17:56 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/13 15:02:43 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 15:02:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,17 @@
 double	compute_perp_dist(t_ray *ray, t_player *player)
 {
 	double	perp_dist;
+	double	final_total_dist;
 
+	(void)player;
 	if (ray->side == 0)
-		perp_dist = (ray->map_x - player->pos_x
+		perp_dist = (ray->map_x - ray->ray_start_x
 				+ (1 - ray->step_x) / 2.0) / ray->ray_dir_x;
 	else
-		perp_dist = (ray->map_y - player->pos_y
+		perp_dist = (ray->map_y - ray->ray_start_y
 				+ (1 - ray->step_y) / 2.0) / ray->ray_dir_y;
-	ray->perp_wall_dist = perp_dist;
-	return (perp_dist);
+	ray->segment_dist = perp_dist;
+	final_total_dist = ray->total_dist + perp_dist;
+	ray->perp_wall_dist = final_total_dist;
+	return (final_total_dist);
 }

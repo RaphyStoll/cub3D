@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_strafe.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 19:57:48 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:25:13 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/12 22:59:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 static bool	apply_strafe_movement(t_data *data, double new_x, double new_y);
 static void	calculate_left_strafe(t_data *data, double *new_x, double *new_y);
 static void	calculate_right_strafe(t_data *data, double *new_x, double *new_y);
+static double	get_effective_speed(t_data *data);
 
 /**
  * @brief Moves the player left (strafes) in the direction perpendicular
@@ -45,14 +46,20 @@ bool	player_strafe_right(t_data *data)
 
 static void	calculate_left_strafe(t_data *data, double *new_x, double *new_y)
 {
-	*new_x = data->player.pos_x + data->player.dir_y * data->player.movespeed;
-	*new_y = data->player.pos_y - data->player.dir_x * data->player.movespeed;
+	double	effective_speed;
+
+	effective_speed = get_effective_speed(data);
+	*new_x = data->player.pos_x + data->player.dir_y * effective_speed;
+	*new_y = data->player.pos_y - data->player.dir_x * effective_speed;
 }
 
 static void	calculate_right_strafe(t_data *data, double *new_x, double *new_y)
 {
-	*new_x = data->player.pos_x - data->player.dir_y * data->player.movespeed;
-	*new_y = data->player.pos_y + data->player.dir_x * data->player.movespeed;
+	double	effective_speed;
+
+	effective_speed = get_effective_speed(data);
+	*new_x = data->player.pos_x - data->player.dir_y * effective_speed;
+	*new_y = data->player.pos_y + data->player.dir_x * effective_speed;
 }
 
 static bool	apply_strafe_movement(t_data *data, double new_x, double new_y)
@@ -71,4 +78,17 @@ static bool	apply_strafe_movement(t_data *data, double new_x, double new_y)
 		moved = true;
 	}
 	return (moved);
+}
+
+/**
+ * @brief Get the effective movement speed based on sprint state.
+ *
+ * @param data Pointer to the game data structure.
+ * @return Effective movement speed (normal or sprinting).
+ */
+static double	get_effective_speed(t_data *data)
+{
+	if (data->keys.shift)
+		return (data->player.movespeed * SPRINT_FACTOR);
+	return (data->player.movespeed);
 }

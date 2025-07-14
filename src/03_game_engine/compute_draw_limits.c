@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   compute_draw_limits.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:17:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:24:39 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/13 14:57:10 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 14:57:13 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

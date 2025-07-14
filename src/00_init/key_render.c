@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   key_render.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 18:28:29 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 19:59:52 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/13 02:02:46 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 02:02:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

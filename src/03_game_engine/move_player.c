@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   move_player.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 19:34:25 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:18:30 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/12 21:04:28 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 21:04:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

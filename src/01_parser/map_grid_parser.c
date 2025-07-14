@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 20:23:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/10 22:20:01 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -213,11 +213,22 @@ static int	process_player_char(t_data *data, char c, int i, int j, int *player_f
 
 static void	process_sprite_char(t_data *data, char c, int i, int j)
 {
+	if (!data->sprites)
+	{
+		data->sprites = (t_sprite *)safe_malloc(sizeof(t_sprite) * data->max_sprites, data);
+		if (!data->sprites)
+			return;
+		ft_memset(data->sprites, 0, sizeof(t_sprite) * data->max_sprites);
+	}
+	
 	if (data->sprite_count < data->max_sprites)
 	{
-		data->sprites[data->sprite_count].x = j + 0.5;
-		data->sprites[data->sprite_count].y = i + 0.5;
-		data->sprites[data->sprite_count].texture_id = c - '0';
+		data->sprites[data->sprite_count].pos_x = j + 0.5;
+		data->sprites[data->sprite_count].pos_y = i + 0.5;
+		data->sprites[data->sprite_count].type = c;
+		data->sprites[data->sprite_count].is_active = 1;
+		data->sprites[data->sprite_count].scale = 1.0;
+		data->sprites[data->sprite_count].z_offset = 0;
 		data->sprite_count++;
 		printf_debug("Added sprite %c at position (%d, %d)\n", c, j, i);
 	}

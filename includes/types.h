@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:04:17 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/13 17:10:12 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/14 13:44:38 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,12 @@
 # define TYPES_H
 
 # include <stdbool.h>
+
 # define MAX_DOORS 50
+
+# define ENTITY_TYPE_SPRITE 0
+# define ENTITY_TYPE_ENEMY 1
+
 typedef struct s_img
 {
 	void			*img;
@@ -95,118 +100,293 @@ typedef struct s_antialiasing
 	t_img		tmp_buf;
 }				t_aa;
 
+
+typedef struct s_sprite_params
+{
+	int		sprite_screen_x;
+	int		sprite_height;
+	int		sprite_width;
+	int		v_move_screen;
+	int		draw_start_y;
+	int		draw_end_y;
+	int		draw_start_x;
+	int		draw_end_x;
+}	t_sprite_params;
+
+typedef struct s_entity
+{
+	int		type;
+	int		index;
+	double	distance;
+	double	pos_x;
+	double	pos_y;
+} t_entity;
+
+typedef struct s_enemy
+{
+	double	pos_x;
+	double	pos_y;
+	int		is_active;
+	double	distance;
+	double	angle;
+	double	scale;
+	int		z_offset;
+}	t_enemy;
+
+typedef struct s_sprite
+{
+	double	pos_x;
+	double	pos_y;
+	char	type;
+	double	distance;
+	double	angle;
+	double	scale;
+	int		z_offset;
+	int		is_active;
+}	t_sprite;
+
+typedef enum e_door_state
+{
+	DOOR_CLOSED,
+	DOOR_OPENING,
+	DOOR_OPEN,
+	DOOR_CLOSING
+}	t_door_state;
+
+typedef struct s_door_hit
+{
+	int		door_index;
+	double	distance;
+	double	wall_x;
+	int		hit_side;
+	int		map_x;
+	int		map_y;
+}	t_door_hit;
+
+typedef struct s_cell_point
+{
+	int		px;
+	int		py;
+	double	corners[4][2];
+}	t_cell_point;
+
+typedef struct s_point_in_rect_vars
+{
+	int		i;
+	int		j;
+	double	edge_x;
+	double	edge_y;
+	double	to_point_x;
+	double	to_point_y;
+	double	cross_product;
+}	t_point_in_rect_vars;
+
+typedef struct s_rect
+{
+	double	min_x;
+	double	min_y;
+	double	max_x;
+	double	max_y;
+}	t_rect;
+
+typedef struct s_rotated_cell_ctx
+{
+	int		cell_size;
+	double	enlarged_cell_size;
+	int		center_x;
+	int		center_y;
+	double	angle;
+	double	rx;
+	double	ry;
+	double	rotated_corners[4][2];
+	int		screen_center_x;
+	int		screen_center_y;
+	t_rect	bbox;
+}	t_rotated_cell_ctx;
+
+typedef struct s_bounds
+{
+	int		min_x;
+	int		max_x;
+	int		min_y;
+	int		max_y;
+	int		i;
+	int		j;
+}	t_bounds;
+
+typedef struct s_point
+{
+	double	x;
+	double	y;
+}	t_point;
+
+typedef struct s_triangle
+{
+	t_point	a;
+	t_point	b;
+	t_point	c;
+}	t_triangle;
+
+typedef struct s_triangle_params
+{
+	int		center_x;
+	int		center_y;
+	double	angle;
+	int		triangle_height;
+	int		triangle_base;
+}	t_triangle_params;
+
+typedef struct s_fade
+{
+	int		center_x;
+	int		center_y;
+	double	max_dist;
+	double	fade_ratio;
+	double	fade_start;
+}	t_fade;
+
+typedef struct s_blur_calc
+{
+	double	center_x;
+	double	center_y;
+	double	max_distance;
+	double	inv_gradient;
+}	t_blur_calc;
+
 typedef struct s_keys
 {
-	bool			w;
-	bool			a;
-	bool			s;
-	bool			d;
-	bool			right;
-	bool			left;
-	bool			tab;
-	bool			space;
-	bool			shift;
-	bool			m;
-	bool			e;
-	bool			v;
-}					t_keys;
-
+	bool	w;
+	bool	a;
+	bool	s;
+	bool	d;
+	bool	right;
+	bool	left;
+	bool	tab;
+	bool	space;
+	bool	shift;
+	bool	m;
+	bool	e;
+	bool	v;
+}	t_keys;
 
 typedef struct s_player
 {
-	double			pos_x;
-	double			pos_y;
-	double			dir_x;
-	double			dir_y;
-	double			plane_x;
-	double			plane_y;
-	double			movespeed;
-	double			rotspeed;
-}					t_player;
+	double	pos_x;
+	double	pos_y;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
+	double	movespeed;
+	double	rotspeed;
+}	t_player;
 
 typedef struct s_ray
 {
-	double			camera_x;
-	double			cam_x_l;		// offset X cam pour rayon tout à gauche
-	double			cam_x_q1;		// offset X cam pour rayon à 1/4 d’écran
-	double			cam_x_m;		// offset X cam pour rayon du milieu
-	double			cam_x_q3;		// offset X cam pour rayon à 3/4 d’écran
-	double			ray_dir_x;		// dir X du rayon
-	double			ray_dir_y;		// dir Y du rayon
-	int				map_x;			// case X de la map où passe le rayon
-	int				map_y;			// case Y de la map où passe le rayon
-	double			side_dist_x;	// dist cam à la prochaine grille verticale
-	double			side_dist_y;	// dist cam à la next grille horizontale
-	double			delta_dist_x;	// dist pour traverser une case en X
-	double			delta_dist_y;	// dist pour traverser une case en Y
-	double			perp_wall_dist;	// dist perpendiculaire jusqu’au mur touché
-	int				step_x;			// pas en X (+1 ou -1)
-	int				step_y;			// pas en Y (+1 ou -1)
-	int				hit;			// mur touché ? (0=non,1=oui)
-	int				side;			// côté touché (0=X,1=Y)
-	int				line_height;	// hauteur de la tranche mur
-	int				draw_start;		// y de début du dessin
-	int				draw_end;		// y de fin du dessin
-}					t_ray;
+	double	camera_x;
+	double	cam_x_l;
+	double	cam_x_q1;
+	double	cam_x_m;
+	double	cam_x_q3;
+	double	ray_dir_x;
+	double	ray_dir_y;
+	double	ray_start_x;
+	double	ray_start_y;
+	int		map_x;
+	int		map_y;
+	double	side_dist_x;
+	double	side_dist_y;
+	double	delta_dist_x;
+	double	delta_dist_y;
+	double	perp_wall_dist;
+	double	segment_dist;
+	double	total_dist;
+	int		step_x;
+	int		step_y;
+	int		hit;
+	int		side;
+	int		line_height;
+	int		draw_start;
+	int		draw_end;
+	int		reflection_count;
+	char	hit_type;
+	char	final_wall_type;
+}	t_ray;
+
+typedef struct s_cell_params
+{
+	int		color;
+	double	radius;
+	double	cell_dist;
+	int		view_radius;
+}	t_cell_params;
+
+/*
+** Parameters for door drawing
+*/
+typedef struct s_draw_params
+{
+	int		draw_start;
+	int		draw_end;
+	int		line_height;
+	int		tex_x;
+	double	shadingFactor;
+	double	open_percentage;
+}	t_draw_params;
 
 typedef struct s_map
 {
-	char			**grid;
-	int				width;
-	int				height;
-	char			*north_texture;
-	char			*south_texture;
-	char			*west_texture;
-	char			*east_texture;
-	char			*floor_texture;
-	char			*ceiling_texture;
-	char			*door_texture;
-	int				floor_color;
-	int				ceiling_color;
-	int				has_floor_texture;
-	int				has_ceiling_texture;
-}					t_map;
+	char	**grid;
+	int		width;
+	int		height;
+	char	*north_texture;
+	char	*south_texture;
+	char	*west_texture;
+	char	*east_texture;
+	char	*floor_texture;
+	char	*ceiling_texture;
+	char	*door_texture;
+	int		floor_color;
+	char	*enemy_texture;
+	char	*sprite_textures[8];
+	int		ceiling_color;
+	int		has_floor_texture;
+	int		has_ceiling_texture;
+}	t_map;
 
 typedef struct s_textures
 {
-	t_img			north;
-	t_img			south;
-	t_img			east;
-	t_img			west;
-	t_img			floor;
-	t_img			ceiling;
-}					t_textures;
+	t_img	north;
+	t_img	south;
+	t_img	east;
+	t_img	west;
+	t_img	floor;
+	t_img	ceiling;
+	t_img	enemy;
+	t_img	sprites[8];
+}	t_textures;
 
 typedef struct s_debug
 {
 	unsigned long	memory;
-}					t_debug;
+}	t_debug;
 
 typedef struct s_door
 {
-	int				x;
-	int				y;
-	int				state;
-	double			open_percentage;
-	int				timer;
-	int				door_type;
-	int				player_side;
-}					t_door;
-
-typedef struct s_sprite
-{
-	double			x;
-	double			y;
-	int				texture_id;
-	double			distance;
-	char			*texture_path;
-}					t_sprite;
+	int		x;
+	int		y;
+	int		state;
+	double	open_percentage;
+	int		timer;
+	int		door_type;
+	int		player_side;
+}	t_door;
 
 typedef struct s_sprite_config
 {
-	int				id;
-	char			*texture_path;
-}					t_sprite_config;
+	int		id;
+	char	*texture_path;
+}	t_sprite_config;
 
 typedef enum e_mode
 {
@@ -231,17 +411,28 @@ typedef struct s_data
 	int				ceiling_color;
 	unsigned long	tv;
 	double			*z_buffer;
-	int				door_count;
-	t_door			doors[MAX_DOORS];
-	t_img			door_texture;
 	unsigned long	frameid;
 	t_sprite		*sprites;
 	int				sprite_count;
 	int				max_sprites;
 	t_sprite_config	sprite_configs[8];
 	int				sprite_config_count;
+	int				minimap_enabled;
+	t_img			minimap_img;
+	t_img			*blur_filter;
+	double			blur_radius;
+	double			blur_gradient;
+	double			fps;
+	unsigned long	last_frame_time;
+	t_door			doors[MAX_DOORS];
+	int				door_count;
+	t_img			door_texture;
+	int				door_open_timer;
+	t_enemy			*enemies;
+	int				enemy_count;
+	int				max_enemies;
 	t_ray			*ray;
 	t_aa			aa;
-}					t_data;
+}	t_data;
 
 #endif

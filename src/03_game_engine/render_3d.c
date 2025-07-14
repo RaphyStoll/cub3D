@@ -1,15 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   render_3d.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 19:07:37 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/13 16:18:13 by raphaelferr      ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "../../libs/winlib/window.h"
 #include "../../libs/player_move/player_move.h"
 #include "types.h"
@@ -21,47 +9,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-static void		my_mlx_pixel_put(t_img *img, int x, int y, int color);
-static void		render_column(t_data *data, t_ray *ray, int x);
-static void		clear_image(t_data *data);
-static void		print_ray(t_ray *ray, const int l_h,
-					const int d_s, const int d_e);
-
-/**
- * @brief Renders the 3D scene.
- *
- * @param data Pointer to the game data structure.
- * @return true if the rendering was successful, false otherwise.
- */
-bool	render_3d(t_data *data)
+static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
 {
-	int		x;
-
-	init_ray(data);
-	if (!data->ray)
-		return (false);
-	clear_image(data);
-	x = 0;
-	move_player(data);
-	while (x < data->img.width)
-	{
-		render_column(data, data->ray, x);
-		x++;
-	}
-	mlx_put_image_to_window(data->mlx, data->win,
-		data->img.img, 0, 0);
-	return (true);
+	printf("Center ray: "
+		"dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n",
+		ray->perp_wall_dist, l_h, d_s, d_e, ray->map_x, ray->map_y);
 }
-
-static void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
-{
-	char	*dst;
-
-	dst = img->addr + (y * img->line_length + x * (img->bits_per_pixel / 8));
-	*(unsigned int *)dst = color;
-}
-
-static void	render_column(t_data *data, t_ray *ray, int x)
+static void render_column(t_data *data, t_ray *ray, int x)
 {
 	int	y;
 	int	line_height;
@@ -70,7 +24,7 @@ static void	render_column(t_data *data, t_ray *ray, int x)
 	int	color;
 
 	setup_ray(ray, data, 2 * x / (double)data->img.width - 1);
-	perform_dda(ray, &data->map);
+	perform_dda(ray, data);
 	line_height = compute_line_height(compute_perp_dist(ray, &data->player),
 			data->img.height);
 	compute_draw_limits(line_height, data->img.height, &draw_start, &draw_end);
@@ -88,12 +42,6 @@ static void	render_column(t_data *data, t_ray *ray, int x)
 	data->z_buffer[x] = ray->perp_wall_dist;
 }
 
-static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
-{
-	printf("Center ray: "
-		"dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n",
-		ray->perp_wall_dist, l_h, d_s, d_e, ray->map_x, ray->map_y);
-}
 
 static void	clear_image(t_data *data)
 {
@@ -111,4 +59,82 @@ static void	clear_image(t_data *data)
 		}
 		y++;
 	}
+}
+
+
+static t_ray	*init_ray(t_data *data)
+{
+	t_ray	*ray;
+
+
+	(void)data;
+	ray = ft_calloc(1, sizeof(t_ray));
+	if (!ray)
+		return (NULL);
+	ray->cam_x_l = -1.0;
+	ray->cam_x_q1 = -0.5;
+	ray->cam_x_q3 = 0.5;
+	return (ray);
+}
+
+static void	calculate_fps(t_data *data)
+{
+	unsigned long	current_time;
+	unsigned long	frame_time;
+
+	current_time = get_time_in_ms();
+	if (data->last_frame_time == 0)
+		data->last_frame_time = current_time;
+	frame_time = current_time - data->last_frame_time;
+	if (frame_time > 0)
+		data->fps = 1000.0 / frame_time;
+	else
+		data->fps = 0.0;
+	data->last_frame_time = current_time;
+}
+
+static void	draw_fps_counter(t_data *data)
+{
+	char	fps_str[50];
+	char	blur_info[100];
+	char	minimap_info[50];
+	char	sprint_info[50];
+
+	calculate_fps(data);
+	sprintf(fps_str, "FPS: %.1f", data->fps);
+	sprintf(blur_info, "Blur: R=%.2f G=%.2f", data->blur_radius, data->blur_gradient);
+	sprintf(minimap_info, "Minimap: %s", data->minimap_enabled ? "ON" : "OFF");
+	sprintf(sprint_info, "Sprint: %s", data->keys.shift ? "ON" : "OFF");
+	mlx_string_put(data->mlx, data->win, 10, 20, 0x00FF00, fps_str);
+	mlx_string_put(data->mlx, data->win, 10, 40, 0x00FFFF, blur_info);
+	mlx_string_put(data->mlx, data->win, 10, 60, 0xFFFF00, minimap_info);
+	mlx_string_put(data->mlx, data->win, 10, 80, 0xFF8000, sprint_info);
+	mlx_string_put(data->mlx, data->win, 10, 100, 0xFFFFFF, "7/8: Gradient(±0.05)  9/0: Radius(±0.05)  M: Minimap  SHIFT: Sprint");
+}
+
+bool	render_3d(t_data *data)
+{
+	int		x;
+	t_ray	*ray;
+
+	ray = init_ray(data);
+	if (!ray)
+		return (false);
+	clear_image(data);
+	x = 0;
+	move_player(data);
+	draw_ceiling_floor(data);
+	while (x < data->img.width)
+	{
+		render_column(data, ray, x);
+		x++;
+	}
+	draw_all_entities(data);
+	draw_minimap(data);
+	apply_blur(data);
+	mlx_put_image_to_window(data->mlx, data->win,
+		data->img.img, 0, 0);
+	draw_fps_counter(data);
+	safe_free((void **)&ray);
+	return (true);
 }

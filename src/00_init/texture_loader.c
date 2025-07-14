@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 13:53:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 13:54:17 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 17:22:08 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,23 @@ int	load_all_textures(t_data *data)
 	if (data->map.door_texture
 		&& load_texture(data, &data->door_texture, data->map.door_texture))
 		return (-1);
+	if (data->map.enemy_texture
+		&& load_texture(data, &data->textures.enemy, data->map.enemy_texture))
+		return (-1);
+	
+	// Charger les textures des sprites
+	int i = 0;
+	while (i < data->sprite_config_count)
+	{
+		int sprite_index = data->sprite_configs[i].id - 2;
+		if (sprite_index >= 0 && sprite_index < 8)
+		{
+			if (load_texture(data, &data->textures.sprites[sprite_index],
+				data->sprite_configs[i].texture_path))
+				return (-1);
+		}
+		i++;
+	}
+	
 	return (0);
 }

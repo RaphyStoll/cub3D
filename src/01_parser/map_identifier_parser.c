@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 22:49:22 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/10 22:49:22 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,9 +34,11 @@ int	parse_identifier(t_data *data, char *line)
 		return (cleanup_tokens(tokens), result);
 	result = process_door_sprite(data, tokens);
 	cleanup_tokens(tokens);
-	if (result != 1)
+	if (result == 0)
+		return (0);
+	else if (result < 0)
 		return (-1);
-	return (result);
+	return (1);
 }
 
 static void	cleanup_tokens(char **tokens)

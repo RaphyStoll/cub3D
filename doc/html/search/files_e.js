@@ -1,10 +1,21 @@
 var searchData=
 [
-  ['readme_2emd_0',['README.md',['../minilibx-linux_2README_8md.html',1,'(Global Namespace)'],['../textures_2simonkraft_2README_8md.html',1,'(Global Namespace)'],['../textures_2wolfenstein_2README_8md.html',1,'(Global Namespace)']]],
-  ['render_2ec_1',['render.c',['../render_8c.html',1,'']]],
-  ['render_5f2d_2ec_2',['render_2d.c',['../libs_2render2d_2render__2d_8c.html',1,'(Global Namespace)'],['../src_203__game__engine_2render__2d_8c.html',1,'(Global Namespace)']]],
-  ['render_5f2d_2eh_3',['render_2d.h',['../render__2d_8h.html',1,'']]],
-  ['render_5f3d_2ec_4',['render_3d.c',['../render__3d_8c.html',1,'']]],
-  ['render_5fhybride_2ec_5',['render_hybride.c',['../render__hybride_8c.html',1,'']]],
-  ['ressources_2emd_6',['ressources.md',['../ressources_8md.html',1,'']]]
+  ['parse_5fformat_5fstr_2ec_0',['parse_format_str.c',['../parse__format__str_8c.html',1,'']]],
+  ['parse_5fformat_5fstr_2eh_1',['parse_format_str.h',['../parse__format__str_8h.html',1,'']]],
+  ['parse_5fmap_5fconfig_2ec_2',['parse_map_config.c',['../parse__map__config_8c.html',1,'']]],
+  ['parsing_2ec_3',['parsing.c',['../parsing_8c.html',1,'']]],
+  ['perform_5fdda_2ec_4',['perform_dda.c',['../perform__dda_8c.html',1,'']]],
+  ['pixel_5futils_2ec_5',['pixel_utils.c',['../pixel__utils_8c.html',1,'']]],
+  ['platform_2eh_6',['platform.h',['../platform_8h.html',1,'']]],
+  ['platform_5ftest_2ec_7',['platform_test.c',['../platform__test_8c.html',1,'']]],
+  ['player_5fcollision_2ec_8',['player_collision.c',['../player__collision_8c.html',1,'']]],
+  ['player_5fdebug_2ec_9',['player_debug.c',['../player__debug_8c.html',1,'']]],
+  ['player_5fmove_2ec_10',['player_move.c',['../player__move_8c.html',1,'']]],
+  ['player_5fmove_2eh_11',['player_move.h',['../player__move_8h.html',1,'']]],
+  ['player_5fmove_5fbackward_2ec_12',['player_move_backward.c',['../player__move__backward_8c.html',1,'']]],
+  ['player_5fmove_5fforward_2ec_13',['player_move_forward.c',['../player__move__forward_8c.html',1,'']]],
+  ['player_5fposition_5fvalidation_2ec_14',['player_position_validation.c',['../player__position__validation_8c.html',1,'']]],
+  ['player_5frotation_2ec_15',['player_rotation.c',['../player__rotation_8c.html',1,'']]],
+  ['player_5fstrafe_2ec_16',['player_strafe.c',['../player__strafe_8c.html',1,'']]],
+  ['project_5fstructure_2emd_17',['project_structure.md',['../project__structure_8md.html',1,'']]]
 ];

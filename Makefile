@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/09 15:18:08 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/13 17:40:42 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -56,11 +56,13 @@ SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
 		   00_init/cleanup.c \
 		   00_init/cleanup_mlx.c \
+		   00_init/minimap_init.c \
 		   00_init/init_doors.c \
 		   00_init/init_sprites.c \
 		   00_init/create_rgb.c \
 		   00_init/texture_loader.c \
 		   00_init/texture_manager.c \
+		   00_init/init_enemies.c \
 		   00_init/time.c \
 		   00_init/init_ray.c \
 		   00_init/doors.c \
@@ -103,23 +105,65 @@ SRCFILES = 00_init/main.c \
 		   utils/memory_cleanup.c \
 		   utils/safe_memory.c \
 		   utils/is_empty_line.c \
+		   utils/pixel_utils.c \
+		   utils/get_alpha.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/init_dda.c \
 		   03_game_engine/setup_ray.c \
 		   03_game_engine/perform_dda.c \
+		   03_game_engine/mirror/mirror_reflection.c \
+		   03_game_engine/mirror/mirror_camera.c \
+		   03_game_engine/mirror/debug_mirror.c \
 		   03_game_engine/shade_utils.c \
 		   03_game_engine/textures_utils.c \
 		   03_game_engine/compute_line_height.c \
+		   03_game_engine/compute_draw_limits.c \
+		   03_game_engine/compute_perp_dist.c \
+		   03_game_engine/move_player.c \
+		   03_game_engine/apply_movement.c \
 		   03_game_engine/player_move_backward.c \
 		   03_game_engine/player_move_forward.c \
 		   03_game_engine/player_collision.c \
 		   03_game_engine/player_debug.c \
 		   03_game_engine/player_rotation.c \
 		   03_game_engine/player_strafe.c \
-		   03_game_engine/compute_perp_dist.c \
-		   03_game_engine/apply_movement.c \
-		   03_game_engine/move_player.c \
-		   03_game_engine/compute_draw_limits.c 
+		   03_game_engine/floor_ceiling/draw_ceiling_color.c \
+		   03_game_engine/floor_ceiling/draw_ceiling_texture.c \
+		   03_game_engine/floor_ceiling/draw_floor_and_ceiling.c \
+		   03_game_engine/floor_ceiling/draw_floor_ceiling.c \
+		   03_game_engine/floor_ceiling/draw_floor_color.c \
+		   03_game_engine/floor_ceiling/draw_floor_texture.c \
+		   03_game_engine/minimap/clear_minimap.c \
+		   03_game_engine/minimap/draw_minimap.c \
+		   03_game_engine/minimap/draw_player_marker.c \
+		   03_game_engine/minimap/draw_rotated_cell.c \
+		   03_game_engine/minimap/apply_minimap_fade.c \
+		   03_game_engine/minimap/merge_minimap_to_main_image.c \
+		   03_game_engine/minimap/is_valid_map_pos.c \
+		   03_game_engine/minimap/fill_rotated_cell.c \
+		   03_game_engine/minimap/utils/rotate_point.c \
+		   03_game_engine/minimap/utils/calculate_rotated_corners.c \
+		   03_game_engine/minimap/utils/is_point_inside_rect.c \
+		   03_game_engine/minimap/utils/calculate_pixel_opacity.c \
+		   03_game_engine/blur_effect/blur_main.c \
+		   03_game_engine/blur_effect/blur_init.c \
+		   03_game_engine/blur_effect/blur_filter_utils.c \
+		   03_game_engine/blur_effect/blur_filter_create.c \
+		   03_game_engine/blur_effect/blur_merge.c \
+		   03_game_engine/sprites/sprite_manager.c \
+		   03_game_engine/sprites/sprite_drawer.c \
+		   03_game_engine/sprites/sprite_drawer_helper.c \
+		   03_game_engine/sprites/sprite_processor.c \
+		   03_game_engine/sprites/sprite_renderer.c \
+		   03_game_engine/sprites/sprite_position_calculator.c \
+		   03_game_engine/sprites/sprite_texture_manager.c \
+		   03_game_engine/sprites/sprite_pixel_drawer.c \
+		   03_game_engine/sprites/enemy_manager.c \
+		   03_game_engine/sprites/enemy_drawer.c \
+		   03_game_engine/sprites/enemy_renderer.c \
+		   03_game_engine/sprites/enemy_properties.c \
+		   03_game_engine/sprites/entity_manager.c \
+		   03_game_engine/sprites/entity_sorter.c
 
 
 

@@ -1,0 +1,26 @@
+<map id="get_effective_speed" name="get_effective_speed">
+<area shape="rect" id="Node000001" title="Get the effective movement speed based on sprint state." alt="" coords="1148,31,1286,56"/>
+<area shape="rect" id="Node000002" href="$player__strafe_8c.html#a7c4f3adb17e715373a32c39ae6c60cb5" title=" " alt="" coords="958,5,1096,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1132,35,1097,30,1097,25,1133,30"/>
+<area shape="rect" id="Node000011" href="$player__strafe_8c.html#ab5ec1d39b7c76fe50a881e58c6c5411d" title=" " alt="" coords="955,55,1100,80"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1133,57,1101,61,1100,56,1132,52"/>
+<area shape="rect" id="Node000003" href="$player__strafe_8c.html#ab04b18f1d53e4d62d29a72f9ec2e377c" title="Moves the player left (strafes) in the direction perpendicular to their facing direction." alt="" coords="782,5,903,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="942,21,904,21,904,16,942,16"/>
+<area shape="rect" id="Node000004" href="$move__player_8c.html#a5e93e600887c37e2e001bf90e0a14abb" title=" " alt="" coords="631,31,730,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="767,33,731,38,730,33,766,27"/>
+<area shape="rect" id="Node000005" href="$move__player_8c.html#a085b259c72c5f7d083bfe3bb3ef357d7" title="Moves the player based on the current key states." alt="" coords="488,31,583,56"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="616,46,583,46,583,41,616,41"/>
+<area shape="rect" id="Node000006" href="$render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="361,31,440,56"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="472,46,440,46,440,41,472,41"/>
+<area shape="rect" id="Node000007" href="$key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="228,31,313,56"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="346,46,314,46,314,41,346,41"/>
+<area shape="rect" id="Node000008" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="103,31,180,56"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="213,46,181,46,181,41,213,41"/>
+<area shape="rect" id="Node000009" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,55,31"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="87,34,55,26,56,21,88,29"/>
+<area shape="rect" id="Node000010" href="$platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,55,55,80"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="88,58,56,65,55,60,87,52"/>
+<area shape="rect" id="Node000012" href="$player__strafe_8c.html#ae3fc93a2c1c6bc12e52581bf23fb37df" title=" " alt="" coords="778,55,907,80"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="939,70,907,70,907,65,939,65"/>
+<area shape="poly" id="edge12_Node000012_Node000004" title=" " alt="" coords="762,58,731,54,731,48,763,53"/>
+</map>

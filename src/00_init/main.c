@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/10 23:00:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 18:27:27 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/13 16:44:07 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 16:45:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	main(int argc, char **argv)
 	if (parse_map(&data, argv[1]) != 0)
 		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_PARSING), cleanup(&data),
 			1);
+	restore_map_after_flood_fill(&data);
 	if (!DEBUG_PARSER)
 		key_hook(&data);
 	return (0);

@@ -5,24 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/09 15:24:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:12:00 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/14 13:43:03 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include "../libs/player_move/player_move.h"
-# include "../libs/render2d/render_2d.h"
-# include "../libs/winlib/window.h"
-# include "debug.h"
-# include "error_string.h"
-# include "ft_debug.h"
-# include "keycodes.h"
-# include "libft.h"
-# include "platform.h"
-# include "types.h"
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
@@ -36,6 +26,17 @@
 # include <time.h>
 # include <unistd.h>
 
+# include "debug.h"
+# include "error_string.h"
+# include "ft_debug.h"
+# include "keycodes.h"
+# include "libft.h"
+# include "platform.h"
+# include "types.h"
+# include "../libs/player_move/player_move.h"
+# include "../libs/render2d/render_2d.h"
+# include "../libs/winlib/window.h"
+
 # if OS_MAC
 #  include "../minilibx_opengl/mlx.h"
 # else
@@ -45,31 +46,56 @@
 # ifndef WIN_WIDTH
 #  define WIN_WIDTH 1600
 # endif
-
 # ifndef WIN_HEIGHT
 #  define WIN_HEIGHT 1200
 # endif
-
 # ifndef MOVE_SPEED
 #  define MOVE_SPEED 0.1
 # endif
-
 # ifndef ROT_SPEED
 #  define ROT_SPEED 0.1
 # endif
-
 # ifndef TILE_SIZE
 #  define TILE_SIZE 16
 # endif
-
 # ifndef SPRINT_FACTOR
 #  define SPRINT_FACTOR 1.4
 # endif
+
+# define MAX_REFLECTIONS 100
+
+# define MINIMAP_SCALE 15
+# define MINIMAP_SIZE 256
+# define MINIMAP_RADIUS 45
+# define MINIMAP_TILE_MULTIPLIER 1.2
+# define MINIMAP_FADE_RATIO 0.7
+# define MINIMAP_BASE_OPACITY 0.9
+# define MINIMAP_INNER_OPACITY 0xFF
+# define PLAYER_COLOR 0xFFFF0000
+
+# define ENEMY_DEFAULT_HEIGHT 64
+# define ENEMY_DEFAULT_WIDTH 64
+# define ENEMY_Z_OFFSET 0
+# define ENEMY_SCALE 1.0
+
+# define DELTA_X 0
+# define DELTA_Y 0
+# define ENEMY_TYPE_SMALL 0.5
+# define ENEMY_TYPE_NORMAL 1.0
+# define ENEMY_TYPE_LARGE 1.5
+# define ENEMY_TYPE_BOSS 2.0
+# define ENTITY_TYPE_SPRITE 0
+# define ENTITY_TYPE_ENEMY 1
+
+// Macros de transparence pour les sprites
+# define SPRITE_2_TRANSPARENCY 0.75  // 75% de transparence
+# define SPRITE_3_TRANSPARENCY 0.25  // 25% de transparence
 
 int				main(int argc, char **argv);
 int				exit_handler(t_data *data);
 void			init_data(t_data *data);
 void			cleanup(t_data *data);
+void			cleanup_mlx(t_data *data);
 void			init_doors(t_data *data);
 int				parse_map(t_data *data, char *file_path);
 int				parse_color(char *line);
@@ -79,8 +105,7 @@ int				check_duplicate_textures(t_data *data);
 int				parse_identifier(t_data *data, char *line);
 int				parse_map_config(t_data *data, int fd);
 int				validate_no_content_after_map_config(int fd);
-int				check_duplicate_texture_definitions(t_data *data,
-					char *identifier);
+int				check_duplicate_texture_definitions(t_data *data, char *identifier);
 int				validate_file_content_order(char *file_path);
 int				validate_file_characters(char *file_path);
 int				validate_no_trailing_content(char *file_path);
@@ -133,8 +158,13 @@ char			*get_first_map_line(int fd);
 void			initialize_map_data(t_data *data);
 int				count_total_zeros(t_data *data, int *out_x, int *out_y);
 int				flood_fill_count(t_data *data, int x, int y);
-
-void			init_ray(t_data *data);
+void			put_pixel(t_img *img, int x, int y, int color);
+void			draw_ceiling_floor(t_data *data);
+void			draw_ceiling_color(t_data *data);
+void			draw_ceiling_texture(t_data *data);
+void			draw_floor_texture(t_data *data);
+void			draw_floor_color(t_data *data);
+void			draw_floor_and_ceiling(t_data *data);
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
@@ -150,7 +180,15 @@ int				handle_key_release(const int keycode, t_data *data);
 int				render_key(t_data *data);
 void			setup_ray(t_ray *ray, const t_data *data, double cam_x);
 void			init_dda(t_ray *ray, const t_player *player);
-void			perform_dda(t_ray *ray, t_map *map);
+void			init_dda_from_point(t_ray *ray, double start_x, double start_y);
+void			perform_dda(t_ray *ray, t_data *data);
+int				handle_mirror_reflection(t_ray *ray, const t_player *player);
+void			calculate_virtual_camera(double player_x, double player_y,
+				double mirror_x, double mirror_y, int side,
+				double *camera_x, double *camera_y);
+double			calculate_mirror_distance(double player_x, double player_y,
+				double mirror_x, double mirror_y,
+				double final_x, double final_y);
 int				compute_line_height(double perp_dist, int screen_height);
 double			compute_perp_dist(t_ray *ray, t_player *player);
 void			compute_draw_limits(int line_height, int screen_height,
@@ -166,8 +204,60 @@ bool			player_move_forward(t_data *data);
 bool			player_move_backward(t_data *data);
 bool			player_strafe_left(t_data *data);
 bool			player_strafe_right(t_data *data);
+void			my_mlx_pixel_put(t_img *img, int x, int y, int color);
+void			my_mlx_pixel_put_blend(t_img *img, int x, int y, int new_color, double alpha);
+void			init_minimap(t_data *data);
+void			draw_minimap(t_data *data);
+void			clear_minimap(t_data *data);
+void			draw_player_marker(t_data *data);
+void			draw_rotated_cell(t_data *data, int map_x, int map_y, int color, int view_radius);
+void			apply_minimap_fade(t_data *data);
+void			merge_minimap_to_main_image(t_data *data);
+int				is_valid_map_position(t_data *data, int x, int y, int view_radius);
+double			get_alpha_from_color(int color);
+t_rect			calculate_rotated_corners(double corners[4][2], int center_x, int center_y, double angle, double half_size);
+int				is_point_inside_rect(double corners[4][2], int px, int py);
+double			calculate_pixel_opacity(double dist_center, double radius, double cell_dist, int view_radius);
+void			rotate_point(double x, double y, double angle, double *rx, double *ry);
+void			fill_rotated_cell(t_data *data, t_rect bbox, double corners[4][2], t_cell_params params);
 bool			apply_movement(t_data *data, double new_x, double new_y);
+void			apply_blur(t_data *data);
+void			cleanup_blur_filter(t_data *data);
+void			set_blur_params(t_data *data, double radius, double gradient);
+void			init_blur_params(t_data *data);
+bool			need_filter_update(t_data *data, double radius, double gradient);
+void			update_blur_filter(t_data *data, double radius, double gradient);
+t_img			*create_blur_filter(t_data *data, double radius, double gradient);
+t_img			*allocate_filter_image(t_data *data);
+void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc *calc);
+void			merge_filter_with_image(t_data *data, t_img *filter);
+void			debug_mirror_ray(t_ray *ray, int x);
+void			debug_texture_calculation(t_ray *ray, double wall_x, int tex_x);
+void			draw_sprites(t_data *data);
+void			draw_enemies(t_data *data);
+void			draw_all_entities(t_data *data);
+void			draw_sprite_from_texture(t_data *data, t_sprite *sprite);
+void			draw_sprite(t_data *data, t_enemy *enemy);
+void			init_enemies(t_data *data);
+int				add_enemy(t_data *data, int x, int y);
+int				add_sprite(t_data *data, double x, double y, char type);
+void			calculate_sprite_positions(t_data *data);
+t_img			*get_sprite_texture(t_data *data, char type);
+void			draw_sprite_pixels(t_data *data, t_img *texture, 
+					t_sprite_params *params, double transform_y);
+void			set_enemy_size(t_data *data, int index, double scale, int z_offset);
+void			sort_entities_by_distance(t_entity *entities, int entity_count);
+int				collect_entities(t_data *data, t_entity *entities);
+void			process_sprite_movement(t_data *data, t_sprite *sprite);
+void			calculate_sprite_transform(t_data *data, t_sprite *sprite,
+					double *transform_x, double *transform_y);
+void			calculate_sprite_dimensions(t_sprite *sprite, double transform_y,
+					int *sprite_height, int *sprite_width);
+void			setup_draw_params(t_sprite *sprite, double transform_x,
+					double transform_y, int *draw_params);
+void			init_ray(t_data *data);
 void			cleanup_aa(t_data *data);
 void			cleanup_ray(t_data *data);
+
 
 #endif

@@ -22,8 +22,8 @@ var searchData=
   ['plane_5fy_19',['plane_y',['../structs__player.html#aa05a5018e55d6351af192d184d7066f4',1,'s_player']]],
   ['player_20',['player',['../structs__data.html#a446faee463ab2336804d50d38eb8f092',1,'s_data::player'],['../structs__movectx.html#ac04e5bceb7eadeef44851d3b7de536e7',1,'s_movectx::player'],['../structs__render2d.html#a45409e1b400d2128fb3d9a38a7627b6d',1,'s_render2d::player']]],
   ['player_5fside_21',['player_side',['../structs__door.html#a1ba1726cf44442e858e38a9bec9c8060',1,'s_door']]],
-  ['pos_5fx_22',['pos_x',['../structs__player.html#aba814df13e83dbe77689e4c74735d701',1,'s_player']]],
-  ['pos_5fy_23',['pos_y',['../structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9',1,'s_player']]],
+  ['pos_5fx_22',['pos_x',['../structs__entity.html#a6b7baa206af174300898d534afb30290',1,'s_entity::pos_x'],['../structs__enemy.html#a6e271a1f36357f5898f2a339cd60655c',1,'s_enemy::pos_x'],['../structs__sprite.html#a5a5f4c2a60de871a1ee8a40be84ee188',1,'s_sprite::pos_x'],['../structs__player.html#aba814df13e83dbe77689e4c74735d701',1,'s_player::pos_x']]],
+  ['pos_5fy_23',['pos_y',['../structs__entity.html#a32dffb4af5268372c7998b48c15f16b6',1,'s_entity::pos_y'],['../structs__enemy.html#a3319efd8605310b430a1fceadce69eb5',1,'s_enemy::pos_y'],['../structs__sprite.html#a95c8a18e447bc9c2b16b15de7d2e4602',1,'s_sprite::pos_y'],['../structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9',1,'s_player::pos_y']]],
   ['precision_24',['precision',['../structs__format__info.html#a36fdc8674fd060305a84bd1a94be5212',1,'s_format_info::precision'],['../structt__spec.html#a691bffec5f088a4e7642f5d66c044e4f',1,'t_spec::precision']]],
   ['precision_5fpadding_25',['precision_padding',['../structt__spec.html#abbf664a247b9384577ec2703eb3d1d1a',1,'t_spec']]],
   ['precision_5fspecified_26',['precision_specified',['../structs__format__info.html#a1156a5aa744d4d187c7b3d46d4489b82',1,'s_format_info']]],
@@ -31,5 +31,7 @@ var searchData=
   ['pshm_5fformat_28',['pshm_format',['../structs__xvar.html#aa8d070427bb568897cb73ca2972af8c4',1,'s_xvar']]],
   ['ptr_5fmalloc_29',['ptr_malloc',['../structs__typed__ptr.html#a3bbeb078c75db86bce2da6f615a4936b',1,'s_typed_ptr']]],
   ['ptr_5fstorage_30',['ptr_storage',['../structs__typed__ptr.html#a9debc9e31765ddbcbfb62e5141a3367b',1,'s_typed_ptr']]],
-  ['pval_31',['pval',['../unionu__value.html#a5c701f5c814792a8a93e4d39f591ebf7',1,'u_value']]]
+  ['pval_31',['pval',['../unionu__value.html#a5c701f5c814792a8a93e4d39f591ebf7',1,'u_value']]],
+  ['px_32',['px',['../structs__cell__point.html#aaa41af933640252ecad8bc444364ca06',1,'s_cell_point']]],
+  ['py_33',['py',['../structs__cell__point.html#ac74f90208456f660b046b8260510b41f',1,'s_cell_point']]]
 ];

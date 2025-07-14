@@ -1,19 +1,11 @@
 <map id="is_valid_position" name="is_valid_position">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,123,106"/>
-<area shape="rect" id="Node000002" href="$player__collision_012_8c.html#a65993a83bd3b17a8ff5ac0b2d474f182" title=" " alt="" coords="171,55,334,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,82,155,78,156,83,123,88"/>
-<area shape="rect" id="Node000006" href="$player__collision_8c.html#a65993a83bd3b17a8ff5ac0b2d474f182" title=" " alt="" coords="171,104,334,130"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="123,98,156,102,155,107,123,103"/>
-<area shape="rect" id="Node000003" href="$player__collision_012_8c.html#a83635f538a499f9cfddbcdd7f6dafeb3" title=" " alt="" coords="382,55,535,80"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="334,65,366,65,366,70,334,70"/>
-<area shape="rect" id="Node000004" href="$player__collision_012_8c.html#a557cf91fe03b85c1122c604ba5ea3217" title=" " alt="" coords="600,5,688,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="509,51,584,31,586,36,511,57"/>
-<area shape="rect" id="Node000005" href="$player__collision_012_8c.html#a665444805a62814e653601d32310094a" title=" " alt="" coords="583,55,705,80"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="536,65,568,65,568,70,536,70"/>
-<area shape="rect" id="Node000007" href="$player__collision_8c.html#a83635f538a499f9cfddbcdd7f6dafeb3" title=" " alt="" coords="382,104,535,130"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="334,114,366,114,366,120,334,120"/>
-<area shape="rect" id="Node000008" href="$player__collision_8c.html#a557cf91fe03b85c1122c604ba5ea3217" title=" " alt="" coords="600,104,688,130"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="536,114,585,114,585,120,536,120"/>
-<area shape="rect" id="Node000009" href="$player__collision_8c.html#a665444805a62814e653601d32310094a" title=" " alt="" coords="583,153,705,179"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="511,128,579,146,578,151,509,133"/>
+<area shape="rect" id="Node000001" title="Checks if the player&#39;s position is valid (not colliding with walls)." alt="" coords="5,31,123,56"/>
+<area shape="rect" id="Node000002" href="$player__collision_8c.html#a65993a83bd3b17a8ff5ac0b2d474f182" title=" " alt="" coords="171,31,334,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,41,155,41,155,46,123,46"/>
+<area shape="rect" id="Node000003" href="$player__collision_8c.html#a83635f538a499f9cfddbcdd7f6dafeb3" title=" " alt="" coords="382,31,535,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="334,41,366,41,366,46,334,46"/>
+<area shape="rect" id="Node000004" href="$player__collision_8c.html#a557cf91fe03b85c1122c604ba5ea3217" title=" " alt="" coords="600,5,688,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="536,30,584,24,585,29,536,36"/>
+<area shape="rect" id="Node000005" href="$player__collision_8c.html#a665444805a62814e653601d32310094a" title=" " alt="" coords="583,55,705,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="536,51,568,55,567,60,536,56"/>
 </map>

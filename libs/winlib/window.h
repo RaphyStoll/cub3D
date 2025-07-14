@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   window.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/14 11:44:24 by raphalme          #+#    #+#             */
-/*   Updated: 2025/07/11 12:29:44 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/07/12 21:07:01 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/12 21:07:51 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
