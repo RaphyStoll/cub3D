@@ -55,6 +55,8 @@ LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -L$(WINLIBDIR) \
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
 		   00_init/cleanup.c \
+		   00_init/cleanup_aa.c \
+		   00_init/cleanup_ray.c \
 		   00_init/cleanup_mlx.c \
 		   00_init/minimap_init.c \
 		   00_init/init_doors.c \
@@ -64,8 +66,10 @@ SRCFILES = 00_init/main.c \
 		   00_init/texture_manager.c \
 		   00_init/init_enemies.c \
 		   00_init/time.c \
+		   00_init/init_dda.c \
 		   00_init/init_ray.c \
 		   00_init/doors.c \
+		   00_init/aa_switch.c \
 		   00_init/sprites.c \
 		   00_init/key_hook.c \
 		   00_init/key_render.c \
@@ -108,7 +112,6 @@ SRCFILES = 00_init/main.c \
 		   utils/pixel_utils.c \
 		   utils/get_alpha.c \
 		   03_game_engine/render_3d.c \
-		   03_game_engine/init_dda.c \
 		   03_game_engine/setup_ray.c \
 		   03_game_engine/perform_dda.c \
 		   03_game_engine/mirror/mirror_reflection.c \
@@ -163,7 +166,8 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/sprites/enemy_renderer.c \
 		   03_game_engine/sprites/enemy_properties.c \
 		   03_game_engine/sprites/entity_manager.c \
-		   03_game_engine/sprites/entity_sorter.c
+		   03_game_engine/sprites/entity_sorter.c \
+		   03_game_engine/perform_bilinear.c
 
 
 

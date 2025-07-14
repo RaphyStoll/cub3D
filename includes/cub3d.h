@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/14 13:43:03 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/14 18:57:50 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -255,9 +255,10 @@ void			calculate_sprite_dimensions(t_sprite *sprite, double transform_y,
 					int *sprite_height, int *sprite_width);
 void			setup_draw_params(t_sprite *sprite, double transform_x,
 					double transform_y, int *draw_params);
-void			init_ray(t_data *data);
 void			cleanup_aa(t_data *data);
 void			cleanup_ray(t_data *data);
+void			perform_bilinear(t_data *data);
+void			aa_switch(t_data *data);
 
 
 #endif
