@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/14 18:57:50 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/14 23:15:20 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@
 # endif
 
 # define MAX_REFLECTIONS 100
+
+# define AA_MERGE_MAX 100
 
 # define MINIMAP_SCALE 15
 # define MINIMAP_SIZE 256
