@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_key.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 23:02:43 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/14 17:57:00 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,4 +91,8 @@ static void	other_key(const int keycode, t_data *data)
 		set_blur_params(data, data->blur_radius - 0.05, data->blur_gradient);
 	else if (keycode == KEY_0)
 		set_blur_params(data, data->blur_radius + 0.05, data->blur_gradient);
+	else if (keycode == KEY_P)
+		data->aa.stats.current_algo += 1;
+	else if (keycode == KEY_L)
+		data->aa.config.enabled = !data->aa.config.enabled;
 }

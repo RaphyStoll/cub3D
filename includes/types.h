@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/14 13:44:38 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/14 17:27:54 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,8 @@ typedef struct s_img
  */
 typedef enum e_aa_type
 {
-	NONE,
 	BILINEAR,
+	TRILINEAR,
 	FXAA,
 	MSAA_2X,
 	TAA,
