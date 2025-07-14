@@ -9,6 +9,41 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static void		print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e);
+static void		render_column(t_data *data, t_ray *ray, int x);
+static void		clear_image(t_data *data);
+static t_ray	*init_ray(t_data *data);
+static void		calculate_fps(t_data *data);
+static void		draw_fps_counter(t_data *data);
+
+bool	render_3d(t_data *data)
+{
+	int		x;
+	t_ray	*ray;
+
+	ray = init_ray(data);
+	if (!ray)
+		return (false);
+	clear_image(data);
+	x = 0;
+	move_player(data);
+	draw_ceiling_floor(data);
+	while (x < data->img.width)
+	{
+		render_column(data, ray, x);
+		x++;
+	}
+	draw_all_entities(data);
+	draw_minimap(data);
+	aa_switch(data);
+	//apply_blur(data);
+	mlx_put_image_to_window(data->mlx, data->win,
+		data->img.img, 0, 0);
+	draw_fps_counter(data);
+	safe_free((void **)&ray);
+	return (true);
+}
+
 static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
 {
 	printf("Center ray: "
@@ -99,42 +134,17 @@ static void	draw_fps_counter(t_data *data)
 	char	blur_info[100];
 	char	minimap_info[50];
 	char	sprint_info[50];
-
+	char	aa_info[50];
 	calculate_fps(data);
 	sprintf(fps_str, "FPS: %.1f", data->fps);
 	sprintf(blur_info, "Blur: R=%.2f G=%.2f", data->blur_radius, data->blur_gradient);
 	sprintf(minimap_info, "Minimap: %s", data->minimap_enabled ? "ON" : "OFF");
 	sprintf(sprint_info, "Sprint: %s", data->keys.shift ? "ON" : "OFF");
+	sprintf(aa_info, "Anti-alaising : %s", data->aa.config.enabled ? "ON" : "OFF");
 	mlx_string_put(data->mlx, data->win, 10, 20, 0x00FF00, fps_str);
 	mlx_string_put(data->mlx, data->win, 10, 40, 0x00FFFF, blur_info);
 	mlx_string_put(data->mlx, data->win, 10, 60, 0xFFFF00, minimap_info);
 	mlx_string_put(data->mlx, data->win, 10, 80, 0xFF8000, sprint_info);
-	mlx_string_put(data->mlx, data->win, 10, 100, 0xFFFFFF, "7/8: Gradient(±0.05)  9/0: Radius(±0.05)  M: Minimap  SHIFT: Sprint");
-}
-
-bool	render_3d(t_data *data)
-{
-	int		x;
-	t_ray	*ray;
-
-	ray = init_ray(data);
-	if (!ray)
-		return (false);
-	clear_image(data);
-	x = 0;
-	move_player(data);
-	draw_ceiling_floor(data);
-	while (x < data->img.width)
-	{
-		render_column(data, ray, x);
-		x++;
-	}
-	draw_all_entities(data);
-	draw_minimap(data);
-	apply_blur(data);
-	mlx_put_image_to_window(data->mlx, data->win,
-		data->img.img, 0, 0);
-	draw_fps_counter(data);
-	safe_free((void **)&ray);
-	return (true);
+	mlx_string_put(data->mlx, data->win, 10, 100, 0xCE93D8, aa_info);
+	mlx_string_put(data->mlx, data->win, 10, 120, 0xFFFFFF, "7/8: Gradient(±0.05)  9/0: Radius(±0.05)  M: Minimap  SHIFT: Sprint");
 }
