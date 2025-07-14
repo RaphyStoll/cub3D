@@ -114,8 +114,8 @@ void perform_bilinear(t_data *data)
 						x, y, original_color, smoothed_color);
 				set_pixel_color(data, x, y, smoothed_color);
 			}
-			x += 2;
+			x += 1;
 		}
-		y += 2;
+		y += 1;
 	}
 }
