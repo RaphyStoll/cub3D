@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/14 17:57:00 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/14 22:19:59 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ static void	move_key(const int keycode, t_data *data);
 static void	arrow_keys(const int keycode, t_data *data);
 static void	player_action_key(const int keycode, t_data *data);
 static void	other_key(const int keycode, t_data *data);
+static void	increment_current_algo(t_data *data);
 
 /**
  * @brief Handles key press events from the user and updates the keys structure
@@ -92,7 +93,14 @@ static void	other_key(const int keycode, t_data *data)
 	else if (keycode == KEY_0)
 		set_blur_params(data, data->blur_radius + 0.05, data->blur_gradient);
 	else if (keycode == KEY_P)
-		data->aa.stats.current_algo += 1;
+		increment_current_algo(data);	
 	else if (keycode == KEY_L)
 		data->aa.config.enabled = !data->aa.config.enabled;
+}
+
+static void	increment_current_algo(t_data *data)
+{
+	data->aa.stats.current_algo += 1;
+	if (data->aa.stats.current_algo == AA_OVERFLOW)
+		data->aa.stats.current_algo = 0;
 }
