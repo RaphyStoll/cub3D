@@ -14,7 +14,7 @@ void	aa_selector(t_data *data)
 	if (data->aa.stats.current_algo == BILINEAR)
 		return perform_bilinear(data);
 	else if (data->aa.stats.current_algo == FXAA)
-		return ;
+		return perform_fxaa(data);
 	else if (data->aa.stats.current_algo == MSAA_2X)
 		return ;
 	else if (data->aa.stats.current_algo == TAA)
