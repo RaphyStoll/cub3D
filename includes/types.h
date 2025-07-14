@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/14 22:19:56 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/14 23:55:09 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,10 +41,14 @@ typedef enum e_aa_type
 	BILINEAR,
 	TRILINEAR,
 	FXAA,
+	FSAA,
+	MLAA,
+	SMAA,
 	MSAA_2X,
 	TAA,
 	MSAA_4X,
 	SSAA_2X,
+	CSAA,
 	AA_OVERFLOW
 }	t_aa_type;
 

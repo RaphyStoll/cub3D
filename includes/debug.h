@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 22:59:39 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/14 22:57:32 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/15 00:32:28 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 # endif
 
 # ifndef DEBUG_AA
-#  define DEBUG_AA 1
+#  define DEBUG_AA 0
 # endif
 
 #endif
