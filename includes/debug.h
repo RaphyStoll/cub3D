@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 22:59:39 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:33:48 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/14 22:57:32 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,10 @@
 # endif
 # ifndef DEBUG_PARSER
 #  define DEBUG_PARSER 0
+# endif
+
+# ifndef DEBUG_AA
+#  define DEBUG_AA 1
 # endif
 
 #endif
