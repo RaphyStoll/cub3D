@@ -70,7 +70,7 @@ static bool	is_edge_pixel(t_data *data, int x, int y)
 	int diff_g;
 	int diff_b;
 
-	color_diff_threshold = 30;
+	color_diff_threshold = AA_MERGE_MAX;
 	center_color = get_pixel_color(data, x, y);
 	right_color = get_pixel_color(data, x + 1, y);
 	bottom_color = get_pixel_color(data, x, y + 1);
@@ -95,6 +95,7 @@ void perform_bilinear(t_data *data)
 	int	x;
 	int	y;
 	int	smoothed_color;
+	int	original_color;
 
 	if (!data->aa.config.enabled || data->aa.config.type != BILINEAR)
 		return ;
@@ -106,7 +107,11 @@ void perform_bilinear(t_data *data)
 		{
 			if (is_edge_pixel(data, x, y))
 			{
+				original_color = get_pixel_color(data, x, y);
 				smoothed_color = apply_aa_filter(data, x, y);
+				if (DEBUG_AA)
+					printf("Pixel (%d,%d) - Original: 0x%06X, Smoothed: 0x%06X\n", 
+						x, y, original_color, smoothed_color);
 				set_pixel_color(data, x, y, smoothed_color);
 			}
 			x += 2;
