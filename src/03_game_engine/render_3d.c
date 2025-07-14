@@ -130,9 +130,9 @@ bool	render_3d(t_data *data)
 		x++;
 	}
 	draw_all_entities(data);
-	draw_minimap(data);
-	data->blur_dirty = true; // Marquer comme dirty après le rendu
+	data->blur_dirty = true;
 	apply_blur(data);
+	draw_minimap(data);
 	mlx_put_image_to_window(data->mlx, data->win,
 		data->img.img, 0, 0);
 	draw_fps_counter(data);

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 16:46:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 16:46:50 by blucken          ###   ########.fr       */
+/*   Created: 2025/07/13 23:15:30 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/13 23:17:19 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 static int	get_cell_color(char cell_type)
 {
 	if (cell_type == '1')
-		return (0xFF0022FF);
+		return (0x6F808080);
 	else if (cell_type == '0')
-		return (0xFFFF22FF);
+		return (0x6Fff8c00);
 	else if (cell_type == 'D')
 		return (0xFFFF22FF);
 	else if (cell_type == 'M')
