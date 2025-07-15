@@ -11,6 +11,7 @@
 
 void	aa_switch(t_data *data)
 {
+	init_aa(data);
 	if (data->aa.stats.current_algo == BILINEAR)
 		perform_bilinear(data);
 	else if (data->aa.stats.current_algo == TRILINEAR)

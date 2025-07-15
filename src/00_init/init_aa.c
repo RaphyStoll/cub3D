@@ -32,10 +32,11 @@ t_config init_config(t_data *data)
 {
 	t_config config;
 
-	config.type = NONE;
+	config.type = BILINEAR;
 	config.enabled = false;
 	config.debug_mode = false;
-	config.intensity = AA_INTENSITY_DEFAULT;
+	config.intensity = 1;
+	config.f_intensity = AA_INTENSITY_DEFAULT;
 	config.fxaa.threshold = FXAA_THRESHOLD_DEFAULT;
 	config.fxaa.reduce_min = FXAA_REDUCE_MIN_DEFAULT;
 	config.fxaa.reduce_multi = FXAA_REDUCE_MULTI_DEFAULT;
@@ -56,7 +57,7 @@ static	t_stats	init_stats(t_data *data)
 	
 	stats.frame_time_us = 0;
 	stats.fps_impact = 0.0f;
-	stats.current_algo = NONE;
+	stats.current_algo = BILINEAR;
 	return stats;
 }
 

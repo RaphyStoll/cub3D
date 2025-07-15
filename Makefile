@@ -68,6 +68,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/time.c \
 		   00_init/init_dda.c \
 		   00_init/init_ray.c \
+		   00_init/init_aa.c \
 		   00_init/doors.c \
 		   00_init/aa_switch.c \
 		   00_init/sprites.c \
@@ -76,6 +77,8 @@ SRCFILES = 00_init/main.c \
 		   00_init/exit_handler.c \
 		   00_init/handle_key.c \
 		   00_init/handle_key_release.c \
+		   00_init/increment_current_aa.c \
+		   00_init/increment_intensity.c \
 		   01_parser/map_color_parser.c \
 		   01_parser/map_texture_parser.c \
 		   01_parser/map_texture_validation.c \

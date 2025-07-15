@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/14 22:19:59 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/15 00:52:07 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	move_key(const int keycode, t_data *data);
 static void	arrow_keys(const int keycode, t_data *data);
 static void	player_action_key(const int keycode, t_data *data);
 static void	other_key(const int keycode, t_data *data);
-static void	increment_current_algo(t_data *data);
+static void aa_key(int keycode, t_data *data);
 
 /**
  * @brief Handles key press events from the user and updates the keys structure
@@ -30,12 +30,14 @@ static void	increment_current_algo(t_data *data);
 
 int	handle_key(const int keycode, t_data *data)
 {
+	if (keycode == KEY_ESC)
+		exit_handler(data);
 	move_key(keycode, data);
 	arrow_keys(keycode, data);
 	player_action_key(keycode, data);
 	other_key(keycode, data);
-	if (keycode == KEY_ESC)
-		exit_handler(data);
+	aa_key(keycode, data);
+	
 	return (0);
 }
 
@@ -92,15 +94,15 @@ static void	other_key(const int keycode, t_data *data)
 		set_blur_params(data, data->blur_radius - 0.05, data->blur_gradient);
 	else if (keycode == KEY_0)
 		set_blur_params(data, data->blur_radius + 0.05, data->blur_gradient);
-	else if (keycode == KEY_P)
-		increment_current_algo(data);	
-	else if (keycode == KEY_L)
-		data->aa.config.enabled = !data->aa.config.enabled;
+	
 }
 
-static void	increment_current_algo(t_data *data)
+static void aa_key(int keycode, t_data *data)
 {
-	data->aa.stats.current_algo += 1;
-	if (data->aa.stats.current_algo == AA_OVERFLOW)
-		data->aa.stats.current_algo = 0;
+	if (keycode == KEY_P)
+		increment_current_aa(data);	
+	else if (keycode == KEY_L)
+		data->aa.config.enabled = !data->aa.config.enabled;
+	else if (keycode == KEY_O)
+		increment_intensity(data);
 }

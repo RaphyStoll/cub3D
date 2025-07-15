@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/15 00:38:58 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/15 01:13:03 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -261,6 +261,8 @@ void			cleanup_aa(t_data *data);
 void			cleanup_ray(t_data *data);
 void			perform_bilinear(t_data *data);
 void			aa_switch(t_data *data);
-
+void			increment_current_aa(t_data *data);
+void			increment_intensity(t_data *data);
+bool			init_aa(t_data *data);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/14 23:55:09 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/15 00:51:38 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,10 +80,11 @@ typedef struct s_msaa
 
 typedef struct s_config
 {
-    t_aa_type		type;
-    bool			enabled;
-    bool			debug_mode;
-    float			intensity;		// 0.0-1.0
+    t_aa_type	type;
+    bool		enabled;
+    bool		debug_mode;
+    int			intensity;
+	float		f_intensity;
     
 
     t_fxaa		fxaa;

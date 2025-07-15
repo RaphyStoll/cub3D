@@ -136,6 +136,7 @@ static void	draw_fps_counter(t_data *data)
 	char	sprint_info[50];
 	char	aa_info[50];
 	char	aa_type[50];
+	char	aa_intenisty[50];
 
 	calculate_fps(data);
 	sprintf(fps_str, "FPS: %.1f", data->fps);
@@ -143,7 +144,8 @@ static void	draw_fps_counter(t_data *data)
 	sprintf(minimap_info, "Minimap: %s", data->minimap_enabled ? "ON" : "OFF");
 	sprintf(sprint_info, "Sprint: %s", data->keys.shift ? "ON" : "OFF");
 	sprintf(aa_info, "Anti-alaising : %s", data->aa.config.enabled ? "ON" : "OFF");
-	
+	sprintf(aa_intenisty, "intensity : %d", data->aa.config.intensity);
+
 	if (data->aa.stats.current_algo == BILINEAR)
 		sprintf(aa_type, "aa type : BILINEAR");
 	else if (data->aa.stats.current_algo == TRILINEAR)
@@ -167,12 +169,12 @@ static void	draw_fps_counter(t_data *data)
 	else if (data->aa.stats.current_algo == CSAA)
 		sprintf(aa_type, "aa type : CSAA");
 
-
 	mlx_string_put(data->mlx, data->win, 10, 20, 0x00FF00, fps_str);
 	mlx_string_put(data->mlx, data->win, 10, 40, 0x00FFFF, blur_info);
 	mlx_string_put(data->mlx, data->win, 10, 60, 0xFFFF00, minimap_info);
-	mlx_string_put(data->mlx, data->win, 10, 80, 0xFF8000, sprint_info);
-	mlx_string_put(data->mlx, data->win, 10, 100, 0xCE93D8, aa_info);
-	mlx_string_put(data->mlx, data->win, 10, 120, 0xCE93D8, aa_type);
-	mlx_string_put(data->mlx, data->win, 10, 140, 0xFFFFFF, "7/8: Gradient(±0.05)  9/0: Radius(±0.05)  M: Minimap  SHIFT: Sprint");
+	mlx_string_put(data->mlx, data->win, 10, 80, 0xFF0000, sprint_info);
+	mlx_string_put(data->mlx, data->win, 10, 100, 0xFF8000, aa_info);
+	mlx_string_put(data->mlx, data->win, 10, 120, 0xFF8000, aa_type);
+	mlx_string_put(data->mlx, data->win, 10, 140, 0xFF8000, aa_intenisty);
+	mlx_string_put(data->mlx, data->win, 10, 160, 0xFFFFFF, "7/8: Gradient(±0.05)  9/0: Radius(±0.05)  M: Minimap  SHIFT: Sprint");
 }

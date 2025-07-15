@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 18:35:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/14 17:21:10 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/15 00:45:06 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@
 #  define KEY_0          29
 #  define KEY_P          35
 #  define KEY_L          37
+#  define KEY_O          31
 # else
 #  define KEY_ESC        65307
 #  define KEY_W          119
@@ -61,6 +62,7 @@
 #  define KEY_0          48
 #  define KEY_P          112
 #  define KEY_L          108
+#  define KEY_O          111
 # endif
 
 #endif
