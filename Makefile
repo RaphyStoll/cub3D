@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/13 20:48:47 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/07/16 19:16:02 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,7 +38,7 @@ else
 endif
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g3
+CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
 INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR)
 
 LIBFT = $(LIBFTDIR)/libft.a

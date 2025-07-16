@@ -100,6 +100,7 @@ static void	draw_fps_counter(t_data *data)
 	char	minimap_info[50];
 	char	sprint_info[50];
 
+
 	calculate_fps(data);
 	sprintf(fps_str, "FPS: %.1f", data->fps);
 	sprintf(blur_info, "Blur: R=%.2f G=%.2f [7/8=grad, 9/0=radius]", data->blur_radius, data->blur_gradient);
