@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/15 00:51:38 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/23 10:16:58 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,14 @@ typedef struct s_img
 }					t_img;
 
 /**
- * @brief type de AA
+* @brief type de AA
  * classer du plus simple au plus dur (source: Claude Sonnet 4)
  * 
  */
 typedef enum e_aa_type
 {
 	BILINEAR,
+	BILINEAR_OPTIMIZED,
 	TRILINEAR,
 	FXAA,
 	FSAA,

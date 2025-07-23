@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/15 01:13:03 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/22 15:29:35 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,6 +99,7 @@ void			init_data(t_data *data);
 void			cleanup(t_data *data);
 void			cleanup_mlx(t_data *data);
 void			init_doors(t_data *data);
+t_ray			*init_ray(t_data *data);
 int				parse_map(t_data *data, char *file_path);
 int				parse_color(char *line);
 int				check_if_texture_path(char *str);
@@ -260,6 +261,7 @@ void			setup_draw_params(t_sprite *sprite, double transform_x,
 void			cleanup_aa(t_data *data);
 void			cleanup_ray(t_data *data);
 void			perform_bilinear(t_data *data);
+void			perform_bilinear_optimized(t_data *data);
 void			aa_switch(t_data *data);
 void			increment_current_aa(t_data *data);
 void			increment_intensity(t_data *data);

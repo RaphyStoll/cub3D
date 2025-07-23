@@ -18,17 +18,21 @@
 //? AA général - Intensité configurable
 #define AA_INTENSITY_DEFAULT		1.0f		// Intensité globale
 
+static t_config init_config();
+static	t_stats	init_stats();
+static	t_img	init_buff(t_data *data);
+
 bool init_aa(t_data *data)
 {
-	data->aa.config = init_config(data);
-	data->aa.stats = init_stats(data);
+	data->aa.config = init_config();
+	data->aa.stats = init_stats();
 	data->aa.tmp_buf = init_buff(data);
 	if (!data->aa.tmp_buf.addr)
 		return false;
 	return true;
 }
 
-t_config init_config(t_data *data)
+static t_config init_config(void)
 {
 	t_config config;
 
@@ -51,7 +55,7 @@ t_config init_config(t_data *data)
 	return config;
 }
 
-static	t_stats	init_stats(t_data *data)
+static	t_stats	init_stats(void)
 {
 	t_stats stats;
 	

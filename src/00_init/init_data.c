@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 14:37:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
+/*   Updated: 2025/07/16 15:13:47 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	init_data(t_data *data)
 	data->max_enemies = 50;
 	data->enemy_count = 0;
 	data->enemies = NULL;
-	
+	init_aa(data);
 	if (DEBUG_MODE)
 		data->debug_mode = 1;
 	printf_debug("Data initialized successfully\n");

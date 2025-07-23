@@ -12,17 +12,15 @@
 static void		print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e);
 static void		render_column(t_data *data, t_ray *ray, int x);
 static void		clear_image(t_data *data);
-static t_ray	*init_ray(t_data *data);
 static void		calculate_fps(t_data *data);
 static void		draw_fps_counter(t_data *data);
 
 bool	render_3d(t_data *data)
 {
 	int		x;
-	t_ray	*ray;
 
-	ray = init_ray(data);
-	if (!ray)
+	data->ray = init_ray(data);
+	if (!data->ray)
 		return (false);
 	clear_image(data);
 	x = 0;
@@ -30,7 +28,7 @@ bool	render_3d(t_data *data)
 	draw_ceiling_floor(data);
 	while (x < data->img.width)
 	{
-		render_column(data, ray, x);
+		render_column(data, data->ray, x);
 		x++;
 	}
 	aa_switch(data);
@@ -40,7 +38,7 @@ bool	render_3d(t_data *data)
 	mlx_put_image_to_window(data->mlx, data->win,
 		data->img.img, 0, 0);
 	draw_fps_counter(data);
-	safe_free((void **)&ray);
+	safe_free((void **)&data->ray);
 	return (true);
 }
 
@@ -96,22 +94,6 @@ static void	clear_image(t_data *data)
 	}
 }
 
-
-static t_ray	*init_ray(t_data *data)
-{
-	t_ray	*ray;
-
-
-	(void)data;
-	ray = ft_calloc(1, sizeof(t_ray));
-	if (!ray)
-		return (NULL);
-	ray->cam_x_l = -1.0;
-	ray->cam_x_q1 = -0.5;
-	ray->cam_x_q3 = 0.5;
-	return (ray);
-}
-
 static void	calculate_fps(t_data *data)
 {
 	unsigned long	current_time;
@@ -148,6 +130,8 @@ static void	draw_fps_counter(t_data *data)
 
 	if (data->aa.stats.current_algo == BILINEAR)
 		sprintf(aa_type, "aa type : BILINEAR");
+	else if (data->aa.stats.current_algo == BILINEAR_OPTIMIZED)
+		sprintf(aa_type, "aa type : BILINEAR_OPTIMIZED");
 	else if (data->aa.stats.current_algo == TRILINEAR)
 		sprintf(aa_type, "aa type : TRILINEAR");
 	else if (data->aa.stats.current_algo == FXAA)

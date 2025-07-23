@@ -11,9 +11,10 @@
 
 void	aa_switch(t_data *data)
 {
-	init_aa(data);
 	if (data->aa.stats.current_algo == BILINEAR)
 		perform_bilinear(data);
+	else if (data->aa.stats.current_algo == BILINEAR_OPTIMIZED)
+		perform_bilinear_optimized(data);
 	else if (data->aa.stats.current_algo == TRILINEAR)
 		return ;
 	else if (data->aa.stats.current_algo == FXAA)

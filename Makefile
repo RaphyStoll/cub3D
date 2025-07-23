@@ -38,7 +38,7 @@ else
 endif
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g3
+CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
 INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR)
 
 LIBFT = $(LIBFTDIR)/libft.a
@@ -170,7 +170,8 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/sprites/enemy_properties.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
-		   03_game_engine/perform_bilinear.c
+		   03_game_engine/perform_bilinear.c \
+		   03_game_engine/perform_bilinear_optimized.c
 
 
 
