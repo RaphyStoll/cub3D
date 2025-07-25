@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/23 10:16:58 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/25 16:52:43 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -276,6 +276,33 @@ typedef struct s_keys
 	bool	v;
 }	t_keys;
 
+// Optimizations pour le blur effect
+# define BLUR_LOOKUP_SIZE 1024
+# define BLUR_CACHE_SIZE 16
+
+typedef struct s_blur_lookup
+{
+	double	*sqrt_table;
+	int		table_size;
+	double	scale_factor;
+}	t_blur_lookup;
+
+typedef struct s_blur_cache_entry
+{
+	double	radius;
+	double	gradient;
+	t_img	*filter;
+	bool	in_use;
+	int		last_used_frame;
+}	t_blur_cache_entry;
+
+typedef struct s_blur_cache
+{
+	t_blur_cache_entry	entries[BLUR_CACHE_SIZE];
+	int					current_frame;
+	bool				enabled;
+}	t_blur_cache;
+
 typedef struct s_player
 {
 	double	pos_x;
@@ -328,9 +355,6 @@ typedef struct s_cell_params
 	int		view_radius;
 }	t_cell_params;
 
-/*
-** Parameters for door drawing
-*/
 typedef struct s_draw_params
 {
 	int		draw_start;
@@ -429,6 +453,9 @@ typedef struct s_data
 	t_img			*blur_filter;
 	double			blur_radius;
 	double			blur_gradient;
+	t_blur_lookup	blur_lookup;
+	t_blur_cache	blur_cache;
+	bool			blur_dirty;
 	double			fps;
 	unsigned long	last_frame_time;
 	t_door			doors[MAX_DOORS];

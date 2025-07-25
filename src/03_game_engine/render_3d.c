@@ -33,6 +33,8 @@ bool	render_3d(t_data *data)
 	}
 	aa_switch(data);
 	draw_all_entities(data);
+	data->blur_dirty = true;
+	apply_blur(data);
 	draw_minimap(data);
 	//apply_blur(data);
 	mlx_put_image_to_window(data->mlx, data->win,
@@ -122,7 +124,7 @@ static void	draw_fps_counter(t_data *data)
 
 	calculate_fps(data);
 	sprintf(fps_str, "FPS: %.1f", data->fps);
-	sprintf(blur_info, "Blur: R=%.2f G=%.2f", data->blur_radius, data->blur_gradient);
+	sprintf(blur_info, "Blur: R=%.2f G=%.2f [7/8=grad, 9/0=radius]", data->blur_radius, data->blur_gradient);
 	sprintf(minimap_info, "Minimap: %s", data->minimap_enabled ? "ON" : "OFF");
 	sprintf(sprint_info, "Sprint: %s", data->keys.shift ? "ON" : "OFF");
 	sprintf(aa_info, "Anti-alaising : %s", data->aa.config.enabled ? "ON" : "OFF");

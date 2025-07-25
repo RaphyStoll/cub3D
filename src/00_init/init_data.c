@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 14:37:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/16 15:13:47 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/25 16:54:45 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,13 @@ void	init_data(t_data *data)
 	data->player.rotspeed = ROT_SPEED;
 	init_z_buffer(data);
 	init_minimap(data);
-	
-	// Initialiser les sprites et ennemis
 	data->max_sprites = 100;
 	data->sprite_count = 0;
 	data->sprites = NULL;
 	data->max_enemies = 50;
 	data->enemy_count = 0;
 	data->enemies = NULL;
+	data->blur_dirty = false;
 	init_aa(data);
 	if (DEBUG_MODE)
 		data->debug_mode = 1;

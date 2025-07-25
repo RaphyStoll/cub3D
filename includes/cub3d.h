@@ -6,9 +6,10 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/22 15:29:35 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/25 16:51:39 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #ifndef CUB3D_H
 # define CUB3D_H
@@ -232,8 +233,17 @@ bool			need_filter_update(t_data *data, double radius, double gradient);
 void			update_blur_filter(t_data *data, double radius, double gradient);
 t_img			*create_blur_filter(t_data *data, double radius, double gradient);
 t_img			*allocate_filter_image(t_data *data);
-void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc *calc);
+void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc *calc, t_blur_lookup *lookup);
 void			merge_filter_with_image(t_data *data, t_img *filter);
+// Optimizations pour le blur effect
+void			init_blur_lookup(t_data *data);
+void			cleanup_blur_lookup(t_data *data);
+double			fast_sqrt(t_blur_lookup *lookup, double value);
+void			init_blur_cache(t_data *data);
+void			cleanup_blur_cache(t_data *data);
+t_img			*get_cached_filter(t_data *data, double radius, double gradient);
+void			cache_filter(t_data *data, double radius, double gradient, t_img *filter);
+void			process_blur_simd(t_data *data, t_img *filter);
 void			debug_mirror_ray(t_ray *ray, int x);
 void			debug_texture_calculation(t_ray *ray, double wall_x, int tex_x);
 void			draw_sprites(t_data *data);

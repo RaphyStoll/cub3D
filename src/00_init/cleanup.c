@@ -6,7 +6,7 @@
 /*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:45:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:07:12 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/07/25 16:53:18 by raphaelferr      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ void	cleanup(t_data *data)
 	cleanup_map_grid(data);
 	cleanup_map_textures(data);
 	cleanup_texture_images(data);
+	cleanup_blur_filter(data);
 	if (data->img.img)
 		mlx_destroy_image(data->mlx, data->img.img);
 	if (data->win)
