@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:45:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/25 16:53:18 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/01 19:27:06 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ void	cleanup(t_data *data)
 {
 	if (data->z_buffer)
 		safe_free((void **)&data->z_buffer);
+	cleanup_ray(data);
+	cleanup_aa(data);
 	cleanup_sprites(data);
 	cleanup_map_grid(data);
 	cleanup_map_textures(data);
@@ -35,8 +37,6 @@ void	cleanup(t_data *data)
 		mlx_destroy_display(data->mlx);
 		safe_free((void **)&data->mlx);
 	}
-	cleanup_aa(data);
-	cleanup_ray(data);
 	printf_debug("Cleanup complete\n");
 	if (DEBUG_MODE)
 		close_debug_fd();
