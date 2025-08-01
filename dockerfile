@@ -37,4 +37,6 @@ COPY . .
 
 RUN make fclean || true && make
 
+RUN git config --global --add safe.directory /app
+
 CMD ["zsh"]
