@@ -57,11 +57,11 @@ AUDIOLIB = $(AUDIODIR)/audiolib.a
 
 # Audio library dependencies based on platform
 ifeq ($(UNAME_S), Darwin)
-	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.dylib
-	AUDIO_LINKFLAGS = -L$(AUDIODIR)/openal-soft -lopenal
+	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.a
+	AUDIO_LINKFLAGS = $(AUDIODIR)/openal-soft/libopenal.a -framework CoreAudio -framework AudioToolbox -framework CoreFoundation
 else
-	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.so
-	AUDIO_LINKFLAGS = -L$(AUDIODIR)/openal-soft -lopenal
+	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.a
+	AUDIO_LINKFLAGS = $(AUDIODIR)/openal-soft/libopenal.a -lpthread -lm -ldl
 endif
 
 
