@@ -28,11 +28,11 @@ fi
 mkdir -p "$BUILD_DIR"
 cd "$BUILD_DIR"
 
-# Configure OpenAL Soft for dynamic linking (simpler)
+# Configure OpenAL Soft for static linking
 echo "Configuring OpenAL Soft..."
 cmake .. \
     -DCMAKE_BUILD_TYPE=Release \
-    -DBUILD_SHARED_LIBS=ON \
+    -DBUILD_SHARED_LIBS=OFF \
     -DALSOFT_EXAMPLES=OFF \
     -DALSOFT_TESTS=OFF \
     -DALSOFT_UTILS=OFF \
@@ -47,29 +47,15 @@ cmake .. \
 echo "Building OpenAL Soft..."
 make -j$(nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 4)
 
-# Copy the dynamic library to the parent directory
-if [ -f "libopenal.dylib" ]; then
-    cp libopenal.dylib ../
-    # Create version symlinks for proper loading
-    cd ..
-    ln -sf libopenal.dylib libopenal.1.dylib
-    cd build
-    echo "OpenAL Soft dynamic library built successfully at $OPENAL_DIR/libopenal.dylib"
-elif [ -f "libopenal.so" ]; then
-    cp libopenal.so ../
-    # Create version symlinks for Linux
-    cd ..
-    ln -sf libopenal.so libopenal.so.1
-    cd build
-    echo "OpenAL Soft dynamic library built successfully at $OPENAL_DIR/libopenal.so"
-elif [ -f "libOpenAL.dylib" ]; then
-    cp libOpenAL.dylib ../libopenal.dylib
-    cd ..
-    ln -sf libopenal.dylib libopenal.1.dylib
-    cd build
-    echo "OpenAL Soft dynamic library built successfully at $OPENAL_DIR/libopenal.dylib"
+# Copy the static library to the parent directory
+if [ -f "libopenal.a" ]; then
+    cp libopenal.a ../
+    echo "OpenAL Soft static library built successfully at $OPENAL_DIR/libopenal.a"
+elif [ -f "libOpenAL.a" ]; then
+    cp libOpenAL.a ../libopenal.a
+    echo "OpenAL Soft static library built successfully at $OPENAL_DIR/libopenal.a"
 else
-    echo "Error: Could not find dynamic library after build"
+    echo "Error: Could not find static library after build"
     echo "Available files:"
     find . -name "*.a" -o -name "*.dylib" -o -name "*.so" | head -10
     exit 1
