@@ -25,6 +25,7 @@ LIBFTDIR = libs/libft
 WINLIBDIR = libs/winlib
 RENDER2DDIR = libs/render2d
 PLAYER_MOVEDIR = libs/player_move
+AUDIODIR = libs/audio
 
 
 UNAME_S := $(shell uname -s)
@@ -38,19 +39,35 @@ else
 endif
 
 CC = cc
-CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
-INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR)
+
+ifeq ($(UNAME_S), Darwin)
+	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
+else
+	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result
+endif
+
+INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR) -I$(AUDIODIR) -I$(AUDIODIR)/openal-soft/include
 
 LIBFT = $(LIBFTDIR)/libft.a
 MLX = $(MLXDIR)/libmlx.a
 WINLIB = $(WINLIBDIR)/winlib.a
 RENDER2D = $(RENDER2DDIR)/render2d.a 
 PLAYER_MOVE = $(PLAYER_MOVEDIR)/player_move.a
+AUDIOLIB = $(AUDIODIR)/audiolib.a
+
+# Audio library dependencies based on platform
+ifeq ($(UNAME_S), Darwin)
+	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.dylib
+	AUDIO_LINKFLAGS = -L$(AUDIODIR)/openal-soft -lopenal
+else
+	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.so
+	AUDIO_LINKFLAGS = -L$(AUDIODIR)/openal-soft -lopenal
+endif
 
 
-ALLLIBS = $(LIBFT) $(MLX) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE)
+ALLLIBS = $(LIBFT) $(MLX) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(AUDIOLIB)
 LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -L$(WINLIBDIR) \
-			-L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR)
+			-L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR) -L$(AUDIODIR) $(AUDIO_LINKFLAGS)
 
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
@@ -185,7 +202,7 @@ NC = \033[0m
 
 all: $(NAME)
 
-$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(SRCOBJ)
+$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
 	@echo "$(BLUE)Linking $(NAME)...$(NC)"
 	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME) 
 
@@ -217,6 +234,12 @@ $(PLAYER_MOVE):
 		&& echo "\033[32m[player_move lib] Build succeeded!\033[0m" \
 		|| echo "\033[31m[player_move lib] Build failed!\033[0m"
 
+$(AUDIOLIB):
+	@echo "$(BLUE)Building audio library...$(NC)"
+	@$(MAKE) -C $(AUDIODIR) > /dev/null 2>&1 \
+		&& echo "\033[32m[audio lib] Build succeeded!\033[0m" \
+		|| echo "\033[31m[audio lib] Build failed!\033[0m"
+
 $(MLX):
 	@echo "$(BLUE)Building MLX...$(NC)"
 	@$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
@@ -246,6 +269,7 @@ clean:
 	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(RENDER2DDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(PLAYER_MOVEDIR) clean > /dev/null 2>&1
+	@$(MAKE) -C $(AUDIODIR) clean > /dev/null 2>&1
 	@echo "\033[32m[cub3D] Clean done!\033[0m"
 
 clean-tests:
@@ -259,6 +283,7 @@ fclean: clean
 	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(RENDER2DDIR) fclean
 	@$(MAKE) -C $(PLAYER_MOVEDIR) fclean
+	@$(MAKE) -C $(AUDIODIR) fclean > /dev/null 2>&1
 	@rm -rf $(TEST_BIN_DIR)
 	@echo "\033[32m[cub3D] Full clean done!\033[0m"
 	
@@ -267,13 +292,15 @@ dev: $(SRCOBJ)
 	@$(MAKE) -C $(RENDER2DDIR) so
 	@$(MAKE) -C $(PLAYER_MOVEDIR) so
 	@$(MAKE) -C $(LIBFTDIR) so
+	@$(MAKE) -C $(AUDIODIR) so
 	@$(CC) $(CFLAGS) $(SRCOBJ) \
-		-L$(WINLIBDIR) -L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) \
+		-L$(WINLIBDIR) -L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) -L$(AUDIODIR) \
 		$(WINLIBDIR)/winlib.so \
 		$(RENDER2DDIR)/render2d.so \
 		$(PLAYER_MOVEDIR)/player_move.so \
 		$(LIBFTDIR)/libft.so \
-		$(MLXDIR)/libmlx.a $(MLX_FLAGS) \
+		$(AUDIODIR)/audiolib.so \
+		$(MLXDIR)/libmlx.a $(MLX_FLAGS) $(AUDIO_LINKFLAGS) \
 		-o $(NAME)
 	@echo "$(GREEN)✅ Built with dynamic libraries ($(UNAME_S))$(NC)"
 
@@ -306,6 +333,17 @@ help:
 	@echo "  re       - Rebuild everything"
 	@echo "  debug      - Build with debug flags"
 	@echo "  parsertest - Run parser tests on all maps"
+	@echo "  run        - Run cub3D with proper library path"
 	@echo "  help       - Show this help"
 
-.PHONY: all clean fclean re debug parsertest install_deps help ci-test
+# Run target with proper library path
+run: $(NAME)
+ifeq ($(UNAME_S), Darwin)
+	@echo "$(GREEN)Running cub3D...$(NC)"
+	@export DYLD_LIBRARY_PATH="./libs/audio/openal-soft:$$DYLD_LIBRARY_PATH" && ./$(NAME) $(ARGS)
+else
+	@echo "$(GREEN)Running cub3D...$(NC)"
+	@export LD_LIBRARY_PATH="./libs/audio/openal-soft:$$LD_LIBRARY_PATH" && ./$(NAME) $(ARGS)
+endif
+
+.PHONY: all clean fclean re debug parsertest install_deps help ci-test run
