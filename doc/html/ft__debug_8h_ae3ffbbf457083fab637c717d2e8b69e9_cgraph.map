@@ -1,9 +1,0 @@
-<map id="init_debug" name="init_debug">
-<area shape="rect" id="Node000001" title="Initialize the debug logging system." alt="" coords="5,31,86,56"/>
-<area shape="rect" id="Node000002" href="$ft__debug_8c.html#afc115411096542fbfdb8593be2135f71" title="Initialize the semaphore used for synchronizing debug output." alt="" coords="134,5,243,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,34,118,28,119,33,87,39"/>
-<area shape="rect" id="Node000003" href="$ft__debug_8c.html#a6bea899fe6034e3f7be5ba5da1189938" title="Prints a debug message to the appropriate output." alt="" coords="144,55,232,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="87,48,130,55,129,60,86,53"/>
-<area shape="rect" id="Node000004" href="$ft__debug_8c.html#a7aeadd686415ca44caf7247e203ba500" title="Alternative implementation of ft_dprintf when extended printf lib is not linked to the project." alt="" coords="291,55,390,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="233,65,275,65,275,70,233,70"/>
-</map>
