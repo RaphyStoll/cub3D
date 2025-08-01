@@ -36,7 +36,6 @@ bool	render_3d(t_data *data)
 	data->blur_dirty = true;
 	apply_blur(data);
 	draw_minimap(data);
-	//apply_blur(data);
 	mlx_put_image_to_window(data->mlx, data->win,
 		data->img.img, 0, 0);
 	draw_fps_counter(data);
