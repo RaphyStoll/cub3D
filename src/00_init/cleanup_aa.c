@@ -4,6 +4,9 @@
 
 void cleanup_aa(t_data *data)
 {
+	if (!data || !data->mlx)
+		return;
+	
 	if (data->aa.tmp_buf.img)
 	{
 		mlx_destroy_image(data->mlx, data->aa.tmp_buf.img);
