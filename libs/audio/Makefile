@@ -1,0 +1,155 @@
+# ------------------------------------------------------------------------------
+# Couleurs
+# ------------------------------------------------------------------------------
+
+BLACK   = \033[0;30m
+RED     = \033[0;91m
+GREEN   = \033[0;92m
+YELLOW  = \033[0;93m
+BLUE    = \033[0;94m
+MAGENTA = \033[0;95m
+CYAN    = \033[0;96m
+WHITE   = \033[0;97m
+BOLD    = \033[1m
+RESET   = \033[0m
+
+
+# ------------------------------------------------------------------------------
+# Configuration
+# ------------------------------------------------------------------------------
+NAME_STATIC    = audiolib.a
+NAME_DYNAMIC   = audiolib.so
+NAME_MACOS     = audiolib.dylib
+
+SRC_DIR        = .
+OBJ_DIR        = objects
+INC_DIR        = .
+WORKFLOW       = ../..
+
+SRC_FILES      =	audio_buffers.c \
+					audio_init.c \
+					audio_playback.c \
+					audio_sources.c \
+					audio_utils.c \
+					utils/audio_get_error_string.c \
+					utils/buffer_utils.c \
+					utils/buffer_storage.c \
+					utils/file_utils.c \
+					utils/max_buffer_setup.c \
+					utils/max_sources_setup.c \
+					utils/wav_utils.c
+
+
+OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
+
+CC             = cc
+AR             = ar rcs
+CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR) -I$(LIBFTDIR)/includes -I../../includes $(OPENAL_DEFINES)
+DYNAMIC_FLAGS  = -fPIC -shared
+
+# OpenAL Soft configuration (dynamic linking - simpler)
+OPENAL_SOFT_DIR = openal-soft
+OPENAL_SOFT_INC = $(OPENAL_SOFT_DIR)/include
+OPENAL_SOFT_LIB = $(OPENAL_SOFT_DIR)/libopenal.dylib
+
+# Platform-specific OpenAL configuration
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Darwin)
+	OPENAL_FLAGS = -L$(OPENAL_SOFT_DIR) -lopenal
+	OPENAL_INCLUDES = -I$(OPENAL_SOFT_INC)
+	OPENAL_DEFINES = 
+	OPENAL_DEPS = $(OPENAL_SOFT_LIB)
+else
+	OPENAL_SOFT_LIB = $(OPENAL_SOFT_DIR)/libopenal.so
+	OPENAL_FLAGS = -L$(OPENAL_SOFT_DIR) -lopenal
+	OPENAL_INCLUDES = -I$(OPENAL_SOFT_INC)
+	OPENAL_DEFINES = 
+	OPENAL_DEPS = $(OPENAL_SOFT_LIB)
+endif
+
+LIBFT = $(LIBFTDIR)/libft.a
+# ------------------------------------------------------------------------------
+# Cibles principales
+# ------------------------------------------------------------------------------
+all: $(NAME_STATIC) 
+
+so: winlibso
+
+winliba: $(NAME_STATIC)
+
+winlibso:
+ifeq ($(UNAME_S),Darwin)
+	@$(MAKE) $(NAME_MACOS)
+else
+	@$(MAKE) $(NAME_DYNAMIC)
+endif
+
+# ------------------------------------------------------------------------------
+# Compilation
+# ------------------------------------------------------------------------------
+
+# Build OpenAL Soft static library when needed
+$(OPENAL_SOFT_LIB):
+	@echo "$(CYAN)Building OpenAL Soft static library for $(UNAME_S)...$(RESET)"
+	@if [ ! -f "$(OPENAL_SOFT_DIR)/CMakeLists.txt" ]; then \
+		echo "$(RED)Error: OpenAL Soft sources not found. Run: git submodule update --init$(RESET)"; \
+		exit 1; \
+	fi
+	@./build_openal.sh
+	@if [ ! -f "$(OPENAL_SOFT_LIB)" ]; then \
+		echo "$(RED)Error: Failed to build OpenAL Soft static library$(RESET)"; \
+		exit 1; \
+	fi
+	@echo "$(GREEN)OpenAL Soft static library built successfully!$(RESET)"
+
+$(NAME_STATIC): $(OPENAL_DEPS) $(OBJ_FILES)
+	@mkdir -p $(dir $@)
+	@echo "$(YELLOW)Linking static library $@$(RESET)"
+	@$(AR) $@ $(OBJ_FILES)
+	
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
+	@$(CC) $(CFLAGS) $(OPENAL_INCLUDES) -c $< -o $@
+
+$(NAME_DYNAMIC): $(OPENAL_DEPS) $(addprefix $(SRC_DIR)/, $(SRC_FILES))
+	@mkdir -p $(dir $@)
+	@echo "$(YELLOW)Linking dynamic library $@$(RESET)"
+	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $(addprefix $(SRC_DIR)/, $(SRC_FILES)) -o $@ $(OPENAL_FLAGS) > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
+
+$(NAME_MACOS): $(OPENAL_DEPS) $(addprefix $(SRC_DIR)/, $(SRC_FILES))
+	@mkdir -p $(dir $@)
+	@echo "$(YELLOW)Linking macOS dynamic library $@$(RESET)"
+	@$(CC) $(CFLAGS) -dynamiclib -o $@ $(addprefix $(SRC_DIR)/, $(SRC_FILES)) $(OPENAL_FLAGS) > /dev/null 2>&1\
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
+
+# ------------------------------------------------------------------------------
+# Nettoyage
+# ------------------------------------------------------------------------------
+clean:
+	@rm -rf $(OBJ_DIR)
+
+fclean: clean
+	@echo "$(BLUE) [audio lib] Cleaning...$(RESET)"
+	@rm -f $(NAME_STATIC) $(NAME_DYNAMIC) $(NAME_MACOS) > /dev/null 2>&1
+	@rm -rf $(OPENAL_SOFT_DIR)/build $(OPENAL_SOFT_LIB) > /dev/null 2>&1
+	@echo "$(RED) [audio lib] Clean done!$(RESET)"
+
+re: fclean all
+
+# ------------------------------------------------------------------------------
+# Phony
+# ------------------------------------------------------------------------------
+.PHONY: all so winliba winlibso clean fclean re openal-soft-build openal-soft-clean
+
+# Additional targets
+openal-soft-build: $(OPENAL_SOFT_LIB)
+
+openal-soft-clean:
+	@echo "$(BLUE)Cleaning OpenAL Soft...$(RESET)"
+	@rm -rf $(OPENAL_SOFT_DIR)/build $(OPENAL_SOFT_LIB)
+	@echo "$(RED)OpenAL Soft cleaned!$(RESET)"
