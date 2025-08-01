@@ -30,7 +30,6 @@ SRC_FILES      =	audio_buffers.c \
 					audio_init.c \
 					audio_playback.c \
 					audio_sources.c \
-					audio_utils.c \
 					utils/audio_get_error_string.c \
 					utils/buffer_utils.c \
 					utils/buffer_storage.c \
@@ -47,21 +46,21 @@ AR             = ar rcs
 CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR) -I$(LIBFTDIR)/includes -I../../includes $(OPENAL_DEFINES)
 DYNAMIC_FLAGS  = -fPIC -shared
 
-# OpenAL Soft configuration (dynamic linking - simpler)
+# OpenAL Soft configuration (static linking - self-contained)
 OPENAL_SOFT_DIR = openal-soft
 OPENAL_SOFT_INC = $(OPENAL_SOFT_DIR)/include
-OPENAL_SOFT_LIB = $(OPENAL_SOFT_DIR)/libopenal.dylib
+OPENAL_SOFT_LIB = $(OPENAL_SOFT_DIR)/libopenal.a
 
 # Platform-specific OpenAL configuration
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Darwin)
-	OPENAL_FLAGS = -L$(OPENAL_SOFT_DIR) -lopenal
+	OPENAL_FLAGS = $(OPENAL_SOFT_LIB) -framework CoreAudio -framework AudioToolbox -framework CoreFoundation
 	OPENAL_INCLUDES = -I$(OPENAL_SOFT_INC)
 	OPENAL_DEFINES = 
 	OPENAL_DEPS = $(OPENAL_SOFT_LIB)
 else
-	OPENAL_SOFT_LIB = $(OPENAL_SOFT_DIR)/libopenal.so
-	OPENAL_FLAGS = -L$(OPENAL_SOFT_DIR) -lopenal
+	OPENAL_SOFT_LIB = $(OPENAL_SOFT_DIR)/libopenal.a
+	OPENAL_FLAGS = $(OPENAL_SOFT_LIB) -lpthread -lm -ldl
 	OPENAL_INCLUDES = -I$(OPENAL_SOFT_INC)
 	OPENAL_DEFINES = 
 	OPENAL_DEPS = $(OPENAL_SOFT_LIB)
