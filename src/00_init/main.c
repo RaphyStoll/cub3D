@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 16:44:07 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/16 15:13:37 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/02 01:11:50 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int	main(int argc, char **argv)
 		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_PARSING), cleanup(&data),
 			1);
 	restore_map_after_flood_fill(&data);
+	game_start_intro_music(&data);
 	if (!DEBUG_PARSER)
 		key_hook(&data);
 	return (0);
