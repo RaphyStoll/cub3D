@@ -8,6 +8,8 @@ RUN apt-get update && \
         zsh \
         curl \
         build-essential \
+        g++ \
+        libstdc++6 \
         libxext-dev \
         libx11-dev \
         libbsd-dev \
@@ -20,6 +22,7 @@ RUN apt-get update && \
         xorg \
         git \
         make \
+		cmake \
         gcc \
         clang \
         valgrind \
