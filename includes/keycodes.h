@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   keycodes.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 18:35:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/15 00:45:06 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/02 14:30:56 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,28 @@
 #  define KEY_M          46
 #  define KEY_E          14
 #  define KEY_V          9
+#  define KEY_1          18
+#  define KEY_2          19
+#  define KEY_3          20
+#  define KEY_4          21
+#  define KEY_5          23
+#  define KEY_6          22
 #  define KEY_7          26
 #  define KEY_8          28
 #  define KEY_9          25
 #  define KEY_0          29
 #  define KEY_P          35
 #  define KEY_L          37
+#  define KEY_K          40
+#  define KEY_J          38
 #  define KEY_O          31
+#  define KEY_I          34
+#  define KEY_PLUS       24
+
+#  define KEY_MINUS      27
+#  define KEY_KP_PLUS    69
+#  define KEY_KP_MINUS   78
+
 # else
 #  define KEY_ESC        65307
 #  define KEY_W          119
@@ -56,13 +71,26 @@
 #  define KEY_M          109
 #  define KEY_E          101
 #  define KEY_V          118
+#  define KEY_1          49
+#  define KEY_2          50
+#  define KEY_3          51
+#  define KEY_4          52
+#  define KEY_5          53
+#  define KEY_6          54
 #  define KEY_7          55
 #  define KEY_8          56
 #  define KEY_9          57
 #  define KEY_0          48
 #  define KEY_P          112
 #  define KEY_L          108
+#  define KEY_K          107
 #  define KEY_O          111
+#  define KEY_I          34
+#  define KEY_J          39
+#  define KEY_PLUS       61
+#  define KEY_MINUS      45
+#  define KEY_KP_PLUS    65451
+#  define KEY_KP_MINUS   65453
 # endif
 
 #endif

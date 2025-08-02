@@ -23,6 +23,29 @@ void	game_check_intro_music(t_data *data)
 	check_intro_music(data);
 }
 
+int	game_toggle_all_sounds(t_data *data)
+{
+	static bool	sounds_enabled = true;
+	
+	if (!data || !data->audio_initialized)
+		return (0);
+	
+	if (sounds_enabled)
+	{
+		audio_stop_all_sources(&data->audio_system);
+		printf_debug("All sounds stopped (P key pressed)\n");
+		sounds_enabled = false;
+	}
+	else
+	{
+		game_start_intro_music(data);
+		printf_debug("Sounds re-enabled (P key pressed)\n");
+		sounds_enabled = true;
+	}
+	
+	return (1);
+}
+
 static void	check_intro_music(t_data *data)
 {
 	if (data->intro_sound_id >= 0)

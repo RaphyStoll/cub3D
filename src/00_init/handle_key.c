@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_key.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/25 16:54:10 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/02 14:43:32 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ static void	move_key(const int keycode, t_data *data);
 static void	arrow_keys(const int keycode, t_data *data);
 static void	player_action_key(const int keycode, t_data *data);
 static void	other_key(const int keycode, t_data *data);
-static void aa_key(int keycode, t_data *data);
+static void audio_key(int keycode, t_data *data);
 
 /**
  * @brief Handles key press events from the user and updates the keys structure
@@ -36,7 +36,7 @@ int	handle_key(const int keycode, t_data *data)
 	arrow_keys(keycode, data);
 	player_action_key(keycode, data);
 	other_key(keycode, data);
-	aa_key(keycode, data);
+	audio_key(keycode, data);
 	
 	return (0);
 }
@@ -94,15 +94,47 @@ static void	other_key(const int keycode, t_data *data)
 		set_blur_params(data, data->blur_radius - 0.02, data->blur_gradient);
 	else if (keycode == KEY_0)
 		set_blur_params(data, data->blur_radius + 0.02, data->blur_gradient);
-	
+	else if (keycode == KEY_J)
+		increment_current_aa(data);	
+	else if (keycode == KEY_K)
+		data->aa.config.enabled = !data->aa.config.enabled;
+	else if (keycode == KEY_L)
+		increment_intensity(data);
 }
 
-static void aa_key(int keycode, t_data *data)
+static void audio_key(int keycode, t_data *data)
 {
+	if (keycode == KEY_KP_PLUS || keycode == KEY_PLUS)
+	{
+		if (data->audio_volume < 1.0)
+			data->audio_volume += 0.1;
+	}
+	else if (keycode == KEY_KP_MINUS || keycode == KEY_MINUS)
+	{
+		if (data->audio_volume > 0.0)
+			data->audio_volume -= 0.1;
+	}
+	// met play ou pause sur les sond
 	if (keycode == KEY_P)
-		increment_current_aa(data);	
-	else if (keycode == KEY_L)
-		data->aa.config.enabled = !data->aa.config.enabled;
+	{
+		printf("[debug] playng = %d\n", data->audio_system.src->playing);
+		if (data->audio_system.src->playing)
+		{
+			data->audio_system.src->playing = false;
+			audio_stop_all_sources(&data->audio_system);
+			printf_debug("Audio source stopped\n");
+		}
+		else
+		{
+			audio_play_source(&data->audio_system);
+			printf_debug("Audio source playing\n");
+		}
+	}
 	else if (keycode == KEY_O)
-		increment_intensity(data);
+	{
+		if (data->audio_system.enabled)
+			data->audio_system.enabled = false;
+		else
+			data->audio_system.enabled = true;
+	}
 }

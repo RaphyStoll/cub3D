@@ -13,6 +13,7 @@ void		audio_unload_all_sounds(t_audio_system *audio);
 int			audio_create_source(t_audio_system *audio, int buffer_index,
 				bool is_3d);
 bool	audio_play_source(t_audio_system *audio);
+int		audio_stop_all_sources(t_audio_system *audio);
 const char	*audio_get_error_string(ALenum error);
 void	max_buffer_setup(t_audio_system *audio);
 void	max_sources_setup(t_audio_system *audio);

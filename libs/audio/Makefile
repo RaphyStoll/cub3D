@@ -37,7 +37,8 @@ SRC_FILES      =	audio_buffers.c \
 					utils/file_utils.c \
 					utils/max_buffer_setup.c \
 					utils/max_sources_setup.c \
-					utils/wav_utils.c
+					utils/wav_utils.c \
+					audio_sources_stop.c
 
 
 OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
