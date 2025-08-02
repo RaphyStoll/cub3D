@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:45:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/01 19:27:06 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/02 01:11:50 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	cleanup(t_data *data)
 	cleanup_map_textures(data);
 	cleanup_texture_images(data);
 	cleanup_blur_filter(data);
+	game_audio_cleanup(data);
 	if (data->img.img)
 		mlx_destroy_image(data->mlx, data->img.img);
 	if (data->win)
