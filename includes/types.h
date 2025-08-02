@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/25 16:52:43 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/02 01:18:31 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define TYPES_H
 
 # include <stdbool.h>
+# include "../libs/audio/audio_types.h"
 
 # define MAX_DOORS 50
 
@@ -467,6 +468,10 @@ typedef struct s_data
 	int				max_enemies;
 	t_ray			*ray;
 	t_aa			aa;
+	t_audio_system	audio_system;
+	int				audio_initialized;
+	int				intro_sound_id;
+	float			audio_volume;
 }	t_data;
 
 #endif
