@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 00:00:00 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/08/02 00:07:41 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/02 02:12:09 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,8 @@
 
 # include <stdbool.h>
 
-// OpenAL Soft includes (from our built library)
-# include <AL/al.h>
-# include <AL/alc.h>
+# include "openal-soft/include/AL/al.h"
+# include "openal-soft/include/AL/alc.h"
 
 // Sound buffer structure
 typedef struct s_sound_buffer
@@ -64,6 +63,7 @@ typedef struct s_wav_params
 	int		sample_rate;
 	int		bits_per_sample;
 	int		data_size;
+	int		data_offset;
 	int		format;
 }	t_wav_params;
 
