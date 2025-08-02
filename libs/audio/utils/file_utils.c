@@ -13,12 +13,10 @@
 #include "../audio.h"
 #include "../audio_utils.h"
 #include "../../../includes/utils.h"
+#include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-static bool	read_wav_header(FILE *file, char *header);
-static bool	read_audio_data(FILE *file, char **data, int size);
-static bool	allocate_audio_memory(char **data, int size);
 static bool	process_wav_file(FILE *file, t_buffer_data *buf_data);
 
 /**
@@ -58,73 +56,61 @@ bool	file_load_wav_data(t_buffer_data *buf_data)
  */
 static bool	process_wav_file(FILE *file, t_buffer_data *buf_data)
 {
-	char			header[44];
+	char			*file_data;
+	size_t			file_size;
 	t_wav_params	params;
+	bool			result;
 
-	if (!read_wav_header(file, header))
+	// Obtenir la taille du fichier
+	fseek(file, 0, SEEK_END);
+	file_size = ftell(file);
+	fseek(file, 0, SEEK_SET);
+	
+	// Allouer la mémoire pour tout le fichier
+	file_data = malloc(file_size);
+	if (!file_data)
+	{
+		ft_dprintf(2, "Error: Memory allocation failed for WAV file\n");
 		return (false);
-	if (!wav_validate_and_parse(header, &params))
+	}
+	
+	// Lire tout le fichier
+	if (fread(file_data, 1, file_size, file) != file_size)
+	{
+		ft_dprintf(2, "Error: Failed to read WAV file\n");
+		free(file_data);
+		return (false);
+	}
+	
+	// Parser le WAV avec la nouvelle fonction
+	result = wav_validate_and_parse(file_data, file_size, &params);
+	if (!result)
 	{
 		ft_dprintf(2, "Error: Invalid WAV format in %s\n",
 			buf_data->file_path);
+		free(file_data);
 		return (false);
 	}
+	
+	// Configurer les paramètres du buffer
 	buf_data->size = params.data_size;
 	buf_data->frequency = params.sample_rate;
 	buf_data->format = params.format;
-	return (read_audio_data(file, &buf_data->audio_data, params.data_size));
-}
-
-/**
- * @brief Read WAV file header
- * @param file File pointer
- * @param header Buffer to store header data
- * @return true if successful, false otherwise
- */
-static bool	read_wav_header(FILE *file, char *header)
-{
-	if (fread(header, 1, 44, file) != 44)
-	{
-		ft_dprintf(2, "Error: Invalid WAV header size\n");
-		return (false);
-	}
-	return (true);
-}
-
-/**
- * @brief Read audio data from file
- * @param file File pointer
- * @param data Pointer to store audio data
- * @param size Size of data to read
- * @return true if successful, false otherwise
- */
-static bool	read_audio_data(FILE *file, char **data, int size)
-{
-	if (!allocate_audio_memory(data, size))
-		return (false);
-	if (fread(*data, 1, size, file) != (size_t)size)
-	{
-		ft_dprintf(2, "Error: Failed to read audio data\n");
-		free(*data);
-		*data = NULL;
-		return (false);
-	}
-	return (true);
-}
-
-/**
- * @brief Allocate memory for audio data
- * @param data Pointer to store allocated memory
- * @param size Size to allocate
- * @return true if successful, false otherwise
- */
-static bool	allocate_audio_memory(char **data, int size)
-{
-	*data = malloc(size);
-	if (!*data)
+	
+	// Allouer et copier les données audio
+	buf_data->audio_data = malloc(params.data_size);
+	if (!buf_data->audio_data)
 	{
 		ft_dprintf(2, "Error: Memory allocation failed for audio data\n");
+		free(file_data);
 		return (false);
 	}
+	
+	// Copier les données audio depuis l'offset trouvé
+	memcpy(buf_data->audio_data, file_data + params.data_offset, params.data_size);
+	
+	free(file_data);
 	return (true);
 }
+
+

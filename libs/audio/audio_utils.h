@@ -16,7 +16,7 @@
 # include "audio_types.h"
 
 // WAV utilities
-bool	wav_validate_and_parse(char *header, t_wav_params *params);
+bool	wav_validate_and_parse(char *data, size_t data_size, t_wav_params *params);
 
 // Buffer utilities  
 int		buffer_find_free_slot(t_audio_system *audio);

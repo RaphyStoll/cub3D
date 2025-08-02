@@ -27,12 +27,13 @@ INC_DIR        = .
 WORKFLOW       = ../..
 
 SRC_FILES      =	audio_buffers.c \
+					audio_cleanup.c \
 					audio_init.c \
 					audio_playback.c \
 					audio_sources.c \
 					utils/audio_get_error_string.c \
-					utils/buffer_utils.c \
 					utils/buffer_storage.c \
+					utils/buffer_utils.c \
 					utils/file_utils.c \
 					utils/max_buffer_setup.c \
 					utils/max_sources_setup.c \

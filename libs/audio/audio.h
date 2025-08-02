@@ -16,7 +16,7 @@ bool	audio_play_source(t_audio_system *audio);
 const char	*audio_get_error_string(ALenum error);
 void	max_buffer_setup(t_audio_system *audio);
 void	max_sources_setup(t_audio_system *audio);
-bool	wav_validate_and_parse(char *header, t_wav_params *params);
+bool	wav_validate_and_parse(char *data, size_t data_size, t_wav_params *params);
 int		buffer_find_free_slot(t_audio_system *audio);
 bool	buffer_create_and_populate(t_buffer_data *buf_data);
 bool	file_load_wav_data(t_buffer_data *buf_data);
