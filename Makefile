@@ -1,4 +1,4 @@
-.PHONY: all clean fclean re debug parsertest install_deps help ci-test dev
+.PHONY: all clean fclean re debug parsertest install_deps help ci-test dev audio-test
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
@@ -58,10 +58,10 @@ AUDIOLIB = $(AUDIODIR)/audiolib.a
 # Audio library dependencies based on platform
 ifeq ($(UNAME_S), Darwin)
 	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.a
-	AUDIO_LINKFLAGS = $(AUDIODIR)/openal-soft/libopenal.a -framework CoreAudio -framework AudioToolbox -framework CoreFoundation
+	AUDIO_LINKFLAGS = $(AUDIODIR)/openal-soft/libopenal.a -framework CoreAudio -framework AudioToolbox -framework CoreFoundation -lc++
 else
 	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.a
-	AUDIO_LINKFLAGS = $(AUDIODIR)/openal-soft/libopenal.a -lpthread -lm -ldl
+	AUDIO_LINKFLAGS = $(AUDIODIR)/openal-soft/libopenal.a -lpthread -lm -ldl -lstdc++
 endif
 
 
@@ -187,6 +187,11 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/sprites/enemy_properties.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
+		   03_game_engine/audio/audio_init.c \
+		   03_game_engine/audio/audio_background.c \
+		   03_game_engine/audio/audio_cleanup.c \
+		   03_game_engine/audio/audio_controller.c \
+		   03_game_engine/audio/audio_device_manager.c \
 		   03_game_engine/perform_bilinear.c \
 		   03_game_engine/perform_bilinear_optimized.c
 
@@ -346,4 +351,18 @@ else
 	@export LD_LIBRARY_PATH="./libs/audio/openal-soft:$$LD_LIBRARY_PATH" && ./$(NAME) $(ARGS)
 endif
 
-.PHONY: all clean fclean re debug parsertest install_deps help ci-test run
+# Test audio simple avec diagnostics OpenAL direct
+audio-simple: 
+	@echo "$(YELLOW)Building simple audio test...$(NC)"
+	@$(CC) $(CFLAGS) -I$(AUDIODIR) test/simple_audio_test.c \
+		$(AUDIO_LINKFLAGS) \
+		-o simple_audio_test
+	@echo "$(GREEN)Running simple audio test...$(NC)"
+ifeq ($(UNAME_S), Darwin)
+	@export DYLD_LIBRARY_PATH="./libs/audio/openal-soft:$$DYLD_LIBRARY_PATH" && ./simple_audio_test
+else
+	@export LD_LIBRARY_PATH="./libs/audio/openal-soft:$$LD_LIBRARY_PATH" && ./simple_audio_test
+endif
+	@rm -f simple_audio_test
+
+.PHONY: all clean fclean re debug parsertest install_deps help ci-test run audio-test audio-simple airpods-test smart-audio-test

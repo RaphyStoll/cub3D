@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/25 16:51:39 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/02 13:33:58 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@
 # include "../libs/player_move/player_move.h"
 # include "../libs/render2d/render_2d.h"
 # include "../libs/winlib/window.h"
+# include "../libs/audio/audio.h"
 
 # if OS_MAC
 #  include "../minilibx_opengl/mlx.h"
@@ -276,5 +277,23 @@ void			aa_switch(t_data *data);
 void			increment_current_aa(t_data *data);
 void			increment_intensity(t_data *data);
 bool			init_aa(t_data *data);
+
+
+int				game_start_intro_music(t_data *data);
+void			game_check_intro_music(t_data *data);
+int				game_audio_controller(t_data *data);
+void			game_audio_cleanup(t_data *data);
+int				game_audio_init(t_data *data);
+
+// Audio diagnostics functions
+void			game_print_openal_devices(void);
+void			game_print_openal_context_info(t_audio_system *audio);
+void			game_test_audio_output(t_audio_system *audio);
+void			game_test_simple_beep(t_audio_system *audio);
+void			game_run_full_audio_diagnostics(t_audio_system *audio);
+
+// Audio device management functions
+int				game_audio_init_with_best_device(t_data *data);
+void			game_print_audio_routing_info(t_data *data);
 
 #endif
