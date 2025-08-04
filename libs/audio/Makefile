@@ -38,6 +38,7 @@ SRC_FILES      =	audio_buffers.c \
 					utils/max_buffer_setup.c \
 					utils/max_sources_setup.c \
 					utils/wav_utils.c \
+					dr_wave/dr_wav_wrapper.c \
 					audio_sources_stop.c
 
 
@@ -45,7 +46,7 @@ OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
 
 CC             = cc
 AR             = ar rcs
-CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR) -I$(LIBFTDIR)/includes -I../../includes $(OPENAL_DEFINES)
+CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR) -I$(LIBFTDIR)/includes -I../../includes -Idr_wave $(OPENAL_DEFINES)
 DYNAMIC_FLAGS  = -fPIC -shared
 
 # OpenAL Soft configuration (static linking - self-contained)

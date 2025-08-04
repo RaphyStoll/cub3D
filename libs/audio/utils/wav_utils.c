@@ -98,6 +98,14 @@ static bool	extract_wav_data_params(char *data, size_t data_size, t_wav_params *
 	params->data_size = *(int *)(data + data_offset + 4);
 	params->data_offset = data_offset + 8; // Données après l'en-tête du chunk
 	
+	// Debug : afficher les premiers octets des données WAV brutes
+	ft_dprintf(1, "WAV raw data first 32 bytes (hex): ");
+	for (int i = 0; i < 32 && i < params->data_size; i++)
+	{
+		ft_dprintf(1, "%02x ", ((unsigned char*)(data + params->data_offset))[i]);
+	}
+	ft_dprintf(1, "\n");
+	
 	return (true);
 }
 

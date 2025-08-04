@@ -523,8 +523,18 @@ std::optional<bool> ConfigValueBool(const std::string_view devName,
     const std::string_view blockName, const std::string_view keyName)
 {
     if(auto&& val = GetConfigValue(devName, blockName, keyName); !val.empty())
-        return al::case_compare(val, "on"sv) == 0 || al::case_compare(val, "yes"sv) == 0
-            || al::case_compare(val, "true"sv) == 0 || std::stoll(val) != 0;
+    {
+        if(al::case_compare(val, "on"sv) == 0 || al::case_compare(val, "yes"sv) == 0
+            || al::case_compare(val, "true"sv) == 0)
+            return true;
+        try {
+            return std::stoll(val) != 0;
+        } catch(const std::invalid_argument&) {
+            return false;
+        } catch(const std::out_of_range&) {
+            return false;
+        }
+    }
     return std::nullopt;
 }
 
@@ -532,7 +542,17 @@ bool GetConfigValueBool(const std::string_view devName, const std::string_view b
     const std::string_view keyName, bool def)
 {
     if(auto&& val = GetConfigValue(devName, blockName, keyName); !val.empty())
-        return al::case_compare(val, "on") == 0 || al::case_compare(val, "yes") == 0
-            || al::case_compare(val, "true") == 0 || std::stoll(val) != 0;
+    {
+        if(al::case_compare(val, "on") == 0 || al::case_compare(val, "yes") == 0
+            || al::case_compare(val, "true") == 0)
+            return true;
+        try {
+            return std::stoll(val) != 0;
+        } catch(const std::invalid_argument&) {
+            return def;
+        } catch(const std::out_of_range&) {
+            return def;
+        }
+    }
     return def;
 }

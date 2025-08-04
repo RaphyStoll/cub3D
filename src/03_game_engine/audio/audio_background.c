@@ -3,6 +3,7 @@
 static int	create_music_source(t_data *data);
 static int	start_music_playback(t_data *data);
 static void	configure_source_params(t_data *data, int source_id);
+static void	debug_audio_info(t_data *data);
 
 /**
  * Démarre la musique d'intro en boucle
@@ -15,12 +16,32 @@ int	game_start_intro_music(t_data *data)
 		return (0);
 	if (data->intro_sound_id < 0)
 		return (0);
+	
+	// Debug: Afficher les informations audio
+	debug_audio_info(data);
+	
 	if (!create_music_source(data))
 		return (0);
 	if (!start_music_playback(data))
 		return (0);
 	printf_debug("Intro music started in loop mode\n");
 	return (1);
+}
+
+static void	debug_audio_info(t_data *data)
+{
+	printf_debug("=== AUDIO DEBUG INFO ===\n");
+	printf_debug("Intro sound ID: %d\n", data->intro_sound_id);
+	printf_debug("Audio initialized: %s\n", data->audio_initialized ? "YES" : "NO");
+	printf_debug("Audio volume: %.2f\n", data->audio_volume);
+	
+	// Si vous avez accès aux propriétés du buffer, ajoutez-les ici
+	if (data->intro_sound_id >= 0)
+	{
+		printf_debug("Buffer %d is being used for intro sound\n", data->intro_sound_id);
+		// TODO: Ajouter des logs sur les propriétés du buffer (format, taille, etc.)
+	}
+	printf_debug("=======================\n");
 }
 
 static int	create_music_source(t_data *data)

@@ -115,6 +115,13 @@ static void	configure_source_properties(t_sound_source *source, bool is_3d)
 		alSourcei(source->source_id, AL_SOURCE_RELATIVE, AL_TRUE);
 		alSource3f(source->source_id, AL_POSITION, 0.0f, 0.0f, 0.0f);
 	}
+	
+	// Configuration spécifique pour Linux - éviter les artefacts audio
+	alSourcef(source->source_id, AL_MIN_GAIN, 0.0f);
+	alSourcef(source->source_id, AL_MAX_GAIN, 1.0f);
+	alSourcef(source->source_id, AL_CONE_INNER_ANGLE, 360.0f);
+	alSourcef(source->source_id, AL_CONE_OUTER_ANGLE, 360.0f);
+	alSourcef(source->source_id, AL_CONE_OUTER_GAIN, 1.0f);
 }
 
 /**
@@ -135,5 +142,5 @@ static void	setup_source_defaults(t_sound_source *source, int buffer_index)
 	source->pitch = 1.0f;
 	alSourcef(source->source_id, AL_GAIN, source->volume);
 	alSourcef(source->source_id, AL_PITCH, source->pitch);
-	alSourcei(source->source_id, AL_LOOPING, AL_FALSE);
+	// Ne pas définir AL_LOOPING ici - sera configuré au moment du play
 }
