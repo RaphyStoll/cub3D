@@ -20,7 +20,19 @@ OBJDIR = objects
 INCDIR = .
 
 # Source files
-SRCS = dr_wav_analyser.c dr_wav_wrapper.c
+SRCS =\
+	analysis/analysis_free.c \
+	analysis/check_audio_quality.c \
+	analysis/check_bit_depth.c \
+	analysis/check_channels.c \
+	analysis/check_duration.c \
+	analysis/check_file_size.c \
+	analysis/dr_wav_analyser.c \
+	analysis/dr_wav_checker.c \
+	analysis/dr_wav_file_analyser.c \
+	dr_wav_wrapper.c \
+	analysis/drwav_print_analyser.c
+
 EXAMPLE_SRC = wav_analyser_example.c
 OBJS = $(SRCS:%.c=$(OBJDIR)/%.o)
 EXAMPLE_OBJ = $(OBJDIR)/$(EXAMPLE_SRC:%.c=%.o)
@@ -52,6 +64,7 @@ $(OBJDIR):
 
 # Compile source files
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
+	@mkdir -p $(dir $@)
 	@echo "$(YELLOW)Compiling $<...$(NC)"
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 

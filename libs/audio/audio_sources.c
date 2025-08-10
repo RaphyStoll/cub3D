@@ -87,7 +87,7 @@ static bool	create_openal_source(t_sound_source *source)
 	error = alGetError();
 	if (error != AL_NO_ERROR)
 	{
-		fprintf(stderr, "Error creating audio source: %s\n",
+		ft_dprintf(2, "Error creating audio source: %s\n",
 			audio_get_error_string(error));
 		return (false);
 	}

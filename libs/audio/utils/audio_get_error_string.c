@@ -4,7 +4,7 @@
 /*   audio_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
+/*                                                +#+#+#+#+#+   +#+            */
 /*   Created: 2025/08/01 23:06:00 by raphalme         #+#    #+#             */
 /*   Updated: 2025/08/01 23:06:00 by raphalme         ###   ########.fr       */
 /*                                                                            */
@@ -82,12 +82,12 @@ static void	print_openal_info(void)
 static bool	check_openal_extension(const char *extension)
 {
 	const char	*extensions;
-	char		*found;
+	const char	*found;
 
 	extensions = alGetString(AL_EXTENSIONS);
 	if (!extensions)
 		return (false);
-	found = strstr(extensions, extension);
+	found = ft_strnstr(extensions, extension, strlen(extensions));
 	return (found != NULL);
 }
 

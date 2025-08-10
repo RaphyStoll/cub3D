@@ -39,6 +39,16 @@ SRC_FILES      =	audio_buffers.c \
 					utils/max_sources_setup.c \
 					utils/wav_utils.c \
 					dr_wave/dr_wav_wrapper.c \
+					dr_wave/analysis/dr_wav_file_analyser.c \
+					dr_wave/analysis/dr_wav_checker.c \
+					dr_wave/analysis/drwav_print_analyser.c \
+					dr_wave/analysis/dr_wav_analyser.c \
+					dr_wave/analysis/check_audio_quality.c \
+					dr_wave/analysis/check_bit_depth.c \
+					dr_wave/analysis/check_channels.c \
+					dr_wave/analysis/check_duration.c \
+					dr_wave/analysis/check_file_size.c \
+					dr_wave/analysis/analysis_free.c \
 					audio_sources_stop.c
 
 
@@ -46,7 +56,7 @@ OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
 
 CC             = cc
 AR             = ar rcs
-CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR) -I$(LIBFTDIR)/includes -I../../includes -Idr_wave $(OPENAL_DEFINES)
+CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR) -I$(LIBFTDIR)/includes -I../../includes -Idr_wave $(OPENAL_DEFINES) -DDRWAV_ENABLE_ANALYZER=$(DRWAV_ENABLE_ANALYZER)
 DYNAMIC_FLAGS  = -fPIC -shared
 
 # OpenAL Soft configuration (static linking - self-contained)
@@ -144,9 +154,25 @@ fclean: clean
 re: fclean all
 
 # ------------------------------------------------------------------------------
+# Tests
+# ------------------------------------------------------------------------------
+drwav_tester: $(NAME_STATIC)
+	@echo "$(CYAN)Building dr_wav comprehensive tester...$(RESET)"
+	@$(CC) $(CFLAGS) -o ../../test/drwav_tester \
+		../../test/test_drwav_comprehensive.c \
+		$(NAME_STATIC) \
+		../../libs/libft/libft.a \
+		$(OPENAL_FLAGS) \
+		-lm
+	@echo "$(GREEN)dr_wav tester built successfully!$(RESET)"
+	@echo "$(YELLOW)Running dr_wav tests...$(RESET)"
+	@cd ../../test && ./drwav_tester
+	@echo "$(CYAN)dr_wav testing completed!$(RESET)"
+
+# ------------------------------------------------------------------------------
 # Phony
 # ------------------------------------------------------------------------------
-.PHONY: all so winliba winlibso clean fclean re openal-soft-build openal-soft-clean
+.PHONY: all so winliba winlibso clean fclean re openal-soft-build openal-soft-clean drwav_tester
 
 # Additional targets
 openal-soft-build: $(OPENAL_SOFT_LIB)
