@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 14:01:49 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/08 13:52:05 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/10 14:10:00 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,11 @@
 #  define DRWAV_ENABLE_ANALYZER 0
 # endif
 
-# ifdef __APPLE__
-#  include <OpenAL/al.h>
-# else
-#  include <AL/al.h>
-# endif
+// Unification: utiliser les headers OpenAL embarqués pour éviter
+// les divergences entre <AL/al.h> système et version locale.
+// audio_types.h utilise "openal-soft/include/AL/al.h".
+# include "../openal-soft/include/AL/al.h"
+# include "../openal-soft/include/AL/alc.h"
 
 # include "dr_wav.h"
 # include <stdbool.h>
