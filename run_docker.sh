@@ -19,16 +19,36 @@ run)
 	open -a XQuartz
 	sleep 2
 	xhost +localhost
-	echo "🟦 Démarrage de colima ..."
+	
+	echo "� Configuration PulseAudio ..."
+	brew services start pulseaudio 2>/dev/null || echo "PulseAudio déjà démarré"
+	
+	echo "�🟦 Démarrage de colima ..."
 	colima start
 	echo "🚀 Running container from image '$IMAGE_NAME'..."
-	docker run -it --rm --name "$CONTAINER_NAME" -v "$(pwd)":/app "$IMAGE_NAME"
+	docker run -it --rm --name "$CONTAINER_NAME" \
+		-v "$(pwd)":/app \
+		-e PULSE_RUNTIME_PATH=/run/user/$(id -u)/pulse \
+		-e PULSE_NATIVE_PATH=/run/user/$(id -u)/pulse/native \
+		-v /run/user/$(id -u)/pulse:/run/user/$(id -u)/pulse:rw \
+		-v /etc/machine-id:/etc/machine-id:ro \
+		--device /dev/snd \
+		"$IMAGE_NAME"
 	;;
 exec)
 	shift
 	echo "▶️ Running command in container: $@"
+	echo "🔊 Configuration PulseAudio ..."
+	brew services start pulseaudio 2>/dev/null || echo "PulseAudio déjà démarré"
 	colima start
-	docker run -it --rm --name "$CONTAINER_NAME" -v "$(pwd)":/app "$IMAGE_NAME" "$@"
+	docker run -it --rm --name "$CONTAINER_NAME" \
+		-v "$(pwd)":/app \
+		-e PULSE_RUNTIME_PATH=/run/user/$(id -u)/pulse \
+		-e PULSE_NATIVE_PATH=/run/user/$(id -u)/pulse/native \
+		-v /run/user/$(id -u)/pulse:/run/user/$(id -u)/pulse:rw \
+		-v /etc/machine-id:/etc/machine-id:ro \
+		--device /dev/snd \
+		"$IMAGE_NAME" "$@"
 	;;
 help | *)
 	echo "Usage: $0 [build|run|exec <command>]"

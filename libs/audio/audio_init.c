@@ -15,12 +15,53 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <unistd.h>
+#include <string.h>
 
 static bool	initialize_openal_context(t_audio_system *audio);
 static bool	allocate_audio_resources(t_audio_system *audio);
 static void	set_default_audio_settings(t_audio_system *audio);
 static void	cleanup_on_failure(t_audio_system *audio);
+static void	debug_list_audio_devices(void);
+
+/**
+ * @brief Debug function to list available audio devices
+ */
+static void	debug_list_audio_devices(void)
+{
+	const ALCchar *devices;
+	const ALCchar *device;
+
+	ft_dprintf(STDERR_FILENO, "[DEBUG] Available audio devices:\n");
+	
+	// Check if enumeration extension is available
+	if (alcIsExtensionPresent(NULL, "ALC_ENUMERATE_ALL_EXT"))
+	{
+		devices = alcGetString(NULL, ALC_ALL_DEVICES_SPECIFIER);
+	}
+	else if (alcIsExtensionPresent(NULL, "ALC_ENUMERATION_EXT"))
+	{
+		devices = alcGetString(NULL, ALC_DEVICE_SPECIFIER);
+	}
+	else
+	{
+		ft_dprintf(STDERR_FILENO, "  No device enumeration extension available\n");
+		return;
+	}
+
+	if (devices)
+	{
+		device = devices;
+		while (*device)
+		{
+			ft_dprintf(STDERR_FILENO, "  - %s\n", device);
+			device += strlen(device) + 1;
+		}
+	}
+	else
+	{
+		ft_dprintf(STDERR_FILENO, "  No devices found\n");
+	}
+}
 /**
  * @brief Initialize the audio system
  * @param audio Pointer to the audio system structure
@@ -63,12 +104,46 @@ bool	audio_init(t_audio_system *audio, int max_buffers, int max_sources)
  */
 static bool	initialize_openal_context(t_audio_system *audio)
 {
+	// Debug: list available devices
+	debug_list_audio_devices();
+	
+	// Try to open the default device first
 	audio->device = alcOpenDevice(NULL);
 	if (!audio->device)
 	{
-		ft_dprintf(STDERR_FILENO, "Error: Failed to open OpenAL device\n");
-		return (false);
+		ft_dprintf(STDERR_FILENO, "Warning: Failed to open default OpenAL device, trying fallback devices...\n");
+		
+		// Try different fallback device names
+		const char *fallback_devices[] = {
+			"Null Output",
+			"OpenAL Soft Null",
+			"Null",
+			NULL
+		};
+		
+		for (int i = 0; fallback_devices[i] != NULL; i++)
+		{
+			ft_dprintf(STDERR_FILENO, "Trying device: %s\n", fallback_devices[i]);
+			audio->device = alcOpenDevice(fallback_devices[i]);
+			if (audio->device)
+			{
+				ft_dprintf(STDERR_FILENO, "Info: Using audio device '%s' (silent mode)\n", fallback_devices[i]);
+				break;
+			}
+		}
+		
+		if (!audio->device)
+		{
+			ft_dprintf(STDERR_FILENO, "Error: Failed to open any OpenAL device\n");
+			return (false);
+		}
 	}
+	else
+	{
+		const ALCchar *device_name = alcGetString(audio->device, ALC_DEVICE_SPECIFIER);
+		ft_dprintf(STDERR_FILENO, "Info: Using audio device: %s\n", device_name ? device_name : "Unknown");
+	}
+	
 	audio->context = alcCreateContext((ALCdevice *)audio->device, NULL);
 	if (!audio->context)
 	{

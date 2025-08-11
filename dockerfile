@@ -28,7 +28,10 @@ RUN apt-get update && \
         valgrind \
         pkg-config \
         tree \
-        python3-pip && \
+        python3-pip \
+        pulseaudio-utils \
+        libpulse-dev \
+        libasound2-dev && \
     pip3 install requests norminette && \
     sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended && \
     chsh -s $(which zsh) && \
