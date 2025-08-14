@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   array_memory.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/28 00:00:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/14 17:54:44 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	*safe_malloc_array(size_t nmemb, size_t size, t_data *data)
 	{
 		if (data)
 			cleanup(data);
-		write(2, "Error: Memory allocation would overflow\n", 39);
+		(void)write(2, "Error: Memory allocation would overflow\n", 39);
 		exit(EXIT_FAILURE);
 	}
 	total_size = nmemb * size;

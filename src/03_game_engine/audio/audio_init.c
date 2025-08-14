@@ -8,7 +8,7 @@ static int	load_intro_sound(t_data *data);
 int	game_audio_init(t_data *data)
 {
 	if (!data)
-		return (0);
+		return (false);
 	
 	printf("[AUDIO] Initialisation du système audio...\n");
 	set_audio_defaults(data);
@@ -22,7 +22,7 @@ int	game_audio_init(t_data *data)
 
 static int	init_audio_system(t_data *data)
 {
-	if (!audio_init(&data->audio_system, 32, 16))
+	if (!audio_init(&data->audio_system, 32, 16, NULL))
 	{
 		ft_dprintf(STDERR_FILENO, "Error: Failed to initialize audio system\n");
 		return (false);
@@ -35,6 +35,7 @@ static int	init_audio_system(t_data *data)
 		audio_cleanup(&data->audio_system);
 		return (false);
 	}
+	ft_memset(data->audio_system.src, 0, sizeof(t_sources));
 	data->audio_initialized = 1;
 	printf_debug("Audio system initialized successfully\n");
 	return (true);

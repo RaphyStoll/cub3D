@@ -8,14 +8,13 @@ static void	check_game_events(t_data *data);
 int	game_audio_controller(t_data *data)
 {
 	if (!data || !data->audio_initialized)
-		return (0);
+		return (false);
 	
 	check_intro_music(data);
 	check_movement_sounds(data);
 	check_ambient_sounds(data);
 	check_game_events(data);
-	
-	return (1);
+	return (true);
 }
 
 void	game_check_intro_music(t_data *data)
@@ -28,7 +27,7 @@ int	game_toggle_all_sounds(t_data *data)
 	static bool	sounds_enabled = true;
 	
 	if (!data || !data->audio_initialized)
-		return (0);
+		return (false);
 	
 	if (sounds_enabled)
 	{
@@ -42,8 +41,7 @@ int	game_toggle_all_sounds(t_data *data)
 		printf_debug("Sounds re-enabled (P key pressed)\n");
 		sounds_enabled = true;
 	}
-	
-	return (1);
+	return (true);
 }
 
 static void	check_intro_music(t_data *data)
@@ -89,7 +87,5 @@ static void	check_ambient_sounds(t_data *data)
 static void	check_game_events(t_data *data)
 {
 	if (data->enemies && data->enemy_count > 0)
-	{
 		printf_debug("Enemies detected - combat music would trigger here\n");
-	}
 }

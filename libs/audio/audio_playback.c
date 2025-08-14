@@ -29,22 +29,13 @@ static void	apply_audio_effects(t_audio_system *audio);
  */
 bool	audio_play_source(t_audio_system *audio)
 {
-	ALint	source_state;
 	ALuint	source_id;
 
 	if (!validate_source_index(audio))
 		return (false);
-		
 	source_id = audio->sources[audio->src->source_index].source_id;
-	
-	// Vérifier et arrêter si déjà en cours
-	alGetSourcei(source_id, AL_SOURCE_STATE, &source_state);
-	if (source_state == AL_PLAYING)
-	{
-		alSourceStop(source_id);
-		alSourceRewind(source_id);
-	}
-	
+	alSourceStop(source_id);
+	alSourceRewind(source_id);
 	if (audio->sources[audio->src->source_index].is_3d)
 		apply_3d_positioning(audio);
 	apply_audio_effects(audio);
@@ -133,16 +124,9 @@ static void	apply_audio_effects(t_audio_system *audio)
 		volume = 1.0f;
 	if (pitch <= 0.0f)
 		pitch = 1.0f;
-	
-	// S'assurer que la source est arrêtée avant la configuration
-	alSourceStop(source_id);
-	alSourceRewind(source_id);
-	
 	audio->sources[source_index].volume = volume;
 	audio->sources[source_index].pitch = pitch;
 	audio->sources[source_index].looping = audio->src->looping;
-	
-	// Configuration dans l'ordre optimal pour Linux
 	alSourcei(source_id, AL_LOOPING, audio->src->looping ? AL_TRUE : AL_FALSE);
 	alSourcef(source_id, AL_GAIN, volume);
 	alSourcef(source_id, AL_PITCH, pitch);

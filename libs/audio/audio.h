@@ -5,7 +5,7 @@
 # include "../libft/includes/libft.h"
 # include <stdbool.h>
 
-bool		audio_init(t_audio_system *audio, int max_buffers, int max_sources);
+bool            audio_init(t_audio_system *audio, int max_buffers, int max_sources, const char *device_name);
 void		audio_cleanup(t_audio_system *audio);
 int			audio_load_sound(t_audio_system *audio, const char *file_path);
 void		audio_unload_sound(t_audio_system *audio, int buffer_index);

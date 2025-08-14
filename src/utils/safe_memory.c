@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   safe_memory.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/01 11:14:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:14:55 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/14 17:55:15 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	*safe_malloc(size_t size, t_data *data)
 	{
 		if (data)
 			cleanup(data);
-		write(2, ERROR_MALLOC, ft_strlen(ERROR_MALLOC));
+		(void)write(2, ERROR_MALLOC, ft_strlen(ERROR_MALLOC));
 		exit(EXIT_FAILURE);
 	}
 	return (ptr);

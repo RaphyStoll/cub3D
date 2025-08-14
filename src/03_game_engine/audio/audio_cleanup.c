@@ -40,9 +40,7 @@ static void	stop_all_sounds(t_data *data)
 static void	cleanup_sounds(t_data *data)
 {
 	if (data->intro_sound_id >= 0)
-	{
 		printf_debug("Intro sound stopped and cleaned\n");
-	}
 }
 
 static void	cleanup_audio_system(t_data *data)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/02 15:10:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/02 15:13:11 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/14 17:55:07 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ static void	check_memory_linux(t_data *data)
 	stat = fopen("/proc/self/stat", "r");
 	if (stat)
 	{
-		fscanf(stat, "%*d %*s %*c %*d %*d %*d %*d %*d %*u %*u \
+		(void)fscanf(stat, "%*d %*s %*c %*d %*d %*d %*d %*d %*u %*u \
 			%*u %*u %*u %*u %*u %*d %*d %*d %*d %*d %*d %*u %lu", &vm_size);
 		fclose(stat);
 		ft_printf("Memory usage: %lu KB\n", vm_size / 1024);
