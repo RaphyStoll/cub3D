@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   audio_background.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/14 20:09:23 by raphalme          #+#    #+#             */
+/*   Updated: 2025/08/14 20:10:00 by raphalme         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 static int	create_music_source(t_data *data);
@@ -45,7 +57,7 @@ static int	create_music_source(t_data *data)
 	int	source_id;
 
 	source_id = audio_create_source(&data->audio_system, data->intro_sound_id,
-		false);
+			false);
 	if (source_id < 0)
 	{
 		ft_dprintf(STDERR_FILENO, "Error: Failed to create audio source\n");

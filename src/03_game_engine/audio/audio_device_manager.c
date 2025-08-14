@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   audio_device_manager.c                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/14 20:33:17 by raphalme          #+#    #+#             */
+/*   Updated: 2025/08/14 20:33:46 by raphalme         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 #ifdef __APPLE__
@@ -6,8 +18,8 @@
 #endif
 
 static const char	*get_system_default_device(void);
-static void	print_available_devices(void);
-static int	init_with_best_device(t_data *data);
+static void			print_available_devices(void);
+static int			init_with_best_device(t_data *data);
 
 int	game_manage_audio_device(t_data *data, int action)
 {
@@ -63,7 +75,7 @@ static int	init_with_best_device(t_data *data)
 	const char	*device_name;
 	ALenum		al_err;
 
-	printf("[AUDIO] ==> Initialisation du système audio avec le meilleur device\n");
+	printf("[AUDIO] ==> Init système audio avec le meilleur device\n");
 	print_available_devices();
 	device_name = get_system_default_device();
 	if (!device_name)
@@ -85,5 +97,3 @@ static int	init_with_best_device(t_data *data)
 	printf("[AUDIO] ✅ Système audio initialisé avec succès\n");
 	return (true);
 }
-
-

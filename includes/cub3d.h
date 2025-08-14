@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/14 17:51:26 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/14 20:24:06 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -297,5 +297,9 @@ void			game_run_full_audio_diagnostics(t_audio_system *audio);
 // Audio device management functions
 int				game_audio_init_with_best_device(t_data *data);
 void			game_print_audio_routing_info(t_data *data);
+int				game_toggle_all_sounds(t_data *data);
+void			game_check_intro_music(t_data *data);
+void			check_intro_music(t_data *data);
+int				game_audio_controller(t_data *data);
 
 #endif

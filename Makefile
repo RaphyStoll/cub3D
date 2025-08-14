@@ -193,6 +193,9 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/audio/audio_controller.c \
 		   03_game_engine/audio/audio_device_manager.c \
 		   03_game_engine/audio/audio_routing.c \
+		   03_game_engine/audio/check_audio.c \
+		   03_game_engine/audio/game_check_intro_music.c \
+		   03_game_engine/audio/game_toggle_all_sounds.c \
 		   03_game_engine/perform_bilinear.c \
 		   03_game_engine/perform_bilinear_optimized.c \
 
