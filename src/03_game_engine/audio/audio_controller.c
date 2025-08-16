@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/14 20:10:40 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/14 20:32:39 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/16 18:15:46 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static void	check_movement_sounds(t_data *data);
 static void	check_ambient_sounds(t_data *data);
 static void	check_game_events(t_data *data);
 
-int	game_audio_controller(t_data *data)
+bool	game_audio_controller(t_data *data)
 {
 	if (!data || !data->audio_initialized)
 		return (false);
