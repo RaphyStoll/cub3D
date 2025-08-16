@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   audio_sources_stop.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/16 17:09:26 by raphalme          #+#    #+#             */
+/*   Updated: 2025/08/16 17:09:47 by raphalme         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../audio/audio.h"
 #include <stdio.h>
 
@@ -10,7 +22,6 @@ int	audio_stop_all_sources(t_audio_system *audio)
 {
 	if (!audio || !audio->initialized)
 		return (0);
-	
 	stop_all_active_sources(audio);
 	printf("All audio sources stopped\n");
 	return (1);
@@ -22,7 +33,6 @@ static void	stop_all_active_sources(t_audio_system *audio)
 
 	if (!audio->sources || audio->source_count == 0)
 		return ;
-	
 	i = 0;
 	while (i < audio->source_count)
 	{
@@ -38,7 +48,6 @@ static void	stop_single_source(t_sound_source *source)
 {
 	if (!source || source->source_id == 0)
 		return ;
-	
 	alSourceStop(source->source_id);
 	reset_source_state(source);
 	cleanup_source_buffers(source);

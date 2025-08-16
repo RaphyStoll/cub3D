@@ -20,12 +20,8 @@ static void	apply_audio_effects(t_audio_system *audio);
 
 /**
  * @brief Play a sound from a source with optional 3D positioning and effects
- * @param audio Pointer to the audio system (contains t_sources *src with all params)
+ * @param audio Pointer to the audio system
  * @return true if successful, false otherwise
- * 
- * Plays audio from the specified source with configurable positioning
- * and effects. All parameters are passed through audio->src structure
- * to respect the 4 variables per function limit of 42.
  */
 bool	audio_play_source(t_audio_system *audio)
 {
@@ -44,11 +40,6 @@ bool	audio_play_source(t_audio_system *audio)
 	return (true);
 }
 
-/**
- * @brief Validate that a source index is valid and usable
- * @param audio Pointer to the audio system
- * @return true if valid, false otherwise
- */
 static bool	validate_source_index(t_audio_system *audio)
 {
 	if (!audio)
@@ -66,11 +57,6 @@ static bool	validate_source_index(t_audio_system *audio)
 	return (true);
 }
 
-/**
- * @brief Update the internal playing state of a source
- * @param audio Pointer to the audio system
- * @param playing Whether the source is playing
- */
 static void	update_source_state(t_audio_system *audio, bool playing)
 {
 	int	source_index;
@@ -85,10 +71,6 @@ static void	update_source_state(t_audio_system *audio, bool playing)
 		printf("Stopped source %d\n", source_index);
 }
 
-/**
- * @brief Apply 3D positioning to a source
- * @param audio Pointer to the audio system
- */
 static void	apply_3d_positioning(t_audio_system *audio)
 {
 	int		source_index;
@@ -103,10 +85,6 @@ static void	apply_3d_positioning(t_audio_system *audio)
 		audio->src->z);
 }
 
-/**
- * @brief Apply audio effects (volume, pitch, looping) to a source
- * @param audio Pointer to the audio system
- */
 static void	apply_audio_effects(t_audio_system *audio)
 {
 	int		source_index;
@@ -127,7 +105,10 @@ static void	apply_audio_effects(t_audio_system *audio)
 	audio->sources[source_index].volume = volume;
 	audio->sources[source_index].pitch = pitch;
 	audio->sources[source_index].looping = audio->src->looping;
-	alSourcei(source_id, AL_LOOPING, audio->src->looping ? AL_TRUE : AL_FALSE);
+	if (audio->src->looping)
+		alSourcei(source_id, AL_LOOPING, AL_TRUE);
+	else
+		alSourcei(source_id, AL_LOOPING, AL_FALSE);
 	alSourcef(source_id, AL_GAIN, volume);
 	alSourcef(source_id, AL_PITCH, pitch);
 }

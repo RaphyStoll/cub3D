@@ -18,6 +18,7 @@ static int	find_free_source_slot(t_audio_system *audio);
 static bool	create_openal_source(t_sound_source *source);
 static void	configure_source_properties(t_sound_source *source, bool is_3d);
 static void	setup_source_defaults(t_sound_source *source, int buffer_index);
+
 /**
  * @brief Create a new audio source
  * @param audio Pointer to the audio system
@@ -52,16 +53,9 @@ int	audio_create_source(t_audio_system *audio, int buffer_index, bool is_3d)
 		audio->buffers[buffer_index].buffer_id);
 	if (source_slot == audio->source_count)
 		audio->source_count++;
-	printf("Created audio source %d for buffer %d (%s)\n",
-		source_slot, buffer_index, is_3d ? "3D" : "2D");
 	return (source_slot);
 }
 
-/**
- * @brief Find a free slot in the sources array
- * @param audio Pointer to the audio system
- * @return Free slot index, or -1 if no slot available
- */
 static int	find_free_source_slot(t_audio_system *audio)
 {
 	int	slot;
@@ -74,11 +68,6 @@ static int	find_free_source_slot(t_audio_system *audio)
 	return (slot);
 }
 
-/**
- * @brief Create an OpenAL source object
- * @param source Pointer to the source structure
- * @return true if successful, false otherwise
- */
 static bool	create_openal_source(t_sound_source *source)
 {
 	ALenum	error;
@@ -94,11 +83,6 @@ static bool	create_openal_source(t_sound_source *source)
 	return (true);
 }
 
-/**
- * @brief Configure source properties based on 2D/3D mode
- * @param source Pointer to the source structure
- * @param is_3d Whether this source should use 3D positioning
- */
 static void	configure_source_properties(t_sound_source *source, bool is_3d)
 {
 	source->is_3d = is_3d;
@@ -115,8 +99,6 @@ static void	configure_source_properties(t_sound_source *source, bool is_3d)
 		alSourcei(source->source_id, AL_SOURCE_RELATIVE, AL_TRUE);
 		alSource3f(source->source_id, AL_POSITION, 0.0f, 0.0f, 0.0f);
 	}
-	
-	// Configuration spécifique pour Linux - éviter les artefacts audio
 	alSourcef(source->source_id, AL_MIN_GAIN, 0.0f);
 	alSourcef(source->source_id, AL_MAX_GAIN, 1.0f);
 	alSourcef(source->source_id, AL_CONE_INNER_ANGLE, 360.0f);
@@ -124,11 +106,6 @@ static void	configure_source_properties(t_sound_source *source, bool is_3d)
 	alSourcef(source->source_id, AL_CONE_OUTER_GAIN, 1.0f);
 }
 
-/**
- * @brief Set up default source parameters
- * @param source Pointer to the source structure
- * @param buffer_index Index of the associated buffer
- */
 static void	setup_source_defaults(t_sound_source *source, int buffer_index)
 {
 	source->in_use = true;
@@ -142,5 +119,4 @@ static void	setup_source_defaults(t_sound_source *source, int buffer_index)
 	source->pitch = 1.0f;
 	alSourcef(source->source_id, AL_GAIN, source->volume);
 	alSourcef(source->source_id, AL_PITCH, source->pitch);
-	// Ne pas définir AL_LOOPING ici - sera configuré au moment du play
 }

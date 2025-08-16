@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 00:00:00 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/08/02 02:12:09 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/16 17:09:12 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,17 +84,14 @@ typedef struct s_audio_system
 	// OpenAL context
 	void			*device;
 	void			*context;
-	
 	// Audio resources
 	t_sound_buffer	*buffers;
 	t_sound_source	*sources;
-	
 	// Counts and limits
 	int				max_buffers;
 	int				max_sources;
 	int				buffer_count;
 	int				source_count;
-	
 	// Global settings
 	float			master_volume;
 	bool			enabled;

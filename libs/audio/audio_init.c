@@ -17,12 +17,14 @@
 #include <unistd.h>
 #include <string.h>
 
-static bool	initialize_openal_context(t_audio_system *audio, const char *device_name);
+static bool	initialize_openal_context(t_audio_system *audio,
+				const char *device_name);
 static bool	allocate_audio_resources(t_audio_system *audio);
 static void	set_default_audio_settings(t_audio_system *audio);
 static void	print_device_list(void);
 
-bool	audio_init(t_audio_system *audio, int max_buf, int max_src, const char *dev)
+bool	audio_init(t_audio_system *audio, int max_buf, int max_src,
+			const char *dev)
 {
 	if (!audio)
 		return (false);
@@ -35,6 +37,7 @@ bool	audio_init(t_audio_system *audio, int max_buf, int max_src, const char *dev
 	audio->buffers = NULL;
 	audio->sources = NULL;
 	audio->initialized = false;
+	print_device_list();
 	if (!initialize_openal_context(audio, dev))
 		return (false);
 	if (!allocate_audio_resources(audio))
@@ -44,7 +47,8 @@ bool	audio_init(t_audio_system *audio, int max_buf, int max_src, const char *dev
 	}
 	set_default_audio_settings(audio);
 	audio->initialized = true;
-	printf("Audio system initialized: %d buffers, %d sources\n", max_buf, max_src);
+	printf("Audio system initialized: %d buffers, %d sources\n",
+		max_buf, max_src);
 	return (true);
 }
 
@@ -74,34 +78,27 @@ static bool	initialize_openal_context(t_audio_system *audio, const char *dev)
 	const ALCchar	*name;
 	ALCenum			err;
 
-	print_device_list();
 	if (dev && *dev)
 		audio->device = alcOpenDevice(dev);
 	if (!audio->device)
 		audio->device = alcOpenDevice(NULL);
 	if (!audio->device)
-	{
-		ft_dprintf(STDERR_FILENO, "Error: OpenAL device open fail\n");
-		return (false);
-	}
+		return (ft_dprintf(2, "Error: OpenAL device open fail\n"), false);
 	name = alcGetString(audio->device, ALC_DEVICE_SPECIFIER);
-	ft_dprintf(STDERR_FILENO, "Info: Using audio device: %s\n", name ? name : "Unknown");
+	if (!name)
+		name = "Unknown";
+	ft_dprintf(STDERR_FILENO, "Info: Using audio device: %s\n", name);
 	audio->context = alcCreateContext((ALCdevice *)audio->device, NULL);
 	if (!audio->context)
-		return (ft_dprintf(STDERR_FILENO, "Error: Context create fail\n"), false);
+		return (ft_dprintf(2, "Error: Context create fail\n"), false);
 	if (!alcMakeContextCurrent((ALCcontext *)audio->context))
-		return (ft_dprintf(STDERR_FILENO, "Error: Make context current fail\n"), false);
+		return (ft_dprintf(2, "Error: Make context current fail\n"), false);
 	err = alGetError();
 	if (err != AL_NO_ERROR)
-		ft_dprintf(STDERR_FILENO, "[AUDIO] Warn: error after context: %d\n", err);
+		ft_dprintf(2, "[AUDIO] Warn: error after context: %d\n", err);
 	return (true);
 }
 
-/**
- * @brief Allocate memory for audio buffers and sources
- * @param audio Pointer to the audio system
- * @return true if successful, false otherwise
- */
 static bool	allocate_audio_resources(t_audio_system *audio)
 {
 	if (!audio)
@@ -123,10 +120,6 @@ static bool	allocate_audio_resources(t_audio_system *audio)
 	return (true);
 }
 
-/**
- * @brief Set default audio system settings
- * @param audio Pointer to the audio system
- */
 static void	set_default_audio_settings(t_audio_system *audio)
 {
 	ALfloat	o[6];

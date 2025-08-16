@@ -22,7 +22,7 @@ static bool	wav_init_from_file(const char *filepath, drwav *wav);
 static bool	wav_select_openal_format(const drwav *wav, ALenum *format);
 static void	wav_read_all_frames_s16(drwav *wav, drwav_int16 *samples);
 static bool	wav_alloc_samples(const drwav *wav, drwav_int16 **out_samples,
-		drwav_uint64 *out_total_samples);
+				drwav_uint64 *out_total_samples);
 
 bool	drwav_load_wav_file(const char *filepath, t_wav_buffer *buf)
 {
@@ -83,7 +83,8 @@ static void	wav_read_all_frames_s16(drwav *wav, drwav_int16 *samples)
 
 	if (!wav || !samples)
 		return ;
-	frames_read = drwav_read_pcm_frames_s16(wav, wav->totalPCMFrameCount, samples);
+	frames_read = drwav_read_pcm_frames_s16(wav, wav->totalPCMFrameCount,
+			samples);
 	if (frames_read != wav->totalPCMFrameCount)
 		ft_dprintf(2, "WARNING: Read %llu frames, expected %llu\n",
 			frames_read, wav->totalPCMFrameCount);
