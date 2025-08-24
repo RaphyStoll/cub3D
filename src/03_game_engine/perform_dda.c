@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 19:15:30 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 19:15:40 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/24 13:58:44 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 13:59:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,11 +99,21 @@ static int	check_map_bounds(t_ray *ray, t_data *data)
 
 static int	check_wall_hit(t_ray *ray, t_data *data)
 {
-	char	cell;
 
-	cell = data->map.grid[ray->map_y][ray->map_x];
-	ray->hit_type = cell;
-	if (cell == '1' || cell == 'M')
-		return (1);
-	return (0);
+		char cell = data->map.grid[ray->map_y][ray->map_x];
+		ray->hit_type = cell;
+		if (cell == '1' || cell == 'M')
+			return (1);
+		if (cell == 'D')
+		{
+			// Vérifie si la porte est ouverte
+			if (is_door_passable(data, ray->map_x, ray->map_y))
+			{
+				// Porte ouverte, le rayon continue
+				return (0);
+			}
+			// Porte fermée ou en animation, le rayon s'arrête
+			return (1);
+		}
+		return (0);
 }

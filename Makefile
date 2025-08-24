@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/24 13:29:03 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/24 14:14:11 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -198,6 +198,8 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/audio/game_toggle_all_sounds.c \
 		   03_game_engine/perform_bilinear.c \
 		   03_game_engine/perform_bilinear_optimized.c \
+		   03_game_engine/doors/doors.c \
+		   03_game_engine/doors/doors_utils.c \
 
 
 

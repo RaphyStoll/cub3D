@@ -45,6 +45,7 @@ bool	render_3d(t_data *data)
 
 static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
 {
+	return ;
 	printf("Center ray: "
 		"dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n",
 		ray->perp_wall_dist, l_h, d_s, d_e, ray->map_x, ray->map_y);
@@ -66,12 +67,19 @@ static void render_column(t_data *data, t_ray *ray, int x)
 	{
 		print_ray(ray, line_height, draw_start, draw_end);
 	}
-	y = draw_start;
-	while (y <= draw_end)
+	if (ray->hit_type == 'D')
 	{
-		color = select_wall_color(data, ray, y, line_height);
-		my_mlx_pixel_put(&data->img, x, y, color);
-		y++;
+		draw_door(data, ray, x);
+	}
+	else
+	{
+		y = draw_start;
+		while (y <= draw_end)
+		{
+			color = select_wall_color(data, ray, y, line_height);
+			my_mlx_pixel_put(&data->img, x, y, color);
+			y++;
+		}
 	}
 	data->z_buffer[x] = ray->perp_wall_dist;
 }

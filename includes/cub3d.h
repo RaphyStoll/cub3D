@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 10:36:44 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/24 14:12:40 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 14:13:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,14 @@
 # define ENTITY_TYPE_SPRITE 0
 # define ENTITY_TYPE_ENEMY 1
 
+# define MAX_DOORS 50
+# define DOOR_OPEN_SPEED 0.05
+# define DOOR_OPEN_TIME 40
+# define DOOR_CLOSE_DELAY 100
+# define DOOR_TYPE_SLIDING 0
+# define DOOR_TYPE_DOUBLE_HINGED 1
+# define DEFAULT_DOOR_TYPE DOOR_TYPE_SLIDING
+
 // Macros de transparence pour les sprites
 # define SPRITE_2_TRANSPARENCY 0.75  // 75% de transparence
 # define SPRITE_3_TRANSPARENCY 0.25  // 25% de transparence
@@ -142,7 +150,7 @@ void			check_alloc(void *ptr, t_data *data);
 void			*safe_malloc(size_t size, t_data *data);
 void			*safe_malloc_array(size_t count, size_t size, t_data *data);
 int				is_empty_line(char *line);
-void			detect_doors(t_data *data);
+int				detect_doors(t_data *data);
 int				handle_wall_texture(t_data *data, char **tokens);
 int				handle_floor_ceiling(t_data *data, char **tokens, char *line);
 int				handle_door_sprite(t_data *data, char **tokens);
@@ -300,6 +308,13 @@ void			game_print_audio_routing_info(t_data *data);
 int				game_toggle_all_sounds(t_data *data);
 void			game_check_intro_music(t_data *data);
 void			check_intro_music(t_data *data);
-bool				game_audio_controller(t_data *data);
+bool			game_audio_controller(t_data *data);
+
+int				is_adjacent_to_door(t_data *data, int *door_index);
+void			determine_player_door_side(t_data *data, int door_index);
+void			toggle_door(t_data *data);
+void			update_doors(t_data *data);
+int				is_door_passable(t_data *data, int x, int y);
+void			draw_door(t_data *data, t_ray *ray, int x);
 
 #endif

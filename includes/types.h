@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/02 01:18:31 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/24 13:53:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 14:12:40 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -277,7 +277,6 @@ typedef struct s_keys
 	bool	v;
 }	t_keys;
 
-// Optimizations pour le blur effect
 # define BLUR_LOOKUP_SIZE 1024
 # define BLUR_CACHE_SIZE 16
 
@@ -344,6 +343,7 @@ typedef struct s_ray
 	int		draw_start;
 	int		draw_end;
 	int		reflection_count;
+	double		door_open_offset;
 	char	hit_type;
 	char	final_wall_type;
 }	t_ray;

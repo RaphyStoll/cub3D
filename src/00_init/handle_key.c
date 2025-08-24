@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   handle_key.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/08/02 14:43:32 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/24 14:03:00 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 14:03:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../libs/player_move/player_move.h"
 #include "../../libs/render2d/render_2d.h"
 #include "cub3d.h"
+
 
 static void	move_key(const int keycode, t_data *data);
 static void	arrow_keys(const int keycode, t_data *data);
@@ -83,7 +84,10 @@ static void	other_key(const int keycode, t_data *data)
 		data->minimap_enabled = !data->minimap_enabled;
 	}
 	else if (keycode == KEY_E)
+	{
 		data->keys.e = true;
+		toggle_door(data);
+	}
 	else if (keycode == KEY_V)
 		data->keys.v = true;
 	else if (keycode == KEY_7)

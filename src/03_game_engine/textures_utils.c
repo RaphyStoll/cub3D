@@ -6,13 +6,16 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 15:26:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 16:28:16 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/24 13:56:40 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <math.h>
 #include "types.h"
 #include "cub3d.h"
+
+
+void draw_door(t_data *data, t_ray *ray, int x);
 
 static t_img	*get_wall_texture(t_data *data, t_ray *ray);
 static double	calculate_wall_x(t_data *data, t_ray *ray);
