@@ -18,6 +18,7 @@ static const char	*get_openal_error_description(ALenum error);
 static void			print_openal_info(void);
 static bool			check_openal_extension(const char *extension);
 static void	log_audio_operation(const char *operation, bool success);
+
 /**
  * @brief Get a human-readable string for an OpenAL error code
  * @param error OpenAL error code
@@ -38,11 +39,6 @@ const char	*audio_get_error_string(ALenum error)
 	return ("Unknown OpenAL error");
 }
 
-/**
- * @brief Get detailed description for specific OpenAL errors
- * @param error OpenAL error code
- * @return Error description string or NULL if unknown
- */
 static const char	*get_openal_error_description(ALenum error)
 {
 	if (error == AL_NO_ERROR)
@@ -60,9 +56,6 @@ static const char	*get_openal_error_description(ALenum error)
 	return (NULL);
 }
 
-/**
- * @brief Print OpenAL implementation information
- */
 static void	print_openal_info(void)
 {
 	printf("OpenAL Vendor: %s\n", alGetString(AL_VENDOR));
@@ -74,11 +67,6 @@ static void	print_openal_info(void)
 		printf("Float32 extension: Not available\n");
 }
 
-/**
- * @brief Check if an OpenAL extension is available
- * @param extension Extension name to check
- * @return true if available, false otherwise
- */
 static bool	check_openal_extension(const char *extension)
 {
 	const char	*extensions;
@@ -91,11 +79,6 @@ static bool	check_openal_extension(const char *extension)
 	return (found != NULL);
 }
 
-/**
- * @brief Log an audio operation result
- * @param operation Description of the operation
- * @param success Whether the operation succeeded
- */
 static void	log_audio_operation(const char *operation, bool success)
 {
 	if (success)

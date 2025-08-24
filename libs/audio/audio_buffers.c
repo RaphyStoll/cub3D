@@ -20,7 +20,6 @@ static bool	process_audio_file(t_buffer_data *buf_data);
 static void	finalize_buffer_loading(t_audio_system *audio, int slot,
 				t_buffer_data *buf_data);
 static void	log_loading_result(const char *file_path, int slot);
-static bool	validate_unload_params(t_audio_system *audio, int buffer_index);
 
 /**
  * @brief Load a sound file and create an OpenAL buffer
