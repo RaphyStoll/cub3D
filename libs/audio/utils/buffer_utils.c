@@ -111,7 +111,7 @@ static void debug_dump_pcm16(const t_buffer_data *buf_data)
 		ft_dprintf(2, "[AUDIO][WARN] PCM data semble contenir l'entête RIFF !\n");
 	if (buf_data->format != AL_FORMAT_MONO16 && buf_data->format != AL_FORMAT_STEREO16)
 	{
-		ft_dprintf(1, "[AUDIO][DEBUG] Dump PCM ignoré (format=%d pas 16-bit)\n", buf_data->format);
+		ft_dprintf(1, "[AUDIO][DEBUG] Dump PCM ignoré (format= %d pas 16-bit)\n", buf_data->format);
 		return ;
 	}
 	samples = (const int16_t *)buf_data->audio_data;
@@ -121,8 +121,12 @@ static void debug_dump_pcm16(const t_buffer_data *buf_data)
 		frames_to_show = (frames_to_show * 2 <= total_samples) ? frames_to_show : total_samples / 2;
 	else
 		frames_to_show = (frames_to_show <= total_samples) ? frames_to_show : total_samples;
-	ft_dprintf(1, "[AUDIO][DUMP] Premiers %d frames (%s) :\n", frames_to_show,
-		buf_data->format == AL_FORMAT_STEREO16 ? "stereo" : "mono");
+	if (buf_data->format == AL_FORMAT_STEREO16)
+		ft_dprintf(1, "[AUDIO][DUMP] Premiers %d frames (stereo) :\n", frames_to_show);
+	else if (buf_data->format == AL_FORMAT_MONO16)
+		ft_dprintf(1, "[AUDIO][DUMP] Premiers %d frames (MONO) :\n", frames_to_show);
+	else
+		ft_dprintf(1, "[AUDIO][DUMP] isn't 16 bites format");
 	for (int i = 0; i < frames_to_show; ++i)
 	{
 		if (buf_data->format == AL_FORMAT_STEREO16)
@@ -130,7 +134,6 @@ static void debug_dump_pcm16(const t_buffer_data *buf_data)
 		else
 			ft_dprintf(1, "F%02d: %6d\n", i, samples[i]);
 	}
-	// Stats globales sur les 2048 premiers samples (ou moins)
 	int limit = total_samples < 2048 ? total_samples : 2048;
 	for (int i = 0; i < limit; ++i)
 	{
@@ -153,11 +156,8 @@ static bool	create_openal_buffer(t_buffer_data *buf_data)
 {
 	ALenum	error;
 
-	// Affichage des informations de debug pour diagnostic
 	ft_dprintf(1, "Creating OpenAL buffer: format=%d, size=%d, freq=%d\n",
 		buf_data->format, buf_data->size, buf_data->frequency);
-
-	// Debug : afficher les premiers octets du buffer audio
 	ft_dprintf(1, "Audio buffer first 32 bytes (hex): ");
 	for (int i = 0; i < 32 && i < buf_data->size; i++)
 	{
