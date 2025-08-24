@@ -148,7 +148,7 @@ clean:
 fclean: clean
 	@echo "$(BLUE) [audio lib] Cleaning...$(RESET)"
 	@rm -f $(NAME_STATIC) $(NAME_DYNAMIC) $(NAME_MACOS) > /dev/null 2>&1
-	@rm -rf $(OPENAL_SOFT_DIR)/build $(OPENAL_SOFT_LIB) > /dev/null 2>&1
+	#@rm -rf $(OPENAL_SOFT_DIR)/build $(OPENAL_SOFT_LIB) > /dev/null 2>&1
 	@echo "$(RED) [audio lib] Clean done!$(RESET)"
 
 re: fclean all

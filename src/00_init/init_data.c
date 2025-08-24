@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 14:37:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/02 01:11:50 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/24 13:27:50 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 13:28:31 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	init_data(t_data *data)
 	data->enemies = NULL;
 	data->blur_dirty = false;
 	init_aa(data);
-	game_audio_init(data);
+	//game_audio_init(data);
 	if (DEBUG_MODE)
 		data->debug_mode = 1;
 	printf_debug("Data initialized successfully\n");
