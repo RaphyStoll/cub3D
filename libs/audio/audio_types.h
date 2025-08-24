@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 00:00:00 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/08/16 17:09:12 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/24 11:16:59 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,9 @@
 
 # include <stdbool.h>
 
-# include "openal-soft/include/AL/al.h"
-# include "openal-soft/include/AL/alc.h"
+#  include "AL/al.h"
+#  include "AL/alc.h"
+
 
 // Sound buffer structure
 typedef struct s_sound_buffer
@@ -82,8 +83,8 @@ typedef struct s_buffer_data
 typedef struct s_audio_system
 {
 	// OpenAL context
-	void			*device;
-	void			*context;
+	ALCdevice		*device;
+	ALCcontext		*context;
 	// Audio resources
 	t_sound_buffer	*buffers;
 	t_sound_source	*sources;

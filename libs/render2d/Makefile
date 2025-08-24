@@ -31,7 +31,9 @@ OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
 
 CC             = cc
 AR             = ar rcs
-CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR)
+openal-soft-include ?= ../../libs/audio/openal-soft/include
+
+CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR) -I$(openal-soft-include)
 DYNAMIC_FLAGS  = -fPIC -shared
 
 UNAME_S := $(shell uname -s)
