@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/24 13:53:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 14:12:40 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/24 14:54:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -369,6 +369,7 @@ typedef struct s_draw_params
 typedef struct s_map
 {
 	char	**grid;
+	char	**backup;
 	int		width;
 	int		height;
 	char	*north_texture;

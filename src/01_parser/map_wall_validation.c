@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 16:43:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 16:44:04 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/24 15:04:41 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 15:18:44 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,19 +21,27 @@ static int	validate_border_columns(t_data *data);
  * @param data Game data structure
  * @return 0 if valid, 1 if invalid
  */
-int	validate_map_walls(t_data *data)
+int validate_map_walls(t_data *data)
 {
-	int	zero_total;
-	int	zero_visited;
-	int	x;
-	int	y;
+	int zero_total;
+	int zero_visited;
+	int x;
+	int y;
 
+	printf_debug("=== MAP BEFORE SAVE ===\n");
+	print_map_debug(data);
+	data->map.backup = backup_map_grid(data);
+	if (!data->map.backup)
+	return (1);
 	if ((!data || !data->map.grid) && check_map_minimum_size(data)
-		&& validate_border_rows(data) && validate_border_columns(data))
-		return (1);
+	&& validate_border_rows(data) && validate_border_columns(data))
+	return (1);
 	zero_total = count_total_zeros(data, &x, &y);
 	if (zero_total == 0)
+	{
+		free_map_backup(data->map.backup, data->map.height);
 		return (0);
+	}
 	zero_visited = 0;
 	while (zero_total > 0)
 	{
@@ -42,9 +50,12 @@ int	validate_map_walls(t_data *data)
 	}
 	printf_debug("Map after floodfill\n");
 	print_map_debug(data);
-	restore_map_after_flood_fill(data);
+	restore_map_after_flood_fill(data, data->map.backup);
+	free_map_backup(data->map.backup, data->map.height);
+	printf_debug("=== MAP AFTER RESTORE ===\n");
+	print_map_debug(data);
 	if (zero_visited == 0)
-		return (restore_map_after_flood_fill(data), 0);
+		return (restore_map_after_flood_fill(data, data->map.backup), 0);
 	if (zero_total == 0 && zero_visited > 0)
 		return (0);
 	return (1);

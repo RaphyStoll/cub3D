@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 16:42:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 16:43:04 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/24 15:24:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 15:43:03 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,6 +119,9 @@ int	parse_map(t_data *data, char *file_path)
 	if (flood_fill_validation(data, (int)(data->player.pos_x - 0.5),
 		(int)(data->player.pos_y - 0.5)))
 		return (1);
+	data->map.grid = data->map.backup;
+	printf_debug("=== END OF FLOODFILL ===");
+	print_map_debug(data);
 	if (initialize_game_objects(data))
 		return (1);
 	if (initialize_sprites(data))

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 13:25:22 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 13:25:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/24 15:24:58 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 15:25:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 
 int	render_key(t_data *data)
 {
+	(void)data;
 	//game_check_intro_music(data);
 	render_3d(data);
 	return (0);

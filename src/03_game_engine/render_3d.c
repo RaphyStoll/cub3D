@@ -15,6 +15,15 @@ static void		clear_image(t_data *data);
 static void		calculate_fps(t_data *data);
 static void		draw_fps_counter(t_data *data);
 
+static int is_door_at(t_data *data, int map_x, int map_y)
+{
+	for (int i = 0; i < data->door_count; i++)
+	{
+		if (data->doors[i].x == map_x && data->doors[i].y == map_y)
+			return 1;
+	}
+	return 0;
+}
 bool	render_3d(t_data *data)
 {
 	int		x;
@@ -67,10 +76,12 @@ static void render_column(t_data *data, t_ray *ray, int x)
 	{
 		print_ray(ray, line_height, draw_start, draw_end);
 	}
-	if (ray->hit_type == 'D')
-	{
+	// Assigner les valeurs calculées à la structure ray
+	ray->line_height = line_height;
+	ray->draw_start = draw_start;
+	ray->draw_end = draw_end;
+	if (ray->hit_type == 'D' || is_door_at(data, ray->map_x, ray->map_y))
 		draw_door(data, ray, x);
-	}
 	else
 	{
 		y = draw_start;

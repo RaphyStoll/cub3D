@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 14:12:40 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 14:13:10 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/24 19:10:26 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 19:11:33 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@
 #  define SPRINT_FACTOR 1.4
 # endif
 
-# define MAX_REFLECTIONS 100
+# define MAX_REFLECTIONS 10000
 
 # define AA_MERGE_MAX 30
 
@@ -159,7 +159,6 @@ int				is_map_line(char *line);
 int				validate_map_walls(t_data *data);
 int				validate_player_position(t_data *data);
 int				flood_fill_validation(t_data *data, int start_x, int start_y);
-void			restore_map_after_flood_fill(t_data *data);
 int				is_valid_map_char(char c);
 int				process_map_for_sprites(t_data *data);
 int				get_sprite_texture_id(t_data *data, int sprite_id);
@@ -317,4 +316,7 @@ void			update_doors(t_data *data);
 int				is_door_passable(t_data *data, int x, int y);
 void			draw_door(t_data *data, t_ray *ray, int x);
 
+char			**backup_map_grid(t_data *data);
+void			free_map_backup(char **backup, int height);
+void 			restore_map_after_flood_fill(t_data *data, char **backup);
 #endif
