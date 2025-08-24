@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:34:42 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/08 15:03:44 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/24 11:53:09 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,19 +15,19 @@
 // Helpers locaux pour afficher la durée sans %f
 static void print_duration_line(double seconds, const char *note)
 {
-	int whole;
+	size_t whole;
 	int frac;
 
 	if (seconds < 0)
 		seconds = 0;
-	whole = (int)seconds;
+	whole = (size_t)seconds;
 	frac = (int)((seconds - (double)whole) * 100.0 + 0.5);
 	if (frac >= 100)
 	{
 		whole += 1;
 		frac -= 100;
 	}
-	ft_dprintf(1, "✅ Duration: %d.", whole);
+	ft_dprintf(1, "✅ Duration: %uz.", whole);
 	if (frac < 10)
 		ft_dprintf(1, "0");
 	ft_dprintf(1, "%ds", frac);
