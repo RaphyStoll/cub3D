@@ -62,7 +62,6 @@ endif
 # ------------------------------------------------------------------------------
 $(NAME_STATIC): $(OBJ_FILES)
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
 	@$(AR) $@ $^
 	
 
@@ -81,14 +80,12 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 
 $(NAME_DYNAMIC): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
 	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@ > /dev/null 2>&1 \
 	&& echo "\033[32mBuild succeeded!\033[0m" \
 	|| echo "\033[31mBuild failed!\033[0m"
 
 $(NAME_MACOS): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
 	@$(CC) $(CFLAGS) -dynamiclib -o $@ $^ \
 		-L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit > /dev/null 2>&1\
 	&& echo "\033[32mBuild succeeded!\033[0m" \

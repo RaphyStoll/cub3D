@@ -118,8 +118,9 @@ $(OPENAL_SOFT_LIB):
 
 $(NAME_STATIC): $(OPENAL_DEPS) $(OBJ_FILES)
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Linking static library $@$(RESET)"
-	@$(AR) $@ $(OBJ_FILES)
+	@$(AR) $@ $(OBJ_FILES) > /dev/null 2>&1 \
+		&& echo "\033[32m[audiolib] Build succeeded!\033[0m" \
+		|| echo "\033[31m[audiolib] Build failed!\033[0m"
 	
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
@@ -137,14 +138,12 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 
 $(NAME_DYNAMIC): $(OPENAL_DEPS) $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Linking dynamic library $@$(RESET)"
 	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $(addprefix $(SRC_DIR)/, $(SRC_FILES)) -o $@ $(OPENAL_FLAGS) > /dev/null 2>&1 \
 	&& echo "\033[32mBuild succeeded!\033[0m" \
 	|| echo "\033[31mBuild failed!\033[0m"
 
 $(NAME_MACOS): $(OPENAL_DEPS) $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Linking macOS dynamic library $@$(RESET)"
 	@$(CC) $(CFLAGS) -dynamiclib -o $@ $(addprefix $(SRC_DIR)/, $(SRC_FILES)) $(OPENAL_FLAGS) > /dev/null 2>&1\
 	&& echo "\033[32mBuild succeeded!\033[0m" \
 	|| echo "\033[31mBuild failed!\033[0m"

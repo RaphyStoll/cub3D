@@ -23,7 +23,6 @@ OBJDIR = obj
 INCDIR = includes
 LIBFTDIR = libs/libft
 WINLIBDIR = libs/winlib
-RENDER2DDIR = libs/render2d
 PLAYER_MOVEDIR = libs/player_move
 AUDIODIR = libs/audio
 
@@ -51,7 +50,6 @@ INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR) -I$(AUDIODIR) -I$(AUDI
 LIBFT = $(LIBFTDIR)/libft.a
 MLX = $(MLXDIR)/libmlx.a
 WINLIB = $(WINLIBDIR)/winlib.a
-RENDER2D = $(RENDER2DDIR)/render2d.a 
 PLAYER_MOVE = $(PLAYER_MOVEDIR)/player_move.a
 AUDIOLIB = $(AUDIODIR)/audiolib.a
 
@@ -65,9 +63,9 @@ else
 endif
 
 
-ALLLIBS = $(LIBFT) $(MLX) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(AUDIOLIB)
+ALLLIBS = $(LIBFT) $(MLX) $(WINLIB) $(PLAYER_MOVE) $(AUDIOLIB)
 LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -L$(WINLIBDIR) \
-			-L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR) -L$(AUDIODIR) $(AUDIO_LINKFLAGS)
+			-L$(PLAYER_MOVEDIR) -L$(AUDIODIR) $(AUDIO_LINKFLAGS)
 
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
@@ -213,7 +211,7 @@ NC = \033[0m
 
 all: $(NAME)
 
-$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
+$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
 	@echo "$(BLUE)Linking $(NAME)...$(NC)"
 	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME) 
 
@@ -228,10 +226,6 @@ $(LIBFT):
 $(WINLIB):
 	@echo "$(BLUE)Building winlib...$(NC)"
 	@$(MAKE) -C $(WINLIBDIR)
-
-$(RENDER2D):
-	@echo "$(BLUE)Building render2d libraries...$(NC)"
-	@$(MAKE) -C $(RENDER2DDIR)
 
 $(PLAYER_MOVE):
 	@echo "$(BLUE)Building player_move libraries...$(NC)"
@@ -268,7 +262,6 @@ clean:
 	@$(MAKE) -C $(LIBFTDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(WINLIBDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
-	@$(MAKE) -C $(RENDER2DDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(PLAYER_MOVEDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(AUDIODIR) clean > /dev/null 2>&1
 	@echo "\033[32m[cub3D] Clean done!\033[0m"
@@ -282,7 +275,6 @@ fclean: clean
 	@$(MAKE) -C $(LIBFTDIR) fclean > /dev/null 2>&1
 	@$(MAKE) -C $(WINLIBDIR) fclean > /dev/null 2>&1
 	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
-	@$(MAKE) -C $(RENDER2DDIR) fclean
 	@$(MAKE) -C $(PLAYER_MOVEDIR) fclean
 	@$(MAKE) -C $(AUDIODIR) fclean > /dev/null 2>&1
 	@rm -rf $(TEST_BIN_DIR)
@@ -290,14 +282,12 @@ fclean: clean
 	
 dev: $(SRCOBJ)
 	@$(MAKE) -C $(WINLIBDIR) so
-	@$(MAKE) -C $(RENDER2DDIR) so
 	@$(MAKE) -C $(PLAYER_MOVEDIR) so
 	@$(MAKE) -C $(LIBFTDIR) so
 	@$(MAKE) -C $(AUDIODIR) so
 	@$(CC) $(CFLAGS) $(SRCOBJ) \
-		-L$(WINLIBDIR) -L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) -L$(AUDIODIR) \
+		-L$(WINLIBDIR) -L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) -L$(AUDIODIR) \
 		$(WINLIBDIR)/winlib.so \
-		$(RENDER2DDIR)/render2d.so \
 		$(PLAYER_MOVEDIR)/player_move.so \
 		$(LIBFTDIR)/libft.so \
 		$(AUDIODIR)/audiolib.so \
