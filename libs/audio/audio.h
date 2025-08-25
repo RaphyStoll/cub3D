@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 17:10:31 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/16 17:10:55 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/26 01:03:54 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,9 @@ bool		wav_validate_and_parse(char *data, size_t data_size,
 int			buffer_find_free_slot(t_audio_system *audio);
 bool		buffer_create_and_populate(t_buffer_data *buf_data);
 bool		file_load_wav_data(t_buffer_data *buf_data);
+void		debug_dump_pcm16(const t_buffer_data *buf_data);
+bool		allocate_buffer_memory(t_buffer_data *buf_data);
+void		cleanup_buffer_data(t_buffer_data *buf_data);
+bool		create_openal_buffer(t_buffer_data *buf_data);
 
 #endif

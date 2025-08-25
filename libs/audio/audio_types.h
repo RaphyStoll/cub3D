@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 00:00:00 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/08/24 11:16:59 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/26 00:55:33 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,14 @@
 
 #  include "AL/al.h"
 #  include "AL/alc.h"
+
+typedef struct s_pcm_stats
+{
+	long    minv;
+	long    maxv;
+	long    acc;
+	int     limit;
+}   t_pcm_stats;
 
 
 // Sound buffer structure

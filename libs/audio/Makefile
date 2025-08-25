@@ -38,6 +38,11 @@ SRC_FILES      =	audio_buffers.c \
 					utils/max_buffer_setup.c \
 					utils/max_sources_setup.c \
 					utils/wav_utils.c \
+					utils/buffer_create_and_populate.c \
+					utils/buffer_find_free_slot.c \
+					utils/debug_dump_pcm16.c \
+					utils/cleanup_buffer_data.c \
+					utils/create_openal_buffer.c \
 					dr_wave/dr_wav_wrapper.c \
 					dr_wave/analysis/dr_wav_file_analyser.c \
 					dr_wave/analysis/dr_wav_checker.c \
