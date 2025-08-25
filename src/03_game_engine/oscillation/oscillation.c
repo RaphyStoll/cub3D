@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/14 19:00:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/14 19:01:25 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/25 14:52:03 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/25 14:52:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ void	rotate_img(t_data *data, int angle)
 	double cos_a = cos(rad);
 	double sin_a = sin(rad);
 
-	// Créer une image temporaire
 	t_img tmp = *img;
 	tmp.img = mlx_new_image(data->mlx, w, h);
 	tmp.addr = mlx_get_data_addr(tmp.img, &tmp.bits_per_pixel, &tmp.line_length, &tmp.endian);
@@ -49,7 +48,6 @@ void	rotate_img(t_data *data, int angle)
 			}
 		}
 	}
-	// Remplacer l'image d'origine
 	mlx_destroy_image(data->mlx, img->img);
 	img->img = tmp.img;
 	img->addr = tmp.addr;

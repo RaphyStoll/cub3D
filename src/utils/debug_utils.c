@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/02 15:10:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 15:01:15 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/25 14:24:14 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/25 14:24:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -203,7 +203,7 @@ void	print_map_debug(t_data *data)
 	int	x;
 	int	y;
 
-	if (!data || !data->debug_mode)
+	if (!data || !data->debug_mode || !DEBUG_MODE)
 		return ;
 	printf_debug("\n=== MAP DEBUG ===\n");
 	if (!data->map.grid)
@@ -236,8 +236,5 @@ void	print_map_debug(t_data *data)
 			data->player.dir_x, data->player.dir_y);
 	}
 	else
-	{
 		printf_debug("Warning: Player position not initialized\n");
-	}
-	printf_debug("================\n\n");
 }

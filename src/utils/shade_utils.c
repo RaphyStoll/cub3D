@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   shade_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 19:50:49 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 19:51:25 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/25 14:13:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

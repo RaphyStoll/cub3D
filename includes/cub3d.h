@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 19:10:26 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 19:11:33 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/25 14:43:49 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/25 14:44:41 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,10 +98,10 @@
 # define DOOR_TYPE_SLIDING 0
 # define DOOR_TYPE_DOUBLE_HINGED 1
 # define DEFAULT_DOOR_TYPE DOOR_TYPE_SLIDING
+# define DOOR_TRANSPARENT_COLOR 0xFF00FF
 
-// Macros de transparence pour les sprites
-# define SPRITE_2_TRANSPARENCY 0.75  // 75% de transparence
-# define SPRITE_3_TRANSPARENCY 0.25  // 25% de transparence
+# define SPRITE_2_TRANSPARENCY 0.75
+# define SPRITE_3_TRANSPARENCY 0.25
 
 int				main(int argc, char **argv);
 int				exit_handler(t_data *data);

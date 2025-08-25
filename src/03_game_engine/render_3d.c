@@ -180,5 +180,4 @@ static void	draw_fps_counter(t_data *data)
 	mlx_string_put(data->mlx, data->win, 10, 100, 0xFF8000, aa_info);
 	mlx_string_put(data->mlx, data->win, 10, 120, 0xFF8000, aa_type);
 	mlx_string_put(data->mlx, data->win, 10, 140, 0xFF8000, aa_intenisty);
-	mlx_string_put(data->mlx, data->win, 10, 160, 0xFFFFFF, "7/8: Gradient(±0.05)  9/0: Radius(±0.05)  M: Minimap  SHIFT: Sprint");
 }
