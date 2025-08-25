@@ -6,12 +6,11 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/08/02 14:43:32 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/26 00:04:41 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../libs/player_move/player_move.h"
-#include "../../libs/render2d/render_2d.h"
 #include "cub3d.h"
 
 static void	move_key(const int keycode, t_data *data);

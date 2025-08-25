@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   exit_handler.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:28:49 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:01:35 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/26 00:04:27 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../libs/player_move/player_move.h"
-#include "../../libs/render2d/render_2d.h"
 #include "cub3d.h"
 
 /**

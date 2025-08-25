@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   handle_key_release.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:17 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/14 17:10:56 by raphaelferr      ###   ########.fr       */
+/*   Updated: 2025/08/26 00:04:46 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../libs/player_move/player_move.h"
-#include "../../libs/render2d/render_2d.h"
 #include "cub3d.h"
 
 static void	move_key_release(const int keycode, t_data *data);
