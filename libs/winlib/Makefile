@@ -29,6 +29,9 @@ WORKFLOW       = ../..
 
 SRC_FILES      = open_win.c win_utils.c
 OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
+TOTAL_OBJS := $(words $(OBJ_FILES))
+PROGRESS_FILE := $(OBJ_DIR)/.progress
+PROGBAR_LEN ?= 30
 
 CC             = cc
 AR             = ar rcs
@@ -75,8 +78,16 @@ $(NAME_STATIC): $(OBJ_FILES)
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
-	@$(CC) $(CFLAGS) -c $< -o $@ > /dev/null 2>&1
+	@$(CC) $(CFLAGS) -c $< -o $@
+	@count=$$(cat $(PROGRESS_FILE) 2>/dev/null || echo 0); \
+	total=$(TOTAL_OBJS); [ $$total -le 0 ] && total=1; \
+	[ $$count -ge $$total ] && count=0; \
+	count=$$((count+1)); echo $$count > $(PROGRESS_FILE); \
+	percent=$$(( (count*100)/total )); \
+	bar_len=$(PROGBAR_LEN); filled=$$(( (percent*bar_len)/100 )); \
+	bar=""; i=0; while [ $$i -lt $$filled ]; do bar="$$bar#"; i=$$((i+1)); done; \
+	printf "\r[%-*s] %3d%% (%d/%d) Compiling: %s" $$bar_len "$$bar" $$percent $$count $$total "$<"; \
+	[ $$count -eq $$total ] && printf "\n" || true
 
 $(NAME_DYNAMIC): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)

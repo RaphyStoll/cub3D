@@ -1,4 +1,4 @@
-.PHONY: all clean fclean re debug parsertest install_deps help ci-test dev audio-test
+
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
@@ -223,33 +223,23 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 
 $(LIBFT):
 	@echo "$(BLUE)Building libft...$(NC)"
-	@$(MAKE) -C $(LIBFTDIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[libft] Build succeeded!\033[0m" \
-		|| echo "\033[31m[libft] Build failed!\033[0m"
+	@$(MAKE) -C $(LIBFTDIR)
 
 $(WINLIB):
 	@echo "$(BLUE)Building winlib...$(NC)"
-	@$(MAKE) -C $(WINLIBDIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[winlib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[winlib] Build failed!\033[0m"
+	@$(MAKE) -C $(WINLIBDIR)
 
 $(RENDER2D):
 	@echo "$(BLUE)Building render2d libraries...$(NC)"
-	@$(MAKE) -C $(RENDER2DDIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[render2d lib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[render2d lib] Build failed!\033[0m"
+	@$(MAKE) -C $(RENDER2DDIR)
 
 $(PLAYER_MOVE):
 	@echo "$(BLUE)Building player_move libraries...$(NC)"
-	@$(MAKE) -C $(PLAYER_MOVEDIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[player_move lib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[player_move lib] Build failed!\033[0m"
+	@$(MAKE) -C $(PLAYER_MOVEDIR)
 
 $(AUDIOLIB):
 	@echo "$(BLUE)Building audio library...$(NC)"
-	@$(MAKE) -C $(AUDIODIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[audio lib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[audio lib] Build failed!\033[0m"
+	@$(MAKE) -C $(AUDIODIR)
 
 $(MLX):
 	@echo "$(BLUE)Building MLX...$(NC)"
