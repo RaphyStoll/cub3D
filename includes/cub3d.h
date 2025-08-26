@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 14:56:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/25 15:09:23 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/26 18:52:02 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -177,6 +177,7 @@ void			draw_ceiling_texture(t_data *data);
 void			draw_floor_texture(t_data *data);
 void			draw_floor_color(t_data *data);
 void			draw_floor_and_ceiling(t_data *data);
+void			render_column(t_data *data, t_ray *ray, int x);
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);

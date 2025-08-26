@@ -15,18 +15,20 @@ void	aa_switch(t_data *data)
 		perform_bilinear(data);
 	else if (data->aa.stats.current_algo == BILINEAR_OPTIMIZED)
 		perform_bilinear_optimized(data);
-	else if (data->aa.stats.current_algo == TRILINEAR)
-		return ;
-	else if (data->aa.stats.current_algo == FXAA)
-		return ;
-	else if (data->aa.stats.current_algo == MSAA_2X)
-		return ;
-	else if (data->aa.stats.current_algo == TAA)
-		return ;
-	else if (data->aa.stats.current_algo == MSAA_4X)
-		return ;
-	else if (data->aa.stats.current_algo == SSAA_2X)
-		return ;
+	// else if (data->aa.stats.current_algo == TRILINEAR)
+	// 	return ;
+	// else if (data->aa.stats.current_algo == FXAA)
+	// 	return ;
+	// else if (data->aa.stats.current_algo == MSAA_2X)
+	// 	return ;
+	// else if (data->aa.stats.current_algo == TAA)
+	// 	return ;
+	// else if (data->aa.stats.current_algo == MSAA_4X)
+	// 	return ;
+	// else if (data->aa.stats.current_algo == SSAA_2X)
+	// 	return ;
+	mlx_put_image_to_window(data->mlx, data->win,
+		data->img.img, 0, 0);
 	return ;
 }
 

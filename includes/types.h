@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 15:50:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 15:50:38 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 18:48:16 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 18:48:26 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -301,6 +301,12 @@ typedef struct s_blur_cache
 	int					current_frame;
 	bool				enabled;
 }	t_blur_cache;
+
+typedef struct s_qnode
+{
+	int x;
+	int	y;
+} 	t_qnode;
 
 typedef enum	e_death_state
 {

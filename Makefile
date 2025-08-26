@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/25 15:03:19 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/26 18:55:15 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -182,10 +182,11 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/sprites/sprite_position_calculator.c \
 		   03_game_engine/sprites/sprite_texture_manager.c \
 		   03_game_engine/sprites/sprite_pixel_drawer.c \
-		   03_game_engine/sprites/enemy_manager.c \
-		   03_game_engine/sprites/enemy_drawer.c \
-		   03_game_engine/sprites/enemy_renderer.c \
-		   03_game_engine/sprites/enemy_properties.c \
+		   03_game_engine/ennemies/enemy_manager.c \
+		   03_game_engine/ennemies/enemy_drawer.c \
+		   03_game_engine/ennemies/enemy_renderer.c \
+		   03_game_engine/ennemies/enemy_properties.c \
+		   03_game_engine/ennemies/enemy_ai.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
 		   03_game_engine/audio/audio_init.c \

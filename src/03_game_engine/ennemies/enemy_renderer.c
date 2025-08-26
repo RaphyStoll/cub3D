@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 18:11:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:12:05 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 18:54:38 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 18:54:41 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,9 @@
 
 static void	process_enemy_movement(t_data *data, int i)
 {
-	if ((data->frameid / 100) % 2)
-		data->enemies[i].pos_x += 0.05;
-	else
-		data->enemies[i].pos_x -= 0.05;
-	if ((data->frameid / 100) % 2)
-		data->enemies[i].pos_y += 0.05;
-	else
-		data->enemies[i].pos_y -= 0.05;
+	// Deprecated oscillation; movement handled once per frame in draw_enemies
+	(void)data;
+	(void)i;
 }
 
 static void	calculate_enemy_positions(t_data *data)
@@ -89,6 +84,8 @@ static void	render_visible_enemies(t_data *data)
 
 void	draw_enemies(t_data *data)
 {
+	// Update AI/pathfinding once per frame
+	enemy_ai_update_all(data);
 	calculate_enemy_positions(data);
 	sort_enemies_by_distance(data);
 	render_visible_enemies(data);

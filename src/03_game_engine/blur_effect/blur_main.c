@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 20:28:08 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/25 15:00:49 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 18:53:14 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 18:53:17 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	apply_blur(t_data *data)
 	double		gradient;
 	static bool	initialized = false;
 
+	data->blur_dirty = true;
 	if (!data || !data->img.addr)
 		return ;
 	radius = data->blur_radius;

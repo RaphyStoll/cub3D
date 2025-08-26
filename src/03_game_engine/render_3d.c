@@ -10,7 +10,7 @@
 #include <stdlib.h>
 
 static void		print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e);
-static void		render_column(t_data *data, t_ray *ray, int x);
+void			render_column(t_data *data, t_ray *ray, int x);
 static void		clear_image(t_data *data);
 static void		calculate_fps(t_data *data);
 static void		draw_fps_counter(t_data *data);
@@ -28,29 +28,17 @@ static int is_door_at(t_data *data, int map_x, int map_y)
 }
 bool	render_3d(t_data *data)
 {
-	int		x;
-
-	data->ray = init_ray(data);
-	if (!data->ray)
+	if (!set(&data->ray, init_ray(data)))
 		return (false);
 	clear_image(data);
-	x = 0;
 	move_player(data);
 	draw_ceiling_floor(data);
-	while (x < data->img.width)
-	{
-		render_column(data, data->ray, x);
-		x++;
-	}
+	enemy_ai_update_all(data);
 	draw_all_entities(data);
-	if (data->death.isdead)
-		death(data);
-	data->blur_dirty = true;
+	death(data);
 	apply_blur(data);
 	draw_minimap(data);
 	aa_switch(data);
-	mlx_put_image_to_window(data->mlx, data->win,
-		data->img.img, 0, 0);
 	draw_fps_counter(data);
 	safe_free((void **)&data->ray);
 	return (true);
@@ -63,7 +51,7 @@ static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
 		"dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n",
 		ray->perp_wall_dist, l_h, d_s, d_e, ray->map_x, ray->map_y);
 }
-static void render_column(t_data *data, t_ray *ray, int x)
+void render_column(t_data *data, t_ray *ray, int x)
 {
 	int	y;
 	int	line_height;
@@ -77,10 +65,7 @@ static void render_column(t_data *data, t_ray *ray, int x)
 			data->img.height);
 	compute_draw_limits(line_height, data->img.height, &draw_start, &draw_end);
 	if (x == data->img.width / 2 && data->debug_mode == 1)
-	{
 		print_ray(ray, line_height, draw_start, draw_end);
-	}
-	// Assigner les valeurs calculées à la structure ray
 	ray->line_height = line_height;
 	ray->draw_start = draw_start;
 	ray->draw_end = draw_end;
