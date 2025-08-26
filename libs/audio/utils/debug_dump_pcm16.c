@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 00:49:17 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 01:21:41 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/26 01:25:56 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,9 @@
 
 #define ALMONO16 AL_FORMAT_MONO16
 #define ALSTEREO16 AL_FORMAT_STEREO16
-#define AUDIO_STAT "[AUDIO][STAT] min=%ld max=%ld avg_abs=%ld over %d sample (%.2f%% amplitude utilisé)\n"
+#define AUDIO_STAT "[AUDIO][STAT] min=%ld max=%ld avg_abs=%ld over %d sample \
+(%.2f%% amplitude utilisé)\n"
+
 static int	has_riff_header(const unsigned char *p, size_t size)
 {
 	if (!p || size < 4)

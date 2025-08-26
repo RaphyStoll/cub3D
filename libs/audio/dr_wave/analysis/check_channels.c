@@ -6,13 +6,16 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:34:39 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/08 11:34:41 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/26 18:12:39 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../my_dr_wav.h"
 
-void checks_channels(const t_wav_analysis *analysis, bool *is_optimal,
+#define CHANNELS "❌ Channels: %u (Too complex for most games)\n"
+#define RECOMMEND "   💡 Recommend: Convert to Mono (SFX) or Stereo (music)\n"
+
+void	checks_channels(const t_wav_analysis *analysis, bool *is_optimal,
 		bool *has_issues)
 {
 	if (analysis->channels == 1)
@@ -25,8 +28,8 @@ void checks_channels(const t_wav_analysis *analysis, bool *is_optimal,
 	}
 	else
 	{
-		ft_dprintf(1, "❌ Channels: %u (Too complex for most games)\n", analysis->channels);
-		ft_dprintf(1, "   💡 Recommend: Convert to Mono (SFX) or Stereo (music)\n");
+		ft_dprintf(1, CHANNELS, analysis->channels);
+		ft_dprintf(1, RECOMMEND);
 		*is_optimal = false;
 		*has_issues = true;
 	}

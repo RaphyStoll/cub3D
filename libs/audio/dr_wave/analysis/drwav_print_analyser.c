@@ -6,54 +6,21 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:34:56 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/24 14:08:04 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/26 16:51:53 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../my_dr_wav.h"
 #include "../audio.h"
+#include "analysis.h"
 #include "../../../includes/utils.h"
+#include "../../../includes/debug.h"
+
 #include <stdlib.h>
 #include <string.h>
 
 static void	print_next(const t_wav_analysis *analysis);
-
-static void	print_double_line_2dec(const char *label, double value, const char *unit)
-{
-	int whole;
-	int frac;
-
-	if (value < 0)
-		value = 0;
-	whole = (int)value;
-	frac = (int)((value - (double)whole) * 100.0 + 0.5);
-	if (frac >= 100)
-	{
-		whole += 1;
-		frac -= 100;
-	}
-	ft_dprintf(1, "  %s: %d.", label, whole);
-	if (frac < 10)
-		ft_dprintf(1, "0");
-	ft_dprintf(1, "%d", frac);
-	if (unit && *unit)
-		ft_dprintf(1, " %s\n", unit);
-	else
-		ft_dprintf(1, "\n");
-}
-
-static void	print_double_line_0dec(const char *label, double value, const char *unit)
-{
-	int rounded;
-
-	if (value < 0)
-		value = 0;
-	rounded = (int)(value + 0.5);
-	if (unit && *unit)
-		ft_dprintf(1, "  %s: %d %s\n", label, rounded, unit);
-	else
-		ft_dprintf(1, "  %s: %d\n", label, rounded);
-}
+static void	init(t_info *info, const t_wav_analysis *analysis);
 
 /**
  * @brief Print detailed analysis report to stdout
@@ -61,50 +28,32 @@ static void	print_double_line_0dec(const char *label, double value, const char *
  */
 void	drwav_print_analysis(const t_wav_analysis *analysis)
 {
-	const char	*fname;
-	const char	*fmtname;
-	const char	*layout;
-	const char	*qrating;
+	t_info	info;
 
-	if (!analysis)
-		return ;
-	if (analysis->filename)
-		fname = analysis->filename;
-	else
-		fname = "(unknown)";
-	if (analysis->format_name)
-		fmtname = analysis->format_name;
-	else
-		fmtname = "Unknown";
-	if (analysis->channel_layout)
-		layout = analysis->channel_layout;
-	else
-		layout = "Unknown";
-	if (analysis->quality_rating)
-		qrating = analysis->quality_rating;
-	else
-		qrating = "Unknown";
-	ft_dprintf(1, "\n=== WAV File Analysis: %s ===\n", fname);
+	init(&info, analysis);
+	ft_dprintf(1, "\n=== WAV File Analysis: %s ===\n", info.fname);
 	ft_dprintf(1, "📊 Basic Properties:\n");
-	ft_dprintf(1, "  Format: %s\n", fmtname);
+	ft_dprintf(1, "  Format: %s\n", info.fmtname);
 	ft_dprintf(1, "  Channels: %u ", (unsigned)analysis->channels);
-	ft_dprintf(1, "(%s)\n", layout);
+	ft_dprintf(1, "(%s)\n", info.layout);
 	ft_dprintf(1, "  Sample Rate: %u Hz\n", analysis->sample_rate);
 	ft_dprintf(1, "  Bit Depth: %u bits\n", analysis->bits_per_sample);
 	print_double_line_2dec("Duration", analysis->duration_seconds, "seconds");
 	ft_dprintf(1, "\n📈 Technical Details:\n");
 	print_double_line_2dec("File Size", analysis->file_size_mb, "MB");
 	print_double_line_0dec("Bitrate", analysis->bitrate_kbps, "kbps");
-	ft_dprintf(1, "  Total Frames: %llu\n", (unsigned long long)analysis->total_frames);
-	ft_dprintf(1, "  Data Size: %llu bytes\n", (unsigned long long)analysis->data_size_bytes);
+	ft_dprintf(1, "  Total Frames: %llu\n",
+		(unsigned long long)analysis->total_frames);
+	ft_dprintf(1, "  Data Size: %llu bytes\n",
+		(unsigned long long)analysis->data_size_bytes);
 	ft_dprintf(1, "\n🎮 Gaming Assessment:\n");
-	ft_dprintf(1, "  Quality Rating: %s\n", qrating);
+	ft_dprintf(1, "  Quality Rating: %s\n", info.qrating);
 	print_next(analysis);
 }
 
 static void	print_next(const t_wav_analysis *analysis)
 {
-	int		i;
+	int			i;
 	const char	*w;
 
 	if (analysis->is_game_optimized)
@@ -118,16 +67,37 @@ static void	print_next(const t_wav_analysis *analysis)
 	if (analysis->warning_count > 0)
 	{
 		ft_dprintf(1, "\n⚠️ Warnings:\n");
-		i = 0;
-		while (i < analysis->warning_count)
+		i = -1;
+		while (i++, i < analysis->warning_count)
 		{
 			if (analysis->warnings[i])
 				w = analysis->warnings[i];
 			else
 				w = "(null)";
 			ft_dprintf(1, "  • %s\n", w);
-			i++;
 		}
 	}
 	ft_dprintf(1, "\n");
+}
+
+static void	init(t_info *info, const t_wav_analysis *analysis)
+{
+	if (!analysis)
+		return ;
+	if (analysis->filename)
+		info->fname = analysis->filename;
+	else
+		info->fname = "(unknown)";
+	if (analysis->format_name)
+		info->fmtname = analysis->format_name;
+	else
+		info->fmtname = "Unknown";
+	if (analysis->channel_layout)
+		info->layout = analysis->channel_layout;
+	else
+		info->layout = "Unknown";
+	if (analysis->quality_rating)
+		info->qrating = analysis->quality_rating;
+	else
+		info->qrating = "Unknown";
 }

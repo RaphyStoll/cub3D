@@ -16,7 +16,8 @@
 #include <stdio.h>
 
 static bool	validate_wav_signature(char *header);
-static bool	extract_wav_data_params(char *data, size_t data_size, t_wav_params *params);
+static bool	extract_wav_data_params(char *data, size_t data_size,
+				t_wav_params *params);
 static int	determine_openal_format(int channels, int bits_per_sample);
 static int	find_chunk(char *data, size_t size, const char *chunk_id);
 
@@ -30,7 +31,8 @@ static int	find_chunk(char *data, size_t size, const char *chunk_id);
  * including channels, sample rate, bits per sample, and data size.
  * Updated to handle WAV files with variable chunk sizes and metadata.
  */
-bool	wav_validate_and_parse(char *data, size_t data_size, t_wav_params *params)
+bool	wav_validate_and_parse(char *data, size_t data_size,
+	t_wav_params *params)
 {
 	if (!data || !params || data_size < 44)
 		return (false);
@@ -57,11 +59,12 @@ static bool	validate_wav_signature(char *header)
 	return (true);
 }
 
-static bool	extract_wav_data_params(char *data, size_t data_size, t_wav_params *params)
+static bool	extract_wav_data_params(char *data, size_t data_size,
+	t_wav_params *params)
 {
 	int	fmt_offset;
 	int	data_offset;
-	int i;
+	int	i;
 
 	fmt_offset = find_chunk(data, data_size, "fmt ");
 	if (fmt_offset < 0)
@@ -106,8 +109,8 @@ static int	find_chunk(char *data, size_t size, const char *chunk_id)
 	i = 12;
 	while (i + 8 <= size)
 	{
-		if (data[i] == chunk_id[0] && data[i + 1] == chunk_id[1] &&
-			data[i + 2] == chunk_id[2] && data[i + 3] == chunk_id[3])
+		if (data[i] == chunk_id[0] && data[i + 1] == chunk_id[1]
+			&& data[i + 2] == chunk_id[2] && data[i + 3] == chunk_id[3])
 			return (i);
 		i += 8 + *(int *)(data + i + 4);
 		if (i % 2)

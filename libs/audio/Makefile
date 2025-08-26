@@ -54,6 +54,8 @@ SRC_FILES      =	audio_buffers.c \
 					dr_wave/analysis/check_duration.c \
 					dr_wave/analysis/check_file_size.c \
 					dr_wave/analysis/analysis_free.c \
+					dr_wave/analysis/utils/print_double_line_0dec.c \
+					dr_wave/analysis/utils/print_double_line_2dec.c \
 					audio_sources_stop.c
 
 

@@ -35,4 +35,3 @@ bool	allocate_buffer_memory(t_buffer_data *buf_data)
 	}
 	return (true);
 }
-

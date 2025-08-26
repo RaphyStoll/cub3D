@@ -27,7 +27,12 @@ INC_DIR        = .
 WORKFLOW       = ../..
 
 
-SRC_FILES      = player_move.c
+SRC_FILES      =	\
+					init_movectx.c \
+					move_backward.c \
+					move_forward.c \
+					move_left.c \
+					move_right.c
 OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
 TOTAL_OBJS := $(words $(OBJ_FILES))
 PROGRESS_FILE := $(OBJ_DIR)/.progress
