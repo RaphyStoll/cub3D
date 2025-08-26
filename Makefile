@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/25 14:20:23 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/25 15:03:19 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -139,6 +139,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/mirror/debug_mirror.c \
 		   utils/shade_utils.c \
 		   utils/textures_utils.c \
+		   03_game_engine/oscillation/oscillation.c \
 		   03_game_engine/raycasting/compute_line_height.c \
 		   03_game_engine/raycasting/compute_draw_limits.c \
 		   03_game_engine/raycasting/compute_perp_dist.c \
@@ -200,6 +201,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/antialiasing/perform_bilinear_optimized.c \
 		   03_game_engine/doors/doors.c \
 		   03_game_engine/doors/doors_utils.c \
+		   03_game_engine/death/death.c \
 
 
 

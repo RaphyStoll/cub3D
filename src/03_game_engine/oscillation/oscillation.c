@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/25 14:52:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/25 14:52:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/25 15:01:18 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/25 15:01:22 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,7 @@ void	rotate_img(t_data *data, int angle)
 				my_mlx_pixel_put(&tmp, x, y, color);
 			}
 			else
-			{
 				my_mlx_pixel_put(&tmp, x, y, 0x00000000);
-			}
 		}
 	}
 	mlx_destroy_image(data->mlx, img->img);

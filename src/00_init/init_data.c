@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 13:27:50 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 13:28:31 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 15:52:10 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 15:52:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,6 @@ void	init_data(t_data *data)
 	init_mlx_context(data);
 	init_window(data);
 	init_image(data);
-	data->player.movespeed = MOVE_SPEED;
-	data->player.rotspeed = ROT_SPEED;
 	init_z_buffer(data);
 	init_minimap(data);
 	data->max_sprites = 100;
@@ -36,6 +34,10 @@ void	init_data(t_data *data)
 	data->enemy_count = 0;
 	data->enemies = NULL;
 	data->blur_dirty = false;
+	ft_memset(&data->death, 0, sizeof(t_death));
+	data->death.delta_angle = 5;
+	data->death.x_osc = -100;
+	data->death.state = OSCILLATION;
 	init_aa(data);
 	//game_audio_init(data);
 	if (DEBUG_MODE)

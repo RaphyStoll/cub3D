@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/25 14:43:49 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/25 14:44:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/25 14:56:44 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/25 15:09:23 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -243,7 +243,7 @@ t_img			*create_blur_filter(t_data *data, double radius, double gradient);
 t_img			*allocate_filter_image(t_data *data);
 void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc *calc, t_blur_lookup *lookup);
 void			merge_filter_with_image(t_data *data, t_img *filter);
-// Optimizations pour le blur effect
+
 void			init_blur_lookup(t_data *data);
 void			cleanup_blur_lookup(t_data *data);
 double			fast_sqrt(t_blur_lookup *lookup, double value);
@@ -286,6 +286,7 @@ void			increment_intensity(t_data *data);
 bool			init_aa(t_data *data);
 int				audio_stop_all_sources(t_audio_system *audio);
 
+void			rotate_img(t_data *data, int angle);
 
 int				game_start_intro_music(t_data *data);
 void			game_check_intro_music(t_data *data);
@@ -316,7 +317,16 @@ void			update_doors(t_data *data);
 int				is_door_passable(t_data *data, int x, int y);
 void			draw_door(t_data *data, t_ray *ray, int x);
 
+// Enemy AI / Pathfinding
+void			enemy_ai_update_one(t_data *data, t_enemy *enemy);
+void			enemy_ai_update_all(t_data *data);
+int				enemy_find_next_step(t_data *data, int sx, int sy, int tx, int ty,
+					int *out_nx, int *out_ny);
+int				is_walkable_for_enemy(t_data *data, int x, int y);
+
 char			**backup_map_grid(t_data *data);
 void			free_map_backup(char **backup, int height);
 void 			restore_map_after_flood_fill(t_data *data, char **backup);
+
+void	death(t_data *data);
 #endif

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 14:03:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 14:03:00 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 15:49:22 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 15:50:22 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,11 @@ static void	other_key(const int keycode, t_data *data)
 		data->aa.config.enabled = !data->aa.config.enabled;
 	else if (keycode == KEY_L)
 		increment_intensity(data);
+	else if (keycode == KEY_O)
+	{
+		ft_printf("STARD DEATH\n");
+		data->death.isdead = !data->death.isdead;
+	}
 }
 
 static void audio_key(int keycode, t_data *data)

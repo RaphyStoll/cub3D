@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 13:53:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 14:54:10 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 15:50:35 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 15:50:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,6 @@ typedef struct s_antialiasing
 	t_stats		stats;
 	t_img		tmp_buf;
 }				t_aa;
-
 
 typedef struct s_sprite_params
 {
@@ -303,6 +302,22 @@ typedef struct s_blur_cache
 	bool				enabled;
 }	t_blur_cache;
 
+typedef enum	e_death_state
+{
+	OSCILLATION,
+	FALLING,
+	DIE,
+	GAME_OVER
+}	t_death_state;
+typedef struct s_death
+{
+	bool			isdead;
+	int				angle;
+	int				delta_angle;
+	t_death_state	state;
+	int				x_osc;
+	double			speed_cpy;
+}	t_death;
 typedef struct s_player
 {
 	double	pos_x;
@@ -473,6 +488,7 @@ typedef struct s_data
 	int				audio_initialized;
 	int				intro_sound_id;
 	float			audio_volume;
+	t_death			death;
 }	t_data;
 
 #endif

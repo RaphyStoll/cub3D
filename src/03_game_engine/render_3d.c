@@ -17,10 +17,12 @@ static void		draw_fps_counter(t_data *data);
 
 static int is_door_at(t_data *data, int map_x, int map_y)
 {
-	for (int i = 0; i < data->door_count; i++)
+	int i = 0;
+	while (i < data->door_count)
 	{
 		if (data->doors[i].x == map_x && data->doors[i].y == map_y)
 			return 1;
+		i++;
 	}
 	return 0;
 }
@@ -40,11 +42,13 @@ bool	render_3d(t_data *data)
 		render_column(data, data->ray, x);
 		x++;
 	}
-	aa_switch(data);
 	draw_all_entities(data);
+	if (data->death.isdead)
+		death(data);
 	data->blur_dirty = true;
 	apply_blur(data);
 	draw_minimap(data);
+	aa_switch(data);
 	mlx_put_image_to_window(data->mlx, data->win,
 		data->img.img, 0, 0);
 	draw_fps_counter(data);
