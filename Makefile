@@ -187,6 +187,9 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/ennemies/enemy_renderer.c \
 		   03_game_engine/ennemies/enemy_properties.c \
 		   03_game_engine/ennemies/enemy_ai.c \
+		   03_game_engine/ennemies/enemy_pathfinding.c \
+		   03_game_engine/ennemies/enemy_path_utils.c \
+		   03_game_engine/ennemies/enemy_walkable.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
 		   03_game_engine/audio/audio_init.c \

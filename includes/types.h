@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 18:48:16 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 18:48:26 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 19:04:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 19:19:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,19 @@ typedef struct s_img
  * classer du plus simple au plus dur (source: Claude Sonnet 4)
  * 
  */
+
+typedef struct s_bfs_ctx
+{
+	int			w;
+	int			h;
+	int			maxn;
+	unsigned char	*visited;
+	int			*parent;
+	t_qnode		*q;
+	int			qh;
+	int			qt;
+	int			found;
+} 	t_bfs_ctx;
 typedef enum e_aa_type
 {
 	BILINEAR,
@@ -308,6 +321,8 @@ typedef struct s_qnode
 	int	y;
 } 	t_qnode;
 
+
+
 typedef enum	e_death_state
 {
 	OSCILLATION,
@@ -496,5 +511,16 @@ typedef struct s_data
 	float			audio_volume;
 	t_death			death;
 }	t_data;
+
+typedef struct s_path_req
+{
+	t_data	*data;
+	int		sx;
+	int		sy;
+	int		tx;
+	int		ty;
+	int		nx;
+	int		ny;
+} 	t_path_req;
 
 #endif

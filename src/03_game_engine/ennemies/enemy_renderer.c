@@ -5,18 +5,23 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 18:54:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 18:54:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 19:19:55 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 19:19:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	process_enemy_movement(t_data *data, int i)
+static void	calculate_enemy_positions(t_data *data);
+static void	sort_enemies_by_distance(t_data *data);
+static void	render_visible_enemies(t_data *data);
+
+void	draw_enemies(t_data *data)
 {
-	// Deprecated oscillation; movement handled once per frame in draw_enemies
-	(void)data;
-	(void)i;
+	enemy_ai_update_all(data);
+	calculate_enemy_positions(data);
+	sort_enemies_by_distance(data);
+	render_visible_enemies(data);
 }
 
 static void	calculate_enemy_positions(t_data *data)
@@ -28,7 +33,6 @@ static void	calculate_enemy_positions(t_data *data)
 	i = 0;
 	while (i < data->enemy_count)
 	{
-		process_enemy_movement(data, i);
 		if (data->enemies[i].is_active)
 		{
 			dx = data->enemies[i].pos_x - data->player.pos_x;
@@ -80,13 +84,4 @@ static void	render_visible_enemies(t_data *data)
 		}
 		i++;
 	}
-}
-
-void	draw_enemies(t_data *data)
-{
-	// Update AI/pathfinding once per frame
-	enemy_ai_update_all(data);
-	calculate_enemy_positions(data);
-	sort_enemies_by_distance(data);
-	render_visible_enemies(data);
 }

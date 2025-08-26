@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 18:10:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:11:53 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 19:31:53 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 19:31:56 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,21 +20,15 @@ static int	init_enemies_if_needed(t_data *data)
 		init_enemies(data);
 	}
 	if (!data->enemies)
-	{
-		printf_debug("Error: Failed to initialize enemies array\n");
-		return (1);
-	}
+		return (printf_debug("Error: Failed to initialize enemies array\n"), 1);
 	return (0);
 }
 
 static int	check_enemy_limits(t_data *data)
 {
 	if (data->enemy_count >= data->max_enemies)
-	{
-		printf_debug("Warning: Maximum number of enemies reached (%d)\n",
-			data->max_enemies);
-		return (1);
-	}
+		return (printf_debug("Warning: Maximum number of enemies \
+			reached (%d)\n", data->max_enemies), 1);
 	return (0);
 }
 
@@ -50,17 +44,13 @@ static void	set_enemy_properties(t_data *data, int x, int y)
 int	add_enemy(t_data *data, int x, int y)
 {
 	if (!data)
-	{
-		printf_debug("Error: data is NULL in add_enemy\n");
-		return (1);
-	}
+		return (printf_debug("Error: data is NULL in add_enemy\n"), 1);
 	if (init_enemies_if_needed(data))
 		return (1);
 	if (check_enemy_limits(data))
 		return (1);
 	set_enemy_properties(data, x, y);
 	data->enemy_count++;
-	printf_debug("Added enemy at (%d, %d), total: %d\n",
-		x, y, data->enemy_count);
-	return (0);
+	return (printf_debug("Added enemy at (%d, %d), total: %d\n",
+			x, y, data->enemy_count), 0);
 }

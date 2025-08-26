@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 14:56:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 18:52:02 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/26 19:30:47 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -260,6 +260,11 @@ void			draw_enemies(t_data *data);
 void			draw_all_entities(t_data *data);
 void			draw_sprite_from_texture(t_data *data, t_sprite *sprite);
 void			draw_sprite(t_data *data, t_enemy *enemy);
+/* enemy pathfinding utils */
+int			in_bounds(t_data *data, int x, int y);
+int			alloc_bfs_buffers(t_data *data, t_bfs_ctx *c);
+void		cleanup_ctx(t_bfs_ctx *c);
+int			push_start(t_path_req *r, t_bfs_ctx *c);
 void			init_enemies(t_data *data);
 int				add_enemy(t_data *data, int x, int y);
 int				add_sprite(t_data *data, double x, double y, char type);
@@ -321,8 +326,7 @@ void			draw_door(t_data *data, t_ray *ray, int x);
 // Enemy AI / Pathfinding
 void			enemy_ai_update_one(t_data *data, t_enemy *enemy);
 void			enemy_ai_update_all(t_data *data);
-int				enemy_find_next_step(t_data *data, int sx, int sy, int tx, int ty,
-					int *out_nx, int *out_ny);
+int				enemy_find_next_step_struct(t_path_req *req);
 int				is_walkable_for_enemy(t_data *data, int x, int y);
 
 char			**backup_map_grid(t_data *data);

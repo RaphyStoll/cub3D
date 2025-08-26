@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:38:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 18:39:01 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/26 19:19:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,22 +29,21 @@ static void	calculate_enemy_transform(t_data *data, t_enemy *enemy,
 			+ data->player.plane_x * sprite_y);
 }
 
-static void	calculate_enemy_screen_params(t_data *data, t_enemy *enemy,
-	double transform_x, double transform_y, t_sprite_params *params)
+static void	calculate_enemy_screen_params(t_enemy *enemy,
+	double tx, double ty, t_sprite_params *params)
 {
 	double	scaled_height;
 	double	scaled_width;
 
-	(void)data;
 	params->sprite_screen_x = (int)((WIN_WIDTH / 2)
-			* (1 + transform_x / transform_y));
+			* (1 + tx / ty));
 	scaled_height = ENEMY_DEFAULT_HEIGHT * enemy->scale * ENEMY_SCALE;
 	scaled_width = ENEMY_DEFAULT_WIDTH * enemy->scale * ENEMY_SCALE;
-	params->sprite_height = abs((int)(WIN_HEIGHT / transform_y
+	params->sprite_height = abs((int)(WIN_HEIGHT / ty
 				* scaled_height / 64));
-	params->sprite_width = abs((int)(WIN_HEIGHT / transform_y
+	params->sprite_width = abs((int)(WIN_HEIGHT / ty
 				* scaled_width / 64));
-	params->v_move_screen = (int)(enemy->z_offset / transform_y);
+	params->v_move_screen = (int)(enemy->z_offset / ty);
 }
 
 static void	calculate_enemy_draw_bounds(t_sprite_params *params)
@@ -75,8 +74,7 @@ void	draw_sprite(t_data *data, t_enemy *enemy)
 
 	texture = &data->textures.enemy;
 	calculate_enemy_transform(data, enemy, &transform_x, &transform_y);
-	calculate_enemy_screen_params(data, enemy, transform_x, transform_y,
-		&params);
+	calculate_enemy_screen_params(enemy, transform_x, transform_y, &params);
 	calculate_enemy_draw_bounds(&params);
 	draw_sprite_pixels(data, texture, &params, transform_y);
 }

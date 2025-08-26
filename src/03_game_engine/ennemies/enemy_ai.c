@@ -5,182 +5,98 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 18:54:22 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 18:54:34 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 19:30:53 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 19:31:15 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-// Small queue for BFS
-
-
-static int is_in_bounds(t_data *data, int x, int y)
+static void	move_to_cell(t_data *data, t_enemy *e, int nx, int ny)
 {
-    return (x >= 0 && y >= 0 && y < data->map.height
-        && data->map.grid[y] && x < (int)ft_strlen(data->map.grid[y]));
+	t_point	target;
+	t_point	delta;
+	t_point	newpos;
+	double	dist;
+	double	step;
+
+	target.x = nx + 0.5;
+	target.y = ny + 0.5;
+	delta.x = target.x - e->pos_x;
+	delta.y = target.y - e->pos_y;
+	dist = sqrt(delta.x * delta.x + delta.y * delta.y);
+	if (dist < 1e-6)
+		return ;
+	step = fmin(0.05, dist);
+	newpos.x = e->pos_x + (delta.x / dist) * step;
+	newpos.y = e->pos_y + (delta.y / dist) * step;
+	if (is_valid_position(data, newpos.x, e->pos_y))
+		e->pos_x = newpos.x;
+	if (is_valid_position(data, e->pos_x, newpos.y))
+		e->pos_y = newpos.y;
 }
 
-int is_walkable_for_enemy(t_data *data, int x, int y)
+static void	move_direct(t_data *data, t_enemy *e, int tx, int ty)
 {
-    if (!is_in_bounds(data, x, y))
-        return 0;
-    char c = data->map.grid[y][x];
-    if (c == '1')
-        return 0;
-    if (c == 'D')
-        return is_door_passable(data, x, y);
-    return 1; // 0=empty, others like sprites treated as passable currently
+	t_point	delta;
+	t_point	trypos;
+	double	dist;
+	double	step;
+
+	delta.x = (tx + 0.5) - e->pos_x;
+	delta.y = (ty + 0.5) - e->pos_y;
+	dist = sqrt(delta.x * delta.x + delta.y * delta.y);
+	if (dist <= 1e-6)
+		return ;
+	step = fmin(0.05, dist);
+	trypos.x = e->pos_x + (delta.x / dist) * step;
+	trypos.y = e->pos_y + (delta.y / dist) * step;
+	if (is_valid_position(data, trypos.x, e->pos_y))
+		e->pos_x = trypos.x;
+	if (is_valid_position(data, e->pos_x, trypos.y))
+		e->pos_y = trypos.y;
 }
 
-// BFS from source to target; returns next step towards target.
-int enemy_find_next_step(t_data *data, int sx, int sy, int tx, int ty,
-                         int *out_nx, int *out_ny)
+static int	find_next_cell(t_path_req *r, int *nx, int *ny)
 {
-    // Early exits
-    if (!is_in_bounds(data, sx, sy) || !is_in_bounds(data, tx, ty))
-        return 0;
-    if (sx == tx && sy == ty)
-    {   // already there; no move
-        *out_nx = sx; *out_ny = sy; return 1;
-    }
-
-    // Dimensions
-    int H = data->map.height;
-    int W = data->map.width;
-
-    // Allocate visited and parent arrays on stack cautiously (bounded by map)
-    // Fallback to minimal dynamic allocations if too large could be added later.
-    int maxN = W * H;
-    if (maxN <= 0 || maxN > 20000) // safety guard against huge maps
-        return 0;
-
-    // Use simple arrays indexed by y*W + x; treat out-of-line lengths via bounds checks
-    unsigned char *visited = (unsigned char *)safe_malloc(maxN, data);
-    int *parent = (int *)safe_malloc(sizeof(int) * maxN, data);
-    if (!visited || !parent)
-        return 0;
-    ft_memset(visited, 0, maxN);
-    for (int i = 0; i < maxN; ++i) parent[i] = -1;
-
-    // Queue
-    t_qnode *q = (t_qnode *)safe_malloc(sizeof(t_qnode) * maxN, data);
-    int qh = 0, qt = 0;
-
-    // Push start if walkable
-    if (!is_walkable_for_enemy(data, sx, sy))
-        goto cleanup_fail;
-    q[qt++] = (t_qnode){sx, sy};
-    visited[sy*W + sx] = 1;
-
-    int found = 0;
-    const int dirs[4][2] = {{1,0},{-1,0},{0,1},{0,-1}};
-    while (qh < qt)
-    {
-        t_qnode n = q[qh++];
-        if (n.x == tx && n.y == ty) { found = 1; break; }
-        for (int d=0; d<4; ++d)
-        {
-            int nx = n.x + dirs[d][0];
-            int ny = n.y + dirs[d][1];
-            if (!is_in_bounds(data, nx, ny)) continue;
-            int idx = ny*W + nx;
-            if (visited[idx]) continue;
-            if (!is_walkable_for_enemy(data, nx, ny)) continue;
-            visited[idx] = 1;
-            parent[idx] = n.y*W + n.x;
-            q[qt++] = (t_qnode){nx, ny};
-        }
-    }
-
-    if (!found)
-        goto cleanup_fail;
-
-    // Reconstruct path from target back to start, then take the first step
-    int cur = ty*W + tx;
-    int prev = -1;
-    while (cur != (sy*W + sx))
-    {
-        prev = cur;
-        cur = parent[cur];
-        if (cur < 0) break;
-    }
-    if (prev < 0)
-        goto cleanup_fail;
-    *out_nx = prev % W;
-    *out_ny = prev / W;
-
-    free(q);
-    free(parent);
-    free(visited);
-    return 1;
-
-cleanup_fail:
-    if (q) free(q);
-    if (parent) free(parent);
-    if (visited) free(visited);
-    return 0;
+	if (!enemy_find_next_step_struct(r))
+		return (0);
+	*nx = r->nx;
+	*ny = r->ny;
+	return (1);
 }
 
-static void enemy_move_towards_cell(t_data *data, t_enemy *e, int nx, int ny)
+void	enemy_ai_update_one(t_data *data, t_enemy *enemy)
 {
-    // Convert target cell center to world
-    double tx = nx + 0.5;
-    double ty = ny + 0.5;
-    double dx = tx - e->pos_x;
-    double dy = ty - e->pos_y;
-    double dist = sqrt(dx*dx + dy*dy);
-    if (dist < 1e-6)
-        return;
-    double step = fmin(0.05, dist); // enemy speed per frame
-    double new_x = e->pos_x + (dx/dist) * step;
-    double new_y = e->pos_y + (dy/dist) * step;
-    // Basic collision guard: reuse player collision, but with map-only check
-    if (is_valid_position(data, new_x, e->pos_y))
-        e->pos_x = new_x;
-    if (is_valid_position(data, e->pos_x, new_y))
-        e->pos_y = new_y;
+	int			nx;
+	int			ny;
+	t_path_req	req;
+
+	if (!enemy || !enemy->is_active)
+		return ;
+	req.sx = (int)floor(enemy->pos_x);
+	req.sy = (int)floor(enemy->pos_y);
+	req.tx = (int)floor(data->player.pos_x);
+	req.ty = (int)floor(data->player.pos_y);
+	req.data = data;
+	req.nx = -1;
+	req.ny = -1;
+	if (req.sx == req.tx && req.sy == req.ty)
+		return ;
+	if (find_next_cell(&req, &nx, &ny))
+		move_to_cell(data, enemy, nx, ny);
+	else
+		move_direct(data, enemy, req.tx, req.ty);
 }
 
-void enemy_ai_update_one(t_data *data, t_enemy *enemy)
+void	enemy_ai_update_all(t_data *data)
 {
-    if (!enemy || !enemy->is_active)
-        return;
-    int sx = (int)floor(enemy->pos_x);
-    int sy = (int)floor(enemy->pos_y);
-    int tx = (int)floor(data->player.pos_x);
-    int ty = (int)floor(data->player.pos_y);
+	int		i;
 
-    // Simple LOS preference: if direct adjacent, move directly
-    if (sx == tx && sy == ty)
-        return;
-
-    int nx, ny;
-    if (enemy_find_next_step(data, sx, sy, tx, ty, &nx, &ny))
-    {
-        enemy_move_towards_cell(data, enemy, nx, ny);
-    }
-    else
-    {
-        // Fallback: try to move directly toward player with collision checks
-        double dx = (tx + 0.5) - enemy->pos_x;
-        double dy = (ty + 0.5) - enemy->pos_y;
-        double dist = sqrt(dx*dx + dy*dy);
-        if (dist > 1e-6)
-        {
-            double step = fmin(0.05, dist);
-            double try_x = enemy->pos_x + (dx/dist) * step;
-            double try_y = enemy->pos_y + (dy/dist) * step;
-            if (is_valid_position(data, try_x, enemy->pos_y))
-                enemy->pos_x = try_x;
-            if (is_valid_position(data, enemy->pos_x, try_y))
-                enemy->pos_y = try_y;
-        }
-    }
-}
-
-void enemy_ai_update_all(t_data *data)
-{
-    for (int i = 0; i < data->enemy_count; ++i)
-        enemy_ai_update_one(data, &data->enemies[i]);
+	i = 0;
+	while (i < data->enemy_count)
+	{
+		enemy_ai_update_one(data, &data->enemies[i]);
+		i++;
+	}
 }
