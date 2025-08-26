@@ -1,0 +1,70 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   open_win.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/09 15:16:54 by blucken           #+#    #+#             */
+/*   Updated: 2025/07/09 15:17:13 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../errorlib/exit_code.h"
+#include "window.h"
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+static bool	get_monitor_size(t_window *win, int *max_w, int *max_h)
+{
+	if (!mlx_get_screen_size(win->mlx_ptr, max_w, max_h))
+	{
+		printf("Screen size: %d x %d\n", *max_w, *max_h);
+		return (false);
+	}
+	return (true);
+}
+
+static t_window	*window_setup(t_window *win)
+{
+	win->mlx_ptr = mlx_init();
+	if (!win->mlx_ptr)
+		exit(WIN_ERROR);
+	win->win_ptr = mlx_new_window(win->mlx_ptr, WIN_WIDTH, WIN_HEIGHT, "Cub3D");
+	if (!win->win_ptr)
+		exit(WIN_ERROR);
+	win->tile_size = TILE_SIZE;
+	if (get_monitor_size(win, &win->max_w, &win->max_h) == 0)
+		exit(WIN_ERROR);
+	return (win);
+}
+
+t_window	*window_init(void)
+{
+	t_window	*win;
+
+	win = malloc(sizeof(t_window));
+	if (!win)
+		exit(WIN_ERROR);
+	return (window_setup(win));
+}
+
+void	win_resize(t_window *win, int w, int h)
+{
+	if (!win || !win->mlx_ptr)
+		return ;
+	if (win->win_ptr)
+		mlx_destroy_window(win->mlx_ptr, win->win_ptr);
+	win->win_ptr = mlx_new_window(win->mlx_ptr, w, h, "Cub3D");
+	if (!win->win_ptr)
+		return ;
+	return ;
+}
+
+void	window_put_image(t_window *win, void *img_ptr)
+{
+	if (!win || !win->mlx_ptr || !win->win_ptr || !img_ptr)
+		return ;
+	mlx_put_image_to_window(win->mlx_ptr, win->win_ptr, img_ptr, 0, 0);
+}

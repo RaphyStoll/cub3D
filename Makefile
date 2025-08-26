@@ -22,7 +22,6 @@ SRCDIR = src
 OBJDIR = obj
 INCDIR = includes
 LIBFTDIR = libs/libft
-WINLIBDIR = libs/winlib
 PLAYER_MOVEDIR = libs/player_move
 AUDIODIR = libs/audio
 
@@ -49,7 +48,6 @@ INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR) -I$(AUDIODIR) -I$(AUDI
 
 LIBFT = $(LIBFTDIR)/libft.a
 MLX = $(MLXDIR)/libmlx.a
-WINLIB = $(WINLIBDIR)/winlib.a
 PLAYER_MOVE = $(PLAYER_MOVEDIR)/player_move.a
 AUDIOLIB = $(AUDIODIR)/audiolib.a
 
@@ -63,8 +61,8 @@ else
 endif
 
 
-ALLLIBS = $(LIBFT) $(MLX) $(WINLIB) $(PLAYER_MOVE) $(AUDIOLIB)
-LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -L$(WINLIBDIR) \
+ALLLIBS = $(LIBFT) $(MLX) $(PLAYER_MOVE) $(AUDIOLIB)
+LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) \
 			-L$(PLAYER_MOVEDIR) -L$(AUDIODIR) $(AUDIO_LINKFLAGS)
 
 SRCFILES = 00_init/main.c \
@@ -216,7 +214,7 @@ NC = \033[0m
 
 all: $(NAME)
 
-$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
+$(NAME): $(MLX) $(LIBFT) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
 	@echo "$(GREEN)[cub3D] All project compiled!$(NC)"
 	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME) 
 	@echo "$(BLUE)\nLinking $(NAME)...$(NC)"
@@ -241,11 +239,6 @@ $(LIBFT):
 	@$(MAKE) -C $(LIBFTDIR)
 	@printf "\n"
 
-$(WINLIB):
-	@echo "$(BLUE)Building winlib...$(NC)"
-	@$(MAKE) -C $(WINLIBDIR)
-	@printf "\n"
-
 $(PLAYER_MOVE):
 	@echo "$(BLUE)Building player_move libraries...$(NC)"
 	@$(MAKE) -C $(PLAYER_MOVEDIR)
@@ -267,8 +260,8 @@ $(MLX):
 $(TEST_BIN_DIR):
 	mkdir -p $@
 
-$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(WINLIB) $(MLX) | $(TEST_BIN_DIR)
-	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft -L$(WINLIBDIR) libs/winlib/winlib.a -L$(MLXDIR) -lmlx $(MLX_FLAGS)
+$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(MLX) | $(TEST_BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS)
 
 ci-test: \
 $(LIBFT) $(MLX) \
@@ -282,7 +275,6 @@ clean:
 	@echo "$(RED)Cleaning object files...$(NC)"
 	@rm -rf $(OBJDIR)
 	@$(MAKE) -C $(LIBFTDIR) clean > /dev/null 2>&1
-	@$(MAKE) -C $(WINLIBDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(PLAYER_MOVEDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(AUDIODIR) clean > /dev/null 2>&1
@@ -295,7 +287,6 @@ fclean: clean
 	@echo "$(RED)Cleaning executable and libraries...$(NC)"
 	@rm -f $(NAME)
 	@$(MAKE) -C $(LIBFTDIR) fclean > /dev/null 2>&1
-	@$(MAKE) -C $(WINLIBDIR) fclean > /dev/null 2>&1
 	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(PLAYER_MOVEDIR) fclean
 	@$(MAKE) -C $(AUDIODIR) fclean > /dev/null 2>&1
@@ -303,13 +294,11 @@ fclean: clean
 	@echo "\033[32m[cub3D] Full clean done!\033[0m"
 	
 dev: $(SRCOBJ)
-	@$(MAKE) -C $(WINLIBDIR) so
 	@$(MAKE) -C $(PLAYER_MOVEDIR) so
 	@$(MAKE) -C $(LIBFTDIR) so
 	@$(MAKE) -C $(AUDIODIR) so
 	@$(CC) $(CFLAGS) $(SRCOBJ) \
-		-L$(WINLIBDIR) -L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) -L$(AUDIODIR) \
-		$(WINLIBDIR)/winlib.so \
+		-L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) -L$(AUDIODIR) \
 		$(PLAYER_MOVEDIR)/player_move.so \
 		$(LIBFTDIR)/libft.so \
 		$(AUDIODIR)/audiolib.so \
