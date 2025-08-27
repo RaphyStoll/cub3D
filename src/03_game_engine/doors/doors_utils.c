@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/25 14:38:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/25 14:38:35 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 18:51:16 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 18:52:30 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,21 @@ int is_door_passable(t_data *data, int x, int y)
 void toggle_door(t_data *data)
 {
 	int door_index;
+	int	px;
+	int	py;
+	int	on_same_tile;
+
 	if (is_adjacent_to_door(data, &door_index))
 	{
+		px = (int)data->player.pos_x;
+		py = (int)data->player.pos_y;
+		on_same_tile = (px == data->doors[door_index].x
+			&& py == data->doors[door_index].y);
+
 		if (data->doors[door_index].open_percentage < 0.99)
 			data->doors[door_index].open_percentage = 1.0;
 		else
-			data->doors[door_index].open_percentage = 0.0;
+			if (!on_same_tile)
+				data->doors[door_index].open_percentage = 0.0;
 	}
 }
