@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 18:39:32 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 18:39:32 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 17:06:18 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 17:07:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,8 @@ void	init_data(t_data *data)
 	init_z_buffer(data);
 	init_minimap(data);
 	data->max_sprites = 100;
-	data->sprite_count = 0;
 	data->sprites = NULL;
 	data->max_enemies = 50;
-	data->enemy_count = 0;
-	data->enemies = NULL;
-	data->blur_dirty = false;
 	ft_memset(&data->death, 0, sizeof(t_death));
 	data->death.delta_angle = 5;
 	data->death.x_osc = -100;

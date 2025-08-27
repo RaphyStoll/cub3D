@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 13:54:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 13:54:47 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 17:26:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 17:42:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,14 @@
 static int	get_cell_color(char cell_type)
 {
 	if (cell_type == '1')
-		return (0x6F808080);
+		return (MINIMAP_WALL_COLOR);
 	else if (cell_type == '0')
-		return (0x6Fff8c00);
+		return (MINIMAP_TILE_COLOR);
 	else if (cell_type == 'D')
-		return (0xFFFF22FF);
+		return (MINIMAP_DOOR_COLOR);
 	else if (cell_type == 'M')
-		return (0xFFFF8080);
-	return (0xFFFF22FF);
+		return (MINIMAP_MIRROR_COLOR);
+	return (0xFFFF2200);
 }
 
 static void	draw_minimap_cells(t_data *data, int view_radius,

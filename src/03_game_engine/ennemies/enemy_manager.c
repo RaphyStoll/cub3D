@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 19:31:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:31:56 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 17:21:10 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 17:22:15 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static void	set_enemy_properties(t_data *data, int x, int y)
 	data->enemies[data->enemy_count].pos_x = x + 0.5;
 	data->enemies[data->enemy_count].pos_y = y + 0.5;
 	data->enemies[data->enemy_count].is_active = 1;
-	data->enemies[data->enemy_count].scale = ENEMY_TYPE_NORMAL;
+	data->enemies[data->enemy_count].scale = ENEMY_TYPE_SMALL;
 	data->enemies[data->enemy_count].z_offset = ENEMY_Z_OFFSET;
 }
 

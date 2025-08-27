@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/27 14:37:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/27 14:37:45 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 17:08:06 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 17:10:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ typedef struct s_fxaa
 	float	threshold;	// 0.063 - seuil détection bords
 	float	reduce_min;	// 1.0/128.0 - réduction minimale
 	float	reduce_multi;	// 1.0/8.0 - multiplicateur
+	char            *map_file_path;
 	float	span_max;	// 8.0 - portée maximale
 }			t_fxaa;
 
@@ -73,8 +74,6 @@ typedef struct s_taa
 	float	alpha;			// 0.15 - blend factor
 	float	jitter_scale;	// 0.5 - amplitude jittering
 	t_img	history_buffer;	// frame précédente
-	float	jitter_x;		// offset X actuel
-	float	jitter_y;		// offset Y actuel
 	int		frame_index;	// index pour séquence
 	bool	first_frame;	// première frame
 }			t_taa;
@@ -105,6 +104,7 @@ typedef struct s_stats
 	unsigned long	frame_time_us;
 	float			fps_impact;
 	t_aa_type		current_algo;
+	float	jitter_x;		// offset X actuel
 }					t_stats;
 
 typedef struct s_antialiasing
@@ -112,6 +112,8 @@ typedef struct s_antialiasing
 	t_config	config;
 	t_stats		stats;
 	t_img		tmp_buf;
+	float	jitter_x;
+	float	jitter_y;
 }				t_aa;
 
 typedef struct s_sprite_params
@@ -503,6 +505,7 @@ typedef struct s_data
 	int				intro_sound_id;
 	float			audio_volume;
 	t_death			death;
+	char            *map_file_path;
 }	t_data;
 
 typedef struct s_path_req

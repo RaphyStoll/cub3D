@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 19:15:40 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 19:15:44 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/27 18:30:34 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ static int	check_margin_collisions(t_data *data, double x,
 static int	check_corner_collision(t_data *data, int check_x, int check_y);
 static int	is_within_bounds(t_data *data, int x, int y);
 static int	is_wall_cell(t_data *data, int x, int y);
+static int	is_blocking_cell(t_data *data, int x, int y);
 
 /**
  * @brief Checks if the player's position is valid (not colliding with walls).
@@ -31,7 +32,6 @@ int	is_valid_position(t_data *data, double x, double y)
 {
 	int		map_x;
 	int		map_y;
-	char	cell;
 	double	margin;
 
 	map_x = (int)x;
@@ -39,8 +39,7 @@ int	is_valid_position(t_data *data, double x, double y)
 	if (map_x < 0 || map_x >= data->map.width
 		|| map_y < 0 || map_y >= data->map.height)
 		return (0);
-	cell = data->map.grid[map_y][map_x];
-	if (cell == '1' || cell == 'D')
+	if (is_blocking_cell(data, map_x, map_y))
 		return (0);
 	margin = 0.1;
 	return (check_margin_collisions(data, x, y, margin));
@@ -85,5 +84,17 @@ static int	is_within_bounds(t_data *data, int x, int y)
 
 static int	is_wall_cell(t_data *data, int x, int y)
 {
-	return (data->map.grid[y][x] == '1' || data->map.grid[y][x] == 'M');
+	return (is_blocking_cell(data, x, y));
+}
+
+static int	is_blocking_cell(t_data *data, int x, int y)
+{
+	char c;
+
+	c = data->map.grid[y][x];
+	if (c == '1' || c == 'M')
+		return (1);
+	if (c == 'D')
+		return (!is_door_passable(data, x, y));
+	return (0);
 }

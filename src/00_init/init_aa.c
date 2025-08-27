@@ -36,6 +36,7 @@ static t_config init_config(void)
 {
 	t_config config;
 
+	ft_memset(&config, 0, sizeof(t_config));
 	config.type = BILINEAR;
 	config.enabled = false;
 	config.debug_mode = false;
@@ -47,8 +48,8 @@ static t_config init_config(void)
 	config.fxaa.span_max = FXAA_SPAN_MAX_DEFAULT;
 	config.taa.alpha = TAA_ALPHA_DEFAULT;
 	config.taa.jitter_scale = TAA_JITTER_SCALE_DEFAULT;
-	config.taa.jitter_x = 0.0f;
-	config.taa.jitter_y = 0.0f;
+	// config.taa.jitter_x = 0.0f;
+	// config.taa.jitter_y = 0.0f;
 	config.taa.frame_index = 0;
 	config.taa.first_frame = true;
 	config.msaa.samples = MSAA_SAMPLES_DEFAULT;

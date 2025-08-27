@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 15:52:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 18:30:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 17:10:39 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 17:11:23 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@ static void	adjust_blur(t_data *data)
 {
 	if (data->blur_gradient > 0)
 		data->blur_gradient -= 0.002;
-	if (data->blur_radius >= 0.04)
-		data->blur_radius -= 0.001;
+	//if (data->blur_radius >= 0.04)
+	data->blur_radius -= 0.001;
 }
 static void	adjust_movespeed(t_data *data)
 {
@@ -37,6 +37,7 @@ void	death(t_data *data)
 
 	if (!data || !data->death.isdead)
 		return ;
+	//printf("DEATH\n");
 	adjust_blur(data);
 	adjust_movespeed(data);
 	if (data->death.x_osc > 72)
@@ -48,7 +49,7 @@ void	death(t_data *data)
 			angle *= -1;
 	}
 	data->death.x_osc++;
-	printf("x = %d || current angle : %f\n", data->death.x_osc, angle);
+	//printf("x = %d || current angle : %f\n", data->death.x_osc, angle);
 	if (data->death.isdead)
 		rotate_img(data, (int)angle);
 }

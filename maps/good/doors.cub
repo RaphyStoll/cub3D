@@ -4,19 +4,14 @@ SO ./assets/hospital/creepy_tile.xpm
 WE ./assets/hospital/creepy_tile.xpm
 EA ./assets/hospital/creepy_tile.xpm
 
-F 255,255,255
-C 255,255,255
+F ./assets/hospital/concrete_ground.xpm
+C ./assets/hospital/hospital_ceiling.xpm
 D ./assets/hospital/double_door_metal.xpm
+2 ./assets/hospital/spot1.xpm
+3 ./assets/hospital/spot1.xpm
+X ./assets/hospital/ennemy1.xpm
 
-A ./dfgfdg
-
-1MM1111111111111111
-MMSM001001001000001
-MM0M000001000001001
-1101001001111101111
-1001111000001001001
-1000000000000001001
-1001111111111001001
-11D1000000000001011
-1000000001000000001
-11111M11111M1111111
+1111111111111111111
+1101001001001000001
+1E002000020000030X1
+1111111111111111111

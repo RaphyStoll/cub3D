@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 19:30:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/27 14:37:28 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 17:02:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 17:02:18 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,10 @@ void	enemy_ai_update_one(t_data *data, t_enemy *enemy)
 	nx = (int)floor(enemy->pos_x);
 	ny = (int)floor(enemy->pos_y);
 	if (nx == req.tx && ny == req.ty)
+	{
+		//printf("DEATH\n");
 		data->death.isdead = 1;
+	}
 }
 
 void	enemy_ai_update_all(t_data *data)

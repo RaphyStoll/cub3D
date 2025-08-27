@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/27 14:36:31 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/27 14:36:36 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 17:27:24 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 17:29:46 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,10 +73,14 @@
 # define MINIMAP_SIZE 256
 # define MINIMAP_RADIUS 45
 # define MINIMAP_TILE_MULTIPLIER 1.2
-# define MINIMAP_FADE_RATIO 0.7
+# define MINIMAP_FADE_RATIO 0.0 //base 0.7
 # define MINIMAP_BASE_OPACITY 0.9
 # define MINIMAP_INNER_OPACITY 0xFF
-# define PLAYER_COLOR 0xFFFF0000
+# define PLAYER_COLOR 0xFFE0E0E0
+# define MINIMAP_TILE_COLOR 0xFF990000
+# define MINIMAP_WALL_COLOR 0x6F202020
+# define MINIMAP_MIRROR_COLOR 0xFFFF8080
+# define MINIMAP_DOOR_COLOR 0xFFFF22FF
 
 # define ENEMY_DEFAULT_HEIGHT 64
 # define ENEMY_DEFAULT_WIDTH 64
