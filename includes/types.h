@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 19:04:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:19:55 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 14:37:36 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 14:37:45 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,8 @@
 # include "../libs/audio/audio_types.h"
 
 # define MAX_DOORS 50
-
-# define ENTITY_TYPE_SPRITE 0
-# define ENTITY_TYPE_ENEMY 1
-
+# define BLUR_LOOKUP_SIZE 1024
+# define BLUR_CACHE_SIZE 16
 typedef struct s_img
 {
 	void			*img;
@@ -32,12 +30,7 @@ typedef struct s_img
 	int				height;
 }					t_img;
 
-/**
-* @brief type de AA
- * classer du plus simple au plus dur (source: Claude Sonnet 4)
- * 
- */
-
+typedef struct s_qnode					t_qnode;
 typedef struct s_bfs_ctx
 {
 	int			w;
@@ -289,8 +282,7 @@ typedef struct s_keys
 	bool	v;
 }	t_keys;
 
-# define BLUR_LOOKUP_SIZE 1024
-# define BLUR_CACHE_SIZE 16
+
 
 typedef struct s_blur_lookup
 {
@@ -315,11 +307,12 @@ typedef struct s_blur_cache
 	bool				enabled;
 }	t_blur_cache;
 
+/* full definition of qnode */
 typedef struct s_qnode
 {
-	int x;
-	int	y;
-} 	t_qnode;
+	int		x;
+	int		y;
+}				t_qnode;
 
 
 

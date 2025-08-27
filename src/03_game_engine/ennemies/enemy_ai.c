@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 19:30:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:31:15 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/27 14:37:28 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,10 @@ void	enemy_ai_update_one(t_data *data, t_enemy *enemy)
 		move_to_cell(data, enemy, nx, ny);
 	else
 		move_direct(data, enemy, req.tx, req.ty);
+	nx = (int)floor(enemy->pos_x);
+	ny = (int)floor(enemy->pos_y);
+	if (nx == req.tx && ny == req.ty)
+		data->death.isdead = 1;
 }
 
 void	enemy_ai_update_all(t_data *data)

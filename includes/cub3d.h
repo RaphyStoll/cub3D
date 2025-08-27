@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/25 14:56:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:30:47 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/27 14:36:31 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 14:36:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@
 # include "../libs/render2d/render_2d.h"
 # include "../libs/winlib/window.h"
 # include "../libs/audio/audio.h"
+# include "../libs/audio/audio_types.h"
 
 # if OS_MAC
 #  include "../minilibx_opengl/mlx.h"
@@ -91,7 +92,9 @@
 # define ENTITY_TYPE_SPRITE 0
 # define ENTITY_TYPE_ENEMY 1
 
-# define MAX_DOORS 50
+# ifndef MOX_DOORS
+#  define MAX_DOORS 50
+# endif
 # define DOOR_OPEN_SPEED 0.05
 # define DOOR_OPEN_TIME 40
 # define DOOR_CLOSE_DELAY 100

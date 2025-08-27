@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 19:30:32 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:30:47 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/27 14:27:44 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,6 @@ int	push_start(t_path_req *r, t_bfs_ctx *c)
 	c->q[c->qt].x = r->sx;
 	c->q[c->qt].y = r->sy;
 	c->qt++;
-	c->visited[r->sy * r->w + r->sx] = 1;
+	c->visited[r->sy * c->w + r->sx] = 1;
 	return (0);
 }
