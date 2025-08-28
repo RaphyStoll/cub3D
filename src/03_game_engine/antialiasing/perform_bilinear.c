@@ -52,10 +52,10 @@ static int	apply_aa_filter(t_data *data, int x, int y)
 {
 	int	neighbor_colors[4];
 
-	neighbor_colors[0] = get_pixel_color(data, x, y);           // Centre
-	neighbor_colors[1] = get_pixel_color(data, x + 1, y);       // Droite
-	neighbor_colors[2] = get_pixel_color(data, x, y + 1);       // Bas
-	neighbor_colors[3] = get_pixel_color(data, x + 1, y + 1);   // Diagonal
+	neighbor_colors[0] = get_pixel_color(data, x, y);
+	neighbor_colors[1] = get_pixel_color(data, x + 1, y);
+	neighbor_colors[2] = get_pixel_color(data, x, y + 1);
+	neighbor_colors[3] = get_pixel_color(data, x + 1, y + 1);
 	
 	return (average_colors(neighbor_colors));
 }

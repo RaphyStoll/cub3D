@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 13:58:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 18:58:49 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 14:01:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 14:01:37 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,13 +106,8 @@ static int	check_wall_hit(t_ray *ray, t_data *data)
 			return (1);
 		if (cell == 'D')
 		{
-			// Vérifie si la porte est ouverte
 			if (is_door_passable(data, ray->map_x, ray->map_y))
-			{
-				// Porte ouverte, le rayon continue
 				return (0);
-			}
-			// Porte fermée ou en animation, le rayon s'arrête
 			return (1);
 		}
 		return (0);

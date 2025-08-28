@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 23:22:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 21:07:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 14:05:52 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 14:05:52 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,8 @@ static void	init_blur_calc(t_img *filter, double gradient, t_blur_calc *calc)
 {
 	calc->center_x = filter->width / 2.0;
 	calc->center_y = filter->height / 2.0;
-	
-	// Utiliser la distance diagonale complète pour une normalisation correcte
 	calc->max_distance = sqrt(calc->center_x * calc->center_x + calc->center_y * calc->center_y);
-	
-	// Gradient contrôle la douceur : plus élevé = transition plus douce
-	calc->inv_gradient = 1.0 / (gradient * 0.5); // Rendre l'effet plus visible
+	calc->inv_gradient = 1.0 / (gradient * 0.5);
 }
 
 static void	process_filter_row(t_img *filter, int y, double radius,

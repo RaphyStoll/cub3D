@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   perform_bilinear_optimized.c                      :+:      :+:    :+:   */
+/*   perform_bilinear_optimized.c                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/22 18:00:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/22 18:00:00 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 14:06:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 14:06:15 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 #include <stdlib.h>
 #include <math.h>
 
-// Paramètres optimisés pour la détection d'arêtes
 #define EDGE_THRESHOLD_LOW 20
 #define EDGE_THRESHOLD_HIGH 50
 #define SOBEL_THRESHOLD 100
@@ -45,7 +44,6 @@ static void	set_pixel_safe(t_data *data, int x, int y, int color)
 	*(int *)pixel_addr = color;
 }
 
-// Conversion RGB vers luminance pour détection d'arêtes plus précise
 static int	get_luminance(int color)
 {
 	int r = (color >> 16) & 0xFF;
@@ -55,7 +53,6 @@ static int	get_luminance(int color)
 	return (int)(0.2126 * r + 0.7152 * g + 0.0722 * b);
 }
 
-// Détection d'arêtes par gradient Sobel (plus précis que simple différence)
 static int	sobel_edge_detection(t_data *data, int x, int y)
 {
 	int gx, gy;
@@ -75,7 +72,6 @@ static int	sobel_edge_detection(t_data *data, int x, int y)
 	return (int)sqrt(gx * gx + gy * gy);
 }
 
-// Filtre gaussien 3x3 avec poids adaptatifs selon l'intensité de l'arête
 static int	gaussian_filter_adaptive(t_data *data, int x, int y, int edge_strength)
 {
 	int colors[9];
@@ -111,7 +107,6 @@ static int	gaussian_filter_adaptive(t_data *data, int x, int y, int edge_strengt
 	return (create_rgb((int)r, (int)g, (int)b));
 }
 
-// Version optimisée avec détection Sobel et filtrage adaptatif
 void perform_bilinear_optimized(t_data *data)
 {
 	int	x, y;
