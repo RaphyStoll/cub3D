@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 14:04:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 14:04:02 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 19:49:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 19:49:34 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@ void	init_doors(t_data *data)
 	int	i;
 
 	data->door_count = 0;
-	for (i = 0; i < MAX_DOORS; i++)
+	i = 0;
+	while (i < MAX_DOORS)
 	{
 		data->doors[i].x = 0;
 		data->doors[i].y = 0;
@@ -26,8 +27,15 @@ void	init_doors(t_data *data)
 		data->doors[i].timer = 0;
 		data->doors[i].door_type = DEFAULT_DOOR_TYPE;
 		data->doors[i].player_side = 0;
+		i++;
 	}
 	if (data->debug_mode)
-		ft_printf("Door system initialized with default type: %s\n", 
-			DEFAULT_DOOR_TYPE == DOOR_TYPE_SLIDING ? "Sliding" : "Double-hinged");
+	{
+		if (DEFAULT_DOOR_TYPE == DOOR_TYPE_SLIDING)
+			printf_debug("Door system initialized with \
+				default type: Sliding\n");
+		else
+			print_debug("Door system initialized \
+				with default type: Double-hinged\n");
+	}
 }

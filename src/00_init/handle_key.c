@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 15:49:22 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 15:50:22 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 19:41:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 19:41:35 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ int	handle_key(const int keycode, t_data *data)
 	player_action_key(keycode, data);
 	other_key(keycode, data);
 	audio_key(keycode, data);
-	
 	return (0);
 }
 
@@ -88,6 +87,8 @@ static void	other_key(const int keycode, t_data *data)
 		data->keys.e = true;
 		toggle_door(data);
 	}
+	else if (keycode == KEY_ENTER && data->death.state == GAME_OVER)
+		data->keys.enter = true;
 	else if (keycode == KEY_V)
 		data->keys.v = true;
 	else if (keycode == KEY_7)
@@ -99,16 +100,13 @@ static void	other_key(const int keycode, t_data *data)
 	else if (keycode == KEY_0)
 		set_blur_params(data, data->blur_radius + 0.02, data->blur_gradient);
 	else if (keycode == KEY_J)
-		increment_current_aa(data);	
+		increment_current_aa(data);
 	else if (keycode == KEY_K)
 		data->aa.config.enabled = !data->aa.config.enabled;
 	else if (keycode == KEY_L)
 		increment_intensity(data);
 	else if (keycode == KEY_O)
-	{
-		ft_printf("STARD DEATH\n");
 		data->death.isdead = !data->death.isdead;
-	}
 }
 
 static void audio_key(int keycode, t_data *data)

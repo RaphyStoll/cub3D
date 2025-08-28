@@ -1,0 +1,82 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   config.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/28 19:24:20 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 19:24:27 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CONFIG_H
+# define CONFIG_H
+
+# ifndef WIN_WIDTH
+#  define WIN_WIDTH 1600
+# endif
+# ifndef WIN_HEIGHT
+#  define WIN_HEIGHT 1200
+# endif
+# ifndef MOVE_SPEED
+#  define MOVE_SPEED 0.1
+# endif
+# ifndef ROT_SPEED
+#  define ROT_SPEED 0.1
+
+# endif
+# ifndef TILE_SIZE
+#  define TILE_SIZE 16
+# endif
+# ifndef SPRINT_FACTOR
+#  define SPRINT_FACTOR 1.4
+# endif
+
+# define FPS_MAX 30
+# define MAX_REFLECTIONS 10000
+
+# define AA_MERGE_MAX 30
+
+# define MINIMAP_SCALE 15
+# define MINIMAP_SIZE 256
+# define MINIMAP_RADIUS 45
+# define MINIMAP_TILE_MULTIPLIER 1.2
+# define MINIMAP_FADE_RATIO 0.0 //base 0.7
+# define MINIMAP_BASE_OPACITY 0.9
+# define MINIMAP_INNER_OPACITY 0xFF
+# define PLAYER_COLOR 0xFFE0E0E0
+# define MINIMAP_TILE_COLOR 0xFF990000
+# define MINIMAP_WALL_COLOR 0x6F202020
+# define MINIMAP_MIRROR_COLOR 0xFFFF8080
+# define MINIMAP_DOOR_COLOR 0xFFFF22FF
+
+# define ENEMY_DEFAULT_HEIGHT 64
+# define ENEMY_DEFAULT_WIDTH 64
+# define ENEMY_Z_OFFSET 0
+# define ENEMY_SCALE 1.0
+
+# define DELTA_X 0
+# define DELTA_Y 0
+# define ENEMY_TYPE_SMALL 0.5
+# define ENEMY_TYPE_NORMAL 1.0
+# define ENEMY_TYPE_LARGE 1.5
+# define ENEMY_TYPE_BOSS 2.0
+# define ENTITY_TYPE_SPRITE 0
+# define ENTITY_TYPE_ENEMY 1
+
+# ifndef MOX_DOORS
+#  define MAX_DOORS 50
+# endif
+# define DOOR_OPEN_SPEED 0.05
+# define DOOR_OPEN_TIME 40
+# define DOOR_CLOSE_DELAY 100
+# define DOOR_TYPE_SLIDING 0
+# define DOOR_TYPE_DOUBLE_HINGED 1
+# define DEFAULT_DOOR_TYPE DOOR_TYPE_SLIDING
+# define DOOR_TRANSPARENT_COLOR 0xFF00FF
+
+# define SPRITE_2_TRANSPARENCY 0.75
+# define SPRITE_3_TRANSPARENCY 0.25
+
+#endif

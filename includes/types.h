@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 16:03:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 18:03:45 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 19:26:48 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 19:33:04 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -284,6 +284,7 @@ typedef struct s_keys
 	bool	m;
 	bool	e;
 	bool	v;
+	bool	enter;
 }	t_keys;
 
 
@@ -325,7 +326,8 @@ typedef enum	e_death_state
 	OSCILLATION,
 	FALLING,
 	DIE,
-	GAME_OVER
+	GAME_OVER,
+	RELOAD
 }	t_death_state;
 typedef struct s_death
 {

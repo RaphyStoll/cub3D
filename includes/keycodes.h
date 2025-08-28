@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 19:08:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:08:47 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/28 19:34:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@
 #  define KEY_SPACE      49
 #  define KEY_SHIFT      257
 #  define KEY_CTRL       256
+#  define KEY_ENTER      36
 #  define KEY_M          46
 #  define KEY_E          14
 #  define KEY_V          9
@@ -68,6 +69,7 @@
 #  define KEY_SPACE      32
 #  define KEY_SHIFT      65505
 #  define KEY_CTRL       65507
+#  define KEY_ENTER      65293
 #  define KEY_M          109
 #  define KEY_E          101
 #  define KEY_V          118

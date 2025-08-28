@@ -41,8 +41,12 @@ static void	print_game_over(t_data *data)
 
 	if (!data || !data->mlx || !data->win)
 		return ;
-	src.img = mlx_xpm_file_to_image(data->mlx, "assets/hospital/youdiegpt.xpm",
-			&src.width, &src.height);
+	if (!data->keys.enter)
+		src.img = mlx_xpm_file_to_image(data->mlx, "assets/hospital/youdiegpt.xpm",
+				&src.width, &src.height);
+	else
+		src.img = mlx_xpm_file_to_image(data->mlx, "assets/hospital/youdie.xpm",
+				&src.width, &src.height);
 	if (!src.img)
 		return ;
 	src.addr = mlx_get_data_addr(src.img, &src.bits_per_pixel,
@@ -75,23 +79,44 @@ static void	print_game_over(t_data *data)
 	mlx_destroy_image(data->mlx, src.img);
 }
 
+static bool	fps_locker(void)
+{
+	static unsigned long	last_frame_time = 0;
+	unsigned long			current_time;
+	const unsigned long		target_frame_time = 1000 / FPS_MAX;
+
+	current_time = get_time_in_ms();
+	if (last_frame_time == 0)
+	{
+		last_frame_time = current_time;
+		return (true);
+	}
+	if (current_time - last_frame_time < target_frame_time)
+		return (false);
+	last_frame_time = current_time;
+	return (true);
+}
+
 bool	render_3d(t_data *data)
 {
-	if (!set(&data->ray, init_ray(data)))
-		return (false);
-	clear_image(data);
-	if (data->death.state == GAME_OVER)
-		return (print_game_over(data), true);
-	move_player(data);
-	draw_ceiling_floor(data);
-	enemy_ai_update_all(data);
-	draw_all_entities(data);
-	death(data);
-	apply_blur(data);
-	draw_minimap(data);
-	aa_switch(data);
-	draw_fps_counter(data);
-	safe_free((void **)&data->ray);
+	if (fps_locker())
+	{
+		if (!set(&data->ray, init_ray(data)))
+			return (false);
+		clear_image(data);
+		if (data->death.state == GAME_OVER)
+			return (print_game_over(data), true);
+		move_player(data);
+		draw_ceiling_floor(data);
+		enemy_ai_update_all(data);
+		draw_all_entities(data);
+		death(data);
+		apply_blur(data);
+		draw_minimap(data);
+		aa_switch(data);
+		draw_fps_counter(data);
+		safe_free((void **)&data->ray);
+	}
 	return (true);
 }
 
@@ -102,6 +127,7 @@ static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
 		"dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n",
 		ray->perp_wall_dist, l_h, d_s, d_e, ray->map_x, ray->map_y);
 }
+
 void render_column(t_data *data, t_ray *ray, int x)
 {
 	int	y;
@@ -134,7 +160,6 @@ void render_column(t_data *data, t_ray *ray, int x)
 	}
 	data->z_buffer[x] = ray->perp_wall_dist;
 }
-
 
 static void	clear_image(t_data *data)
 {
@@ -187,7 +212,6 @@ static void	draw_fps_counter(t_data *data)
 	sprintf(sprint_info, "Sprint: %s", data->keys.shift ? "ON" : "OFF");
 	sprintf(aa_info, "Anti-alaising : %s", data->aa.config.enabled ? "ON" : "OFF");
 	sprintf(aa_intenisty, "intensity : %d", data->aa.config.intensity);
-
 	if (data->aa.stats.current_algo == BILINEAR)
 		sprintf(aa_type, "aa type : BILINEAR");
 	else if (data->aa.stats.current_algo == BILINEAR_OPTIMIZED)
@@ -212,7 +236,6 @@ static void	draw_fps_counter(t_data *data)
 		sprintf(aa_type, "aa type : SSAA_2X");
 	else if (data->aa.stats.current_algo == CSAA)
 		sprintf(aa_type, "aa type : CSAA");
-
 	mlx_string_put(data->mlx, data->win, 10, 20, 0x00FF00, fps_str);
 	mlx_string_put(data->mlx, data->win, 10, 40, 0x00FFFF, blur_info);
 	mlx_string_put(data->mlx, data->win, 10, 60, 0xFFFF00, minimap_info);
