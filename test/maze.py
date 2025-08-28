@@ -2,8 +2,8 @@ import random
 
 # https://github.com/Bima42/cub3d_map_generator
 
-sizex = 50
-sizey = 50
+sizex = 20
+sizey = 20
 
 maze = []
 skip = 0

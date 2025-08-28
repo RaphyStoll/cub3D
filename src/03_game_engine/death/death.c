@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 19:19:51 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 19:20:06 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 20:00:41 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 20:00:42 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,6 @@
 
 
 
-static float compute_poly3(t_poly p)
-{
-	return (p.a * (p.x * p.x * p.x) + p.b * (p.x * p.x) + p.c * p.x + p.d);
-}
 static void	adjust_blur(t_data *data)
 {
 	//if (data->blur_gradient > 0)
@@ -44,13 +40,14 @@ static void	adjust_movespeed(t_data *data)
 	else
 		data->player.movespeed = 0.0;
 }
+
 void	death(t_data *data)
 {
-	float	angle = 0.0;
+	float	angle;
 
 	if (!data || !data->death.isdead)
 		return ;
-	//printf("DEATH\n");
+	angle = 0.0;
 	adjust_blur(data);
 	adjust_movespeed(data);
 	adjust_rotspeed(data);
@@ -58,19 +55,15 @@ void	death(t_data *data)
 		angle = -90.0;
 	else
 	{
-		angle = compute_poly3((t_poly){-1.0/10000.0, -1.0/100.0, 0.0, 0.0, data->death.x_osc});
+		angle = compute_poly3((t_poly){-1.0/10000.0,-1.0/100.0, 0.0, 0.0, data->death.x_osc});
 		if (data->death.x_osc < 0)
 			angle *= -1;
 	}
 	data->death.x_osc++;
 	if (angle < 0)
-	{
 		camera_up(data, (fabs(angle)) * 4);
-		//printf("CAMERA_DOWN, %f\n", angle);
-	}
-	//printf("x = %d || current angle : %f\n", data->death.x_osc, angle);
 	if (data->death.isdead)
 		rotate_img(data, (int)angle);
-	if (data->death.x_osc > 200)
+	if (data->death.x_osc > 180)
 		data->death.state = GAME_OVER;
 }

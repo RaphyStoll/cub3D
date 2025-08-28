@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 19:41:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 19:41:35 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 20:07:27 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 20:17:23 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ static void audio_key(int keycode, t_data *data);
 
 int	handle_key(const int keycode, t_data *data)
 {
+	if (DEBUG_MODE && DEBUG_KEY)
+		ft_printf("keycode :%d\n", keycode);
 	if (keycode == KEY_ESC)
 		exit_handler(data);
 	move_key(keycode, data);

@@ -26,7 +26,7 @@ static int is_door_at(t_data *data, int map_x, int map_y)
 	}
 	return 0;
 }
-static void	print_game_over(t_data *data)
+static void	print_xpm(t_data *data, char *xpm_path)
 {
 	t_img   src;
 	int     x;
@@ -39,14 +39,10 @@ static void	print_game_over(t_data *data)
 	int     ll;
 	int     endian;
 
-	if (!data || !data->mlx || !data->win)
+	if (!data || !data->mlx || !data->win || !xpm_path)
 		return ;
-	if (!data->keys.enter)
-		src.img = mlx_xpm_file_to_image(data->mlx, "assets/hospital/youdiegpt.xpm",
-				&src.width, &src.height);
-	else
-		src.img = mlx_xpm_file_to_image(data->mlx, "assets/hospital/youdie.xpm",
-				&src.width, &src.height);
+	src.img = mlx_xpm_file_to_image(data->mlx, xpm_path,
+			&src.width, &src.height);
 	if (!src.img)
 		return ;
 	src.addr = mlx_get_data_addr(src.img, &src.bits_per_pixel,
@@ -79,6 +75,13 @@ static void	print_game_over(t_data *data)
 	mlx_destroy_image(data->mlx, src.img);
 }
 
+static void	print_game_over(t_data *data)
+{
+	if (data->keys.enter)
+		print_xpm(data, "assets/hospital/youaredead.xpm");
+	else
+		print_xpm(data, "assets/hospital/youdiegpt.xpm");
+}
 static bool	fps_locker(void)
 {
 	static unsigned long	last_frame_time = 0;
@@ -101,17 +104,17 @@ bool	render_3d(t_data *data)
 {
 	if (fps_locker())
 	{
-		if (!set(&data->ray, init_ray(data)))
-			return (false);
 		clear_image(data);
 		if (data->death.state == GAME_OVER)
 			return (print_game_over(data), true);
+		if (!set(&data->ray, init_ray(data)))
+			return (false);
 		move_player(data);
 		draw_ceiling_floor(data);
 		enemy_ai_update_all(data);
 		draw_all_entities(data);
 		death(data);
-		apply_blur(data);
+		//apply_blur(data);
 		draw_minimap(data);
 		aa_switch(data);
 		draw_fps_counter(data);

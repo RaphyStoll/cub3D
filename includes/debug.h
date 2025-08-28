@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 16:04:28 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 16:14:44 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/28 20:16:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,9 @@
 # endif
 # ifndef DEBUG_POS
 #  define DEBUG_POS 0
+# endif
+# ifndef DEBUG_KEY
+#  define DEBUG_KEY 0
 # endif
 
 # ifndef DEBUG_AA

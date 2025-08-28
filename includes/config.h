@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 19:24:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 19:24:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 19:52:38 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 20:16:33 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@
 # define MINIMAP_MIRROR_COLOR 0xFFFF8080
 # define MINIMAP_DOOR_COLOR 0xFFFF22FF
 
+# define GAME_OVER_PATH "assets/hospital/youdiegpt.xpm"
+# define GAME_OVER_ENTER "assets/hospital/youaredead.xpm"
 # define ENEMY_DEFAULT_HEIGHT 64
 # define ENEMY_DEFAULT_WIDTH 64
 # define ENEMY_Z_OFFSET 0

@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/28 15:40:52 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/28 19:57:30 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -131,6 +131,7 @@ SRCFILES = 00_init/main.c \
 		   utils/is_empty_line.c \
 		   utils/pixel_utils.c \
 		   utils/get_alpha.c \
+		   utils/compute_poly3.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/raycasting/setup_ray.c \
 		   03_game_engine/raycasting/perform_dda.c \

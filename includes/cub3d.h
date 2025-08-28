@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 19:15:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 19:15:18 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/28 19:56:30 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -279,5 +279,5 @@ void			death(t_data *data);
 
 void			camera_up(t_data *data, int n);
 void			camera_down(t_data *data, int n);
-
+float			compute_poly3(t_poly p);
 #endif
