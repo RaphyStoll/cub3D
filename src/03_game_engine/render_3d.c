@@ -10,34 +10,35 @@
 #include <stdlib.h>
 
 static void		print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e);
-static void		render_column(t_data *data, t_ray *ray, int x);
+void			render_column(t_data *data, t_ray *ray, int x);
 static void		clear_image(t_data *data);
 static void		calculate_fps(t_data *data);
 static void		draw_fps_counter(t_data *data);
 
+static int is_door_at(t_data *data, int map_x, int map_y)
+{
+	int i = 0;
+	while (i < data->door_count)
+	{
+		if (data->doors[i].x == map_x && data->doors[i].y == map_y)
+			return 1;
+		i++;
+	}
+	return 0;
+}
 bool	render_3d(t_data *data)
 {
-	int		x;
-
-	data->ray = init_ray(data);
-	if (!data->ray)
+	if (!set(&data->ray, init_ray(data)))
 		return (false);
 	clear_image(data);
-	x = 0;
 	move_player(data);
 	draw_ceiling_floor(data);
-	while (x < data->img.width)
-	{
-		render_column(data, data->ray, x);
-		x++;
-	}
-	aa_switch(data);
+	enemy_ai_update_all(data);
 	draw_all_entities(data);
-	data->blur_dirty = true;
+	death(data);
 	apply_blur(data);
 	draw_minimap(data);
-	mlx_put_image_to_window(data->mlx, data->win,
-		data->img.img, 0, 0);
+	aa_switch(data);
 	draw_fps_counter(data);
 	safe_free((void **)&data->ray);
 	return (true);
@@ -45,11 +46,12 @@ bool	render_3d(t_data *data)
 
 static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e)
 {
+	return ;
 	printf("Center ray: "
 		"dist=%.2f, height=%d, start=%d, end=%d, hit_pos=(%d,%d)\n",
 		ray->perp_wall_dist, l_h, d_s, d_e, ray->map_x, ray->map_y);
 }
-static void render_column(t_data *data, t_ray *ray, int x)
+void render_column(t_data *data, t_ray *ray, int x)
 {
 	int	y;
 	int	line_height;
@@ -63,15 +65,21 @@ static void render_column(t_data *data, t_ray *ray, int x)
 			data->img.height);
 	compute_draw_limits(line_height, data->img.height, &draw_start, &draw_end);
 	if (x == data->img.width / 2 && data->debug_mode == 1)
-	{
 		print_ray(ray, line_height, draw_start, draw_end);
-	}
-	y = draw_start;
-	while (y <= draw_end)
+	ray->line_height = line_height;
+	ray->draw_start = draw_start;
+	ray->draw_end = draw_end;
+	if (ray->hit_type == 'D' || is_door_at(data, ray->map_x, ray->map_y))
+		draw_door(data, ray, x);
+	else
 	{
-		color = select_wall_color(data, ray, y, line_height);
-		my_mlx_pixel_put(&data->img, x, y, color);
-		y++;
+		y = draw_start;
+		while (y <= draw_end)
+		{
+			color = select_wall_color(data, ray, y, line_height);
+			my_mlx_pixel_put(&data->img, x, y, color);
+			y++;
+		}
 	}
 	data->z_buffer[x] = ray->perp_wall_dist;
 }
@@ -161,5 +169,4 @@ static void	draw_fps_counter(t_data *data)
 	mlx_string_put(data->mlx, data->win, 10, 100, 0xFF8000, aa_info);
 	mlx_string_put(data->mlx, data->win, 10, 120, 0xFF8000, aa_type);
 	mlx_string_put(data->mlx, data->win, 10, 140, 0xFF8000, aa_intenisty);
-	mlx_string_put(data->mlx, data->win, 10, 160, 0xFFFFFF, "7/8: Gradient(±0.05)  9/0: Radius(±0.05)  M: Minimap  SHIFT: Sprint");
 }

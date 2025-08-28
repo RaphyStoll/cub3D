@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 18:13:29 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 19:17:44 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 13:58:51 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 13:58:51 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,9 +56,7 @@ static void	render_sprite_column(t_data *data, t_img *texture,
 	draw_params[7] = tex_x;
 	if (draw_params[5] > 0 && stripe >= 0 && stripe < WIN_WIDTH
 		&& draw_params[5] < data->z_buffer[stripe])
-	{
 		render_sprite_pixels(data, texture, stripe, draw_params, sprite_type);
-	}
 }
 
 void	draw_sprite_from_texture(t_data *data, t_sprite *sprite)

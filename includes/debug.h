@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/10 22:59:39 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 15:26:03 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/28 15:53:08 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include "types.h"
 
 # ifndef DEBUG_MODE
-#  define DEBUG_MODE 0
+#  define DEBUG_MODE 1
 # endif
 # ifndef DEBUG_PARSER
 #  define DEBUG_PARSER 0

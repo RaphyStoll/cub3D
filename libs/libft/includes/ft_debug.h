@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/25 17:19:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/25 17:19:40 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/24 14:52:48 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 14:53:03 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ extern sem_t	*g_sem_write;
 #  define DEBUG_FILE "debug.log"
 # endif
 # ifndef DEBUG_MODE
-#  define DEBUG_MODE 0
+#  define DEBUG_MODE 1
 # endif
 # ifndef PRINT_PID
 #  define PRINT_PID 0

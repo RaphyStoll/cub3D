@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 20:20:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 20:20:02 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/24 13:46:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 13:46:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	is_valid_map_position(t_data *data, int x, int y, int view_radius)
 		|| x >= (int)ft_strlen(data->map.grid[y]))
 		return (0);
 	if (data->map.grid[y][x] != '1' && data->map.grid[y][x] != '0'
-		&& data->map.grid[y][x] != 'D')
+		&& data->map.grid[y][x] != 'D' && data->map.grid[y][x] != 'M')
 		return (0);
 	player_x = floor(data->player.pos_x);
 	player_y = floor(data->player.pos_y);

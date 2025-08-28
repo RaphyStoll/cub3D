@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/07/16 19:16:02 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/27 14:39:46 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -128,24 +128,26 @@ SRCFILES = 00_init/main.c \
 		   utils/pixel_utils.c \
 		   utils/get_alpha.c \
 		   03_game_engine/render_3d.c \
-		   03_game_engine/setup_ray.c \
-		   03_game_engine/perform_dda.c \
+		   03_game_engine/raycasting/setup_ray.c \
+		   03_game_engine/raycasting/perform_dda.c \
 		   03_game_engine/mirror/mirror_reflection.c \
 		   03_game_engine/mirror/mirror_camera.c \
 		   03_game_engine/mirror/debug_mirror.c \
-		   03_game_engine/shade_utils.c \
-		   03_game_engine/textures_utils.c \
-		   03_game_engine/compute_line_height.c \
-		   03_game_engine/compute_draw_limits.c \
-		   03_game_engine/compute_perp_dist.c \
-		   03_game_engine/move_player.c \
-		   03_game_engine/apply_movement.c \
-		   03_game_engine/player_move_backward.c \
-		   03_game_engine/player_move_forward.c \
-		   03_game_engine/player_collision.c \
-		   03_game_engine/player_debug.c \
-		   03_game_engine/player_rotation.c \
-		   03_game_engine/player_strafe.c \
+		   utils/shade_utils.c \
+		   utils/textures_utils.c \
+		   03_game_engine/camera/oscillation.c \
+		   03_game_engine/camera/camera_move.c \
+		   03_game_engine/raycasting/compute_line_height.c \
+		   03_game_engine/raycasting/compute_draw_limits.c \
+		   03_game_engine/raycasting/compute_perp_dist.c \
+		   03_game_engine/player/move_player.c \
+		   03_game_engine/player/apply_movement.c \
+		   03_game_engine/player/player_move_backward.c \
+		   03_game_engine/player/player_move_forward.c \
+		   03_game_engine/player/player_collision.c \
+		   03_game_engine/player/player_debug.c \
+		   03_game_engine/player/player_rotation.c \
+		   03_game_engine/player/player_strafe.c \
 		   03_game_engine/floor_ceiling/draw_ceiling_color.c \
 		   03_game_engine/floor_ceiling/draw_ceiling_texture.c \
 		   03_game_engine/floor_ceiling/draw_floor_and_ceiling.c \
@@ -177,10 +179,14 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/sprites/sprite_position_calculator.c \
 		   03_game_engine/sprites/sprite_texture_manager.c \
 		   03_game_engine/sprites/sprite_pixel_drawer.c \
-		   03_game_engine/sprites/enemy_manager.c \
-		   03_game_engine/sprites/enemy_drawer.c \
-		   03_game_engine/sprites/enemy_renderer.c \
-		   03_game_engine/sprites/enemy_properties.c \
+		   03_game_engine/ennemies/enemy_manager.c \
+		   03_game_engine/ennemies/enemy_drawer.c \
+		   03_game_engine/ennemies/enemy_renderer.c \
+		   03_game_engine/ennemies/enemy_properties.c \
+		   03_game_engine/ennemies/enemy_ai.c \
+		   03_game_engine/ennemies/enemy_pathfinding.c \
+		   03_game_engine/ennemies/enemy_path_utils.c \
+		   03_game_engine/ennemies/enemy_walkable.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
 		   03_game_engine/audio/audio_init.c \
@@ -192,8 +198,11 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/audio/check_audio.c \
 		   03_game_engine/audio/game_check_intro_music.c \
 		   03_game_engine/audio/game_toggle_all_sounds.c \
-		   03_game_engine/perform_bilinear.c \
-		   03_game_engine/perform_bilinear_optimized.c \
+		   03_game_engine/antialiasing/perform_bilinear.c \
+		   03_game_engine/antialiasing/perform_bilinear_optimized.c \
+		   03_game_engine/doors/doors.c \
+		   03_game_engine/doors/doors_utils.c \
+		   03_game_engine/death/death.c \
 
 
 

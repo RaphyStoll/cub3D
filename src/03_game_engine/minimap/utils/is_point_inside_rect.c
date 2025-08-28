@@ -6,12 +6,26 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:31:12 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:31:12 by blucken          ###   ########.ch       */
+/*   Created: 2025/08/24 14:06:36 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/24 14:06:36 by blucken          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+static int	edge_cross_product(double corners[4][2], int i, int px, int py);
+
+int	is_point_inside_rect(double corners[4][2], int px, int py)
+{
+	int	i;
+
+	i = -1;
+	while (++i < 4)
+	{
+		if (edge_cross_product(corners, i, px, py))
+			return (0);
+	}
+	return (1);
+}
 
 static int	edge_cross_product(double corners[4][2], int i, int px, int py)
 {
@@ -31,15 +45,3 @@ static int	edge_cross_product(double corners[4][2], int i, int px, int py)
 	return (cross_product < 0);
 }
 
-int	is_point_inside_rect(double corners[4][2], int px, int py)
-{
-	int	i;
-
-	i = -1;
-	while (++i < 4)
-	{
-		if (edge_cross_product(corners, i, px, py))
-			return (0);
-	}
-	return (1);
-}

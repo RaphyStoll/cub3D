@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/28 00:00:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/06/26 19:31:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/25 14:16:58 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/25 14:16:59 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ void	free_2d_array(char ***array)
 
 	if (!array || !*array)
 		return ;
-
 	i = 0;
 	while ((*array)[i])
 	{

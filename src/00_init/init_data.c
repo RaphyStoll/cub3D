@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 14:37:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/02 01:11:50 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/27 17:06:18 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 17:07:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,19 +25,17 @@ void	init_data(t_data *data)
 	init_mlx_context(data);
 	init_window(data);
 	init_image(data);
-	data->player.movespeed = MOVE_SPEED;
-	data->player.rotspeed = ROT_SPEED;
 	init_z_buffer(data);
 	init_minimap(data);
 	data->max_sprites = 100;
-	data->sprite_count = 0;
 	data->sprites = NULL;
 	data->max_enemies = 50;
-	data->enemy_count = 0;
-	data->enemies = NULL;
-	data->blur_dirty = false;
+	ft_memset(&data->death, 0, sizeof(t_death));
+	data->death.delta_angle = 5;
+	data->death.x_osc = -100;
+	data->death.state = OSCILLATION;
 	init_aa(data);
-	game_audio_init(data);
+	//game_audio_init(data);
 	if (DEBUG_MODE)
 		data->debug_mode = 1;
 	printf_debug("Data initialized successfully\n");

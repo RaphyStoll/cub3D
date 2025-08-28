@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 18:12:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:12:40 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/26 18:56:01 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,15 +46,12 @@ static void	add_enemies_to_entities(t_data *data, t_entity *entities,
 	{
 		if (data->enemies[i].is_active)
 		{
-			if (fabs(data->enemies[i].angle) < M_PI / 3)
-			{
-				entities[*count].type = ENTITY_TYPE_ENEMY;
-				entities[*count].index = i;
-				entities[*count].distance = data->enemies[i].distance;
-				entities[*count].pos_x = data->enemies[i].pos_x;
-				entities[*count].pos_y = data->enemies[i].pos_y;
-				(*count)++;
-			}
+			entities[*count].type = ENTITY_TYPE_ENEMY;
+			entities[*count].index = i;
+			entities[*count].distance = data->enemies[i].distance;
+			entities[*count].pos_x = data->enemies[i].pos_x;
+			entities[*count].pos_y = data->enemies[i].pos_y;
+			(*count)++;
 		}
 		i++;
 	}

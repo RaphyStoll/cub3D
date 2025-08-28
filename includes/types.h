@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 17:07:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/02 01:18:31 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/27 17:08:06 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 13:45:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,12 @@
 # include "../libs/audio/audio_types.h"
 
 # define MAX_DOORS 50
+# define BLUR_LOOKUP_SIZE 1024
+# define BLUR_CACHE_SIZE 16
 
-# define ENTITY_TYPE_SPRITE 0
-# define ENTITY_TYPE_ENEMY 1
-
+typedef struct s_qnode	t_qnode;
+typedef struct s_data	t_data;
+typedef struct s_img	t_img;
 typedef struct s_img
 {
 	void			*img;
@@ -31,12 +33,18 @@ typedef struct s_img
 	int				width;
 	int				height;
 }					t_img;
-
-/**
-* @brief type de AA
- * classer du plus simple au plus dur (source: Claude Sonnet 4)
- * 
- */
+typedef struct s_bfs_ctx
+{
+	int			w;
+	int			h;
+	int			maxn;
+	unsigned char	*visited;
+	int			*parent;
+	t_qnode		*q;
+	int			qh;
+	int			qt;
+	int			found;
+} 	t_bfs_ctx;
 typedef enum e_aa_type
 {
 	BILINEAR,
@@ -59,6 +67,7 @@ typedef struct s_fxaa
 	float	threshold;	// 0.063 - seuil détection bords
 	float	reduce_min;	// 1.0/128.0 - réduction minimale
 	float	reduce_multi;	// 1.0/8.0 - multiplicateur
+	char            *map_file_path;
 	float	span_max;	// 8.0 - portée maximale
 }			t_fxaa;
 
@@ -67,8 +76,6 @@ typedef struct s_taa
 	float	alpha;			// 0.15 - blend factor
 	float	jitter_scale;	// 0.5 - amplitude jittering
 	t_img	history_buffer;	// frame précédente
-	float	jitter_x;		// offset X actuel
-	float	jitter_y;		// offset Y actuel
 	int		frame_index;	// index pour séquence
 	bool	first_frame;	// première frame
 }			t_taa;
@@ -99,6 +106,7 @@ typedef struct s_stats
 	unsigned long	frame_time_us;
 	float			fps_impact;
 	t_aa_type		current_algo;
+	float	jitter_x;		// offset X actuel
 }					t_stats;
 
 typedef struct s_antialiasing
@@ -106,8 +114,9 @@ typedef struct s_antialiasing
 	t_config	config;
 	t_stats		stats;
 	t_img		tmp_buf;
+	float	jitter_x;
+	float	jitter_y;
 }				t_aa;
-
 
 typedef struct s_sprite_params
 {
@@ -277,9 +286,7 @@ typedef struct s_keys
 	bool	v;
 }	t_keys;
 
-// Optimizations pour le blur effect
-# define BLUR_LOOKUP_SIZE 1024
-# define BLUR_CACHE_SIZE 16
+
 
 typedef struct s_blur_lookup
 {
@@ -304,6 +311,32 @@ typedef struct s_blur_cache
 	bool				enabled;
 }	t_blur_cache;
 
+/* full definition of qnode */
+typedef struct s_qnode
+{
+	int		x;
+	int		y;
+}				t_qnode;
+
+
+
+typedef enum	e_death_state
+{
+	OSCILLATION,
+	FALLING,
+	DIE,
+	GAME_OVER
+}	t_death_state;
+typedef struct s_death
+{
+	bool			isdead;
+	int				angle;
+	int				delta_angle;
+	t_death_state	state;
+	int				x_osc;
+	double			speed_cpy;
+	double			rot_cpy;
+}	t_death;
 typedef struct s_player
 {
 	double	pos_x;
@@ -344,6 +377,7 @@ typedef struct s_ray
 	int		draw_start;
 	int		draw_end;
 	int		reflection_count;
+	double		door_open_offset;
 	char	hit_type;
 	char	final_wall_type;
 }	t_ray;
@@ -369,6 +403,7 @@ typedef struct s_draw_params
 typedef struct s_map
 {
 	char	**grid;
+	char	**backup;
 	int		width;
 	int		height;
 	char	*north_texture;
@@ -472,6 +507,19 @@ typedef struct s_data
 	int				audio_initialized;
 	int				intro_sound_id;
 	float			audio_volume;
+	t_death			death;
+	char            *map_file_path;
 }	t_data;
+
+typedef struct s_path_req
+{
+	t_data	*data;
+	int		sx;
+	int		sy;
+	int		tx;
+	int		ty;
+	int		nx;
+	int		ny;
+} 	t_path_req;
 
 #endif

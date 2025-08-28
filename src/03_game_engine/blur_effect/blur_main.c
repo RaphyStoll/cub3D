@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 20:28:08 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 21:07:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 18:53:14 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 18:53:17 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,16 +18,13 @@ void	apply_blur(t_data *data)
 	double		gradient;
 	static bool	initialized = false;
 
+	data->blur_dirty = true;
 	if (!data || !data->img.addr)
 		return ;
-	
-	// Early exit si l'effet est vraiment minimal
 	radius = data->blur_radius;
 	gradient = data->blur_gradient;
-	
-	if (radius >= 1.0)  // Si radius couvre tout l'écran, pas d'effet
+	if (radius >= 1.0)
 		return ;
-	
 	if (!initialized)
 	{
 		init_blur_params(data);
@@ -35,24 +32,16 @@ void	apply_blur(t_data *data)
 		init_blur_cache(data);
 		initialized = true;
 	}
-	
-	// Réactiver le dirty flag pour optimiser
 	if (!data->blur_dirty)
 		return ;
-	
-	// Utiliser le cache pour optimiser
 	if (data->blur_filter)
 	{
 		mlx_destroy_image(data->mlx, data->blur_filter->img);
 		free(data->blur_filter);
 		data->blur_filter = NULL;
 	}
-	
 	data->blur_filter = create_blur_filter(data, radius, gradient);
 	data->blur_dirty = false;
-	
 	if (data->blur_filter && data->blur_filter->addr)
-	{
 		process_blur_simd(data, data->blur_filter);
-	}
 }

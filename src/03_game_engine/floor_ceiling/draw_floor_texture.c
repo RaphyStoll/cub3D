@@ -5,16 +5,15 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 17:00:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 18:35:18 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/26 19:14:43 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/26 19:14:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include <math.h>
 
-void
-draw_floor_texture(t_data *data)
+void	draw_floor_texture(t_data *data)
 {
 	int		x;
 	int		y;

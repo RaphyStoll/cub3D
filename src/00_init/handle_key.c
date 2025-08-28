@@ -5,13 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 18:33:14 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/08/26 00:04:41 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/26 15:49:22 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 15:54:03 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../libs/player_move/player_move.h"
 #include "cub3d.h"
+
 
 static void	move_key(const int keycode, t_data *data);
 static void	arrow_keys(const int keycode, t_data *data);
@@ -82,7 +83,10 @@ static void	other_key(const int keycode, t_data *data)
 		data->minimap_enabled = !data->minimap_enabled;
 	}
 	else if (keycode == KEY_E)
+	{
 		data->keys.e = true;
+		toggle_door(data);
+	}
 	else if (keycode == KEY_V)
 		data->keys.v = true;
 	else if (keycode == KEY_7)
@@ -99,6 +103,11 @@ static void	other_key(const int keycode, t_data *data)
 		data->aa.config.enabled = !data->aa.config.enabled;
 	else if (keycode == KEY_L)
 		increment_intensity(data);
+	else if (keycode == KEY_O)
+	{
+		ft_printf("STARD DEATH\n");
+		data->death.isdead = !data->death.isdead;
+	}
 }
 
 static void audio_key(int keycode, t_data *data)

@@ -1,0 +1,47 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   doors_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/27 18:51:16 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/27 18:52:30 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "cub3d.h"
+
+int is_door_passable(t_data *data, int x, int y)
+{
+	int i = 0;
+	while (i < data->door_count)
+	{
+		if (data->doors[i].x == x && data->doors[i].y == y)
+			return (data->doors[i].open_percentage >= 0.99);
+		i++;
+	}
+	return 0;
+}
+
+void toggle_door(t_data *data)
+{
+	int door_index;
+	int	px;
+	int	py;
+	int	on_same_tile;
+
+	if (is_adjacent_to_door(data, &door_index))
+	{
+		px = (int)data->player.pos_x;
+		py = (int)data->player.pos_y;
+		on_same_tile = (px == data->doors[door_index].x
+			&& py == data->doors[door_index].y);
+
+		if (data->doors[door_index].open_percentage < 0.99)
+			data->doors[door_index].open_percentage = 1.0;
+		else
+			if (!on_same_tile)
+				data->doors[door_index].open_percentage = 0.0;
+	}
+}

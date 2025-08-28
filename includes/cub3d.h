@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 17:04:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 00:03:45 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/28 13:46:00 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 15:52:38 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@
 # include "../libs/player_move/player_move.h"
 # include "../libs/winlib/window.h"
 # include "../libs/audio/audio.h"
+# include "../libs/audio/audio_types.h"
 
 # if OS_MAC
 #  include "../minilibx_opengl/mlx.h"
@@ -55,6 +56,7 @@
 # endif
 # ifndef ROT_SPEED
 #  define ROT_SPEED 0.1
+
 # endif
 # ifndef TILE_SIZE
 #  define TILE_SIZE 16
@@ -63,7 +65,7 @@
 #  define SPRINT_FACTOR 1.4
 # endif
 
-# define MAX_REFLECTIONS 100
+# define MAX_REFLECTIONS 10000
 
 # define AA_MERGE_MAX 30
 
@@ -71,10 +73,14 @@
 # define MINIMAP_SIZE 256
 # define MINIMAP_RADIUS 45
 # define MINIMAP_TILE_MULTIPLIER 1.2
-# define MINIMAP_FADE_RATIO 0.7
+# define MINIMAP_FADE_RATIO 0.0 //base 0.7
 # define MINIMAP_BASE_OPACITY 0.9
 # define MINIMAP_INNER_OPACITY 0xFF
-# define PLAYER_COLOR 0xFFFF0000
+# define PLAYER_COLOR 0xFFE0E0E0
+# define MINIMAP_TILE_COLOR 0xFF990000
+# define MINIMAP_WALL_COLOR 0x6F202020
+# define MINIMAP_MIRROR_COLOR 0xFFFF8080
+# define MINIMAP_DOOR_COLOR 0xFFFF22FF
 
 # define ENEMY_DEFAULT_HEIGHT 64
 # define ENEMY_DEFAULT_WIDTH 64
@@ -90,9 +96,19 @@
 # define ENTITY_TYPE_SPRITE 0
 # define ENTITY_TYPE_ENEMY 1
 
-// Macros de transparence pour les sprites
-# define SPRITE_2_TRANSPARENCY 0.75  // 75% de transparence
-# define SPRITE_3_TRANSPARENCY 0.25  // 25% de transparence
+# ifndef MOX_DOORS
+#  define MAX_DOORS 50
+# endif
+# define DOOR_OPEN_SPEED 0.05
+# define DOOR_OPEN_TIME 40
+# define DOOR_CLOSE_DELAY 100
+# define DOOR_TYPE_SLIDING 0
+# define DOOR_TYPE_DOUBLE_HINGED 1
+# define DEFAULT_DOOR_TYPE DOOR_TYPE_SLIDING
+# define DOOR_TRANSPARENT_COLOR 0xFF00FF
+
+# define SPRITE_2_TRANSPARENCY 0.75
+# define SPRITE_3_TRANSPARENCY 0.25
 
 int				main(int argc, char **argv);
 int				exit_handler(t_data *data);
@@ -141,7 +157,7 @@ void			check_alloc(void *ptr, t_data *data);
 void			*safe_malloc(size_t size, t_data *data);
 void			*safe_malloc_array(size_t count, size_t size, t_data *data);
 int				is_empty_line(char *line);
-void			detect_doors(t_data *data);
+int				detect_doors(t_data *data);
 int				handle_wall_texture(t_data *data, char **tokens);
 int				handle_floor_ceiling(t_data *data, char **tokens, char *line);
 int				handle_door_sprite(t_data *data, char **tokens);
@@ -150,7 +166,6 @@ int				is_map_line(char *line);
 int				validate_map_walls(t_data *data);
 int				validate_player_position(t_data *data);
 int				flood_fill_validation(t_data *data, int start_x, int start_y);
-void			restore_map_after_flood_fill(t_data *data);
 int				is_valid_map_char(char c);
 int				process_map_for_sprites(t_data *data);
 int				get_sprite_texture_id(t_data *data, int sprite_id);
@@ -169,6 +184,7 @@ void			draw_ceiling_texture(t_data *data);
 void			draw_floor_texture(t_data *data);
 void			draw_floor_color(t_data *data);
 void			draw_floor_and_ceiling(t_data *data);
+void			render_column(t_data *data, t_ray *ray, int x);
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
@@ -235,7 +251,7 @@ t_img			*create_blur_filter(t_data *data, double radius, double gradient);
 t_img			*allocate_filter_image(t_data *data);
 void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc *calc, t_blur_lookup *lookup);
 void			merge_filter_with_image(t_data *data, t_img *filter);
-// Optimizations pour le blur effect
+
 void			init_blur_lookup(t_data *data);
 void			cleanup_blur_lookup(t_data *data);
 double			fast_sqrt(t_blur_lookup *lookup, double value);
@@ -251,6 +267,11 @@ void			draw_enemies(t_data *data);
 void			draw_all_entities(t_data *data);
 void			draw_sprite_from_texture(t_data *data, t_sprite *sprite);
 void			draw_sprite(t_data *data, t_enemy *enemy);
+/* enemy pathfinding utils */
+int			in_bounds(t_data *data, int x, int y);
+int			alloc_bfs_buffers(t_data *data, t_bfs_ctx *c);
+void		cleanup_ctx(t_bfs_ctx *c);
+int			push_start(t_path_req *r, t_bfs_ctx *c);
 void			init_enemies(t_data *data);
 int				add_enemy(t_data *data, int x, int y);
 int				add_sprite(t_data *data, double x, double y, char type);
@@ -278,6 +299,7 @@ void			increment_intensity(t_data *data);
 bool			init_aa(t_data *data);
 int				audio_stop_all_sources(t_audio_system *audio);
 
+void			rotate_img(t_data *data, int angle);
 
 int				game_start_intro_music(t_data *data);
 void			game_check_intro_music(t_data *data);
@@ -286,19 +308,39 @@ int				game_toggle_all_sounds(t_data *data);
 void			game_audio_cleanup(t_data *data);
 int				game_audio_init(t_data *data);
 
-// Audio diagnostics functions
+
 void			game_print_openal_devices(void);
 void			game_print_openal_context_info(t_audio_system *audio);
 void			game_test_audio_output(t_audio_system *audio);
 void			game_test_simple_beep(t_audio_system *audio);
 void			game_run_full_audio_diagnostics(t_audio_system *audio);
 
-// Audio device management functions
 int				game_audio_init_with_best_device(t_data *data);
 void			game_print_audio_routing_info(t_data *data);
 int				game_toggle_all_sounds(t_data *data);
 void			game_check_intro_music(t_data *data);
 void			check_intro_music(t_data *data);
-bool				game_audio_controller(t_data *data);
+bool			game_audio_controller(t_data *data);
+
+int				is_adjacent_to_door(t_data *data, int *door_index);
+void			determine_player_door_side(t_data *data, int door_index);
+void			toggle_door(t_data *data);
+void			update_doors(t_data *data);
+int				is_door_passable(t_data *data, int x, int y);
+void			draw_door(t_data *data, t_ray *ray, int x);
+
+void			enemy_ai_update_one(t_data *data, t_enemy *enemy);
+void			enemy_ai_update_all(t_data *data);
+int				enemy_find_next_step_struct(t_path_req *req);
+int				is_walkable_for_enemy(t_data *data, int x, int y);
+
+char			**backup_map_grid(t_data *data);
+void			free_map_backup(char **backup, int height);
+void 			restore_map_after_flood_fill(t_data *data, char **backup);
+
+void	death(t_data *data);
+
+void			camera_up(t_data *data, int n);
+void			camera_down(t_data *data, int n);
 
 #endif
