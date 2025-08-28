@@ -5,13 +5,51 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 18:53:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 18:53:17 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 16:31:29 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 16:33:48 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+static double ennemy_distance_min(t_data *data)
+{
+	int		i;
+	double	distance;
+	double	distance_min;
+	double	dx;
+	double	dy;
 
+	distance_min = 0.0;
+	i = 0;
+	while (i < data->enemy_count)
+	{
+		dx = data->player.pos_x - data->enemies[i].pos_x;
+		dy = data->player.pos_y - data->enemies[i].pos_y;
+		distance = sqrt(dx * dx + dy * dy);
+		if (i == 0)
+			distance_min = distance;
+		else if (distance < distance_min)
+			distance_min = distance;
+		i++;
+	}
+	return (distance_min);
+}
+
+void adjust_blur_ennemy_distance(t_data *data)
+{
+	if (data->death.isdead)
+		return ;
+	double distance = ennemy_distance_min(data);
+	// dist entre 30 et 1
+	// varier en fonctiond de ln
+	data->blur_gradient = log(distance / 4);
+	data->blur_gradient = 0.05 * distance + 1.5;
+	if (data->blur_gradient > 3.0)
+		data->blur_gradient = 3.0;
+	if (data->blur_gradient < 1.50)
+		data->blur_gradient = 1.50;
+	printf("Ennemy min dist : %.2f, grad : %.2f\n", distance, data->blur_gradient);
+}
 void	apply_blur(t_data *data)
 {
 	double		radius;
@@ -32,6 +70,7 @@ void	apply_blur(t_data *data)
 		init_blur_cache(data);
 		initialized = true;
 	}
+	adjust_blur_ennemy_distance(data);
 	if (!data->blur_dirty)
 		return ;
 	if (data->blur_filter)

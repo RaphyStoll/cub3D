@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/27 17:08:06 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 13:45:20 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 16:03:41 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 16:03:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,7 +137,7 @@ typedef struct s_entity
 	double	distance;
 	double	pos_x;
 	double	pos_y;
-} t_entity;
+}			t_entity;
 
 typedef struct s_enemy
 {

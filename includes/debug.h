@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 18:52:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 18:52:53 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 16:04:28 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 16:14:44 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,9 @@
 # endif
 # ifndef DEBUG_PARSER
 #  define DEBUG_PARSER 0
+# endif
+# ifndef DEBUG_POS
+#  define DEBUG_POS 0
 # endif
 
 # ifndef DEBUG_AA

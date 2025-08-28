@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 19:15:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 19:15:52 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/28 16:03:41 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	debug_player_position(t_data *data)
 	int	map_x;
 	int	map_y;
 
-	if (data->debug_mode)
+	if (data->debug_mode && DEBUG_POS)
 	{
 		map_x = (int)data->player.pos_x;
 		map_y = (int)data->player.pos_y;

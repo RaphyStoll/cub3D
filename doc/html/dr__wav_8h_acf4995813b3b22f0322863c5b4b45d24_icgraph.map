@@ -1,26 +1,22 @@
 <map id="drwav_uninit" name="drwav_uninit">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1491,80,1586,106"/>
-<area shape="rect" id="Node000002" href="$dr__wav__file__analyser_8c.html#a35e62b61b4254b0fa46386cd9d0ede91" title="Analyze a WAV file and return detailed information." alt="" coords="1306,55,1438,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1475,86,1438,80,1439,75,1476,81"/>
-<area shape="rect" id="Node000012" href="$dr__wav__wrapper_8c.html#a19bc555d03a6447907093336d02d2eec" title=" " alt="" coords="1301,104,1443,130"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1476,104,1444,109,1444,104,1475,99"/>
-<area shape="rect" id="Node000003" href="$file__utils_8c.html#a560d2544299bb11d9dcb42f371c5ca42" title=" " alt="" coords="1138,5,1198,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1300,53,1197,28,1199,23,1302,48"/>
-<area shape="rect" id="Node000011" href="$dr__wav__analyser_8c.html#af51563e31bd434d0591000befdda3248" title="Analyze multiple WAV files and generate report." alt="" coords="1083,55,1253,80"/>
-<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="1290,70,1253,70,1253,65,1290,65"/>
-<area shape="rect" id="Node000004" href="$file__utils_8c.html#ae6ac08a4d5e83f142cde04991665a583" title="Load WAV file and populate buffer data structure using dr_wav." alt="" coords="902,56,1035,82"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1124,32,1023,58,1021,53,1123,27"/>
-<area shape="rect" id="Node000005" href="$audio__buffers_8c.html#ab1c0ed85eb0ca4dc43cdce4651043a6a" title=" " alt="" coords="725,56,854,82"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="887,72,855,72,855,66,887,66"/>
-<area shape="rect" id="Node000006" href="$audio__buffers_8c.html#a0ec2e752ad9361d407062bc1215600e9" title="Load a sound file and create an OpenAL buffer." alt="" coords="552,56,677,82"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="710,72,677,72,677,66,710,66"/>
-<area shape="rect" id="Node000007" href="$src_203__game__engine_2audio_2audio__init_8c.html#a5236fc1ad91589e8246663540d733f35" title=" " alt="" coords="384,56,504,82"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="536,72,504,72,504,66,536,66"/>
-<area shape="rect" id="Node000008" href="$src_203__game__engine_2audio_2audio__init_8c.html#ab820cb5ff5f5b62f3b4737fda85886c4" title=" " alt="" coords="221,56,336,82"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="369,72,336,72,336,66,369,66"/>
-<area shape="rect" id="Node000009" href="$init__data_8c.html#a5bd55ad9d098f2f2c7c637c0bb3c5bd3" title=" " alt="" coords="103,56,173,82"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="205,72,173,72,173,66,205,66"/>
-<area shape="rect" id="Node000010" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,56,55,82"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="87,72,55,72,55,66,87,66"/>
-<area shape="poly" id="edge12_Node000012_Node000004" title=" " alt="" coords="1285,115,1188,108,1082,95,1026,85,1027,80,1083,90,1188,102,1286,110"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1276,80,1370,106"/>
+<area shape="rect" id="Node000002" href="$dr__wav__file__analyser_8c.html#a35e62b61b4254b0fa46386cd9d0ede91" title="Analyze a WAV file and return detailed information." alt="" coords="1090,55,1223,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1260,86,1222,80,1223,75,1260,81"/>
+<area shape="rect" id="Node000010" href="$dr__wav__wrapper_8c.html#a19bc555d03a6447907093336d02d2eec" title=" " alt="" coords="1085,104,1228,130"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1261,104,1229,109,1228,104,1260,99"/>
+<area shape="rect" id="Node000003" href="$file__utils_8c.html#a560d2544299bb11d9dcb42f371c5ca42" title=" " alt="" coords="922,5,982,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1085,53,982,28,983,23,1086,48"/>
+<area shape="rect" id="Node000009" href="$dr__wav__analyser_8c.html#af51563e31bd434d0591000befdda3248" title="Analyze multiple WAV files and generate report." alt="" coords="867,55,1037,80"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="1075,70,1038,70,1038,65,1075,65"/>
+<area shape="rect" id="Node000004" href="$file__utils_8c.html#ae6ac08a4d5e83f142cde04991665a583" title="Load WAV file and populate buffer data structure using dr_wav." alt="" coords="687,56,819,82"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="908,32,807,58,806,53,907,27"/>
+<area shape="rect" id="Node000005" href="$audio__buffers_8c.html#ab1c0ed85eb0ca4dc43cdce4651043a6a" title=" " alt="" coords="509,56,639,82"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="671,72,639,72,639,66,671,66"/>
+<area shape="rect" id="Node000006" href="$audio__buffers_8c.html#a0ec2e752ad9361d407062bc1215600e9" title="Load a sound file and create an OpenAL buffer." alt="" coords="336,56,461,82"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="494,72,462,72,462,66,494,66"/>
+<area shape="rect" id="Node000007" href="$src_203__game__engine_2audio_2audio__init_8c.html#a5236fc1ad91589e8246663540d733f35" title=" " alt="" coords="169,56,288,82"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="320,72,289,72,289,66,320,66"/>
+<area shape="rect" id="Node000008" href="$src_203__game__engine_2audio_2audio__init_8c.html#ab820cb5ff5f5b62f3b4737fda85886c4" title=" " alt="" coords="5,56,121,82"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="153,72,121,72,121,66,153,66"/>
+<area shape="poly" id="edge10_Node000010_Node000004" title=" " alt="" coords="1070,115,972,108,867,95,810,85,811,80,867,90,972,102,1070,110"/>
 </map>

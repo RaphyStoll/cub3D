@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['s_0',['S',['../api_8h.html#add4ba08c114057156b3aa667eb5192efaf1ce01387d2348f8b858721a7db81670',1,'S:&#160;api.h'],['../core_2effects_2base_8h.html#a1e8bed546cae110b82de0bb6b323887da5dbc98dcc983a70728bd082d1a47546e',1,'S:&#160;base.h']]],
+  ['sampletyperequest_1',['SampleTypeRequest',['../core_2device_8h.html#a7351f35973ff35265c95f4f2b38afdbba4bcd782eac39fb9b41b787bb8810d654',1,'device.h']]],
+  ['sawtooth_2',['Sawtooth',['../core_2effects_2base_8h.html#a97ec559515e5485b84385a7bc8ced9d1ac9ddac7ef9ee84d6bd4691f6bece1d80',1,'Sawtooth:&#160;base.h'],['../core_2effects_2base_8h.html#a6874dba87ca93c52040c9aa570412a2aac9ddac7ef9ee84d6bd4691f6bece1d80',1,'Sawtooth:&#160;base.h']]],
+  ['set_3',['set',['../call_8h.html#a5a3aaddc3d70bda9628bbef4cd120b70acdaeeeba9b4a4c5ebf042c0215a7bb0e',1,'call.h']]],
+  ['sideleft_4',['SideLeft',['../devformat_8h.html#a2a8b6fdb3cf8907770875750d03281f0a455f140e030f8fbe393e83727c9ebb68',1,'devformat.h']]],
+  ['sideright_5',['SideRight',['../devformat_8h.html#a2a8b6fdb3cf8907770875750d03281f0a8256c27cfee1ae89e46c87f68f94e109',1,'devformat.h']]],
+  ['sinusoid_6',['Sinusoid',['../core_2effects_2base_8h.html#ad792fea0f91d1ff97b0d29b897878383ab57894507ea805fba309f076736e3200',1,'Sinusoid:&#160;base.h'],['../core_2effects_2base_8h.html#a97ec559515e5485b84385a7bc8ced9d1ab57894507ea805fba309f076736e3200',1,'Sinusoid:&#160;base.h'],['../core_2effects_2base_8h.html#a6874dba87ca93c52040c9aa570412a2aab57894507ea805fba309f076736e3200',1,'Sinusoid:&#160;base.h']]],
+  ['smaa_7',['SMAA',['../types_8h.html#a14b3174ae45217dfaab71b7ebfdcd34baa748cb45d5f07a8eed16665a35ec96e3',1,'types.h']]],
+  ['sn3d_8',['SN3D',['../ambdec_8h.html#a0f8da63331e9e213f7ee44bd60d03cc3a57f605bf0ddc2c1cd706f78b42889cc6',1,'SN3D:&#160;ambdec.h'],['../devformat_8h.html#a15b2236a892f65c93917666989aa035fa57f605bf0ddc2c1cd706f78b42889cc6',1,'SN3D:&#160;devformat.h'],['../storage__formats_8h.html#ad70a2ce112a63dc3e2059ff5f6721dfca57f605bf0ddc2c1cd706f78b42889cc6',1,'SN3D:&#160;storage_formats.h']]],
+  ['source_9',['source',['../call_8h.html#ae40a089479bf972c362fa8bb29b8a0afa36cd38f49b9afa08222c0dc9ebfe35eb',1,'call.h']]],
+  ['sourcestate_10',['SourceState',['../async__event_8h.html#a50dd3fe7ab4164bec7743766826224b1a5b59196cafd989487d57df34474121cc',1,'async_event.h']]],
+  ['spline_11',['Spline',['../defs_8h.html#af0f0bcf838fe924fc2894c7d6e648688a4cff6afc4963881749f7742fbb4d1392',1,'defs.h']]],
+  ['spnotadvancing_12',['SPNotAdvancing',['../otherio_8cpp.html#a9bf2e5b80f2ff073a5e712a6d8607e69a0d0f924c8becda96fdee85be3c7ff9cb',1,'otherio.cpp']]],
+  ['square_13',['Square',['../core_2effects_2base_8h.html#a97ec559515e5485b84385a7bc8ced9d1aceb46ca115d05c51aa5a16a8867c3304',1,'base.h']]],
+  ['ssaa_5f2x_14',['SSAA_2X',['../types_8h.html#a14b3174ae45217dfaab71b7ebfdcd34ba56cb186ae237163ff00ee18f9edd63dd',1,'types.h']]],
+  ['st_5fs16_15',['ST_S16',['../makemhr_8h.html#aec34cd730ed1514308bb7df87c8092bca288048a1cf2f2474dfa2f2e0ae929f0e',1,'makemhr.h']]],
+  ['st_5fs24_16',['ST_S24',['../makemhr_8h.html#aec34cd730ed1514308bb7df87c8092bca18ac312b554bcfddcbc36550ff570a04',1,'makemhr.h']]],
+  ['stereo_17',['Stereo',['../structALCdevice.html#aee31ba3187eb6e1e783e2cfeaff1e3f8abbc45d9b35436f5f0ed9e33499efcea9',1,'ALCdevice']]],
+  ['stereobasic_18',['StereoBasic',['../structALCdevice.html#aee31ba3187eb6e1e783e2cfeaff1e3f8aa89dca1c0bca6e1967771d55a3fcc22f',1,'ALCdevice']]],
+  ['stop_19',['Stop',['../async__event_8h.html#a61a74a246139089b1f7b6669c85b9b39a11a755d598c0c417f9a36758c3da7481',1,'Stop:&#160;async_event.h'],['../voice__change_8h.html#a731eccfe28312e7d83fcaf0f57986745a11a755d598c0c417f9a36758c3da7481',1,'Stop:&#160;voice_change.h']]],
+  ['stopped_20',['Stopped',['../structVoice.html#a02433cadb8e513ed0b764bfbec9103ceab560c39b08f1f912d7eb161230809626',1,'Voice']]],
+  ['stopping_21',['Stopping',['../structVoice.html#a02433cadb8e513ed0b764bfbec9103ceadf57fb98cc33918664b691917a718d23',1,'Voice']]],
+  ['success_22',['Success',['../otherio_8cpp.html#a9bf2e5b80f2ff073a5e712a6d8607e69a505a83f220c02df2f85c3810cd9ceb38',1,'otherio.cpp']]],
+  ['system_23',['System',['../libs_2audio_2openal-soft_2al_2debug_8h.html#abc9f2d0a28e7c767d79547bb757b6f2faa45da96d0bf6575970f2d27af22be28a',1,'debug.h']]]
+];

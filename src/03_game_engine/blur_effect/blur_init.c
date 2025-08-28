@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 14:04:16 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 14:04:16 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 16:28:38 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 16:30:47 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ void	init_blur_params(t_data *data)
 {
 	if (!data)
 		return ;
-	data->blur_radius = 0.3;
-	data->blur_gradient = 0.8;
+	data->blur_radius = -0.10;
+	data->blur_gradient = 3.00; //min 1.50
 	data->blur_filter = NULL;
 	data->blur_dirty = true;
 }
@@ -59,14 +59,14 @@ void	set_blur_params(t_data *data, double radius, double gradient)
 {
 	if (!data)
 		return ;
-	if (radius < 0.0)
-		radius = 0.0;
-	if (radius > 0.9)
-		radius = 0.9;
-	if (gradient < 0.01)
-		gradient = 0.01;
-	if (gradient > 1.0)
-		gradient = 1.0;
+	// if (radius < 0.0)
+	// 	radius = 0.0;
+	// if (radius > 0.9)
+	// 	radius = 0.9;
+	// if (gradient < 0.01)
+	// 	gradient = 0.01;
+	// if (gradient > 1.0)
+	// 	gradient = 1.0;
 	if (data->blur_radius != radius || data->blur_gradient != gradient)
 	{
 		data->blur_radius = radius;

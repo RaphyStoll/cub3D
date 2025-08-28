@@ -1,0 +1,24 @@
+<map id="player_move_forward" name="player_move_forward">
+<area shape="rect" id="Node000001" title="Moves the player forward in the direction they are facing." alt="" coords="5,105,151,131"/>
+<area shape="rect" id="Node000002" href="$apply__movement_8c.html#a447aa60450ff1b1abbeb5aa93372acc8" title="Applies the movement to the player if the new position is valid." alt="" coords="234,80,354,106"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,107,218,99,219,104,151,112"/>
+<area shape="rect" id="Node000010" href="$player__move__forward_8c.html#aa28a145ad1cfebc4a8d2d1bb1157a8e9" title=" " alt="" coords="199,129,390,155"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="151,124,184,127,183,133,151,129"/>
+<area shape="rect" id="Node000003" href="$player__collision_8c.html#a130a6bd5874695314c90123e5b780d2f" title="Checks if the player&#39;s position is valid (not colliding with walls)." alt="" coords="448,80,566,106"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="355,90,433,90,433,96,355,96"/>
+<area shape="rect" id="Node000004" href="$player__collision_8c.html#a65993a83bd3b17a8ff5ac0b2d474f182" title=" " alt="" coords="624,55,788,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="566,83,609,77,609,83,567,88"/>
+<area shape="rect" id="Node000007" href="$player__collision_8c.html#a1c7b32573316f974bbdf78490f78e914" title=" " alt="" coords="1206,56,1320,82"/>
+<area shape="poly" id="edge9_Node000003_Node000007" title=" " alt="" coords="566,95,676,101,823,105,990,102,1158,90,1199,83,1200,88,1159,95,990,108,823,110,676,106,566,100"/>
+<area shape="rect" id="Node000005" href="$player__collision_8c.html#a83635f538a499f9cfddbcdd7f6dafeb3" title=" " alt="" coords="836,55,989,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="788,65,820,65,820,70,788,70"/>
+<area shape="rect" id="Node000006" href="$player__collision_8c.html#a557cf91fe03b85c1122c604ba5ea3217" title=" " alt="" coords="1054,5,1142,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="963,51,1038,31,1040,36,964,57"/>
+<area shape="rect" id="Node000009" href="$player__collision_8c.html#a665444805a62814e653601d32310094a" title=" " alt="" coords="1037,55,1158,80"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="990,65,1021,65,1021,70,990,70"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1143,29,1205,48,1204,54,1141,34"/>
+<area shape="rect" id="Node000008" href="$doors__utils_8c.html#a1e535be4b03e2270cbe247cde5da4138" title=" " alt="" coords="1368,56,1490,82"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1320,66,1352,66,1352,72,1320,72"/>
+<area shape="rect" id="Node000011" href="$player__move__forward_8c.html#a6f2416ebe33e6602e646580f3da32f51" title="Get the effective movement speed based on sprint state." alt="" coords="438,129,576,155"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="390,140,422,140,422,145,390,145"/>
+</map>

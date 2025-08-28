@@ -1,48 +1,41 @@
 <map id="alGenSources" name="alGenSources">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1592,179,1696,204"/>
-<area shape="rect" id="Node000002" href="$audio__sources_8c.html#a1afc2265ec306a9b06afd323e386ab65" title=" " alt="" coords="1389,5,1537,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1629,165,1596,104,1572,72,1543,44,1524,34,1527,29,1546,40,1576,68,1601,101,1634,163"/>
-<area shape="rect" id="Node000014" href="$source_8cpp.html#ae90d3104c566142f8034c22858032fd5" title=" " alt="" coords="1408,55,1518,80"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1622,168,1588,130,1543,94,1517,82,1520,77,1546,89,1591,126,1626,164"/>
-<area shape="rect" id="Node000015" href="$audio__diagnostics_8c.html#a79bbca51b5c489f24bb2b814f7f71241" title=" " alt="" coords="1382,104,1544,130"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1606,173,1543,143,1514,133,1515,128,1545,138,1608,169"/>
-<area shape="rect" id="Node000017" href="$alhrtf_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="1438,153,1488,179"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="1577,185,1488,172,1488,167,1578,180"/>
-<area shape="rect" id="Node000018" href="$alloopback_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="1438,203,1488,228"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="1578,203,1488,215,1488,210,1577,198"/>
-<area shape="rect" id="Node000019" href="$alconvolve_8c.html#a47eed39fa93db3c6fba02cf81dbbcc91" title=" " alt="" coords="1029,191,1115,216"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="1611,215,1580,231,1545,243,1485,254,1423,258,1362,257,1302,253,1195,236,1114,218,1116,213,1196,231,1303,247,1362,252,1423,253,1484,249,1544,238,1578,226,1609,210"/>
-<area shape="rect" id="Node000020" href="$alstream_8c.html#a47eed39fa93db3c6fba02cf81dbbcc91" title=" " alt="" coords="1420,304,1506,330"/>
-<area shape="poly" id="edge20_Node000001_Node000020" title=" " alt="" coords="1624,217,1589,253,1546,287,1507,306,1505,301,1543,283,1586,249,1620,214"/>
-<area shape="rect" id="Node000022" href="$simple__audio__test_8c.html#a3fbe5e14f57ce76c8296e6aa780f9b09" title=" " alt="" coords="1402,353,1525,379"/>
-<area shape="poly" id="edge22_Node000001_Node000022" title=" " alt="" coords="1634,220,1601,282,1576,316,1546,344,1526,355,1524,351,1543,340,1572,312,1597,280,1630,217"/>
-<area shape="rect" id="Node000003" href="$audio__sources_8c.html#ac31e200080a07bd3d6cb576ee9d7faf6" title="Create a new audio source." alt="" coords="1193,27,1334,52"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1374,30,1335,35,1334,29,1373,25"/>
-<area shape="rect" id="Node000004" href="$audio__background_8c.html#a8d4ab23934248c9764f95c2c31bb7466" title=" " alt="" coords="999,28,1145,54"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1177,43,1145,43,1145,38,1177,37"/>
-<area shape="rect" id="Node000005" href="$audio__background_8c.html#a63cd597a6e640aa75a645f80525387b1" title=" " alt="" coords="791,32,951,58"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="984,45,952,46,952,41,984,40"/>
-<area shape="rect" id="Node000006" href="$check__audio_8c.html#a2e50c7de7232928ceee0c098c11a3b52" title=" " alt="" coords="596,32,726,58"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="776,48,726,48,726,42,776,42"/>
-<area shape="rect" id="Node000013" href="$game__toggle__all__sounds_8c.html#a95f3a0bdc2049a571393820875ccdf45" title=" " alt="" coords="579,81,743,107"/>
-<area shape="poly" id="edge12_Node000005_Node000013" title=" " alt="" coords="799,64,719,83,718,78,798,59"/>
-<area shape="rect" id="Node000007" href="$audio__controller_8c.html#a0333e430dd5ac6c3d881d7c6210efa54" title=" " alt="" coords="370,32,522,58"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="580,48,522,48,522,42,580,42"/>
-<area shape="rect" id="Node000008" href="$game__check__intro__music_8c.html#aec51adb1b1eed35c2ff78bc69f0dae2d" title=" " alt="" coords="361,89,531,115"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="596,65,498,91,496,86,595,60"/>
-<area shape="rect" id="Node000009" href="$key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="228,91,313,116"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="346,106,314,106,314,101,346,100"/>
-<area shape="rect" id="Node000010" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="103,92,180,118"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="213,107,181,107,181,102,212,101"/>
-<area shape="rect" id="Node000011" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,141,55,167"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="98,127,56,146,54,141,96,122"/>
-<area shape="rect" id="Node000012" href="$platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,92,55,118"/>
-<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="87,108,55,108,55,102,87,102"/>
-<area shape="rect" id="Node000016" href="$audio__diagnostics_8c.html#aeebcc18e9e0172cc97bfb32e27a78e3d" title=" " alt="" coords="1193,96,1334,137"/>
-<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="1366,120,1334,120,1334,114,1366,114"/>
-<area shape="poly" id="edge19_Node000019_Node000011" title=" " alt="" coords="1014,199,856,183,759,177,662,174,269,174,149,169,55,160,56,154,149,163,269,169,662,169,759,171,856,178,1014,194"/>
-<area shape="rect" id="Node000021" href="$alstream_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="1239,304,1288,330"/>
-<area shape="poly" id="edge21_Node000020_Node000021" title=" " alt="" coords="1405,320,1288,320,1288,314,1405,314"/>
-<area shape="rect" id="Node000023" href="$simple__audio__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="1239,353,1288,379"/>
-<area shape="poly" id="edge23_Node000022_Node000023" title=" " alt="" coords="1386,369,1288,369,1288,364,1386,364"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1236,228,1340,254"/>
+<area shape="rect" id="Node000002" href="$audio__sources_8c.html#a1afc2265ec306a9b06afd323e386ab65" title=" " alt="" coords="1033,55,1181,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1273,215,1240,153,1216,121,1187,94,1168,83,1171,79,1190,89,1220,117,1245,150,1278,212"/>
+<area shape="rect" id="Node000010" href="$source_8cpp.html#ae90d3104c566142f8034c22858032fd5" title=" " alt="" coords="1052,104,1162,130"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1266,217,1232,179,1187,143,1161,131,1164,127,1190,139,1235,175,1270,214"/>
+<area shape="rect" id="Node000011" href="$audio__diagnostics_8c.html#a79bbca51b5c489f24bb2b814f7f71241" title=" " alt="" coords="1026,153,1188,179"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1250,223,1187,193,1158,182,1159,177,1189,188,1252,218"/>
+<area shape="rect" id="Node000013" href="$alhrtf_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="1082,203,1132,228"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="1221,234,1132,221,1132,216,1222,229"/>
+<area shape="rect" id="Node000014" href="$alloopback_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="1082,252,1132,278"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="1222,252,1132,264,1132,259,1221,247"/>
+<area shape="rect" id="Node000015" href="$alconvolve_8c.html#a47eed39fa93db3c6fba02cf81dbbcc91" title=" " alt="" coords="1064,301,1150,327"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="1251,264,1189,293,1151,306,1150,301,1187,288,1248,259"/>
+<area shape="rect" id="Node000017" href="$alstream_8c.html#a47eed39fa93db3c6fba02cf81dbbcc91" title=" " alt="" coords="1064,351,1150,376"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="1270,268,1235,306,1190,342,1151,358,1149,353,1187,337,1231,302,1266,264"/>
+<area shape="rect" id="Node000019" href="$simple__audio__test_8c.html#a3fbe5e14f57ce76c8296e6aa780f9b09" title=" " alt="" coords="1046,400,1169,426"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="1278,269,1245,331,1220,363,1190,391,1170,402,1168,397,1187,387,1216,360,1240,328,1273,267"/>
+<area shape="rect" id="Node000003" href="$audio__sources_8c.html#ac31e200080a07bd3d6cb576ee9d7faf6" title="Create a new audio source." alt="" coords="837,55,978,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1017,70,978,70,978,65,1017,65"/>
+<area shape="rect" id="Node000004" href="$audio__background_8c.html#a8d4ab23934248c9764f95c2c31bb7466" title=" " alt="" coords="643,55,789,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="821,70,789,70,789,65,821,65"/>
+<area shape="rect" id="Node000005" href="$audio__background_8c.html#a63cd597a6e640aa75a645f80525387b1" title=" " alt="" coords="435,55,595,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="628,70,596,70,596,65,628,65"/>
+<area shape="rect" id="Node000006" href="$check__audio_8c.html#a2e50c7de7232928ceee0c098c11a3b52" title=" " alt="" coords="240,29,370,55"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="419,59,370,53,371,47,420,53"/>
+<area shape="rect" id="Node000009" href="$game__toggle__all__sounds_8c.html#a95f3a0bdc2049a571393820875ccdf45" title=" " alt="" coords="223,79,387,104"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="420,81,388,85,387,79,419,76"/>
+<area shape="rect" id="Node000007" href="$audio__controller_8c.html#a0333e430dd5ac6c3d881d7c6210efa54" title=" " alt="" coords="14,5,166,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="224,36,166,29,166,24,225,31"/>
+<area shape="rect" id="Node000008" href="$game__check__intro__music_8c.html#aec51adb1b1eed35c2ff78bc69f0dae2d" title=" " alt="" coords="5,55,175,80"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="224,54,175,60,175,55,224,49"/>
+<area shape="rect" id="Node000012" href="$audio__diagnostics_8c.html#aeebcc18e9e0172cc97bfb32e27a78e3d" title=" " alt="" coords="837,146,978,186"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="1010,169,978,169,978,164,1010,164"/>
+<area shape="rect" id="Node000016" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="883,301,932,327"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="1049,317,932,317,932,312,1049,312"/>
+<area shape="rect" id="Node000018" href="$alstream_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="883,351,932,376"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="1049,366,932,366,932,361,1049,361"/>
+<area shape="rect" id="Node000020" href="$simple__audio__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="883,400,932,426"/>
+<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="1030,416,932,416,932,410,1030,410"/>
 </map>

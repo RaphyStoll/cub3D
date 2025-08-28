@@ -1,21 +1,23 @@
 <map id="cleanup_source_buffers" name="cleanup_source_buffers">
-<area shape="rect" id="Node000001" title=" " alt="" coords="1172,56,1331,82"/>
-<area shape="rect" id="Node000002" href="$audio__sources__stop_8c.html#a6e1b91b2f155803d3c0e4a064fd4d4e1" title=" " alt="" coords="990,56,1124,82"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1156,72,1124,72,1124,66,1156,66"/>
-<area shape="rect" id="Node000003" href="$audio__sources__stop_8c.html#a8152cc296754e13fe183fcef0111e0a1" title=" " alt="" coords="781,56,942,82"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="975,72,943,72,943,66,975,66"/>
-<area shape="rect" id="Node000004" href="$audio__sources__stop_8c.html#a147bb5d6b6a8fbd4c2fed014458bc02d" title=" " alt="" coords="576,56,733,82"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="766,72,733,72,733,66,766,66"/>
-<area shape="rect" id="Node000005" href="$handle__key_8c.html#acc905db3febc47536ce9ededbff2a9b1" title=" " alt="" coords="405,31,486,56"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="560,60,486,51,487,46,560,55"/>
-<area shape="rect" id="Node000010" href="$game__toggle__all__sounds_8c.html#a95f3a0bdc2049a571393820875ccdf45" title=" " alt="" coords="363,80,528,106"/>
-<area shape="poly" id="edge9_Node000004_Node000010" title=" " alt="" coords="560,82,529,86,528,81,560,77"/>
-<area shape="rect" id="Node000006" href="$handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="228,31,315,56"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="390,46,316,46,316,41,390,41"/>
-<area shape="rect" id="Node000007" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="103,31,180,56"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="212,46,180,46,180,41,212,41"/>
-<area shape="rect" id="Node000008" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="5,5,55,31"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="87,34,55,26,56,21,88,29"/>
-<area shape="rect" id="Node000009" href="$platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="5,55,55,80"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="88,58,56,65,55,60,87,52"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1212,80,1371,106"/>
+<area shape="rect" id="Node000002" href="$audio__sources__stop_8c.html#a6e1b91b2f155803d3c0e4a064fd4d4e1" title=" " alt="" coords="1030,80,1164,106"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1196,96,1164,96,1164,90,1196,90"/>
+<area shape="rect" id="Node000003" href="$audio__sources__stop_8c.html#a8152cc296754e13fe183fcef0111e0a1" title=" " alt="" coords="821,80,982,106"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1015,96,983,96,983,90,1015,90"/>
+<area shape="rect" id="Node000004" href="$audio__sources__stop_8c.html#a147bb5d6b6a8fbd4c2fed014458bc02d" title=" " alt="" coords="616,80,773,106"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="806,96,773,96,773,90,806,90"/>
+<area shape="rect" id="Node000005" href="$handle__key_8c.html#acc905db3febc47536ce9ededbff2a9b1" title=" " alt="" coords="445,55,526,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="600,84,526,75,527,70,600,79"/>
+<area shape="rect" id="Node000011" href="$game__toggle__all__sounds_8c.html#a95f3a0bdc2049a571393820875ccdf45" title=" " alt="" coords="403,104,568,130"/>
+<area shape="poly" id="edge10_Node000004_Node000011" title=" " alt="" coords="600,106,569,110,568,105,600,101"/>
+<area shape="rect" id="Node000006" href="$handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="268,55,355,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="430,70,356,70,356,65,430,65"/>
+<area shape="rect" id="Node000007" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="143,55,220,80"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="252,70,220,70,220,65,252,65"/>
+<area shape="rect" id="Node000008" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="25,5,75,31"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="130,51,74,30,76,25,132,46"/>
+<area shape="rect" id="Node000009" href="$platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="25,55,75,80"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="127,70,75,70,75,65,127,65"/>
+<area shape="rect" id="Node000010" href="$reset__game_8c.html#acbe4b1f91ec620d6bab6d7c7eeeebc16" title=" " alt="" coords="5,104,95,130"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="132,89,87,106,85,101,130,84"/>
 </map>

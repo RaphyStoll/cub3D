@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 13:48:59 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 13:54:50 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 16:35:35 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 16:35:39 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static float compute_poly3(t_poly p)
 static void	adjust_blur(t_data *data)
 {
 	//if (data->blur_gradient > 0)
-	data->blur_gradient -= 0.001;
+	//data->blur_gradient -= 0.001;
 	//if (data->blur_radius >= 0.04)
 	data->blur_radius -= 0.002;
 }
