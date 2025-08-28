@@ -81,7 +81,7 @@ static void	calculate_derived_properties(t_wav_analysis *analysis)
 {
 	if (analysis->sample_rate > 0)
 		analysis->duration_seconds = (double)analysis->total_frames /
-			analysis->sample_rate;
+			(double)analysis->sample_rate;
 	analysis->file_size_mb = (double)analysis->data_size_bytes /
 		(1024.0 * 1024.0);
 	if (analysis->sample_rate > 0 && analysis->channels > 0 &&

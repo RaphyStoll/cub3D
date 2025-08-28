@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:34:56 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/08 15:03:44 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/24 14:08:04 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,13 @@
 
 static void	print_next(const t_wav_analysis *analysis);
 
-// Helpers pour imprimer des doubles sans utiliser %f ni %02d
 static void	print_double_line_2dec(const char *label, double value, const char *unit)
 {
 	int whole;
 	int frac;
 
 	if (value < 0)
-		value = 0; // les valeurs ici sont censées être positives
+		value = 0;
 	whole = (int)value;
 	frac = (int)((value - (double)whole) * 100.0 + 0.5);
 	if (frac >= 100)
@@ -88,17 +87,13 @@ void	drwav_print_analysis(const t_wav_analysis *analysis)
 	ft_dprintf(1, "\n=== WAV File Analysis: %s ===\n", fname);
 	ft_dprintf(1, "📊 Basic Properties:\n");
 	ft_dprintf(1, "  Format: %s\n", fmtname);
-	// Séparer l'affichage pour éviter les formats mixtes dans un seul appel
 	ft_dprintf(1, "  Channels: %u ", (unsigned)analysis->channels);
 	ft_dprintf(1, "(%s)\n", layout);
 	ft_dprintf(1, "  Sample Rate: %u Hz\n", analysis->sample_rate);
 	ft_dprintf(1, "  Bit Depth: %u bits\n", analysis->bits_per_sample);
-	// Duration avec 2 décimales, sans %f
 	print_double_line_2dec("Duration", analysis->duration_seconds, "seconds");
 	ft_dprintf(1, "\n📈 Technical Details:\n");
-	// File Size avec 2 décimales, sans %f
 	print_double_line_2dec("File Size", analysis->file_size_mb, "MB");
-	// Bitrate arrondi à l'entier, sans %f
 	print_double_line_0dec("Bitrate", analysis->bitrate_kbps, "kbps");
 	ft_dprintf(1, "  Total Frames: %llu\n", (unsigned long long)analysis->total_frames);
 	ft_dprintf(1, "  Data Size: %llu bytes\n", (unsigned long long)analysis->data_size_bytes);

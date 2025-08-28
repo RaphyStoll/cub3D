@@ -100,7 +100,6 @@ endif
 # Compilation
 # ------------------------------------------------------------------------------
 
-# Build OpenAL Soft static library when needed
 $(OPENAL_SOFT_LIB):
 	@echo "$(CYAN)Building OpenAL Soft static library for $(UNAME_S)...$(RESET)"
 	@if [ ! -f "$(OPENAL_SOFT_DIR)/CMakeLists.txt" ]; then \
@@ -148,7 +147,11 @@ clean:
 fclean: clean
 	@echo "$(BLUE) [audio lib] Cleaning...$(RESET)"
 	@rm -f $(NAME_STATIC) $(NAME_DYNAMIC) $(NAME_MACOS) > /dev/null 2>&1
+<<<<<<< HEAD
 	#@rm -rf $(OPENAL_SOFT_DIR)/build $(OPENAL_SOFT_LIB) > /dev/null 2>&1
+=======
+#	@rm -rf $(OPENAL_SOFT_DIR)/build $(OPENAL_SOFT_LIB) > /dev/null 2>&1
+>>>>>>> main
 	@echo "$(RED) [audio lib] Clean done!$(RESET)"
 
 re: fclean all

@@ -1,0 +1,40 @@
+<map id="audio_cleanup" name="audio_cleanup">
+<area shape="rect" id="Node000001" title="Clean up the audio system and free all resources." alt="" coords="5,129,110,155"/>
+<area shape="rect" id="Node000002" href="$libs_2audio_2audio__cleanup_8c.html#a6b6190515fddb3156799bda2c86c4044" title="Unload and destroy all audio buffers." alt="" coords="163,31,314,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,127,198,62,201,66,84,131"/>
+<area shape="rect" id="Node000004" href="$libs_2audio_2audio__cleanup_8c.html#a4021a0bb499dc746a64300dc61c07c1b" title="Stop and destroy all audio sources." alt="" coords="160,104,317,130"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="110,132,144,127,144,133,110,138"/>
+<area shape="rect" id="Node000007" href="$libs_2audio_2audio__cleanup_8c.html#ab87b1102f4c66f003272b4d2fbb0564b" title="Clean up OpenAL context and device." alt="" coords="158,153,319,179"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="110,146,142,151,142,156,110,152"/>
+<area shape="rect" id="Node000018" href="$libs_2audio_2audio__cleanup_8c.html#aff5aa6e66a9b42852cde4fd09602621d" title="Reset audio system structure to initial state." alt="" coords="169,203,308,228"/>
+<area shape="poly" id="edge20_Node000001_Node000018" title=" " alt="" coords="84,153,159,189,174,195,173,200,157,194,82,158"/>
+<area shape="rect" id="Node000003" href="$al_8h.html#a11b7f6fc72e6a33d45e38feb41aaa378" title=" " alt="" coords="391,5,502,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,32,376,24,376,29,315,37"/>
+<area shape="rect" id="Node000005" href="$al_8h.html#a2f6486887998aa1c5c2bd5abb47fbe34" title=" " alt="" coords="388,55,505,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="295,101,374,82,375,87,296,106"/>
+<area shape="rect" id="Node000006" href="$al_8h.html#a3fd69ee11836e2cd559aa77d75d20122" title=" " alt="" coords="397,104,496,130"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="317,114,382,114,382,120,317,120"/>
+<area shape="rect" id="Node000008" href="$alc_2alc_8cpp.html#a8823636cbadd5dd3a22b2e621c664d1f" title=" " alt="" coords="390,203,503,228"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="296,177,375,196,374,201,295,182"/>
+<area shape="rect" id="Node000010" href="$alc_2alc_8cpp.html#a5aa5df3f82e20a0114eb1337e44c790a" title=" " alt="" coords="382,153,512,179"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="319,164,366,164,366,169,319,169"/>
+<area shape="rect" id="Node000012" href="$alc_2alc_8cpp.html#ac6983203de9c6e727ecae200c3fb1351" title=" " alt="" coords="367,256,526,282"/>
+<area shape="poly" id="edge12_Node000007_Node000012" title=" " alt="" coords="298,177,320,188,336,201,345,214,354,226,369,239,384,247,381,252,365,243,350,230,341,217,332,204,318,192,296,182"/>
+<area shape="rect" id="Node000009" href="$alc_2alc_8cpp.html#a569ca9982ba0cd55f66b823075021975" title=" " alt="" coords="632,199,719,224"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="504,212,616,210,617,215,504,217"/>
+<area shape="poly" id="edge10_Node000010_Node000009" title=" " alt="" coords="513,176,618,197,616,203,512,182"/>
+<area shape="rect" id="Node000011" href="$classal_1_1intrusive__ptr.html#a60636f3a96354532eadf35bca7e9d801" title=" " alt="" coords="607,149,744,175"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="512,162,592,161,592,166,512,168"/>
+<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="500,253,616,223,618,229,502,258"/>
+<area shape="rect" id="Node000013" href="$structALCcontext.html#ab9ff963efa8dc8c5b236212d8527b0fe" title=" " alt="" coords="574,363,777,388"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="466,280,513,314,575,349,591,355,589,360,573,354,510,319,463,284"/>
+<area shape="rect" id="Node000016" href="$classal_1_1intrusive__ptr.html#a0649aa7bb325ac942907e3b795e329d1" title=" " alt="" coords="616,248,735,289"/>
+<area shape="poly" id="edge17_Node000012_Node000016" title=" " alt="" coords="526,266,601,266,601,272,526,272"/>
+<area shape="rect" id="Node000017" href="$structALCcontext.html#ac952b69b6968022c3e2f743a2dcfa326" title=" " alt="" coords="574,313,777,339"/>
+<area shape="poly" id="edge18_Node000012_Node000017" title=" " alt="" coords="502,280,607,306,606,312,500,285"/>
+<area shape="rect" id="Node000014" href="$structALCcontext.html#a25c0fbff0b03a6d78aa43a69ff96e58e" title=" " alt="" coords="825,339,992,364"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="777,362,809,359,810,364,777,368"/>
+<area shape="rect" id="Node000015" href="$structContextBase.html#af7fc156b764f82f2428cc1a7f31d07d1" title=" " alt="" coords="1040,339,1221,364"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="992,349,1024,349,1024,354,992,354"/>
+<area shape="poly" id="edge19_Node000017_Node000014" title=" " alt="" coords="777,335,810,338,809,343,777,340"/>
+</map>
