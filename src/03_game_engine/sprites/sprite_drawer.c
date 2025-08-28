@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 15:48:39 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 15:48:43 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 17:10:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 17:10:59 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static void	render_sprite_pixels(t_data *data, t_img *texture, int stripe,
 	int *draw_params, char sprite_type)
 {
 	int	y;
-	int	tex_y;
+	int	tex_y
 	int	color;
 	double	alpha;
 

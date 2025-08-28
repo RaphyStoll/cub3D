@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 13:46:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 13:46:10 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 17:10:33 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 17:10:37 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -205,11 +205,11 @@ void			init_dda_from_point(t_ray *ray, double start_x, double start_y);
 void			perform_dda(t_ray *ray, t_data *data);
 int				handle_mirror_reflection(t_ray *ray, const t_player *player);
 void			calculate_virtual_camera(double player_x, double player_y,
-				double mirror_x, double mirror_y, int side,
-				double *camera_x, double *camera_y);
+					double mirror_x, double mirror_y, int side,
+					double *camera_x, double *camera_y);
 double			calculate_mirror_distance(double player_x, double player_y,
-				double mirror_x, double mirror_y,
-				double final_x, double final_y);
+					double mirror_x, double mirror_y,
+					double final_x, double final_y);
 int				compute_line_height(double perp_dist, int screen_height);
 double			compute_perp_dist(t_ray *ray, t_player *player);
 void			compute_draw_limits(int line_height, int screen_height,
@@ -304,7 +304,7 @@ void			rotate_img(t_data *data, int angle);
 
 int				game_start_intro_music(t_data *data);
 void			game_check_intro_music(t_data *data);
-bool				game_audio_controller(t_data *data);
+bool			game_audio_controller(t_data *data);
 int				game_toggle_all_sounds(t_data *data);
 void			game_audio_cleanup(t_data *data);
 int				game_audio_init(t_data *data);
@@ -337,9 +337,9 @@ int				is_walkable_for_enemy(t_data *data, int x, int y);
 
 char			**backup_map_grid(t_data *data);
 void			free_map_backup(char **backup, int height);
-void 			restore_map_after_flood_fill(t_data *data, char **backup);
+void			restore_map_after_flood_fill(t_data *data, char **backup);
 
-void	death(t_data *data);
+void			death(t_data *data);
 
 void			camera_up(t_data *data, int n);
 void			camera_down(t_data *data, int n);
