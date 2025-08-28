@@ -5,21 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 16:35:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 16:35:39 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 18:05:39 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 18:05:41 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-typedef struct s_poly
-{
-	float	a;
-	float	b;
-	float	c;
-	float	d;
-	int		x;
-}	t_poly;
+
 
 static float compute_poly3(t_poly p)
 {
@@ -78,4 +71,6 @@ void	death(t_data *data)
 	//printf("x = %d || current angle : %f\n", data->death.x_osc, angle);
 	if (data->death.isdead)
 		rotate_img(data, (int)angle);
+	if (data->death.x_osc > 200)
+		data->death.state = GAME_OVER;
 }

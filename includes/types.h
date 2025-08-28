@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 16:03:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 16:03:43 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/28 18:03:45 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -448,6 +448,15 @@ typedef struct s_door
 	int		door_type;
 	int		player_side;
 }	t_door;
+
+typedef struct s_poly
+{
+	float	a;
+	float	b;
+	float	c;
+	float	d;
+	int		x;
+}	t_poly;
 
 typedef struct s_sprite_config
 {

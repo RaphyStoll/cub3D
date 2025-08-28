@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 16:31:29 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 16:33:48 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 18:08:34 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 18:08:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void adjust_blur_ennemy_distance(t_data *data)
 		data->blur_gradient = 3.0;
 	if (data->blur_gradient < 1.50)
 		data->blur_gradient = 1.50;
-	printf("Ennemy min dist : %.2f, grad : %.2f\n", distance, data->blur_gradient);
+	//printf("Ennemy min dist : %.2f, grad : %.2f\n", distance, data->blur_gradient);
 }
 void	apply_blur(t_data *data)
 {

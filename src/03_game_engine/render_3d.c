@@ -26,11 +26,62 @@ static int is_door_at(t_data *data, int map_x, int map_y)
 	}
 	return 0;
 }
+static void	print_game_over(t_data *data)
+{
+	t_img   src;
+	int     x;
+	int     y;
+	int     sx;
+	int     sy;
+	char    *px;
+	int     color;
+	int     bpp;
+	int     ll;
+	int     endian;
+
+	if (!data || !data->mlx || !data->win)
+		return ;
+	src.img = mlx_xpm_file_to_image(data->mlx, "assets/hospital/youdiegpt.xpm",
+			&src.width, &src.height);
+	if (!src.img)
+		return ;
+	src.addr = mlx_get_data_addr(src.img, &src.bits_per_pixel,
+			&src.line_length, &src.endian);
+	if (!src.addr)
+	{
+		mlx_destroy_image(data->mlx, src.img);
+		return ;
+	}
+	bpp = src.bits_per_pixel / 8;
+	ll = src.line_length;
+	endian = src.endian;
+	(void)endian;
+	y = 0;
+	while (y < WIN_HEIGHT)
+	{
+		sy = (src.height * y) / WIN_HEIGHT;
+		x = 0;
+		while (x < WIN_WIDTH)
+		{
+			sx = (src.width * x) / WIN_WIDTH;
+			px = src.addr + (sy * ll + sx * bpp);
+			color = *(unsigned int *)px;
+			my_mlx_pixel_put(&data->img, x, y, color);
+			x++;
+		}
+		y++;
+	}
+	mlx_put_image_to_window(data->mlx, data->win, data->img.img, 0, 0);
+	mlx_destroy_image(data->mlx, src.img);
+}
+
 bool	render_3d(t_data *data)
 {
 	if (!set(&data->ray, init_ray(data)))
 		return (false);
 	clear_image(data);
+	if (data->death.state == GAME_OVER)
+		return (print_game_over(data), true);
 	move_player(data);
 	draw_ceiling_floor(data);
 	enemy_ai_update_all(data);
