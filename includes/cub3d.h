@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/27 18:46:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/27 18:51:08 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/28 13:46:00 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/28 13:46:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,7 @@
 # endif
 # ifndef ROT_SPEED
 #  define ROT_SPEED 0.1
+
 # endif
 # ifndef TILE_SIZE
 #  define TILE_SIZE 16
@@ -308,14 +309,13 @@ int				game_toggle_all_sounds(t_data *data);
 void			game_audio_cleanup(t_data *data);
 int				game_audio_init(t_data *data);
 
-// Audio diagnostics functions
+
 void			game_print_openal_devices(void);
 void			game_print_openal_context_info(t_audio_system *audio);
 void			game_test_audio_output(t_audio_system *audio);
 void			game_test_simple_beep(t_audio_system *audio);
 void			game_run_full_audio_diagnostics(t_audio_system *audio);
 
-// Audio device management functions
 int				game_audio_init_with_best_device(t_data *data);
 void			game_print_audio_routing_info(t_data *data);
 int				game_toggle_all_sounds(t_data *data);
@@ -330,7 +330,6 @@ void			update_doors(t_data *data);
 int				is_door_passable(t_data *data, int x, int y);
 void			draw_door(t_data *data, t_ray *ray, int x);
 
-// Enemy AI / Pathfinding
 void			enemy_ai_update_one(t_data *data, t_enemy *enemy);
 void			enemy_ai_update_all(t_data *data);
 int				enemy_find_next_step_struct(t_path_req *req);
@@ -341,4 +340,8 @@ void			free_map_backup(char **backup, int height);
 void 			restore_map_after_flood_fill(t_data *data, char **backup);
 
 void	death(t_data *data);
+
+void			camera_up(t_data *data, int n);
+void			camera_down(t_data *data, int n);
+
 #endif

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 17:08:06 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/27 17:10:16 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/28 13:45:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,10 @@
 # define MAX_DOORS 50
 # define BLUR_LOOKUP_SIZE 1024
 # define BLUR_CACHE_SIZE 16
+
+typedef struct s_qnode	t_qnode;
+typedef struct s_data	t_data;
+typedef struct s_img	t_img;
 typedef struct s_img
 {
 	void			*img;
@@ -29,8 +33,6 @@ typedef struct s_img
 	int				width;
 	int				height;
 }					t_img;
-
-typedef struct s_qnode					t_qnode;
 typedef struct s_bfs_ctx
 {
 	int			w;
@@ -333,6 +335,7 @@ typedef struct s_death
 	t_death_state	state;
 	int				x_osc;
 	double			speed_cpy;
+	double			rot_cpy;
 }	t_death;
 typedef struct s_player
 {
