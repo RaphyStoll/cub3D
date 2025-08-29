@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   render_3d.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2028/08/20 15:38:07 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/29 11:38:25 by blucken          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../libs/winlib/window.h"
 #include "../../libs/player_move/player_move.h"
 #include "types.h"
@@ -114,7 +126,7 @@ bool	render_3d(t_data *data)
 		enemy_ai_update_all(data);
 		draw_all_entities(data);
 		death(data);
-		//apply_blur(data);
+		apply_blur(data);
 		draw_minimap(data);
 		aa_switch(data);
 		draw_fps_counter(data);

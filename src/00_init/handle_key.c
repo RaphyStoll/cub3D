@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 20:07:27 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 20:17:23 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/29 12:46:23 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/29 12:46:26 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ static void	other_key(const int keycode, t_data *data)
 		data->keys.tab = true;
 	else if (keycode == KEY_M)
 	{
-		data->keys.m = true;
+		data->keys.m = !data->keys.m;
 		data->minimap_enabled = !data->minimap_enabled;
 	}
 	else if (keycode == KEY_E)
