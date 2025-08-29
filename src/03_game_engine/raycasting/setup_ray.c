@@ -3,14 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   setup_ray.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 14:41:34 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 14:41:34 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/28 16:26:53 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../libs/winlib/window.h"
 #include "../../libs/player_move/player_move.h"
 #include "../../includes/types.h"
 #include "../../includes/keycodes.h"

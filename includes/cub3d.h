@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 13:46:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 15:52:38 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/28 16:25:04 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@
 # include "platform.h"
 # include "types.h"
 # include "../libs/player_move/player_move.h"
-# include "../libs/winlib/window.h"
 # include "../libs/audio/audio.h"
 # include "../libs/audio/audio_types.h"
 
