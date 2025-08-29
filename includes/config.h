@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 19:52:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 20:16:33 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/29 13:10:46 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/29 13:11:37 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,14 @@
 # ifndef TILE_SIZE
 #  define TILE_SIZE 16
 # endif
+
 # ifndef SPRINT_FACTOR
 #  define SPRINT_FACTOR 1.4
 # endif
+
+#ifndef RENDER_THREADS
+# define RENDER_THREADS 8
+#endif
 
 # define FPS_MAX 30
 # define MAX_REFLECTIONS 10000

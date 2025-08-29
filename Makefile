@@ -135,6 +135,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/raycasting/setup_ray.c \
 		   03_game_engine/raycasting/perform_dda.c \
+		   03_game_engine/raycasting/render_walls_mt.c \
 		   03_game_engine/mirror/mirror_reflection.c \
 		   03_game_engine/mirror/mirror_camera.c \
 		   03_game_engine/mirror/debug_mirror.c \

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 19:15:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 19:56:30 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/29 13:11:37 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/29 13:12:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@
 # include <sys/time.h>
 # include <time.h>
 # include <unistd.h>
+# include <pthread.h>
 
 # include "config.h" 
 # include "debug.h"
@@ -126,6 +127,7 @@ bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
 bool			render_hybrid(t_data *data);
+void            render_walls_mt(t_data *data);
 void			move_forward(t_movectx *ctx);
 void			move_backward(t_movectx *ctx);
 void			move_left(t_movectx *ctx);

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/29 12:46:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/29 12:46:26 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/29 13:19:08 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/29 13:19:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,14 @@ static void	other_key(const int keycode, t_data *data)
 {
 	if (keycode == KEY_TAB)
 		data->keys.tab = true;
+	else if (keycode == KEY_J)
+		data->keys.j = !data->keys.j;
+	else if (keycode == KEY_K)
+	{
+		data->keys.k = !data->keys.k;
+		data->is_mt = data->keys.k;
+	}
+
 	else if (keycode == KEY_M)
 	{
 		data->keys.m = !data->keys.m;

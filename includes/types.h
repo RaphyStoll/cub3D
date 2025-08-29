@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 19:26:48 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 19:33:04 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/29 13:18:58 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/29 13:19:08 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -285,6 +285,8 @@ typedef struct s_keys
 	bool	e;
 	bool	v;
 	bool	enter;
+	bool	k;
+	bool	j;
 }	t_keys;
 
 
@@ -320,6 +322,12 @@ typedef struct s_qnode
 }				t_qnode;
 
 
+typedef struct s_render_job
+{
+	t_data  *data;
+	int     x_start;
+	int     x_end;
+}   t_render_job;
 
 typedef enum	e_death_state
 {
@@ -520,6 +528,7 @@ typedef struct s_data
 	float			audio_volume;
 	t_death			death;
 	char            *map_file_path;
+	bool			is_mt;
 }	t_data;
 
 typedef struct s_path_req
