@@ -16,6 +16,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define HIGH_PER "High sample rate may impact performance"
+#define TO_HIGH "File size > 5MB - Consider compression for gaming"
+#define COMPATI "Multi-channel audio - Check OpenAL compatibility"
+
 static bool	analyze_wav_properties(drwav *wav, t_wav_analysis *analysis);
 static void	calculate_derived_properties(t_wav_analysis *analysis);
 static void	evaluate_gaming_optimization(t_wav_analysis *analysis);
@@ -80,14 +84,14 @@ static bool	analyze_wav_properties(drwav *wav, t_wav_analysis *analysis)
 static void	calculate_derived_properties(t_wav_analysis *analysis)
 {
 	if (analysis->sample_rate > 0)
-		analysis->duration_seconds = (double)analysis->total_frames /
-			(double)analysis->sample_rate;
-	analysis->file_size_mb = (double)analysis->data_size_bytes /
-		(1024.0 * 1024.0);
-	if (analysis->sample_rate > 0 && analysis->channels > 0 &&
-		analysis->bits_per_sample > 0)
-		analysis->bitrate_kbps = (double)(analysis->sample_rate *
-			analysis->channels * analysis->bits_per_sample) / 1000.0;
+		analysis->duration_seconds = (double)analysis->total_frames
+			/ (double)analysis->sample_rate;
+	analysis->file_size_mb = (double)analysis->data_size_bytes
+		/ (1024.0 * 1024.0);
+	if (analysis->sample_rate > 0 && analysis->channels > 0
+		&& analysis->bits_per_sample > 0)
+		analysis->bitrate_kbps = (double)(analysis->sample_rate
+				* analysis->channels * analysis->bits_per_sample) / 1000.0;
 }
 
 /**
@@ -97,39 +101,30 @@ static void	calculate_derived_properties(t_wav_analysis *analysis)
 static void	evaluate_gaming_optimization(t_wav_analysis *analysis)
 {
 	analysis->warning_count = 0;
-	analysis->is_cd_quality = (analysis->sample_rate == 44100 &&
-		analysis->bits_per_sample == 16 && analysis->channels == 2);
-	analysis->is_high_res = (analysis->sample_rate >= 96000 ||
-		analysis->bits_per_sample >= 24);
+	analysis->is_cd_quality = (analysis->sample_rate == 44100
+			&& analysis->bits_per_sample == 16 && analysis->channels == 2);
+	analysis->is_high_res = (analysis->sample_rate >= 96000
+			|| analysis->bits_per_sample >= 24);
 	if (analysis->file_size_mb > 5.0)
-	{
 		if (analysis->warning_count < 8)
-			analysis->warnings[analysis->warning_count++] =
-				ft_strdup("File size > 5MB - Consider compression for gaming");
-	}
+			analysis->warnings[analysis->warning_count++] = ft_strdup(TO_HIGH);
 	if (analysis->sample_rate > 48000)
-	{
 		if (analysis->warning_count < 8)
-			analysis->warnings[analysis->warning_count++] =
-				ft_strdup("High sample rate may impact performance");
-	}
+			analysis->warnings[analysis->warning_count++] = ft_strdup(HIGH_PER);
 	if (analysis->channels > 2)
+		if (analysis->warning_count < 8)
+			analysis->warnings[analysis->warning_count++] = ft_strdup(COMPATI);
+	if (analysis->format_tag != DR_WAVE_FORMAT_PCM
+		&& analysis->format_tag != DR_WAVE_FORMAT_IEEE_FLOAT)
 	{
 		if (analysis->warning_count < 8)
-			analysis->warnings[analysis->warning_count++] =
-				ft_strdup("Multi-channel audio - Check OpenAL compatibility");
-	}
-	if (analysis->format_tag != DR_WAVE_FORMAT_PCM &&
-		analysis->format_tag != DR_WAVE_FORMAT_IEEE_FLOAT)
-	{
-		if (analysis->warning_count < 8)
-			analysis->warnings[analysis->warning_count++] =
-				ft_strdup("Compressed format - May require special handling");
+			analysis->warnings[analysis->warning_count++]
+				= ft_strdup("Compressed format - May require special handling");
 		analysis->needs_conversion = true;
 	}
-	analysis->is_game_optimized = (analysis->file_size_mb <= 2.0 &&
-		analysis->sample_rate <= 48000 && analysis->channels <= 2 &&
-		analysis->format_tag == DR_WAVE_FORMAT_PCM);
+	analysis->is_game_optimized = (analysis->file_size_mb <= 2.0
+			&& analysis->sample_rate <= 48000 && analysis->channels <= 2
+			&& analysis->format_tag == DR_WAVE_FORMAT_PCM);
 }
 
 /**

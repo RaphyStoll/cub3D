@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   audio_utils.c                                      :+:      :+:    :+:   */
+/*   audio_get_error_string.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+            */
-/*   Created: 2025/08/01 23:06:00 by raphalme         #+#    #+#             */
-/*   Updated: 2025/08/01 23:06:00 by raphalme         ###   ########.fr       */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/26 00:39:13 by raphalme          #+#    #+#             */
+/*   Updated: 2025/08/26 00:39:15 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 static const char	*get_openal_error_description(ALenum error);
 static void			print_openal_info(void);
 static bool			check_openal_extension(const char *extension);
-static void	log_audio_operation(const char *operation, bool success);
+static void			log_audio_operation(const char *operation, bool success);
 
 /**
  * @brief Get a human-readable string for an OpenAL error code

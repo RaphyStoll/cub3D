@@ -1,4 +1,4 @@
-.PHONY: all clean fclean re debug parsertest install_deps help ci-test dev audio-test
+
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
@@ -22,8 +22,6 @@ SRCDIR = src
 OBJDIR = obj
 INCDIR = includes
 LIBFTDIR = libs/libft
-WINLIBDIR = libs/winlib
-RENDER2DDIR = libs/render2d
 PLAYER_MOVEDIR = libs/player_move
 AUDIODIR = libs/audio
 
@@ -50,8 +48,6 @@ INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR) -I$(AUDIODIR) -I$(AUDI
 
 LIBFT = $(LIBFTDIR)/libft.a
 MLX = $(MLXDIR)/libmlx.a
-WINLIB = $(WINLIBDIR)/winlib.a
-RENDER2D = $(RENDER2DDIR)/render2d.a 
 PLAYER_MOVE = $(PLAYER_MOVEDIR)/player_move.a
 AUDIOLIB = $(AUDIODIR)/audiolib.a
 
@@ -65,9 +61,9 @@ else
 endif
 
 
-ALLLIBS = $(LIBFT) $(MLX) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(AUDIOLIB)
-LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) -L$(WINLIBDIR) \
-			-L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR) -L$(AUDIODIR) $(AUDIO_LINKFLAGS)
+ALLLIBS = $(LIBFT) $(MLX) $(PLAYER_MOVE) $(AUDIOLIB)
+LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) \
+			-L$(PLAYER_MOVEDIR) -L$(AUDIODIR) $(AUDIO_LINKFLAGS)
 
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
@@ -217,6 +213,11 @@ SRCFILES = 00_init/main.c \
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 
+# Progress bar settings for main build (portable POSIX)
+TOTAL_OBJS := $(words $(SRCOBJ))
+PROGRESS_FILE := $(OBJDIR)/.progress
+PROGBAR_LEN ?= 30
+
 GREEN = \033[0;32m
 RED = \033[0;31m
 BLUE = \033[0;34m
@@ -225,56 +226,54 @@ NC = \033[0m
 
 all: $(NAME)
 
-$(NAME): $(MLX) $(LIBFT) $(WINLIB) $(RENDER2D) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
-	@echo "$(BLUE)Linking $(NAME)...$(NC)"
+$(NAME): $(MLX) $(LIBFT) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
+	@echo "$(GREEN)[cub3D] All project compiled!$(NC)"
 	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME) 
+	@echo "$(BLUE)\nLinking $(NAME)...$(NC)"
+	@echo "$(GREEN)all is DONE ✅$(NC)"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@count=$$(cat $(PROGRESS_FILE) 2>/dev/null || echo 0); \
+	total=$(TOTAL_OBJS); [ $$total -le 0 ] && total=1; \
+	[ $$count -ge $$total ] && count=0; \
+	count=$$((count+1)); echo $$count > $(PROGRESS_FILE); \
+	percent=$$(( (count*100)/total )); \
+	bar_len=$(PROGBAR_LEN); filled=$$(( (percent*bar_len)/100 )); \
+	bar=""; i=0; while [ $$i -lt $$filled ]; do bar="$$bar#"; i=$$((i+1)); done; \
+	printf "\r[%-*s] %3d%% (%d/%d) Compiling: %s" $$bar_len "$$bar" $$percent $$count $$total "$<"; \
+	[ $$count -eq $$total ] && printf "\n" || true
+
 
 $(LIBFT):
 	@echo "$(BLUE)Building libft...$(NC)"
-	@$(MAKE) -C $(LIBFTDIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[libft] Build succeeded!\033[0m" \
-		|| echo "\033[31m[libft] Build failed!\033[0m"
-
-$(WINLIB):
-	@echo "$(BLUE)Building winlib...$(NC)"
-	@$(MAKE) -C $(WINLIBDIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[winlib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[winlib] Build failed!\033[0m"
-
-$(RENDER2D):
-	@echo "$(BLUE)Building render2d libraries...$(NC)"
-	@$(MAKE) -C $(RENDER2DDIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[render2d lib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[render2d lib] Build failed!\033[0m"
+	@$(MAKE) -C $(LIBFTDIR)
+	@printf "\n"
 
 $(PLAYER_MOVE):
 	@echo "$(BLUE)Building player_move libraries...$(NC)"
-	@$(MAKE) -C $(PLAYER_MOVEDIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[player_move lib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[player_move lib] Build failed!\033[0m"
+	@$(MAKE) -C $(PLAYER_MOVEDIR)
+	@printf "\n"
 
 $(AUDIOLIB):
 	@echo "$(BLUE)Building audio library...$(NC)"
-	@$(MAKE) -C $(AUDIODIR) > /dev/null 2>&1 \
-		&& echo "\033[32m[audio lib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[audio lib] Build failed!\033[0m"
+	@$(MAKE) -C $(AUDIODIR)
+	@printf "\n"
 
 $(MLX):
 	@echo "$(BLUE)Building MLX...$(NC)"
 	@$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
 		&& echo "\033[32m[mlx] Build succeeded!\033[0m" \
 		|| echo "\033[31m[mlx] Build failed!\033[0m"
+	@printf "\n"
 
 
 $(TEST_BIN_DIR):
 	mkdir -p $@
 
-$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(WINLIB) $(MLX) | $(TEST_BIN_DIR)
-	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft -L$(WINLIBDIR) libs/winlib/winlib.a -L$(MLXDIR) -lmlx $(MLX_FLAGS)
+$(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(MLX) | $(TEST_BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS)
 
 ci-test: \
 $(LIBFT) $(MLX) \
@@ -288,9 +287,7 @@ clean:
 	@echo "$(RED)Cleaning object files...$(NC)"
 	@rm -rf $(OBJDIR)
 	@$(MAKE) -C $(LIBFTDIR) clean > /dev/null 2>&1
-	@$(MAKE) -C $(WINLIBDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
-	@$(MAKE) -C $(RENDER2DDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(PLAYER_MOVEDIR) clean > /dev/null 2>&1
 	@$(MAKE) -C $(AUDIODIR) clean > /dev/null 2>&1
 	@echo "\033[32m[cub3D] Clean done!\033[0m"
@@ -302,24 +299,18 @@ fclean: clean
 	@echo "$(RED)Cleaning executable and libraries...$(NC)"
 	@rm -f $(NAME)
 	@$(MAKE) -C $(LIBFTDIR) fclean > /dev/null 2>&1
-	@$(MAKE) -C $(WINLIBDIR) fclean > /dev/null 2>&1
 	@$(MAKE) -C $(MLXDIR) clean > /dev/null 2>&1
-	@$(MAKE) -C $(RENDER2DDIR) fclean
 	@$(MAKE) -C $(PLAYER_MOVEDIR) fclean
 	@$(MAKE) -C $(AUDIODIR) fclean > /dev/null 2>&1
 	@rm -rf $(TEST_BIN_DIR)
 	@echo "\033[32m[cub3D] Full clean done!\033[0m"
 	
 dev: $(SRCOBJ)
-	@$(MAKE) -C $(WINLIBDIR) so
-	@$(MAKE) -C $(RENDER2DDIR) so
 	@$(MAKE) -C $(PLAYER_MOVEDIR) so
 	@$(MAKE) -C $(LIBFTDIR) so
 	@$(MAKE) -C $(AUDIODIR) so
 	@$(CC) $(CFLAGS) $(SRCOBJ) \
-		-L$(WINLIBDIR) -L$(RENDER2DDIR) -L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) -L$(AUDIODIR) \
-		$(WINLIBDIR)/winlib.so \
-		$(RENDER2DDIR)/render2d.so \
+		-L$(PLAYER_MOVEDIR) -L$(LIBFTDIR) -L$(MLXDIR) -L$(AUDIODIR) \
 		$(PLAYER_MOVEDIR)/player_move.so \
 		$(LIBFTDIR)/libft.so \
 		$(AUDIODIR)/audiolib.so \

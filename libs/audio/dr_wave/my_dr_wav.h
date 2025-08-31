@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 14:01:49 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/16 17:07:51 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/08/26 18:13:32 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,5 +83,9 @@ void			check_duration(const t_wav_analysis *analysis,
 void			check_file_size(const t_wav_analysis *analysis,
 					bool *is_optimal, bool *has_issues);
 void			drwav_print_analysis(const t_wav_analysis *analysis);
+void			print_double_line_2dec(const char *label, double value,
+					const char *unit);
+void			print_double_line_0dec(const char *label, double value,
+					const char *unit);
 
 #endif

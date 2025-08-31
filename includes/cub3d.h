@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:13:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:13:41 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 14:20:15 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,6 @@
 # include "platform.h"
 # include "types.h"
 # include "../libs/player_move/player_move.h"
-# include "../libs/render2d/render_2d.h"
-# include "../libs/winlib/window.h"
 # include "../libs/audio/audio.h"
 # include "../libs/audio/audio_types.h"
 

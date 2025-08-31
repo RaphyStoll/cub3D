@@ -13,13 +13,12 @@ WHITE   = \033[0;97m
 BOLD    = \033[1m
 RESET   = \033[0m
 
-
 # ------------------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------------------
-NAME_STATIC    = winlib.a
-NAME_DYNAMIC   = winlib.so
-NAME_MACOS     = winlib.dylib
+NAME_STATIC    = render2d.a
+NAME_DYNAMIC   = render2d.so
+NAME_MACOS     = render2d.dylib
 
 SRC_DIR        = .
 OBJ_DIR        = objects
@@ -27,12 +26,17 @@ INC_DIR        = .
 WORKFLOW       = ../..
 
 
-SRC_FILES      = open_win.c win_utils.c
+SRC_FILES      = render_2d.c
 OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
+TOTAL_OBJS := $(words $(OBJ_FILES))
+PROGRESS_FILE := $(OBJ_DIR)/.progress
+PROGBAR_LEN ?= 30
 
 CC             = cc
 AR             = ar rcs
-CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR)
+openal-soft-include ?= ../../libs/audio/openal-soft/include
+
+CFLAGS         = -Wall -Wextra -Werror -g -I$(INC_DIR) -I$(openal-soft-include)
 DYNAMIC_FLAGS  = -fPIC -shared
 
 UNAME_S := $(shell uname -s)
@@ -70,62 +74,45 @@ endif
 $(NAME_STATIC): $(OBJ_FILES)
 	@mkdir -p $(dir $@)
 	@$(AR) $@ $^ > /dev/null 2>&1 \
-		&& echo "\033[32m[winlib] Build succeeded!\033[0m" \
-		|| echo "\033[31m[winlib] Build failed!\033[0m"
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
-	@$(CC) $(CFLAGS) -c $< -o $@ > /dev/null 2>&1
+	@$(CC) $(CFLAGS) -c $< -o $@
+	@count=$$(cat $(PROGRESS_FILE) 2>/dev/null || echo 0); \
+	total=$(TOTAL_OBJS); [ $$total -le 0 ] && total=1; \
+	[ $$count -ge $$total ] && count=0; \
+	count=$$((count+1)); echo $$count > $(PROGRESS_FILE); \
+	percent=$$(( (count*100)/total )); \
+	bar_len=$(PROGBAR_LEN); filled=$$(( (percent*bar_len)/100 )); \
+	bar=""; i=0; while [ $$i -lt $$filled ]; do bar="$$bar#"; i=$$((i+1)); done; \
+	printf "\r[%-*s] %3d%% (%d/%d) Compiling: %s" $$bar_len "$$bar" $$percent $$count $$total "$<"; \
+	[ $$count -eq $$total ] && printf "\n" || true
 
 $(NAME_DYNAMIC): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@
+	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $^ -o $@ > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 $(NAME_MACOS): $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -dynamiclib -o $@ $^ \
-		-L$(MLXDIR) -lmlx -framework OpenGL -framework AppKit
-
-
- $(MLX): 
-# ifeq ($(UNAME_S), Darwin)
-# 	@if [ ! -d "../../minilibx_opengl" ] || [ ! -f "../../minilibx_opengl/libmlx.a" ]; then \
-# 		echo "$(BLUE)Extract mlx for macOS...$(NC)"; \
-# 		tar --no-same-owner -xpf ../../minilibx_opengl.tgz -C ../..; \
-# 		chmod -R 755 ../../minilibx_opengl; \
-# 	fi
-# else ifeq ($(UNAME_S), Linux)
-# 	@if [ ! -d "../../minilibx-linux" ] || [ ! -f "../../minilibx-linux/libmlx.a" ]; then \
-# 		echo "$(BLUE)Extract mlx for Linux...$(NC)"; \
-# 		tar --no-same-owner -xpf ../../minilibx-linux.tgz -C ../..; \
-# 		chmod -R 755 ../../minilibx-linux; \
-# 	fi
-# else
-# 	@echo "$(YELLOW)OS not supported$(NC)"
-# endif
-	@echo "$(BLUE)Building MLX...$(NC)"
-	@$(MAKE) -C $(MLXDIR)
+	@$(CC) $(CFLAGS) -dynamiclib -o $@ $^ \
+		-L$(MLX_DIR) -lmlx -framework OpenGL -framework AppKit > /dev/null 2>&1 \
+	&& echo "\033[32mBuild succeeded!\033[0m" \
+	|| echo "\033[31mBuild failed!\033[0m"
 
 # ------------------------------------------------------------------------------
 # Nettoyage
 # ------------------------------------------------------------------------------
 clean:
 	@rm -rf $(OBJ_DIR)
-	@echo "\033[32m[winlib] Clean done!\033[0m"
 
 fclean: clean
+	@echo "$(BLUE) [render2d lib] Cleaning...$(RESET)"
 	@rm -f $(NAME_STATIC) $(NAME_DYNAMIC) $(NAME_MACOS)
-	@echo "\033[32m[winlib] Full clean done!\033[0m"
-# ifeq ($(UNAME_S), Darwin)
-# 	@echo "$(BLUE)Delet mlx for macOS...$(NC)"
-# 	# rm -rf ../../minilibx_opengl
-# else ifeq ($(UNAME_S), Linux)
-# 	@echo "$(BLUE)Delet mlx for Linux...$(NC)"
-# 	rm -rf ../../minilibx-linux
-# else
-# 	@echo "$(YELLOW)OS not supported$(NC)"
-# endif
+	@echo "$(RED) [render2d lib] Clean done!$(RESET)"
 
 re: fclean all
 

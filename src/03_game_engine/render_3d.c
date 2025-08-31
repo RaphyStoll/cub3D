@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:07:09 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:14:24 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 14:22:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,8 +174,6 @@ void render_column(t_data *data, t_ray *ray, int x)
 			y++;
 		}
 	}
-	/* Z-buffer: utiliser la distance au premier obstacle (miroir inclus)
-	 * pour occulter sprites/ennemis derrière les miroirs. */
 	if (ray->first_occluder_dist > 0.0)
 		data->z_buffer[x] = ray->first_occluder_dist;
 	else

@@ -6,11 +6,10 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 14:41:34 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:14:24 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 14:23:29 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../libs/winlib/window.h"
 #include "../../libs/player_move/player_move.h"
 #include "../../includes/types.h"
 #include "../../includes/keycodes.h"

@@ -38,6 +38,11 @@ SRC_FILES      =	audio_buffers.c \
 					utils/max_buffer_setup.c \
 					utils/max_sources_setup.c \
 					utils/wav_utils.c \
+					utils/buffer_create_and_populate.c \
+					utils/buffer_find_free_slot.c \
+					utils/debug_dump_pcm16.c \
+					utils/cleanup_buffer_data.c \
+					utils/create_openal_buffer.c \
 					dr_wave/dr_wav_wrapper.c \
 					dr_wave/analysis/dr_wav_file_analyser.c \
 					dr_wave/analysis/dr_wav_checker.c \
@@ -49,10 +54,15 @@ SRC_FILES      =	audio_buffers.c \
 					dr_wave/analysis/check_duration.c \
 					dr_wave/analysis/check_file_size.c \
 					dr_wave/analysis/analysis_free.c \
+					dr_wave/analysis/utils/print_double_line_0dec.c \
+					dr_wave/analysis/utils/print_double_line_2dec.c \
 					audio_sources_stop.c
 
 
 OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))
+TOTAL_OBJS := $(words $(OBJ_FILES))
+PROGRESS_FILE := $(OBJ_DIR)/.progress
+PROGBAR_LEN ?= 30
 
 CC             = cc
 AR             = ar rcs
@@ -115,25 +125,32 @@ $(OPENAL_SOFT_LIB):
 
 $(NAME_STATIC): $(OPENAL_DEPS) $(OBJ_FILES)
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Linking static library $@$(RESET)"
-	@$(AR) $@ $(OBJ_FILES)
+	@$(AR) $@ $(OBJ_FILES) > /dev/null 2>&1 \
+		&& echo "\033[32m[audiolib] Build succeeded!\033[0m" \
+		|| echo "\033[31m[audiolib] Build failed!\033[0m"
 	
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Compiling $< → $@ $(RESET)"
 	@$(CC) $(CFLAGS) $(OPENAL_INCLUDES) -c $< -o $@
+	@count=$$(cat $(PROGRESS_FILE) 2>/dev/null || echo 0); \
+	total=$(TOTAL_OBJS); [ $$total -le 0 ] && total=1; \
+	[ $$count -ge $$total ] && count=0; \
+	count=$$((count+1)); echo $$count > $(PROGRESS_FILE); \
+	percent=$$(( (count*100)/total )); \
+	bar_len=$(PROGBAR_LEN); filled=$$(( (percent*bar_len)/100 )); \
+	bar=""; i=0; while [ $$i -lt $$filled ]; do bar="$$bar#"; i=$$((i+1)); done; \
+	printf "\r[%-*s] %3d%% (%d/%d) Compiling: %s" $$bar_len "$$bar" $$percent $$count $$total "$<"; \
+	[ $$count -eq $$total ] && printf "\n" || true
 
 $(NAME_DYNAMIC): $(OPENAL_DEPS) $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Linking dynamic library $@$(RESET)"
 	@$(CC) $(CFLAGS) $(DYNAMIC_FLAGS) $(addprefix $(SRC_DIR)/, $(SRC_FILES)) -o $@ $(OPENAL_FLAGS) > /dev/null 2>&1 \
 	&& echo "\033[32mBuild succeeded!\033[0m" \
 	|| echo "\033[31mBuild failed!\033[0m"
 
 $(NAME_MACOS): $(OPENAL_DEPS) $(addprefix $(SRC_DIR)/, $(SRC_FILES))
 	@mkdir -p $(dir $@)
-	@echo "$(YELLOW)Linking macOS dynamic library $@$(RESET)"
 	@$(CC) $(CFLAGS) -dynamiclib -o $@ $(addprefix $(SRC_DIR)/, $(SRC_FILES)) $(OPENAL_FLAGS) > /dev/null 2>&1\
 	&& echo "\033[32mBuild succeeded!\033[0m" \
 	|| echo "\033[31mBuild failed!\033[0m"
