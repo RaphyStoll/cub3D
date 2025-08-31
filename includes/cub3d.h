@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 16:07:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 16:20:16 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 17:05:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -292,4 +292,7 @@ int	textures_loader(t_data *data);
 int	validate_border_columns(t_data *data);
 int	validate_border_rows(t_data *data);
 
+int	skip_line_config(char *line, int *map_started);
+int	count_map_lines(int fd, char *line);
+int	load_map_content(t_data *data, char *file_path, int *p);
 #endif

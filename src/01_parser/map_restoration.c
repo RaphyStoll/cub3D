@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 15:18:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 15:18:44 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 17:19:57 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 17:23:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,12 @@
  * @brief Restores the map after flood fill validation by replacing 'V' with '0'
  * @param data Game data structure
  */
-void restore_map_after_flood_fill(t_data *data, char **backup)
+void	restore_map_after_flood_fill(t_data *data, char **backup)
 {
-	int y;
+	int	y;
+
 	if (!data || !data->map.grid || !backup)
-		return;
+		return ;
 	y = 0;
 	while (y < data->map.height)
 	{
@@ -30,43 +31,42 @@ void restore_map_after_flood_fill(t_data *data, char **backup)
 	}
 }
 
-char **backup_map_grid(t_data *data)
+char	**backup_map_grid(t_data *data)
 {
-	char **backup;
-	int y;
-	if (!data || !data->map.grid)
-		return NULL;
-	backup = (char **)malloc(sizeof(char *) * data->map.height);
-	if (!backup)
-		return NULL;
-	y = 0;
-	while (y < data->map.height)
+	char	**backup;
+	int		y;
+	int		i;
+
+	if (!data || !data->map.grid
+		|| !set(&backup, (char **)malloc(sizeof(char *) * data->map.height)))
+		return (NULL);
+	y = -1;
+	while (++y < data->map.height)
 	{
 		if (data->map.grid[y])
 		{
 			backup[y] = ft_strdup(data->map.grid[y]);
 			if (!backup[y])
 			{
-				int i = 0;
+				i = 0;
 				while (i < y)
 					free(backup[i++]);
-				free(backup);
-				return NULL;
+				return (free(backup), NULL);
 			}
 		}
 		else
 			backup[y] = NULL;
-		y++;
 	}
-	return backup;
+	return (backup);
 }
 
-void free_map_backup(char **backup, int height)
+void	free_map_backup(char **backup, int height)
 {
-	return ;
-	int y = 0;
+	int	y;
+
+	y = 0;
 	if (!backup)
-		return;
+		return ;
 	while (y < height)
 	{
 		if (backup[y])

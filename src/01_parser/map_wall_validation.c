@@ -6,14 +6,13 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 16:24:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 16:24:42 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 17:19:40 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 static int	validate_map_prechecks(t_data *data);
-static int	handle_no_zeros(t_data *data);
 static int	check_map_minimum_size(t_data *data);
 static int	handle_flood_fill(t_data *data, int zero_total, int zero_visited);
 
@@ -38,7 +37,7 @@ int	validate_map_walls(t_data *data)
 		return (1);
 	zero_total = count_total_zeros(data, &x, &y);
 	if (zero_total == 0)
-		return (handle_no_zeros(data));
+		return (0);
 	zero_visited = 0;
 	while (zero_total > 0)
 	{
@@ -61,18 +60,11 @@ static int	validate_map_prechecks(t_data *data)
 	return (0);
 }
 
-static int	handle_no_zeros(t_data *data)
-{
-	free_map_backup(data->map.backup, data->map.height);
-	return (0);
-}
-
 static int	handle_flood_fill(t_data *data, int zero_total, int zero_visited)
 {
 	printf_debug("Map after floodfill\n");
 	print_map_debug(data);
 	restore_map_after_flood_fill(data, data->map.backup);
-	free_map_backup(data->map.backup, data->map.height);
 	printf_debug("=== MAP AFTER RESTORE ===\n");
 	print_map_debug(data);
 	if (zero_visited == 0)
