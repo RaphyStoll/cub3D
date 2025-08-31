@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 14:01:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 14:01:37 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 14:14:24 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,19 @@ void	perform_dda(t_ray *ray, t_data *data)
 		{
 			if (ray->hit_type == 'M')
 			{
+				/* Enregistrer la distance au premier miroir pour z-buffer */
+				if (ray->first_occluder_dist == 0.0)
+				{
+					/* Calculer la distance perpendiculaire jusqu'à ce miroir */
+					if (ray->side == 0)
+						ray->perp_wall_dist = (ray->map_x - ray->ray_start_x
+								+ (1 - ray->step_x) / 2.0) / ray->ray_dir_x;
+					else
+						ray->perp_wall_dist = (ray->map_y - ray->ray_start_y
+								+ (1 - ray->step_y) / 2.0) / ray->ray_dir_y;
+					ray->segment_dist = ray->perp_wall_dist;
+					ray->first_occluder_dist = ray->total_dist + ray->segment_dist;
+				}
 				if (handle_mirror_reflection(ray, &data->player))
 				{
 					steps = 0;
@@ -67,6 +80,18 @@ void	perform_dda(t_ray *ray, t_data *data)
 			else
 			{
 				ray->final_wall_type = ray->hit_type;
+				/* Si on n'a pas croisé de miroir avant, le premier obstacle est ce mur/porte */
+				if (ray->first_occluder_dist == 0.0)
+				{
+					if (ray->side == 0)
+						ray->perp_wall_dist = (ray->map_x - ray->ray_start_x
+								+ (1 - ray->step_x) / 2.0) / ray->ray_dir_x;
+					else
+						ray->perp_wall_dist = (ray->map_y - ray->ray_start_y
+								+ (1 - ray->step_y) / 2.0) / ray->ray_dir_y;
+					ray->segment_dist = ray->perp_wall_dist;
+					ray->first_occluder_dist = ray->total_dist + ray->segment_dist;
+				}
 				ray->hit = 1;
 			}
 		}

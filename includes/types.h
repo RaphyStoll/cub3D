@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 06:39:29 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/30 06:40:22 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 14:14:24 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -388,6 +388,8 @@ typedef struct s_ray
 	int		draw_start;
 	int		draw_end;
 	int		reflection_count;
+	/* Distance jusqu'au premier obstacle rencontré sur le rayon (miroir inclus) */
+	double	first_occluder_dist;
 	double	door_open_offset;
 	char	hit_type;
 	char	final_wall_type;

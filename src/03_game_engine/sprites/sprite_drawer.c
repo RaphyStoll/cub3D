@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 13:43:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 13:43:51 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:06:41 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:07:04 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,16 +76,13 @@ void	draw_sprite_from_texture(t_data *data, t_sprite *sprite)
 	}
 	calculate_sprite_transform(data, sprite, &transform_x, &transform_y);
 	setup_draw_params(sprite, transform_x, transform_y, draw_params);
-
 	if (draw_params[2] < 0)
 		stripe = 0;
 	else
 		stripe = draw_params[2];
-
 	stripe_end = draw_params[2] + draw_params[1];
 	if (stripe_end >= WIN_WIDTH)
 		stripe_end = WIN_WIDTH - 1;
-
 	while (stripe < stripe_end)
 	{
 		render_sprite_column(data, texture, stripe, draw_params, sprite->type);

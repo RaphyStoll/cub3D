@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/29 13:30:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 13:55:58 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:07:09 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:14:24 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,7 +174,12 @@ void render_column(t_data *data, t_ray *ray, int x)
 			y++;
 		}
 	}
-	data->z_buffer[x] = ray->perp_wall_dist;
+	/* Z-buffer: utiliser la distance au premier obstacle (miroir inclus)
+	 * pour occulter sprites/ennemis derrière les miroirs. */
+	if (ray->first_occluder_dist > 0.0)
+		data->z_buffer[x] = ray->first_occluder_dist;
+	else
+		data->z_buffer[x] = ray->perp_wall_dist;
 }
 
 static void	clear_image(t_data *data)

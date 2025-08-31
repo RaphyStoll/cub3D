@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 14:41:34 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 14:41:34 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 14:14:24 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ void	setup_ray(t_ray *ray, const t_data *data, double cam_x)
 	ray->hit_type = '0';
 	ray->final_wall_type = '0';
 	ray->total_dist = 0.0;
+	ray->first_occluder_dist = 0.0;
 }
 
 static void	compute_ray_dir(t_ray *ray, const t_player *player, double cam_x)

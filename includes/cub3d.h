@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/29 13:11:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 13:53:05 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:13:17 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:13:41 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,9 +137,8 @@ void			key_hook(t_data *data);
 int				handle_key(const int keycode, t_data *data);
 int				handle_key_release(const int keycode, t_data *data);
 int				render_key(t_data *data);
-/* Mouse input handlers */
-int			handle_mouse_move(int x, int y, void *param);
-int			handle_mouse_button(int button, int x, int y, void *param);
+int				handle_mouse_move(int x, int y, void *param);
+int				handle_mouse_button(int button, int x, int y, void *param);
 void			setup_ray(t_ray *ray, const t_data *data, double cam_x);
 void			init_dda(t_ray *ray, const t_player *player);
 void			init_dda_from_point(t_ray *ray, double start_x, double start_y);
@@ -209,11 +208,10 @@ void			draw_enemies(t_data *data);
 void			draw_all_entities(t_data *data);
 void			draw_sprite_from_texture(t_data *data, t_sprite *sprite);
 void			draw_sprite(t_data *data, t_enemy *enemy);
-/* enemy pathfinding utils */
-int			in_bounds(t_data *data, int x, int y);
-int			alloc_bfs_buffers(t_data *data, t_bfs_ctx *c);
-void		cleanup_ctx(t_bfs_ctx *c);
-int			push_start(t_path_req *r, t_bfs_ctx *c);
+int				in_bounds(t_data *data, int x, int y);
+int				alloc_bfs_buffers(t_data *data, t_bfs_ctx *c);
+void			cleanup_ctx(t_bfs_ctx *c);
+int				push_start(t_path_req *r, t_bfs_ctx *c);
 void			init_enemies(t_data *data);
 int				add_enemy(t_data *data, int x, int y);
 int				add_sprite(t_data *data, double x, double y, char type);
