@@ -5,12 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 17:22:08 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:41:35 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:44:04 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static int	load_sprites_textures(t_data *data);
 
 int	load_all_textures(t_data *data)
 {
@@ -35,20 +37,27 @@ int	load_all_textures(t_data *data)
 	if (data->map.enemy_texture
 		&& load_texture(data, &data->textures.enemy, data->map.enemy_texture))
 		return (-1);
-	
-	// Charger les textures des sprites
-	int i = 0;
+	if (load_sprites_textures(data))
+		return (-1);
+	return (0);
+}
+
+static int	load_sprites_textures(t_data *data)
+{
+	int	i;
+	int	sprite_index;
+
+	i = 0;
 	while (i < data->sprite_config_count)
 	{
-		int sprite_index = data->sprite_configs[i].id - 2;
+		sprite_index = data->sprite_configs[i].id - 2;
 		if (sprite_index >= 0 && sprite_index < 8)
 		{
 			if (load_texture(data, &data->textures.sprites[sprite_index],
-				data->sprite_configs[i].texture_path))
+					data->sprite_configs[i].texture_path))
 				return (-1);
 		}
 		i++;
 	}
-	
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:27:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:28:10 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 14:29:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,16 +26,18 @@ static void		clear_image(t_data *data);
 static void		calculate_fps(t_data *data);
 static void		draw_fps_counter(t_data *data);
 
-static int is_door_at(t_data *data, int map_x, int map_y)
+static int	is_door_at(t_data *data, int map_x, int map_y)
 {
-	int i = 0;
+	int	i;
+
+	i = 0;
 	while (i < data->door_count)
 	{
 		if (data->doors[i].x == map_x && data->doors[i].y == map_y)
-			return 1;
+			return (1);
 		i++;
 	}
-	return 0;
+	return (0);
 }
 static void	print_xpm(t_data *data, char *xpm_path)
 {

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 13:56:06 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 13:58:45 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:45:47 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:45:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,5 +92,21 @@
 
 # define SPRITE_2_TRANSPARENCY 0.75
 # define SPRITE_3_TRANSPARENCY 0.25
+
+//? FXAA - Paramètres de qualité
+# define FXAA_THRESHOLD_DEFAULT		0.063f		// Sensibilité détection bords
+# define FXAA_REDUCE_MIN_DEFAULT		(1.0f / 128.0f)	// Réduction minimale
+# define FXAA_REDUCE_MULTI_DEFAULT	(1.0f / 8.0f)	// Multiplicateur
+# define FXAA_SPAN_MAX_DEFAULT		8.0f		// Portée maximale
+
+//? TAA - Paramètres de blend et jitter
+# define TAA_ALPHA_DEFAULT			0.15f		// Facteur de mélange
+# define TAA_JITTER_SCALE_DEFAULT	0.5f		// Amplitude
+
+//? MSAA - Nombre d'échantillons
+# define MSAA_SAMPLES_DEFAULT		2		// 2x ou 4x
+
+//? AA général - Intensité configurable
+# define AA_INTENSITY_DEFAULT		1.0f		// Intensité globale
 
 #endif

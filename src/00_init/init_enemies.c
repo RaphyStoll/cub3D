@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 17:14:26 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:14:59 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:39:16 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:39:46 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,13 +16,13 @@ void	init_enemies(t_data *data)
 {
 	if (data->enemies == NULL)
 	{
-		data->enemies = (t_enemy *)safe_malloc(\
-			sizeof(t_enemy) * data->max_enemies, data);
+		data->enemies = (t_enemy *)safe_malloc(sizeof(t_enemy)
+				* data->max_enemies, data);
 		if (data->enemies)
 		{
 			ft_memset(data->enemies, 0, sizeof(t_enemy) * data->max_enemies);
-			printf_debug("Enemies array initialized with capacity for %d enemies\n", \
-				data->max_enemies);
+			printf_debug("Enemies array initialized with capacity for \
+				%d enemies\n", data->max_enemies);
 		}
 	}
 }

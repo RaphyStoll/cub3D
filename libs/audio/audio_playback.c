@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   audio_playback.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/01 23:04:00 by raphalme         #+#    #+#             */
-/*   Updated: 2025/08/01 23:04:00 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/31 14:35:25 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:35:34 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ bool	audio_play_source(t_audio_system *audio)
 {
 	ALuint	source_id;
 
+	printf_debug("Audio source playing\n");
 	if (!validate_source_index(audio))
 		return (false);
 	source_id = audio->sources[audio->src->source_index].source_id;

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:13:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:20:25 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 14:37:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -281,4 +281,7 @@ void			death(t_data *data);
 void			camera_up(t_data *data, int n);
 void			camera_down(t_data *data, int n);
 float			compute_poly3(t_poly p);
+
+void	config_key(const int keycode, t_data *data);
+void	audio_key(int keycode, t_data *data);
 #endif
