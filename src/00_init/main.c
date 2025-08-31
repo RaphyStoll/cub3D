@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 19:14:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 19:19:28 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 13:56:12 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 13:56:18 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ int	main(int argc, char **argv)
 		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_PARSING), cleanup(&data),
 			1);
 	//game_start_intro_music(&data);
+	mlx_mouse_hide();
 	if (!DEBUG_PARSER)
 		key_hook(&data);
 	return (0);

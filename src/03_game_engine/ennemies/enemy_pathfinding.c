@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 19:31:26 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:31:39 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/30 06:40:22 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/30 06:40:33 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@ int			push_start(t_path_req *r, t_bfs_ctx *c);
 int			in_bounds(t_data *data, int x, int y);
 int			alloc_bfs_buffers(t_data *data, t_bfs_ctx *c);
 void		cleanup_ctx(t_bfs_ctx *c);
-
-/* helpers provided by enemy_path_utils.c */
 
 static int	reconstruct_path(t_path_req *r, int *parent)
 {

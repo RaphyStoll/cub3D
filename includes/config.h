@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/29 13:10:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/29 13:11:37 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 13:56:06 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 13:58:45 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,16 +16,23 @@
 # ifndef WIN_WIDTH
 #  define WIN_WIDTH 1600
 # endif
+
 # ifndef WIN_HEIGHT
 #  define WIN_HEIGHT 1200
 # endif
+
 # ifndef MOVE_SPEED
 #  define MOVE_SPEED 0.1
 # endif
+
 # ifndef ROT_SPEED
 #  define ROT_SPEED 0.1
-
 # endif
+
+# ifndef MOUSE_SENSITIVITY
+#  define MOUSE_SENSITIVITY 0.025
+# endif
+
 # ifndef TILE_SIZE
 #  define TILE_SIZE 16
 # endif
@@ -34,9 +41,9 @@
 #  define SPRINT_FACTOR 1.4
 # endif
 
-#ifndef RENDER_THREADS
-# define RENDER_THREADS 8
-#endif
+# ifndef RENDER_THREADS
+#  define RENDER_THREADS 8
+# endif
 
 # define FPS_MAX 30
 # define MAX_REFLECTIONS 10000

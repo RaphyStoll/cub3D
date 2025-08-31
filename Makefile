@@ -91,6 +91,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/sprites.c \
 		   00_init/key_hook.c \
 		   00_init/key_render.c \
+		   00_init/mouse_input.c \
 		   00_init/exit_handler.c \
 		   00_init/handle_key.c \
 		   00_init/handle_key_release.c \

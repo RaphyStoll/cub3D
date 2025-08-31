@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/29 13:18:58 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/29 13:19:08 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/30 06:39:29 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/30 06:40:22 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ typedef struct s_bfs_ctx
 	int			qt;
 	int			found;
 } 	t_bfs_ctx;
+
 typedef enum e_aa_type
 {
 	BILINEAR,
@@ -387,7 +388,7 @@ typedef struct s_ray
 	int		draw_start;
 	int		draw_end;
 	int		reflection_count;
-	double		door_open_offset;
+	double	door_open_offset;
 	char	hit_type;
 	char	final_wall_type;
 }	t_ray;

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 14:05:32 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 14:05:32 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/30 06:39:28 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,7 +130,6 @@ double	fast_sqrt(t_blur_lookup *lookup, double value)
 	index = (int)(value / lookup->scale_factor);
 	if (index >= lookup->table_size - 1)
 		return (sqrt(value));
-	
 	fraction = (value / lookup->scale_factor) - index;
 	result = lookup->sqrt_table[index] + 
 			fraction * (lookup->sqrt_table[index + 1] - lookup->sqrt_table[index]);
@@ -143,7 +142,6 @@ void	init_blur_cache(t_data *data)
 
 	data->blur_cache.current_frame = 0;
 	data->blur_cache.enabled = true;
-	
 	i = 0;
 	while (i < BLUR_CACHE_SIZE)
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_rotation.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 19:56:48 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/07/12 20:22:27 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/08/31 13:58:21 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 13:58:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
