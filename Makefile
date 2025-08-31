@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/31 20:27:45 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/31 20:48:13 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -168,7 +168,6 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/floor_ceiling/draw_ceiling_color.c \
 		   03_game_engine/floor_ceiling/draw_ceiling_texture.c \
 		   03_game_engine/floor_ceiling/draw_floor_and_ceiling.c \
-		   03_game_engine/floor_ceiling/draw_floor_ceiling.c \
 		   03_game_engine/floor_ceiling/draw_floor_color.c \
 		   03_game_engine/floor_ceiling/draw_floor_texture.c \
 		   03_game_engine/minimap/clear_minimap.c \

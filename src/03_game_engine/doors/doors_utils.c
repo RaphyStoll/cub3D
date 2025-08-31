@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 19:46:56 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 19:46:59 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 20:44:45 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 20:44:46 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ void	toggle_door(t_data *data)
 		py = (int)data->player.pos_y;
 		on_same_tile = (px == data->doors[door_index].x
 				&& py == data->doors[door_index].y);
-
 		if (data->doors[door_index].open_percentage < 0.99)
 			data->doors[door_index].open_percentage = 1.0;
 		else

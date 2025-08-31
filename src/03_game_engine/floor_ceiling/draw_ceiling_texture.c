@@ -5,59 +5,58 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 19:42:56 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 19:42:59 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 21:01:53 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 21:02:50 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include <math.h>
 
+static void	set_params(t_data *data, t_cf_draw *c);
+
 void	draw_ceiling_texture(t_data *data)
 {
-	int		x;
-	int		y;
-	int		tex_x;
-	int		tex_y;
-	double	ray_dir_x0;
-	double	ray_dir_y0;
-	double	ray_dir_x1;
-	double	ray_dir_y1;
-	int		p;
-	double	pos_z;
-	double	row_distance;
-	double	floor_x;
-	double	floor_y;
-	int		color;
-	t_img	*texture;
+	t_img		*texture;
+	t_cf_draw	c;
 
 	texture = &data->textures.ceiling;
-	y = 0;
-	while (y < WIN_HEIGHT / 2)
+	c.y = 0;
+	while (c.y < WIN_HEIGHT / 2)
 	{
-		ray_dir_x0 = -data->player.dir_x + data->player.plane_x;
-		ray_dir_y0 = -data->player.dir_y + data->player.plane_y;
-		ray_dir_x1 = -data->player.dir_x - data->player.plane_x;
-		ray_dir_y1 = -data->player.dir_y - data->player.plane_y;
-		p = y - WIN_HEIGHT / 2;
-		pos_z = 0.5 * WIN_HEIGHT;
-		row_distance = pos_z / p;
-		double floor_step_x = row_distance * (ray_dir_x1 - ray_dir_x0) / WIN_WIDTH;
-		double floor_step_y = row_distance * (ray_dir_y1 - ray_dir_y0) / WIN_WIDTH;
-		floor_x = data->player.pos_x + row_distance * ray_dir_x0;
-		floor_y = data->player.pos_y + row_distance * ray_dir_y0;
-		x = 0;
-		while (x < WIN_WIDTH)
+		set_params(data, &c);
+		while (c.x < WIN_WIDTH)
 		{
-			tex_x = (int)(texture->width * (floor_x - floor((int)floor_x))) & (texture->width - 1);
-			tex_y = (int)(texture->height * (floor_y - floor((int)floor_y))) & (texture->height - 1);
-			color = *(unsigned int *)(texture->addr + \
-				(tex_y * texture->line_length + tex_x * (texture->bits_per_pixel / 8)));
-			put_pixel(&data->img, x, y, color);
-			floor_x += floor_step_x;
-			floor_y += floor_step_y;
-			x++;
+			c.tex_x = (int)(texture->width * (c.floor_x
+						- floor((int)c.floor_x))) & (texture->width - 1);
+			c.tex_y = (int)(texture->height * (c.floor_y
+						- floor((int)c.floor_y))) & (texture->height - 1);
+			c.color = *(unsigned int *)(texture->addr
+					+ (c.tex_y * texture->line_length + c.tex_x
+						* (texture->bits_per_pixel / 8)));
+			put_pixel(&data->img, c.x, c.y, c.color);
+			c.floor_x += c.floor_step_x;
+			c.floor_y += c.floor_step_y;
+			c.x++;
 		}
-		y++;
+		c.y++;
 	}
+}
+
+static void	set_params(t_data *data, t_cf_draw *c)
+{
+	c->ray_dir_x0 = -data->player.dir_x + data->player.plane_x;
+	c->ray_dir_y0 = -data->player.dir_y + data->player.plane_y;
+	c->ray_dir_x1 = -data->player.dir_x - data->player.plane_x;
+	c->ray_dir_y1 = -data->player.dir_y - data->player.plane_y;
+	c->p = c->y - WIN_HEIGHT / 2;
+	c->pos_z = 0.5 * WIN_HEIGHT;
+	c->row_distance = c->pos_z / c->p;
+	c->floor_step_x = c->row_distance
+		* (c->ray_dir_x1 - c->ray_dir_x0) / WIN_WIDTH;
+	c->floor_step_y = c->row_distance
+		* (c->ray_dir_y1 - c->ray_dir_y0) / WIN_WIDTH;
+	c->floor_x = data->player.pos_x + c->row_distance * c->ray_dir_x0;
+	c->floor_y = data->player.pos_y + c->row_distance * c->ray_dir_y0;
+	c->x = 0;
 }

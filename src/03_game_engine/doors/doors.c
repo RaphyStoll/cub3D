@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 19:44:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 19:44:14 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 20:46:40 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 20:47:07 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,32 +20,30 @@ static int	get_door_tex_x(t_img *texture, t_data *data, t_ray *ray);
 
 void	draw_door(t_data *data, t_ray *ray, int x)
 {
-	t_img	*texture;
-	int		tex_x;
-	int		tex_y;
-	int		y;
-	int		color;
+	t_img		*texture;
+	t_draw_door	d;
 
 	texture = &data->door_texture;
 	if (!texture || !texture->img)
 		return ;
 	if (find_door_index(data, ray) < 0)
 		return ;
-	tex_x = get_door_tex_x(texture, data, ray);
-	y = ray->draw_start;
-	while (y < ray->draw_end)
+	d.tex_x = get_door_tex_x(texture, data, ray);
+	d.y = ray->draw_start;
+	while (d.y < ray->draw_end)
 	{
-		tex_y = (int)((y - WIN_HEIGHT / 2 + ray->line_height / 2)
+		d.tex_y = (int)((d.y - WIN_HEIGHT / 2 + ray->line_height / 2)
 				* texture->height / ray->line_height);
-		if (tex_y < 0)
-			tex_y = 0;
-		if (tex_y >= texture->height)
-			tex_y = texture->height - 1;
-		color = *(unsigned int *)(texture->addr + (tex_y * texture->line_length
-					+ tex_x * (texture->bits_per_pixel / 8)));
-		if ((color & 0x00FFFFFF) != 0)
-			put_pixel(&data->img, x, y, color);
-		y++;
+		if (d.tex_y < 0)
+			d.tex_y = 0;
+		if (d.tex_y >= texture->height)
+			d.tex_y = texture->height - 1;
+		d.color = *(unsigned int *)(texture->addr
+				+ (d.tex_y * texture->line_length
+					+ d.tex_x * (texture->bits_per_pixel / 8)));
+		if ((d.color & 0x00FFFFFF) != 0)
+			put_pixel(&data->img, x, d.y, d.color);
+		d.y++;
 	}
 }
 

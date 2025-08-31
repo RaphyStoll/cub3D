@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 20:34:39 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:35:38 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 20:52:02 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 20:52:07 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -625,5 +625,46 @@ typedef struct s_blend_pixel
 	int		g_final;
 	int		b_final;
 }	t_blend_pixel;
+
+typedef struct s_rotate
+{
+	int				cx;
+	int				cy;
+	int				x;
+	int				y;
+	int				xt;
+	int				yt;
+	int				xr;
+	int				yr;
+	unsigned int	color;
+}	t_rotate;
+
+typedef struct s_door_draw
+{
+	int		tex_x;
+	int		tex_y;
+	int		y;
+	int		color;
+}	t_draw_door;
+
+typedef struct s_cf_draw
+{
+	int		x;
+	int		y;
+	int		tex_x;
+	int		tex_y;
+	double	ray_dir_x0;
+	double	ray_dir_y0;
+	double	ray_dir_x1;
+	double	ray_dir_y1;
+	int		p;
+	double	pos_z;
+	double	row_distance;
+	double	floor_x;
+	double	floor_y;
+	int		color;
+	double	floor_step_y;
+	double	floor_step_x;
+}	t_cf_draw;
 
 #endif

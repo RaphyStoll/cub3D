@@ -5,18 +5,18 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 19:43:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 19:43:07 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 21:03:06 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 21:03:07 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void draw_floor_color(t_data *data)
+void	draw_floor_color(t_data *data)
 {
-	int x;
-	int y;
-	int start_y;
+	int	x;
+	int	y;
+	int	start_y;
 
 	start_y = WIN_HEIGHT / 2;
 	y = start_y;
