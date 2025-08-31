@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 16:30:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 19:20:55 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:43:17 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:43:19 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	clear_minimap(t_data *data)
 		j = 0;
 		while (j < size)
 		{
-			my_mlx_pixel_put(&data->minimap_img, i, j, 0x00000000);
+			put_pixel(&data->minimap_img, i, j, 0x00000000);
 			j++;
 		}
 		i++;

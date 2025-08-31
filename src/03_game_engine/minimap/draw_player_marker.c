@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 21:55:30 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 22:00:40 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:43:23 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:43:26 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static void	draw_filled_triangle(t_img *img, t_triangle *t, int color)
 		while (++b.j <= b.max_y)
 		{
 			if (point_in_triangle(b.i, b.j, t))
-				my_mlx_pixel_put(img, b.i, b.j, color);
+				put_pixel(img, b.i, b.j, color);
 		}
 	}
 }

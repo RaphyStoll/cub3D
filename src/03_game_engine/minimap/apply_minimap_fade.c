@@ -2,12 +2,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   doors.c                                            :+:      :+:    :+:   */
+/*   apply_minimap_fade.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 14:07:31 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 14:07:31 by blucken          ###   ########.ch       */
+/*   Created: 2025/08/31 19:43:30 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:43:41 by blucken          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static int	get_pixel_color(t_img *img, int i, int j)
 static void	set_pixel_fade(t_img *img, int i, int j, int color, double alpha)
 {
 	color = (color & 0x00FFFFFF) | ((int)(alpha * 255) << 24);
-	my_mlx_pixel_put(img, i, j, color);
+	put_pixel(img, i, j, color);
 }
 
 static void	apply_fade_pixel(t_data *data, int i, int j, t_fade *f)
@@ -41,7 +41,7 @@ static void	apply_fade_pixel(t_data *data, int i, int j, t_fade *f)
 	dist = get_minimap_dist(i, j, f->center_x, f->center_y);
 	if (dist > f->max_dist)
 	{
-		my_mlx_pixel_put(&data->minimap_img, i, j, 0x00000000);
+		put_pixel(&data->minimap_img, i, j, 0x00000000);
 		return ;
 	}
 	color = get_pixel_color(&data->minimap_img, i, j);
@@ -56,7 +56,7 @@ static void	apply_fade_pixel(t_data *data, int i, int j, t_fade *f)
 	else
 	{
 		color = (color & 0x00FFFFFF) | (MINIMAP_INNER_OPACITY << 24);
-		my_mlx_pixel_put(&data->minimap_img, i, j, color);
+		put_pixel(&data->minimap_img, i, j, color);
 	}
 }
 

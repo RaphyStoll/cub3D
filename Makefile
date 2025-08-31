@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/31 17:04:01 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/31 19:31:34 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -124,6 +124,7 @@ SRCFILES = 00_init/main.c \
 		   01_parser/map_line_utils.c \
 		   01_parser/player_position_validation.c \
 		   01_parser/flood_fill_validation.c \
+		   01_parser/flood_fill_utils.c \
 		   01_parser/map_restoration.c \
 		   01_parser/map_wall_validation.c \
 		   utils/alloc_check.c \
@@ -136,7 +137,10 @@ SRCFILES = 00_init/main.c \
 		   utils/is_empty_line.c \
 		   utils/pixel_utils.c \
 		   utils/get_alpha.c \
+		   utils/print_map_debug.c  \
+		   utils/check_color_validity.c \
 		   utils/compute_poly3.c \
+		   utils/check_momory.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/raycasting/setup_ray.c \
 		   03_game_engine/raycasting/perform_dda.c \
@@ -146,6 +150,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/mirror/debug_mirror.c \
 		   utils/shade_utils.c \
 		   utils/textures_utils.c \
+		   utils/textures_utils_2.c \
 		   03_game_engine/camera/oscillation.c \
 		   03_game_engine/camera/camera_move.c \
 		   03_game_engine/raycasting/compute_line_height.c \

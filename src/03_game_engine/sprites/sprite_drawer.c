@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 14:06:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:07:04 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:45:41 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:45:46 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,9 +37,9 @@ static void	render_sprite_pixels(t_data *data, t_img *texture, int stripe,
 			else
 				alpha = 1.0;
 			if (alpha < 1.0)
-				my_mlx_pixel_put_blend(&data->img, stripe, y, color, alpha);
+				pixel_put_blend(&data->img, (t_pixel){stripe, y, color, alpha});
 			else
-				my_mlx_pixel_put(&data->img, stripe, y, color);
+				put_pixel(&data->img, stripe, y, color);
 		}
 		y++;
 	}

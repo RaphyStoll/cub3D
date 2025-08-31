@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:24:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:30:16 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:43:47 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:43:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void	process_cell_pixel(t_data *data, t_cell_point *cell,
 		return ;
 	if (is_point_inside_rect(cell->corners, cell->px, cell->py)
 		&& (params.color & 0xFF000000))
-		my_mlx_pixel_put(&data->minimap_img, cell->px, cell->py, params.color);
+		put_pixel(&data->minimap_img, cell->px, cell->py, params.color);
 }
 
 static void	fill_rotated_cell_loop(t_data *data, t_rect bbox,

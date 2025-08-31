@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:32:06 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:32:06 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:43:04 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:43:07 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void draw_floor_color(t_data *data)
 		x = 0;
 		while (x < WIN_WIDTH)
 		{
-			my_mlx_pixel_put(&data->img, x, y, data->map.floor_color);
+			put_pixel(&data->img, x, y, data->map.floor_color);
 			x++;
 		}
 		y++;

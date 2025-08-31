@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 14:27:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:29:21 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:41:53 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:42:17 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ static void	print_xpm(t_data *data, char *xpm_path)
 			sx = (src.width * x) / WIN_WIDTH;
 			px = src.addr + (sy * ll + sx * bpp);
 			color = *(unsigned int *)px;
-			my_mlx_pixel_put(&data->img, x, y, color);
+			put_pixel(&data->img, x, y, color);
 			x++;
 		}
 		y++;
@@ -171,7 +171,7 @@ void render_column(t_data *data, t_ray *ray, int x)
 		while (y <= draw_end)
 		{
 			color = select_wall_color(data, ray, y, line_height);
-			my_mlx_pixel_put(&data->img, x, y, color);
+			put_pixel(&data->img, x, y, color);
 			y++;
 		}
 	}
@@ -192,7 +192,7 @@ static void	clear_image(t_data *data)
 		x = 0;
 		while (x < data->img.width)
 		{
-			my_mlx_pixel_put(&data->img, x, y, 0x000000);
+			put_pixel(&data->img, x, y, 0x000000);
 			x++;
 		}
 		y++;

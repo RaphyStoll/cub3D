@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 18:14:58 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:15:51 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 19:44:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static void	draw_sprite_column(t_data *data, t_img *texture,
 						* texture->line_length + tex_x
 						* (texture->bits_per_pixel / 8)));
 			if ((color & 0x00FFFFFF) != 0)
-				my_mlx_pixel_put(&data->img, stripe, y, color);
+				put_pixel(&data->img, stripe, y, color);
 			y++;
 		}
 	}

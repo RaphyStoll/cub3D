@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/29 12:49:50 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/29 13:29:31 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:44:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:44:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	draw_door(t_data *data, t_ray *ray, int x)
 		color = *(unsigned int *)(texture->addr + (tex_y * texture->line_length
 					+ tex_x * (texture->bits_per_pixel / 8)));
 		if ((color & 0x00FFFFFF) != 0)
-			my_mlx_pixel_put(&data->img, x, y, color);
+			put_pixel(&data->img, x, y, color);
 		y++;
 	}
 }

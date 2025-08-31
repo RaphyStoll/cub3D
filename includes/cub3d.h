@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 16:07:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 17:05:57 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:44:47 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:45:03 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,7 +111,7 @@ int				find_map_start_position(int fd, char *first_map_line);
 int				is_valid_map_line(char *line);
 char			*get_first_map_line(int fd);
 void			initialize_map_data(t_data *data);
-int				count_total_zeros(t_data *data, int *out_x, int *out_y);
+int				count_total_zeros(t_data *data, int *out_x, int *out_y, int count);
 int				flood_fill_count(t_data *data, int x, int y);
 void			put_pixel(t_img *img, int x, int y, int color);
 void			draw_ceiling_floor(t_data *data);
@@ -163,8 +163,7 @@ bool			player_move_forward(t_data *data);
 bool			player_move_backward(t_data *data);
 bool			player_strafe_left(t_data *data);
 bool			player_strafe_right(t_data *data);
-void			my_mlx_pixel_put(t_img *img, int x, int y, int color);
-void			my_mlx_pixel_put_blend(t_img *img, int x, int y, int new_color, double alpha);
+void			pixel_put_blend(t_img *img, t_pixel p);
 void			init_minimap(t_data *data);
 void			draw_minimap(t_data *data);
 void			clear_minimap(t_data *data);
@@ -295,4 +294,16 @@ int	validate_border_rows(t_data *data);
 int	skip_line_config(char *line, int *map_started);
 int	count_map_lines(int fd, char *line);
 int	load_map_content(t_data *data, char *file_path, int *p);
+
+int	is_space_at_border(t_data *data, int x, int y);
+int	check_flood_fill_bounds(t_data *data, int x, int y);
+int	process_walkable_cell(t_data *data, int x, int y);
+int	is_cell_walkable(char cell);
+
+t_img	*get_wall_texture(t_data *data, t_ray *ray);
+double	calculate_wall_x(t_data *data, t_ray *ray);
+int	calculate_tex_x(t_img *tex, double wall_x);
+int	calculate_tex_y(t_img *tex, int y,
+		int line_height, int screen_height);
+
 #endif

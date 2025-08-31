@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 19:14:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 19:14:43 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 19:31:56 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,5 @@
  */
 double	get_alpha_from_color(int color)
 {
-	return ((color >> 24) & 0xFF) / 255.0;
+	return (((color >> 24) & 0xFF) / 255.0);
 }

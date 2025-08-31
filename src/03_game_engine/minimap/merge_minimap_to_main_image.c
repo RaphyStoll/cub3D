@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 16:29:07 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 16:29:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:45:10 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:45:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void	blend_minimap_pixel(t_data *data, int i, int j)
 	color = get_minimap_pixel_color(data, i, j);
 	alpha = get_alpha_from_color(color);
 	if (alpha > 0.01 && color != 0x00000000)
-		my_mlx_pixel_put_blend(&data->img, dest_x, dest_y, color, alpha);
+		pixel_put_blend(&data->img, (t_pixel){dest_x, dest_y, color, alpha});
 }
 
 void	merge_minimap_to_main_image(t_data *data)

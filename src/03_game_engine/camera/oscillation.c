@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/25 15:01:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/25 15:01:22 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:42:29 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:42:46 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,10 @@ void	rotate_img(t_data *data, int angle)
 			{
 				char *src = img->addr + (yr * img->line_length + xr * (img->bits_per_pixel / 8));
 				unsigned int color = *(unsigned int*)src;
-				my_mlx_pixel_put(&tmp, x, y, color);
+				put_pixel(&tmp, x, y, color);
 			}
 			else
-				my_mlx_pixel_put(&tmp, x, y, 0x00000000);
+				put_pixel(&tmp, x, y, 0x00000000);
 		}
 	}
 	mlx_destroy_image(data->mlx, img->img);

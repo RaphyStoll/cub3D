@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:31:48 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:31:48 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:42:49 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:42:52 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	draw_ceiling_color(t_data *data)
 		x = 0;
 		while (x < WIN_WIDTH)
 		{
-			my_mlx_pixel_put(&data->img, x, y, data->map.ceiling_color);
+			put_pixel(&data->img, x, y, data->map.ceiling_color);
 			x++;
 		}
 		y++;

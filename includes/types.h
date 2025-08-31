@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:16:24 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 17:17:39 by blucken          ###   ########.fr       */
+/*   Updated: 2025/08/31 19:37:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -562,5 +562,32 @@ typedef struct s_player_char
 	int		j;
 	int		player_found;
 }	t_player_char;
+
+typedef struct s_zero_cnt
+{
+	int	x;
+	int	y;
+	int	count;
+}	t_zero_cnt;
+
+typedef struct s_wall_selct
+{
+	t_img	*tex;
+	int		tex_x;
+	int		tex_y;
+	char	*pixel_ptr;
+	int		color;
+	int		variation;
+	int		base_silver;
+}	t_wall_select;
+
+typedef struct s_pixel
+{
+	int		x;
+	int		y;
+	int		new_color;
+	double	alpha;
+}	t_pixel;
+
 
 #endif

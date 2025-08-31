@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/26 19:14:43 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:14:43 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 19:43:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 19:43:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ void	draw_floor_texture(t_data *data)
 			tex_y = (int)(texture->height * (floor_y - floor((int)floor_y))) & (texture->height - 1);
 			color = *(unsigned int *)(texture->addr + \
 				(tex_y * texture->line_length + tex_x * (texture->bits_per_pixel / 8)));
-			my_mlx_pixel_put(&data->img, x, y, color);
+			put_pixel(&data->img, x, y, color);
 			floor_x += floor_step_x;
 			floor_y += floor_step_y;
 			x++;

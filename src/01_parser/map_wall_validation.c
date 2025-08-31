@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 16:24:36 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 17:19:40 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 17:29:23 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 17:29:24 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,14 +35,14 @@ int	validate_map_walls(t_data *data)
 		return (1);
 	if (validate_map_prechecks(data))
 		return (1);
-	zero_total = count_total_zeros(data, &x, &y);
+	zero_total = count_total_zeros(data, &x, &y, 0);
 	if (zero_total == 0)
 		return (0);
 	zero_visited = 0;
 	while (zero_total > 0)
 	{
 		zero_visited += flood_fill_count(data, x, y);
-		zero_total = count_total_zeros(data, &x, &y);
+		zero_total = count_total_zeros(data, &x, &y, 0);
 	}
 	return (handle_flood_fill(data, zero_total, zero_visited));
 }
