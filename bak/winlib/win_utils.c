@@ -5,12 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 21:06:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 21:06:47 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:26:48 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:27:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "window.h"
 #include <stdlib.h>
 
 void	win_destroy(t_window *win)

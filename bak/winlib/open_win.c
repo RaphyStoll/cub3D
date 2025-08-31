@@ -5,13 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/09 15:16:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/09 15:17:13 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:26:42 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:26:42 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../errorlib/exit_code.h"
-#include "window.h"
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
