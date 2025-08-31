@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/09 20:17:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/09 20:18:04 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 16:12:19 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 16:12:26 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,13 +79,17 @@ static int	handle_color_value(t_data *data, char *value_part, char identifier)
 	{
 		data->map.has_floor_texture = 0;
 		data->map.floor_color = parse_color(value_part);
-		return (data->map.floor_color == -1 ? -1 : 0);
+		if (data->map.floor_color == -1)
+			return (-1);
+		return (0);
 	}
 	else
 	{
 		data->map.has_ceiling_texture = 0;
 		data->map.ceiling_color = parse_color(value_part);
-		return (data->map.ceiling_color == -1 ? -1 : 0);
+		if (data->map.ceiling_color == -1)
+			return (-1);
+		return (0);
 	}
 }
 

@@ -3,12 +3,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   error_string.h                                     :+:      :+:    :+:   */
+/*   map_config_validation.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:46:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:06:41 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/08/31 16:27:03 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 16:27:03 by blucken          ###   ########.ch       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@
 # define ERROR_DATA_ADD "Error: Failed to get data address for texture '%s'\n"
 # define ERROR_LOAD_TEX "Error: Failed to load texture '%s'\n"
 # define ERROR_MAP_RENDERING "Failed to Render map\n"
+# define ERROR_C_COLOR_MISS "Error: Ceiling color or texture definition missing\n"
+# define ERROR_F_COLOR_MISS "Error: Floor color or texture definition missing\n"
 #endif
 
 			// safe_free((void **)&line);

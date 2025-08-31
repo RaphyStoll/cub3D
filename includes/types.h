@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/30 06:39:29 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:14:24 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 16:55:00 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 16:56:18 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -530,7 +530,7 @@ typedef struct s_data
 	int				intro_sound_id;
 	float			audio_volume;
 	t_death			death;
-	char            *map_file_path;
+	char			*map_file_path;
 	bool			is_mt;
 }	t_data;
 
@@ -543,6 +543,15 @@ typedef struct s_path_req
 	int		ty;
 	int		nx;
 	int		ny;
-} 	t_path_req;
+}	t_path_req;
+
+typedef struct s_map_load
+{
+	int		fd;
+	char	*line;
+	int		map_started;
+	int		i;
+	int		j;
+}	t_map_load;
 
 #endif

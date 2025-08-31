@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 20:18:39 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 20:19:34 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 16:27:07 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 16:27:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ int	validate_required_config(t_data *data)
 {
 	return (check_required_textures(data) || validate_floor_definition(data)
 		|| validate_ceiling_definition(data));
-
 }
 
 static int	validate_floor_definition(t_data *data)
@@ -30,8 +29,7 @@ static int	validate_floor_definition(t_data *data)
 	has_floor_definition = (data->map.floor_color != -1
 			|| data->map.has_floor_texture);
 	if (!has_floor_definition)
-		return (ft_dprintf(STDERR_FILENO,
-				"Error: Floor color or texture definition missing\n"), 1);
+		return (ft_dprintf(STDERR_FILENO, ERROR_F_COLOR_MISS), 1);
 	return (0);
 }
 
@@ -42,8 +40,7 @@ static int	validate_ceiling_definition(t_data *data)
 	has_ceiling_definition = (data->map.ceiling_color != -1
 			|| data->map.has_ceiling_texture);
 	if (!has_ceiling_definition)
-		return (ft_dprintf(STDERR_FILENO,
-				"Error: Ceiling color or texture definition missing\n"), 1);
+		return (ft_dprintf(STDERR_FILENO, ERROR_C_COLOR_MISS), 1);
 	return (0);
 }
 

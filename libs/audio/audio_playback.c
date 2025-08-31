@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 14:35:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:35:34 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 16:10:06 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 16:10:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ bool	audio_play_source(t_audio_system *audio)
 {
 	ALuint	source_id;
 
-	printf_debug("Audio source playing\n");
+	printf("Audio source playing\n");
 	if (!validate_source_index(audio))
 		return (false);
 	source_id = audio->sources[audio->src->source_index].source_id;

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 20:20:49 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 16:15:43 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 16:16:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 static int	handle_door_texture(t_data *data, char **tokens);
 static int	handle_sprite_texture(t_data *data, char **tokens);
 static int	handle_enemy_texture(t_data *data, char **tokens);
-static int	validate_sprite_id(char *token);
 static int	add_sprite_config(t_data *data, int sprite_id, char *texture_path);
 
 int	handle_door_sprite(t_data *data, char **tokens)
@@ -24,7 +23,8 @@ int	handle_door_sprite(t_data *data, char **tokens)
 		return (handle_door_texture(data, tokens));
 	else if (ft_strcmp(tokens[0], "X") == 0 && tokens[1])
 		return (handle_enemy_texture(data, tokens));
-	else if (validate_sprite_id(tokens[0]) && tokens[1])
+	else if ((tokens[0] && tokens[0][0] >= '2' && tokens[0][0] <= '9'
+		&& ft_strlen(tokens[0]) == 1) && tokens[1])
 		return (handle_sprite_texture(data, tokens));
 	return (1);
 }
@@ -63,12 +63,6 @@ static int	handle_sprite_texture(t_data *data, char **tokens)
 	if (newline)
 		*newline = '\0';
 	return (add_sprite_config(data, sprite_id, tokens[1]));
-}
-
-static int	validate_sprite_id(char *token)
-{
-	return (token && token[0] >= '2' && token[0] <= '9'
-		&& ft_strlen(token) == 1);
 }
 
 static int	add_sprite_config(t_data *data, int sprite_id, char *texture_path)

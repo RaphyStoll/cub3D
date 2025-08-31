@@ -5,61 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/09 20:23:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 17:35:21 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 16:56:31 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 16:56:37 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
-static void	set_player_direction_north(t_data *data)
-{
-	data->player.dir_x = 0;
-	data->player.dir_y = -1;
-	data->player.plane_x = 0.66;
-	data->player.plane_y = 0;
-}
-
-static void	set_player_direction_south(t_data *data)
-{
-	data->player.dir_x = 0;
-	data->player.dir_y = 1;
-	data->player.plane_x = -0.66;
-	data->player.plane_y = 0;
-}
-
-static void	set_player_direction_east(t_data *data)
-{
-	data->player.dir_x = 1;
-	data->player.dir_y = 0;
-	data->player.plane_x = 0;
-	data->player.plane_y = 0.66;
-}
-
-static void	set_player_direction_west(t_data *data)
-{
-	data->player.dir_x = -1;
-	data->player.dir_y = 0;
-	data->player.plane_x = 0;
-	data->player.plane_y = -0.66;
-}
-
-void	initialize_player(t_data *data, int y, int x, char direction)
-{
-	data->player.pos_x = x + 0.5;
-	data->player.pos_y = y + 0.5;
-	if (direction == 'N')
-		set_player_direction_north(data);
-	else if (direction == 'S')
-		set_player_direction_south(data);
-	else if (direction == 'E')
-		set_player_direction_east(data);
-	else if (direction == 'W')
-		set_player_direction_west(data);
-	data->map.grid[y][x] = '0';
-	data->player.movespeed = MOVE_SPEED;
-	data->player.rotspeed = ROT_SPEED;
-}
 
 static int	is_config_line(char *line)
 {
@@ -98,55 +49,44 @@ static int	has_map_characters(char *line)
 	return (0);
 }
 
-static int	should_skip_line_config(char *line, int *map_started)
+static int	skip_line_config(char *line, int *map_started)
 {
 	if (*map_started)
 		return (0);
 	if (is_config_line(line))
 		return (1);
 	if (has_map_characters(line))
-	{
-		*map_started = 1;
-		return (0);
-	}
+		return (*map_started = 1, 0);
 	return (1);
 }
 
 static int	calculate_map_dimensions(t_data *data, char *file_path)
 {
-	int		fd;
-	char	*line;
-	int		map_started;
-	int		j;
+	t_map_load	ml;
 
-	fd = open(file_path, O_RDONLY);
-	if (fd < 0)
+	ft_memset(&ml, 0, sizeof(t_map_load));
+	ml.fd = open(file_path, O_RDONLY);
+	if (ml.fd < 0)
 		return (-1);
-	map_started = 0;
-	data->map.width = 0;
-	data->map.height = 0;
-	while ((set(&line, get_next_line(fd))))
+	while ((set(&ml.line, get_next_line(ml.fd))))
 	{
-		if (should_skip_line_config(line, &map_started))
+		if (skip_line_config(ml.line, &ml.map_started))
 		{
-			safe_free((void **)&line);
+			safe_free((void **)&ml.line);
 			continue ;
 		}
-		if (map_started)
+		if (ml.map_started)
 		{
-			j = 0;
-			while (line[j] && line[j] != '\n')
-				j++;
-			if (j > data->map.width)
-				data->map.width = j;
+			ml.j = 0;
+			while (ml.line[ml.j] && ml.line[ml.j] != '\n')
+				ml.j++;
+			if (ml.j > data->map.width)
+				data->map.width = ml.j;
 			data->map.height++;
 		}
-		safe_free((void **)&line);
+		safe_free((void **)&ml.line);
 	}
-	close(fd);
-	if (data->map.height <= 0)
-		return (-1);
-	return (0);
+	return (safe_free((void **)&ml.line), close(ml.fd), data->map.height);
 }
 
 int	count_map_lines(int fd, char *line)
@@ -160,6 +100,7 @@ int	count_map_lines(int fd, char *line)
 		line = get_next_line(fd);
 		count++;
 	}
+	safe_free((void **)&line);
 	return (count);
 }
 
@@ -195,32 +136,30 @@ int	validate_no_content_after_map(int fd)
 		{
 			ft_dprintf(STDERR_FILENO, ERROR_INVALID_CONTENT, line_num, line);
 			safe_free((void **)&line);
-			return (1);
+			return (close(fd), -1);
 		}
 		safe_free((void **)&line);
 	}
-	return (0);
+	return (close(fd), 0);
 }
 
 static int	process_player_char(t_data *data, char c, int i, int j, int *player_found)
 {
 	if (*player_found)
 		return (ft_dprintf(STDERR_FILENO, ERROR_MULTIPLE_PLAYER), -1);
-	initialize_player(data, i, j, c);
-	*player_found = 1;
-	return (0);
+	return (initialize_player(data, i, j, c), *player_found = 1, 0);
 }
 
 static void	process_sprite_char(t_data *data, char c, int i, int j)
 {
 	if (!data->sprites)
 	{
-		data->sprites = (t_sprite *)safe_malloc(sizeof(t_sprite) * data->max_sprites, data);
+		data->sprites = (t_sprite *)safe_malloc(sizeof(t_sprite)
+				* data->max_sprites, data);
 		if (!data->sprites)
-			return;
+			return ;
 		ft_memset(data->sprites, 0, sizeof(t_sprite) * data->max_sprites);
 	}
-	
 	if (data->sprite_count < data->max_sprites)
 	{
 		data->sprites[data->sprite_count].pos_x = j + 0.5;
@@ -235,7 +174,7 @@ static void	process_sprite_char(t_data *data, char c, int i, int j)
 	data->map.grid[i][j] = '0';
 }
 
-static int	process_map_character(t_data *data, char *line, int i, int *player_found)
+static int	p_m_char(t_data *data, char *line, int i, int *player_found)
 {
 	int	j;
 
@@ -263,10 +202,7 @@ static int	process_map_character(t_data *data, char *line, int i, int *player_fo
 static int	allocate_map_grid(t_data *data)
 {
 	if (data->map.height == 0)
-	{
-		ft_dprintf(STDERR_FILENO, ERROR_MAP_DATA);
-		return (-1);
-	}
+		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_DATA), -1);
 	data->map.grid = safe_malloc_array(data->map.height + 1,
 			sizeof(char *), data);
 	if (!data->map.grid)
@@ -277,44 +213,33 @@ static int	allocate_map_grid(t_data *data)
 	return (0);
 }
 
-static int	load_map_content(t_data *data, char *file_path, int *player_found)
+static int	load_map_content(t_data *data, char *file_path, int *p)
 {
-	int		fd;
-	char	*line;
-	int		map_started;
-	int		i;
+	t_map_load	ml;
 
-	fd = open(file_path, O_RDONLY);
-	if (fd < 0)
-		return (-1);
-	map_started = 0;
-	i = 0;
-	while ((set(&line, get_next_line(fd))) && i < data->map.height)
+	ft_memset(&ml, 0, sizeof(t_map_load));
+	ml.fd = open(file_path, O_RDONLY);
+	if (ml.fd < 0)
+		return (ft_dprintf(STDERR_FILENO, ERROR_OPEN), -1);
+	while ((set(&ml.line, get_next_line(ml.fd))) && ml.i < data->map.height)
 	{
-		if (should_skip_line_config(line, &map_started))
+		if (skip_line_config(ml.line, &ml.map_started))
 		{
-			safe_free((void **)&line);
+			safe_free((void **)&ml.line);
 			continue ;
 		}
-		if (map_started)
+		if (ml.map_started)
 		{
-			debug_map_loading(line, i + 1, "loading");
-			data->map.grid[i] = safe_malloc(data->map.width + 1, data);
-			if (!data->map.grid[i]
-				|| process_map_character(data, line, i, player_found) == -1)
-			{
-				safe_free((void **)&line);
-				close(fd);
-				return (-1);
-			}
-			i++;
+			debug_map_loading(ml.line, ml.i + 1, "loading");
+			data->map.grid[ml.i] = safe_malloc(data->map.width + 1, data);
+			if (!data->map.grid[ml.i] || p_m_char(data, ml.line, ml.i, p) == -1)
+				return (safe_free((void **)&ml.line), close(ml.fd), -1);
+			ml.i++;
 		}
-		safe_free((void **)&line);
+		safe_free((void **)&ml.line);
 	}
-	data->map.grid[i] = NULL;
-	if (validate_no_content_after_map(fd) != 0)
-		return (close(fd), -1);
-	return (close(fd), 0);
+	data->map.grid[ml.i] = NULL;
+	return (safe_free((void **)&ml.line), validate_no_content_after_map(ml.fd));
 }
 
 int	parse_map_grid(t_data *data, int fd, char *file_path)
@@ -323,7 +248,7 @@ int	parse_map_grid(t_data *data, int fd, char *file_path)
 
 	close(fd);
 	player_found = 0;
-	if (calculate_map_dimensions(data, file_path) == -1)
+	if (calculate_map_dimensions(data, file_path) <= 0)
 		return (-1);
 	if (allocate_map_grid(data) == -1)
 		return (-1);

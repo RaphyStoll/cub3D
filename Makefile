@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/31 14:38:09 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/31 16:22:30 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -112,6 +112,9 @@ SRCFILES = 00_init/main.c \
 		   01_parser/map_trailing_validation.c \
 		   01_parser/map_grid_parser.c \
 		   01_parser/map_parser.c \
+		   01_parser/map_parser_2.c \
+		   01_parser/map_border_valid.c \
+		   01_parser/player_init.c \
 		   01_parser/parsing.c \
 		   01_parser/map_dimensions.c \
 		   01_parser/map_line_utils.c \

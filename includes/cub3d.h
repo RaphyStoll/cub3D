@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 14:13:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:37:21 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 16:07:25 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 16:20:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -284,4 +284,12 @@ float			compute_poly3(t_poly p);
 
 void	config_key(const int keycode, t_data *data);
 void	audio_key(int keycode, t_data *data);
+
+int	validate_map_structure(t_data *data);
+int	initialize_game_objects(t_data *data);
+int	initialize_sprites(t_data *data);
+int	textures_loader(t_data *data);
+int	validate_border_columns(t_data *data);
+int	validate_border_rows(t_data *data);
+
 #endif

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 16:15:55 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 16:16:08 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 14:57:17 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 14:57:17 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,6 @@ void	init_minimap(t_data *data)
 		printf("Minimap initialized\n");
 }
 
-/**
- * Clean up minimap resources
- * @param data Game data
- */
 void	cleanup_minimap(t_data *data)
 {
 	if (data && data->mlx && data->minimap_img.img)
