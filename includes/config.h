@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 14:45:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:45:49 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 20:07:30 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 20:07:54 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,10 @@
 
 # define FPS_MAX 30
 # define MAX_REFLECTIONS 10000
+
+# define MAX_DOORS 50
+# define BLUR_LOOKUP_SIZE 1024
+# define BLUR_CACHE_SIZE 1000
 
 # define AA_MERGE_MAX 30
 

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 17:16:24 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 19:37:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 20:34:39 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 20:35:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,7 @@
 
 # include <stdbool.h>
 # include "../libs/audio/audio_types.h"
-
-# define MAX_DOORS 50
-# define BLUR_LOOKUP_SIZE 1024
-# define BLUR_CACHE_SIZE 16
+# include "config.h"
 
 typedef struct s_qnode	t_qnode;
 typedef struct s_data	t_data;
@@ -589,5 +586,44 @@ typedef struct s_pixel
 	double	alpha;
 }	t_pixel;
 
+typedef struct s_pixel_blur
+{
+	int		x;
+	int		y;
+	double	radius;
+}	t_pixel_blur;
+
+
+typedef struct s_cache_data
+{
+	double	radius;
+	double	gradient;
+	int		index;
+}	t_cache_data;
+
+typedef struct	s_blur_simd
+{
+	int		base_color;
+	int		filter_color;
+	int		alpha;
+	int		r_base;
+	int		g_base;
+	int		b_base;
+	int		r_final;
+	int		g_final;
+	int		b_final;
+	double	alpha_ratio;
+}	t_blur_simd;
+
+typedef struct s_blend_pixel
+{
+	double	alpha_ratio;
+	int		r_base;
+	int		g_base;
+	int		b_base;
+	int		r_final;
+	int		g_final;
+	int		b_final;
+}	t_blend_pixel;
 
 #endif

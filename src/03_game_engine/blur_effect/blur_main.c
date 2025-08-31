@@ -5,13 +5,14 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/28 18:08:34 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 18:08:36 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 20:24:35 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 20:24:48 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-static double ennemy_distance_min(t_data *data)
+
+static double	ennemy_distance_min(t_data *data)
 {
 	int		i;
 	double	distance;
@@ -35,33 +36,27 @@ static double ennemy_distance_min(t_data *data)
 	return (distance_min);
 }
 
-void adjust_blur_ennemy_distance(t_data *data)
+void	adjust_blur_ennemy_distance(t_data *data)
 {
+	double	distance;
+
 	if (data->death.isdead)
 		return ;
-	double distance = ennemy_distance_min(data);
-	// dist entre 30 et 1
-	// varier en fonctiond de ln
+	distance = ennemy_distance_min(data);
 	data->blur_gradient = log(distance / 4);
 	data->blur_gradient = 0.05 * distance + 1.5;
 	if (data->blur_gradient > 3.0)
 		data->blur_gradient = 3.0;
 	if (data->blur_gradient < 1.50)
 		data->blur_gradient = 1.50;
-	//printf("Ennemy min dist : %.2f, grad : %.2f\n", distance, data->blur_gradient);
 }
+
 void	apply_blur(t_data *data)
 {
-	double		radius;
-	double		gradient;
 	static bool	initialized = false;
 
 	data->blur_dirty = true;
-	if (!data || !data->img.addr)
-		return ;
-	radius = data->blur_radius;
-	gradient = data->blur_gradient;
-	if (radius >= 1.0)
+	if (!data || !data->img.addr || data->blur_radius >= 1.0)
 		return ;
 	if (!initialized)
 	{
@@ -76,10 +71,10 @@ void	apply_blur(t_data *data)
 	if (data->blur_filter)
 	{
 		mlx_destroy_image(data->mlx, data->blur_filter->img);
-		free(data->blur_filter);
-		data->blur_filter = NULL;
+		safe_free((void **)&data->blur_filter);
 	}
-	data->blur_filter = create_blur_filter(data, radius, gradient);
+	data->blur_filter = create_blur_filter(data, data->blur_radius,
+			data->blur_gradient);
 	data->blur_dirty = false;
 	if (data->blur_filter && data->blur_filter->addr)
 		process_blur_simd(data, data->blur_filter);

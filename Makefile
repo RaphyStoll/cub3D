@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/31 19:31:34 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/08/31 20:27:45 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -151,6 +151,7 @@ SRCFILES = 00_init/main.c \
 		   utils/shade_utils.c \
 		   utils/textures_utils.c \
 		   utils/textures_utils_2.c \
+		   utils/fast_sqrt.c \
 		   03_game_engine/camera/oscillation.c \
 		   03_game_engine/camera/camera_move.c \
 		   03_game_engine/raycasting/compute_line_height.c \
@@ -187,6 +188,11 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/blur_effect/blur_filter_utils.c \
 		   03_game_engine/blur_effect/blur_filter_create.c \
 		   03_game_engine/blur_effect/blur_merge.c \
+		   03_game_engine/blur_effect/blur_simd.c \
+		   03_game_engine/blur_effect/blur_cache.c \
+		   03_game_engine/blur_effect/blur_alloc_img.c \
+		   03_game_engine/blur_effect/blur_filter_pixel.c \
+		   03_game_engine/blur_effect/blur_lookup_utils.c \
 		   03_game_engine/sprites/sprite_manager.c \
 		   03_game_engine/sprites/sprite_drawer.c \
 		   03_game_engine/sprites/sprite_drawer_helper.c \

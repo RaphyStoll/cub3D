@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 19:44:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 19:45:03 by blucken          ###   ########.fr       */
+/*   Created: 2025/08/31 20:27:55 by blucken           #+#    #+#             */
+/*   Updated: 2025/08/31 20:28:06 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -187,7 +187,7 @@ bool			need_filter_update(t_data *data, double radius, double gradient);
 void			update_blur_filter(t_data *data, double radius, double gradient);
 t_img			*create_blur_filter(t_data *data, double radius, double gradient);
 t_img			*allocate_filter_image(t_data *data);
-void			fill_filter_pixel(t_img *filter, int x, int y, double radius, t_blur_calc *calc, t_blur_lookup *lookup);
+void			fill_filter_pixel(t_img *filter, t_pixel_blur p, t_blur_calc *calc, t_blur_lookup *lookup);
 void			merge_filter_with_image(t_data *data, t_img *filter);
 
 void			init_blur_lookup(t_data *data);
