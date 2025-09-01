@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/09/01 19:27:34 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/09/01 19:28:32 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,7 +40,6 @@ CC = cc
 
 ifeq ($(UNAME_S), Darwin)
 	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
-	# Supprime les warnings du linker (ex: version macOS plus récente dans lib audio)
 	LDFLAGS_NOWARN ?= -Wl,-w
 else
 	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result
