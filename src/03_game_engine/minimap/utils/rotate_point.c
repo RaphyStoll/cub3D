@@ -5,16 +5,16 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:23:50 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:23:55 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 16:54:32 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 16:55:19 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void	rotate_point(double x, double y, double angle, double *rx, double *ry)
+void	rotate_point(t_rot_pt r)
 {
-	*rx = x * cos(angle) - (-y) * sin(angle);
-	*ry = x * sin(angle) + (-y) * cos(angle);
-	*ry = -*ry;
+	*r.rx = r.x * cos(r.angle) - (-r.y) * sin(r.angle);
+	*r.ry = r.x * sin(r.angle) + (-r.y) * cos(r.angle);
+	*r.ry = -*r.ry;
 }

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 16:48:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 16:48:18 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 17:07:16 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 17:09:34 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,7 +140,8 @@ int				handle_mouse_button(int button, int x, int y, void *param);
 void			setup_ray(t_ray *ray, const t_data *data, double cam_x);
 void			init_dda(t_ray *ray, const t_player *player);
 void			init_dda_from_point(t_ray *ray, double start_x, double start_y);
-void			perform_dda(t_ray *ray, t_data *data, int steps, int total_steps);
+void			perform_dda(t_ray *ray, t_data *data, int steps,
+					int total_steps);
 int				handle_mirror_reflection(t_ray *ray);
 void			calculate_virtual_camera(double player_x, double player_y,
 					double mirror_x, double mirror_y, int side,
@@ -174,13 +175,11 @@ void			merge_minimap_to_main_image(t_data *data);
 int				is_valid_map_position(t_data *data, int x, int y,
 					int view_radius);
 double			get_alpha_from_color(int color);
-t_rect			calculate_rotated_corners(double corners[4][2], int center_x,
-					int center_y, double angle, double half_size);
+t_rect			calculate_rotated_corners(double corners[4][2], t_rot_corner r);
 int				is_point_inside_rect(double corners[4][2], int px, int py);
 double			calculate_pixel_opacity(double dist_center, double radius,
 					double cell_dist, int view_radius);
-void			rotate_point(double x, double y, double angle,
-					double *rx, double *ry);
+void			rotate_point(t_rot_pt r);
 void			fill_rotated_cell(t_data *data, t_rect bbox,
 					double corners[4][2], t_cell_params params);
 bool			apply_movement(t_data *data, double new_x, double new_y);
@@ -256,7 +255,6 @@ bool			game_audio_controller(t_data *data);
 int				game_toggle_all_sounds(t_data *data);
 void			game_audio_cleanup(t_data *data);
 int				game_audio_init(t_data *data);
-
 
 void			game_print_openal_devices(void);
 void			game_print_openal_context_info(t_audio_system *audio);

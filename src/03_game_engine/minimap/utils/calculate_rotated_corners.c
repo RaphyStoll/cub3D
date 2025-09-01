@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/24 14:12:17 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 14:12:18 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 17:00:30 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 17:00:32 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,14 @@
 static void	init_corners(double corner_pos[4][2], double half_size);
 static void	update_bbox(t_rect *bbox, double x, double y);
 
-t_rect	calculate_rotated_corners(double corners[4][2], int center_x,
-		int center_y, double angle, double half_size)
+
+t_rect	calculate_rotated_corners(double corners[4][2], t_rot_corner r)
 {
 	double	corner_pos[4][2];
 	t_rect	bbox;
 	int		i;
 
-	init_corners(corner_pos, half_size);
+	init_corners(corner_pos, r.half_size);
 	bbox.min_x = MINIMAP_SIZE;
 	bbox.min_y = MINIMAP_SIZE;
 	bbox.max_x = 0;
@@ -30,10 +30,10 @@ t_rect	calculate_rotated_corners(double corners[4][2], int center_x,
 	i = -1;
 	while (++i < 4)
 	{
-		rotate_point(corner_pos[i][0], corner_pos[i][1],
-			angle, &corners[i][0], &corners[i][1]);
-		corners[i][0] += center_x;
-		corners[i][1] += center_y;
+		rotate_point((t_rot_pt){corner_pos[i][0], corner_pos[i][1],
+			r.angle, &corners[i][0], &corners[i][1]});
+		corners[i][0] += r.center_x;
+		corners[i][1] += r.center_y;
 		update_bbox(&bbox, corners[i][0], corners[i][1]);
 	}
 	return (bbox);

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 14:29:58 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 14:30:00 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 17:21:53 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 17:21:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,7 +128,7 @@ bool	render_3d(t_data *data)
 		enemy_ai_update_all(data);
 		draw_all_entities(data);
 		death(data);
-		apply_blur(data);
+		//apply_blur(data);
 		draw_minimap(data);
 		aa_switch(data);
 		draw_fps_counter(data);

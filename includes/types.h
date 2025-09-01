@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 16:46:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 16:46:18 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 16:56:21 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 17:19:42 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -722,10 +722,37 @@ typedef struct s_sprite_draw_p
 
 typedef struct s_draw_rot_cell
 {
-	int map_x;
-	int map_y;
-	int color;
-	int view_radius;
+	int	map_x;
+	int	map_y;
+	int	color;
+	int	view_radius;
 }	t_draw_rot_cell;
+
+typedef struct s_cross_product
+{
+	int		j;
+	double	edge_x;
+	double	edge_y;
+	double	to_point_x;
+	double	to_point_y;
+	double	cross_product;
+}	t_cross_product;
+
+typedef struct s_rot_pt
+{
+	double	x;
+	double	y;
+	double	angle;
+	double	*rx;
+	double	*ry;
+}	t_rot_pt;
+
+typedef struct s_rot_corner
+{
+	int		center_x;
+	int		center_y;
+	double	angle;
+	double	half_size;
+}	t_rot_corner;
 
 #endif

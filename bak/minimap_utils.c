@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/12 20:27:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:27:50 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 16:54:28 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 16:54:29 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,8 @@ t_rect	calculate_rotated_corners(double corners[4][2], int center_x,
 	i = -1;
 	while (++i < 4)
 	{
-		rotate_point(corner_pos[i][0], corner_pos[i][1],
-			angle, &corners[i][0], &corners[i][1]);
+		rotate_point((t_rot_pt){corner_pos[i][0], corner_pos[i][1],
+			angle, &corners[i][0], &corners[i][1]});
 		corners[i][0] += center_x;
 		corners[i][1] += center_y;
 		update_bbox(&bbox, corners[i][0], corners[i][1]);
