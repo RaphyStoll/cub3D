@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 17:29:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 17:29:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 20:04:48 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 20:10:26 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,39 @@ static bool	fps_locker(void)
 	last_frame_time = current_time;
 	return (true);
 }
+static void	random_doors_opening(t_data *data)
+{
+	int	door_index;
+	int	px;
+	int	py;
+	int	on_same_tile;
+	int	r;
+
+	if (!data || data->door_count <= 0)
+		return ;
+	px = (int)data->player.pos_x;
+	py = (int)data->player.pos_y;
+	door_index = 0;
+	while (door_index < data->door_count)
+	{
+		on_same_tile = (px == data->doors[door_index].x
+				&& py == data->doors[door_index].y);
+		r = rand();
+		if ((r % 1000) == 0 && !on_same_tile)
+		{
+			if (data->doors[door_index].open_percentage < 0.999)
+				data->doors[door_index].open_percentage = 1.0;
+			else
+				data->doors[door_index].open_percentage = 0.0;
+		}
+		door_index++;
+	}
+}
+
+static void	gameplay_events(t_data *data)
+{
+	random_doors_opening(data);
+}
 
 bool	render_3d(t_data *data)
 {
@@ -123,6 +156,7 @@ bool	render_3d(t_data *data)
 		if (!set(&data->ray, init_ray(data)))
 			return (false);
 		move_player(data);
+		gameplay_events(data);
 		draw_floor_and_ceiling(data);
 		render_walls_mt(data);
 		enemy_ai_update_all(data);
