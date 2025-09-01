@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 18:14:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:14:50 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 15:08:35 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 15:08:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,18 +32,12 @@ static int	init_sprites_array_if_needed(t_data *data)
 int	add_sprite(t_data *data, double x, double y, char type)
 {
 	if (!data)
-	{
-		printf_debug("Error: data is NULL in add_sprite\n");
-		return (1);
-	}
+		return (printf_debug("Error: data is NULL in add_sprite\n"), 1);
 	if (init_sprites_array_if_needed(data))
 		return (1);
 	if (data->sprite_count >= data->max_sprites)
-	{
-		printf_debug("Warning: Maximum number of sprites reached (%d)\n",
-			data->max_sprites);
-		return (1);
-	}
+		return (printf_debug("Warning: Maximum number of \
+			sprites reached (%d)\n", data->max_sprites), 1);
 	x += DELTA_X;
 	y += DELTA_Y;
 	data->sprites[data->sprite_count].pos_x = x;

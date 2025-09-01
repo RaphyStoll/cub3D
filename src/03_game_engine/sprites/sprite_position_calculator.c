@@ -5,12 +5,28 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 18:15:59 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 18:24:10 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 15:03:46 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 15:04:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static void	calculate_sprite_distance_and_angle(t_data *data,
+				t_sprite *sprite);
+
+void	calculate_sprite_positions(t_data *data)
+{
+	int	i;
+
+	i = 0;
+	while (i < data->sprite_count)
+	{
+		if (data->sprites[i].is_active)
+			calculate_sprite_distance_and_angle(data, &data->sprites[i]);
+		i++;
+	}
+}
 
 static void	calculate_sprite_distance_and_angle(t_data *data, t_sprite *sprite)
 {
@@ -26,20 +42,4 @@ static void	calculate_sprite_distance_and_angle(t_data *data, t_sprite *sprite)
 		sprite->angle -= 2 * M_PI;
 	while (sprite->angle < -M_PI)
 		sprite->angle += 2 * M_PI;
-}
-
-void	calculate_sprite_positions(t_data *data)
-{
-	int	i;
-
-	i = 0;
-	while (i < data->sprite_count)
-	{
-		if (data->sprites[i].is_active)
-		{
-			process_sprite_movement(data, &data->sprites[i]);
-			calculate_sprite_distance_and_angle(data, &data->sprites[i]);
-		}
-		i++;
-	}
 }

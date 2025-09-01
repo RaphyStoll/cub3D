@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:07:30 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:07:54 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/01 15:11:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,7 @@
 
 # define FPS_MAX 30
 # define MAX_REFLECTIONS 10000
+# define MIRROR_EPSILON 0.001
 
 # define MAX_DOORS 50
 # define BLUR_LOOKUP_SIZE 1024

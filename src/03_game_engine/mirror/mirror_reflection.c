@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 20:30:59 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 20:31:02 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 15:11:19 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 15:11:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,26 +55,30 @@ static void	calculate_hit_point(t_ray *ray, double *hit_x, double *hit_y)
  * @param player The player structure
  * @return int 1 if reflection was performed, 0 if max reflections reached
  */
-int	handle_mirror_reflection(t_ray *ray, const t_player *player)
+int	handle_mirror_reflection(t_ray *ray)
 {
 	double	hit_x;
 	double	hit_y;
-	double	epsilon;
 
-	(void)player;
-	epsilon = 0.001;
 	if (ray->reflection_count >= MAX_REFLECTIONS)
 		return (0);
 	calculate_hit_point(ray, &hit_x, &hit_y);
 	ray->total_dist += ray->perp_wall_dist;
 	reflect_ray(ray, ray->side);
 	if (ray->side == 0)
-		hit_x += epsilon * (ray->ray_dir_x > 0 ? 1 : -1);
+	{
+		if (ray->ray_dir_x > 0)
+			hit_x += MIRROR_EPSILON;
+		else
+			hit_x -= MIRROR_EPSILON;
+	}
 	else
 	{
-		hit_y += epsilon * (ray->ray_dir_y > 0 ? 1 : -1);
+		if (ray->ray_dir_y > 0)
+			hit_y += MIRROR_EPSILON;
+		else
+			hit_y -= MIRROR_EPSILON;
 	}
 	ray->reflection_count++;
-	init_dda_from_point(ray, hit_x, hit_y);
-	return (1);
+	return (init_dda_from_point(ray, hit_x, hit_y), 1);
 }

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 20:27:55 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:28:06 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 15:07:44 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 15:15:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -140,8 +140,8 @@ int				handle_mouse_button(int button, int x, int y, void *param);
 void			setup_ray(t_ray *ray, const t_data *data, double cam_x);
 void			init_dda(t_ray *ray, const t_player *player);
 void			init_dda_from_point(t_ray *ray, double start_x, double start_y);
-void			perform_dda(t_ray *ray, t_data *data);
-int				handle_mirror_reflection(t_ray *ray, const t_player *player);
+void			perform_dda(t_ray *ray, t_data *data, int steps, int total_steps);
+int				handle_mirror_reflection(t_ray *ray);
 void			calculate_virtual_camera(double player_x, double player_y,
 					double mirror_x, double mirror_y, int side,
 					double *camera_x, double *camera_y);
@@ -305,5 +305,11 @@ double	calculate_wall_x(t_data *data, t_ray *ray);
 int	calculate_tex_x(t_img *tex, double wall_x);
 int	calculate_tex_y(t_img *tex, int y,
 		int line_height, int screen_height);
+int	check_map_bounds(t_ray *ray, t_data *data);
+int	check_wall_hit(t_ray *ray, t_data *data);
+void	*render_job_worker(void *arg);
+void	mt_prepare(bool *flags, int count);
+void	mt_join(pthread_t *threads, bool *flags);
+void	mt_dispatch(t_mt m);
 
 #endif

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 19:41:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 19:49:20 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 14:29:58 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 14:30:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -154,7 +154,7 @@ void render_column(t_data *data, t_ray *ray, int x)
 	int	color;
 
 	setup_ray(ray, data, 2 * x / (double)data->img.width - 1);
-	perform_dda(ray, data);
+	perform_dda(ray, data, 0, 0);
 	line_height = compute_line_height(compute_perp_dist(ray, &data->player),
 			data->img.height);
 	compute_draw_limits(line_height, data->img.height, &draw_start, &draw_end);

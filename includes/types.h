@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 20:52:02 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:52:07 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 15:03:43 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 15:03:46 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdbool.h>
 # include "../libs/audio/audio_types.h"
 # include "config.h"
+# include <pthread.h>
 
 typedef struct s_qnode	t_qnode;
 typedef struct s_data	t_data;
@@ -666,5 +667,57 @@ typedef struct s_cf_draw
 	double	floor_step_y;
 	double	floor_step_x;
 }	t_cf_draw;
+
+typedef struct s_mt
+{
+	t_data			*data;
+	pthread_t		*threads;
+	t_render_job	*jobs;
+	bool			*flags;
+	int				chunk;
+	int				width;
+}	t_mt;
+
+typedef struct s_sprite_render
+{
+	int		y;
+	int		tex_y;
+	int		color;
+	double	alpha;
+}	t_sprite_render;
+
+
+typedef struct s_sprite_draw
+{
+	t_img	*texture;
+	double	transform_x;
+	double	transform_y;
+	int		draw_params[8];
+	int		stripe;
+	int		stripe_end;
+}	t_sprite_draw;
+
+typedef struct s_sprite_pxl
+{
+	int		stripe;
+	int		*draw_params;
+	char	sprite_type;
+}	t_sprite_pxl;
+
+typedef struct s_sprite_column
+{
+	int		stripe;
+	double	transform_y;
+}	t_sprite_column;
+
+typedef struct s_sprite_draw_p
+{
+	int	sprite_height;
+	int	sprite_width;
+	int	sprite_screen_x;
+	int	v_move_screen;
+	int	draw_start_y;
+	int	draw_end_y;
+}	t_sprite_draw_p;
 
 #endif

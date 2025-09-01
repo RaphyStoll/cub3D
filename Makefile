@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/08/31 20:48:13 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/09/01 15:15:50 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -144,9 +144,9 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/raycasting/setup_ray.c \
 		   03_game_engine/raycasting/perform_dda.c \
-		   03_game_engine/raycasting/render_walls_mt.c \
+		   03_game_engine/raycasting/threads_render/render_walls_mt.c \
+		   03_game_engine/raycasting/threads_render/threads_prepare.c \
 		   03_game_engine/mirror/mirror_reflection.c \
-		   03_game_engine/mirror/mirror_camera.c \
 		   03_game_engine/mirror/debug_mirror.c \
 		   utils/shade_utils.c \
 		   utils/textures_utils.c \
@@ -157,6 +157,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/raycasting/compute_line_height.c \
 		   03_game_engine/raycasting/compute_draw_limits.c \
 		   03_game_engine/raycasting/compute_perp_dist.c \
+		   03_game_engine/raycasting/dda_checks.c \
 		   03_game_engine/player/move_player.c \
 		   03_game_engine/player/apply_movement.c \
 		   03_game_engine/player/player_move_backward.c \
