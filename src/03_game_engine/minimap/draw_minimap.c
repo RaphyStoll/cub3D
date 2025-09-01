@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/27 17:26:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/27 17:42:05 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 16:48:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 16:48:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,8 +43,8 @@ static void	draw_minimap_cells(t_data *data, int view_radius,
 			cell_type = data->map.grid[y][x];
 			if (cell_type == '1' || cell_type == '0'
 				|| cell_type == 'D' || cell_type == 'M')
-				draw_rotated_cell(data, x, y, get_cell_color(cell_type),
-					view_radius);
+				draw_rotated_cell(data, (t_draw_rot_cell){x, y,
+					get_cell_color(cell_type), view_radius});
 		}
 	}
 }

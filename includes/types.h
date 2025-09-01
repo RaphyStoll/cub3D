@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 15:03:43 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 15:03:46 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 16:46:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 16:46:18 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -719,5 +719,13 @@ typedef struct s_sprite_draw_p
 	int	draw_start_y;
 	int	draw_end_y;
 }	t_sprite_draw_p;
+
+typedef struct s_draw_rot_cell
+{
+	int map_x;
+	int map_y;
+	int color;
+	int view_radius;
+}	t_draw_rot_cell;
 
 #endif

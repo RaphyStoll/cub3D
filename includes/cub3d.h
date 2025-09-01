@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 15:07:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 15:15:57 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 16:48:17 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 16:48:18 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,26 +168,35 @@ void			init_minimap(t_data *data);
 void			draw_minimap(t_data *data);
 void			clear_minimap(t_data *data);
 void			draw_player_marker(t_data *data);
-void			draw_rotated_cell(t_data *data, int map_x, int map_y, int color, int view_radius);
+void			draw_rotated_cell(t_data *data, t_draw_rot_cell d);
 void			apply_minimap_fade(t_data *data);
 void			merge_minimap_to_main_image(t_data *data);
-int				is_valid_map_position(t_data *data, int x, int y, int view_radius);
+int				is_valid_map_position(t_data *data, int x, int y,
+					int view_radius);
 double			get_alpha_from_color(int color);
-t_rect			calculate_rotated_corners(double corners[4][2], int center_x, int center_y, double angle, double half_size);
+t_rect			calculate_rotated_corners(double corners[4][2], int center_x,
+					int center_y, double angle, double half_size);
 int				is_point_inside_rect(double corners[4][2], int px, int py);
-double			calculate_pixel_opacity(double dist_center, double radius, double cell_dist, int view_radius);
-void			rotate_point(double x, double y, double angle, double *rx, double *ry);
-void			fill_rotated_cell(t_data *data, t_rect bbox, double corners[4][2], t_cell_params params);
+double			calculate_pixel_opacity(double dist_center, double radius,
+					double cell_dist, int view_radius);
+void			rotate_point(double x, double y, double angle,
+					double *rx, double *ry);
+void			fill_rotated_cell(t_data *data, t_rect bbox,
+					double corners[4][2], t_cell_params params);
 bool			apply_movement(t_data *data, double new_x, double new_y);
 void			apply_blur(t_data *data);
 void			cleanup_blur_filter(t_data *data);
 void			set_blur_params(t_data *data, double radius, double gradient);
 void			init_blur_params(t_data *data);
-bool			need_filter_update(t_data *data, double radius, double gradient);
-void			update_blur_filter(t_data *data, double radius, double gradient);
-t_img			*create_blur_filter(t_data *data, double radius, double gradient);
+bool			need_filter_update(t_data *data, double radius,
+					double gradient);
+void			update_blur_filter(t_data *data, double radius,
+					double gradient);
+t_img			*create_blur_filter(t_data *data, double radius,
+					double gradient);
 t_img			*allocate_filter_image(t_data *data);
-void			fill_filter_pixel(t_img *filter, t_pixel_blur p, t_blur_calc *calc, t_blur_lookup *lookup);
+void			fill_filter_pixel(t_img *filter, t_pixel_blur p,
+					t_blur_calc *calc, t_blur_lookup *lookup);
 void			merge_filter_with_image(t_data *data, t_img *filter);
 
 void			init_blur_lookup(t_data *data);
@@ -195,8 +204,10 @@ void			cleanup_blur_lookup(t_data *data);
 double			fast_sqrt(t_blur_lookup *lookup, double value);
 void			init_blur_cache(t_data *data);
 void			cleanup_blur_cache(t_data *data);
-t_img			*get_cached_filter(t_data *data, double radius, double gradient);
-void			cache_filter(t_data *data, double radius, double gradient, t_img *filter);
+t_img			*get_cached_filter(t_data *data, double radius,
+					double gradient);
+void			cache_filter(t_data *data, double radius, double gradient,
+					t_img *filter);
 void			process_blur_simd(t_data *data, t_img *filter);
 void			debug_mirror_ray(t_ray *ray, int x);
 void			debug_texture_calculation(t_ray *ray, double wall_x, int tex_x);
@@ -214,16 +225,17 @@ int				add_enemy(t_data *data, int x, int y);
 int				add_sprite(t_data *data, double x, double y, char type);
 void			calculate_sprite_positions(t_data *data);
 t_img			*get_sprite_texture(t_data *data, char type);
-void			draw_sprite_pixels(t_data *data, t_img *texture, 
+void			draw_sprite_pixels(t_data *data, t_img *texture,
 					t_sprite_params *params, double transform_y);
-void			set_enemy_size(t_data *data, int index, double scale, int z_offset);
+void			set_enemy_size(t_data *data, int index, double scale,
+					int z_offset);
 void			sort_entities_by_distance(t_entity *entities, int entity_count);
 int				collect_entities(t_data *data, t_entity *entities);
 void			process_sprite_movement(t_data *data, t_sprite *sprite);
 void			calculate_sprite_transform(t_data *data, t_sprite *sprite,
 					double *transform_x, double *transform_y);
-void			calculate_sprite_dimensions(t_sprite *sprite, double transform_y,
-					int *sprite_height, int *sprite_width);
+void			calculate_sprite_dimensions(t_sprite *sprite,
+					double transform_y, int *sprite_height, int *sprite_width);
 void			setup_draw_params(t_sprite *sprite, double transform_x,
 					double transform_y, int *draw_params);
 void			cleanup_aa(t_data *data);
@@ -281,35 +293,35 @@ void			camera_up(t_data *data, int n);
 void			camera_down(t_data *data, int n);
 float			compute_poly3(t_poly p);
 
-void	config_key(const int keycode, t_data *data);
-void	audio_key(int keycode, t_data *data);
+void			config_key(const int keycode, t_data *data);
+void			audio_key(int keycode, t_data *data);
 
-int	validate_map_structure(t_data *data);
-int	initialize_game_objects(t_data *data);
-int	initialize_sprites(t_data *data);
-int	textures_loader(t_data *data);
-int	validate_border_columns(t_data *data);
-int	validate_border_rows(t_data *data);
+int				validate_map_structure(t_data *data);
+int				initialize_game_objects(t_data *data);
+int				initialize_sprites(t_data *data);
+int				textures_loader(t_data *data);
+int				validate_border_columns(t_data *data);
+int				validate_border_rows(t_data *data);
 
-int	skip_line_config(char *line, int *map_started);
-int	count_map_lines(int fd, char *line);
-int	load_map_content(t_data *data, char *file_path, int *p);
+int				skip_line_config(char *line, int *map_started);
+int				count_map_lines(int fd, char *line);
+int				load_map_content(t_data *data, char *file_path, int *p);
 
-int	is_space_at_border(t_data *data, int x, int y);
-int	check_flood_fill_bounds(t_data *data, int x, int y);
-int	process_walkable_cell(t_data *data, int x, int y);
-int	is_cell_walkable(char cell);
+int				is_space_at_border(t_data *data, int x, int y);
+int				check_flood_fill_bounds(t_data *data, int x, int y);
+int				process_walkable_cell(t_data *data, int x, int y);
+int				is_cell_walkable(char cell);
 
-t_img	*get_wall_texture(t_data *data, t_ray *ray);
-double	calculate_wall_x(t_data *data, t_ray *ray);
-int	calculate_tex_x(t_img *tex, double wall_x);
-int	calculate_tex_y(t_img *tex, int y,
-		int line_height, int screen_height);
-int	check_map_bounds(t_ray *ray, t_data *data);
-int	check_wall_hit(t_ray *ray, t_data *data);
-void	*render_job_worker(void *arg);
-void	mt_prepare(bool *flags, int count);
-void	mt_join(pthread_t *threads, bool *flags);
-void	mt_dispatch(t_mt m);
+t_img			*get_wall_texture(t_data *data, t_ray *ray);
+double			calculate_wall_x(t_data *data, t_ray *ray);
+int				calculate_tex_x(t_img *tex, double wall_x);
+int				calculate_tex_y(t_img *tex, int y,
+					int line_height, int screen_height);
+int				check_map_bounds(t_ray *ray, t_data *data);
+int				check_wall_hit(t_ray *ray, t_data *data);
+void			*render_job_worker(void *arg);
+void			mt_prepare(bool *flags, int count);
+void			mt_join(pthread_t *threads, bool *flags);
+void			mt_dispatch(t_mt m);
 
 #endif
