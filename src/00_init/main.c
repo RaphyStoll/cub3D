@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 14:23:09 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:23:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 18:57:14 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 18:57:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,5 +27,7 @@ int	main(int argc, char **argv)
 	mlx_mouse_hide();
 	if (!DEBUG_PARSER)
 		key_hook(&data);
+	else
+		cleanup(&data);
 	return (0);
 }

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 16:23:01 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 16:24:43 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 18:54:54 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 18:55:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ static int	check_left_border(char *line, int y)
 	if (first_char_pos < line_len)
 	{
 		cell = line[first_char_pos];
-		if (cell != '1')
+		if (!(cell != '1' || cell != 'M'))
 		{
 			printf_debug("Invalid left border at (%d,%d): '%c'\n",
 				first_char_pos, y, cell);
@@ -105,7 +105,7 @@ static int	check_right_border(char *line, int y)
 	if (last_char_pos >= 0)
 	{
 		cell = line[last_char_pos];
-		if (cell != '1')
+		if (!(cell != '1' || cell != 'M'))
 		{
 			printf_debug("Invalid right border at (%d,%d): '%c'\n",
 				last_char_pos, y, cell);
