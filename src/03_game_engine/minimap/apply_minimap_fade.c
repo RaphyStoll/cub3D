@@ -5,14 +5,13 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 17:32:31 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 17:33:44 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 18:30:09 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 18:30:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static double	get_minimap_dist(int i, int j, int center_x, int center_y);
 static int		get_pixel_color(t_img *img, int i, int j);
 static void		set_pixel_fade(t_img *img, t_pxl_fade p);
 static void		apply_fade_pixel(t_data *data, int i, int j, t_fade *f);
@@ -37,11 +36,6 @@ void	apply_minimap_fade(t_data *data)
 	}
 }
 
-static double	get_minimap_dist(int i, int j, int center_x, int center_y)
-{
-	return (sqrt(pow(i - center_x, 2) + pow(j - center_y, 2)));
-}
-
 static int	get_pixel_color(t_img *img, int i, int j)
 {
 	int	index;
@@ -62,7 +56,9 @@ static void	apply_fade_pixel(t_data *data, int i, int j, t_fade *f)
 	int		color;
 	double	alpha;
 
-	dist = get_minimap_dist(i, j, f->center_x, f->center_y);
+	//dist = get_minimap_dist(i, j, f->center_x, f->center_y);
+	dist = fast_sqrt(&data->blur_lookup,(pow(i - f->center_x, 2)
+				+ pow(j - f->center_y, 2)));
 	if (dist > f->max_dist)
 	{
 		put_pixel(&data->minimap_img, i, j, 0x00000000);

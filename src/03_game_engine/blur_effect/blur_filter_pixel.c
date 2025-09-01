@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 20:19:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:19:47 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 18:13:25 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 18:13:28 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,12 +39,12 @@ void	fill_filter_pixel(t_img *filter, t_pixel_blur p,
 static double	calculate_vignette_factor(double dx, double dy, double max_dist,
 					t_blur_lookup *lookup)
 {
-	double	distance_squared;
+	double	distance_to_be_squared;
 	double	distance;
 	double	vignette_factor;
 
-	distance_squared = dx * dx + dy * dy;
-	distance = fast_sqrt(lookup, distance_squared);
+	distance_to_be_squared = dx * dx + dy * dy;
+	distance = fast_sqrt(lookup, distance_to_be_squared);
 	vignette_factor = distance / max_dist;
 	if (vignette_factor > 1.0)
 		vignette_factor = 1.0;

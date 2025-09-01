@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 20:07:30 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 15:11:09 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 18:15:08 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,8 @@
 # define MIRROR_EPSILON 0.001
 
 # define MAX_DOORS 50
-# define BLUR_LOOKUP_SIZE 1024
-# define BLUR_CACHE_SIZE 1000
+# define BLUR_LOOKUP_SIZE 65536
+# define BLUR_CACHE_SIZE 65536
 
 # define AA_MERGE_MAX 30
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:45:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/02 01:11:50 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/01 18:37:19 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 18:39:29 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,18 +29,10 @@ void	cleanup(t_data *data)
 	cleanup_texture_images(data);
 	cleanup_blur_filter(data);
 	game_audio_cleanup(data);
-	if (data->img.img)
-		mlx_destroy_image(data->mlx, data->img.img);
-	if (data->win)
-		mlx_destroy_window(data->mlx, data->win);
-	if (data->mlx)
-	{
-		mlx_destroy_display(data->mlx);
-		safe_free((void **)&data->mlx);
-	}
-	printf_debug("Cleanup complete\n");
+	cleanup_mlx(data);
 	if (DEBUG_MODE)
 		close_debug_fd();
+	printf_debug("Cleanup complete\n");
 }
 
 static void	cleanup_sprites(t_data *data)

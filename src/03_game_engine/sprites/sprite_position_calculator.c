@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 15:03:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 15:04:00 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 18:31:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 18:31:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	calculate_sprite_distance_and_angle(t_data *data, t_sprite *sprite)
 
 	dx = sprite->pos_x - data->player.pos_x;
 	dy = sprite->pos_y - data->player.pos_y;
-	sprite->distance = sqrt(dx * dx + dy * dy);
+	sprite->distance = fast_sqrt(&data->blur_lookup, dx * dx + dy * dy);
 	sprite->angle = atan2(dy, dx) - atan2(data->player.dir_y,
 			data->player.dir_x);
 	while (sprite->angle > M_PI)

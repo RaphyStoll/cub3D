@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 16:56:21 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 17:31:55 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 17:47:11 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 17:48:34 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,16 +33,16 @@ typedef struct s_img
 }					t_img;
 typedef struct s_bfs_ctx
 {
-	int			w;
-	int			h;
-	int			maxn;
+	int				w;
+	int				h;
+	int				maxn;
 	unsigned char	*visited;
-	int			*parent;
-	t_qnode		*q;
-	int			qh;
-	int			qt;
-	int			found;
-} 	t_bfs_ctx;
+	int				*parent;
+	t_qnode			*q;
+	int				qh;
+	int				qt;
+	int				found;
+}	t_bfs_ctx;
 
 typedef enum e_aa_type
 {
@@ -66,7 +66,7 @@ typedef struct s_fxaa
 	float	threshold;	// 0.063 - seuil détection bords
 	float	reduce_min;	// 1.0/128.0 - réduction minimale
 	float	reduce_multi;	// 1.0/8.0 - multiplicateur
-	char            *map_file_path;
+	char	*map_file_path;
 	float	span_max;	// 8.0 - portée maximale
 }			t_fxaa;
 
@@ -93,8 +93,6 @@ typedef struct s_config
     bool		debug_mode;
     int			intensity;
 	float		f_intensity;
-    
-
     t_fxaa		fxaa;
     t_taa		taa;
     t_msaa		msaa;
@@ -105,7 +103,7 @@ typedef struct s_stats
 	unsigned long	frame_time_us;
 	float			fps_impact;
 	t_aa_type		current_algo;
-	float	jitter_x;		// offset X actuel
+	float			jitter_x;		// offset X actuel
 }					t_stats;
 
 typedef struct s_antialiasing
@@ -113,8 +111,8 @@ typedef struct s_antialiasing
 	t_config	config;
 	t_stats		stats;
 	t_img		tmp_buf;
-	float	jitter_x;
-	float	jitter_y;
+	float		jitter_x;
+	float		jitter_y;
 }				t_aa;
 
 typedef struct s_sprite_params
@@ -287,7 +285,6 @@ typedef struct s_keys
 	bool	k;
 	bool	j;
 }	t_keys;
-
 
 
 typedef struct s_blur_lookup

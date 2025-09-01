@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 20:04:26 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:04:27 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 18:33:22 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 18:41:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ void	init_blur_lookup(t_data *data)
 		data->blur_lookup.sqrt_table[i] = sqrt(value);
 		i++;
 	}
+	printf_debug("\n=== SQRT lookup filled ===");
 }
 
 void	cleanup_blur_lookup(t_data *data)
