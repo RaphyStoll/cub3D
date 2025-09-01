@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 20:41:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:42:18 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 17:26:47 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 17:28:53 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static void	rotate_pixels(t_img *src, t_img *dst,
 {
 	t_rotate	r;
 
-	r.color = src->width / 2;
+	r.cx = src->width / 2;
 	r.cy = src->height / 2;
 	r.y = 0;
 	while (r.y < src->height)
