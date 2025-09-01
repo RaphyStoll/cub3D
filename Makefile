@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/09/01 15:15:50 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/09/01 19:27:34 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -40,8 +40,11 @@ CC = cc
 
 ifeq ($(UNAME_S), Darwin)
 	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
+	# Supprime les warnings du linker (ex: version macOS plus récente dans lib audio)
+	LDFLAGS_NOWARN ?= -Wl,-w
 else
 	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result
+	LDFLAGS_NOWARN ?=
 endif
 
 INCLUDES = -I$(INCDIR) -I$(LIBFTDIR)/includes -I$(MLXDIR) -I$(AUDIODIR) -I$(AUDIODIR)/openal-soft/include
@@ -51,7 +54,6 @@ MLX = $(MLXDIR)/libmlx.a
 PLAYER_MOVE = $(PLAYER_MOVEDIR)/player_move.a
 AUDIOLIB = $(AUDIODIR)/audiolib.a
 
-# Audio library dependencies based on platform
 ifeq ($(UNAME_S), Darwin)
 	AUDIO_DEPS = $(AUDIODIR)/openal-soft/libopenal.a
 	AUDIO_LINKFLAGS = $(AUDIODIR)/openal-soft/libopenal.a -framework CoreAudio -framework AudioToolbox -framework CoreFoundation -lc++
@@ -226,13 +228,8 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/doors/doors_utils.c \
 		   03_game_engine/death/death.c \
 
-
-
-
-
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 
-# Progress bar settings for main build (portable POSIX)
 TOTAL_OBJS := $(words $(SRCOBJ))
 PROGRESS_FILE := $(OBJDIR)/.progress
 PROGBAR_LEN ?= 30
@@ -247,9 +244,9 @@ all: $(NAME)
 
 $(NAME): $(MLX) $(LIBFT) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
 	@echo "$(GREEN)[cub3D] All project compiled!$(NC)"
-	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) -o $(NAME) 
+	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) $(LDFLAGS_NOWARN) -o $(NAME) 
 	@echo "$(BLUE)\nLinking $(NAME)...$(NC)"
-	@echo "$(GREEN)all is DONE ✅$(NC)"
+	@echo "$(GREEN)all is DONE$(NC)"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
@@ -333,9 +330,9 @@ dev: $(SRCOBJ)
 		$(PLAYER_MOVEDIR)/player_move.so \
 		$(LIBFTDIR)/libft.so \
 		$(AUDIODIR)/audiolib.so \
-		$(MLXDIR)/libmlx.a $(MLX_FLAGS) $(AUDIO_LINKFLAGS) \
+		$(MLXDIR)/libmlx.a $(MLX_FLAGS) $(AUDIO_LINKFLAGS) $(LDFLAGS_NOWARN) \
 		-o $(NAME)
-	@echo "$(GREEN)✅ Built with dynamic libraries ($(UNAME_S))$(NC)"
+	@echo "$(GREEN)Built with dynamic libraries ($(UNAME_S))$(NC)"
 
 doc:
 	@echo "\033[33mGenerating documentation...\033[0m"

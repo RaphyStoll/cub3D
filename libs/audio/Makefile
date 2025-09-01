@@ -189,7 +189,6 @@ drwav_tester: $(NAME_STATIC)
 # Phony
 # ------------------------------------------------------------------------------
 .PHONY: all so winliba winlibso clean fclean re openal-soft-build openal-soft-clean drwav_tester
-
 # Additional targets
 openal-soft-build: $(OPENAL_SOFT_LIB)
 
