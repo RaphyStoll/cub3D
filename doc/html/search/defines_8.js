@@ -8,7 +8,7 @@ var searchData=
   ['has_5fbuiltin_5',['HAS_BUILTIN',['../opthelpers_8h.html#a474a719388efd0578c7c98a0961e23dd',1,'opthelpers.h']]],
   ['have_5falsa_6',['HAVE_ALSA',['../config__backends_8h.html#a580afdaeee44ec27e77f30f7cb75c15d',1,'config_backends.h']]],
   ['have_5fcoreaudio_7',['HAVE_COREAUDIO',['../config__backends_8h.html#ac1a9e13966684580fdfc99d32733d7a1',1,'config_backends.h']]],
-  ['have_5fdlfcn_5fh_8',['HAVE_DLFCN_H',['../config_8h.html#a0ee1617ff2f6885ef384a3dd46f9b9d7',1,'config.h']]],
+  ['have_5fdlfcn_5fh_8',['HAVE_DLFCN_H',['../libs_2audio_2openal-soft_2build_2config_8h.html#a0ee1617ff2f6885ef384a3dd46f9b9d7',1,'config.h']]],
   ['have_5fdsound_9',['HAVE_DSOUND',['../config__backends_8h.html#aca8fb746464340f499303c1856282d8c',1,'config_backends.h']]],
   ['have_5fjack_10',['HAVE_JACK',['../config__backends_8h.html#a7e3bfd059f6ae50cdfb96077b552484c',1,'config_backends.h']]],
   ['have_5fneon_11',['HAVE_NEON',['../config__simd_8h.html#a1f53df77f3ed4982e758689c6bba2f3d',1,'config_simd.h']]],
@@ -18,11 +18,11 @@ var searchData=
   ['have_5fotherio_15',['HAVE_OTHERIO',['../config__backends_8h.html#a5c7d23142f33720ef67949fdc9af88cd',1,'config_backends.h']]],
   ['have_5fpipewire_16',['HAVE_PIPEWIRE',['../config__backends_8h.html#a47a3a5a83213722b36287d176ee94d7c',1,'config_backends.h']]],
   ['have_5fportaudio_17',['HAVE_PORTAUDIO',['../config__backends_8h.html#aa1881b3be478459ec6118f8a766e76f6',1,'config_backends.h']]],
-  ['have_5fproc_5fpidpath_18',['HAVE_PROC_PIDPATH',['../config_8h.html#a7aab95a5c9b99ee04295104df561c7af',1,'config.h']]],
-  ['have_5fpthread_5fsetname_5fnp_19',['HAVE_PTHREAD_SETNAME_NP',['../config_8h.html#aed2a341af94a1a2e8609652f21aa6890',1,'config.h']]],
-  ['have_5fpthread_5fsetschedparam_20',['HAVE_PTHREAD_SETSCHEDPARAM',['../config_8h.html#a54aa1f34f3d712903512a0fb7d89cd04',1,'config.h']]],
+  ['have_5fproc_5fpidpath_18',['HAVE_PROC_PIDPATH',['../libs_2audio_2openal-soft_2build_2config_8h.html#a7aab95a5c9b99ee04295104df561c7af',1,'config.h']]],
+  ['have_5fpthread_5fsetname_5fnp_19',['HAVE_PTHREAD_SETNAME_NP',['../libs_2audio_2openal-soft_2build_2config_8h.html#aed2a341af94a1a2e8609652f21aa6890',1,'config.h']]],
+  ['have_5fpthread_5fsetschedparam_20',['HAVE_PTHREAD_SETSCHEDPARAM',['../libs_2audio_2openal-soft_2build_2config_8h.html#a54aa1f34f3d712903512a0fb7d89cd04',1,'config.h']]],
   ['have_5fpulseaudio_21',['HAVE_PULSEAUDIO',['../config__backends_8h.html#ad588284db5b59b631dfdfadd5eb316f3',1,'config_backends.h']]],
-  ['have_5frtkit_22',['HAVE_RTKIT',['../config_8h.html#a75fcf4a0826480d83273c854e6b292ca',1,'config.h']]],
+  ['have_5frtkit_22',['HAVE_RTKIT',['../libs_2audio_2openal-soft_2build_2config_8h.html#a75fcf4a0826480d83273c854e6b292ca',1,'config.h']]],
   ['have_5fsdl2_23',['HAVE_SDL2',['../config__backends_8h.html#a601fe8aa5ec81282422fa1f533249937',1,'config_backends.h']]],
   ['have_5fsndio_24',['HAVE_SNDIO',['../config__backends_8h.html#afd77cd767313970353ef58bb7579e223',1,'config_backends.h']]],
   ['have_5fsolaris_25',['HAVE_SOLARIS',['../config__backends_8h.html#a6a671261fa28802b15f662df8859a77f',1,'config_backends.h']]],
@@ -34,5 +34,6 @@ var searchData=
   ['have_5fwasapi_31',['HAVE_WASAPI',['../config__backends_8h.html#a87c04779ec11841c587ae979ae93e41d',1,'config_backends.h']]],
   ['have_5fwave_32',['HAVE_WAVE',['../config__backends_8h.html#a5d57f7cbacde5a44a92a4a366b987bb6',1,'config_backends.h']]],
   ['have_5fwinmm_33',['HAVE_WINMM',['../config__backends_8h.html#a46ad5ca4a982edf8f0aff9c8b978d73d',1,'config_backends.h']]],
-  ['hex_34',['HEX',['../CMakeCCompilerId_8c.html#a46d5d95daa1bef867bd0179594310ed5',1,'HEX:&#160;CMakeCCompilerId.c'],['../CMakeCXXCompilerId_8cpp.html#a46d5d95daa1bef867bd0179594310ed5',1,'HEX:&#160;CMakeCXXCompilerId.cpp']]]
+  ['hex_34',['HEX',['../CMakeCCompilerId_8c.html#a46d5d95daa1bef867bd0179594310ed5',1,'HEX:&#160;CMakeCCompilerId.c'],['../CMakeCXXCompilerId_8cpp.html#a46d5d95daa1bef867bd0179594310ed5',1,'HEX:&#160;CMakeCXXCompilerId.cpp']]],
+  ['high_5fper_35',['HIGH_PER',['../dr__wav__file__analyser_8c.html#a1faf582b8d91bb7246906f9eca9b867b',1,'dr_wav_file_analyser.c']]]
 ];

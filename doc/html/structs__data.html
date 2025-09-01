@@ -268,7 +268,7 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a50a6dd556eb81466c33318a44c1dde38"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a74036795196f0cd28fc8f389496726b1" id="r_a74036795196f0cd28fc8f389496726b1"><td class="memItemLeft" align="right" valign="top">unsigned long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74036795196f0cd28fc8f389496726b1">last_frame_time</a></td></tr>
 <tr class="separator:a74036795196f0cd28fc8f389496726b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa6e6458e43b57b5bee2a16008423dc6d" id="r_aa6e6458e43b57b5bee2a16008423dc6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a540adf730786e330e6526c2552157e82">t_door</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6e6458e43b57b5bee2a16008423dc6d">doors</a> [<a class="el" href="cub3d_8h.html#a2ca8a6ecda1fc43a400b80dc26a35184">MAX_DOORS</a>]</td></tr>
+<tr class="memitem:aa6e6458e43b57b5bee2a16008423dc6d" id="r_aa6e6458e43b57b5bee2a16008423dc6d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a540adf730786e330e6526c2552157e82">t_door</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6e6458e43b57b5bee2a16008423dc6d">doors</a> [<a class="el" href="includes_2config_8h.html#a2ca8a6ecda1fc43a400b80dc26a35184">MAX_DOORS</a>]</td></tr>
 <tr class="separator:aa6e6458e43b57b5bee2a16008423dc6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3090027357f0bb59d68e9e846b0313c5" id="r_a3090027357f0bb59d68e9e846b0313c5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3090027357f0bb59d68e9e846b0313c5">door_count</a></td></tr>
 <tr class="separator:a3090027357f0bb59d68e9e846b0313c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -298,6 +298,8 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a22317d634ebb89bf50980e7d8625140a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a14e1bab3cee71bc73fc7178372842c48" id="r_a14e1bab3cee71bc73fc7178372842c48"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14e1bab3cee71bc73fc7178372842c48">map_file_path</a></td></tr>
 <tr class="separator:a14e1bab3cee71bc73fc7178372842c48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac49de1f765d61a203c6b39c1ad458bf" id="r_aac49de1f765d61a203c6b39c1ad458bf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac49de1f765d61a203c6b39c1ad458bf">is_mt</a></td></tr>
+<tr class="separator:aac49de1f765d61a203c6b39c1ad458bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abe0c2ebd3292ae300f7420e855fe42a3" id="r_abe0c2ebd3292ae300f7420e855fe42a3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abe0c2ebd3292ae300f7420e855fe42a3">last_keycode</a></td></tr>
 <tr class="separator:abe0c2ebd3292ae300f7420e855fe42a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec9bd4c313d3cc1ee7be97e69112f651" id="r_aec9bd4c313d3cc1ee7be97e69112f651"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec9bd4c313d3cc1ee7be97e69112f651">keycode_str</a> [50]</td></tr>
@@ -549,7 +551,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a540adf730786e330e6526c2552157e82">t_door</a> s_data::doors[<a class="el" href="cub3d_8h.html#a2ca8a6ecda1fc43a400b80dc26a35184">MAX_DOORS</a>]</td>
+          <td class="memname"><a class="el" href="types_8h.html#a540adf730786e330e6526c2552157e82">t_door</a> s_data::doors[<a class="el" href="includes_2config_8h.html#a2ca8a6ecda1fc43a400b80dc26a35184">MAX_DOORS</a>]</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -648,6 +650,20 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">int s_data::intro_sound_id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aac49de1f765d61a203c6b39c1ad458bf" name="aac49de1f765d61a203c6b39c1ad458bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac49de1f765d61a203c6b39c1ad458bf">&#9670;&#160;</a></span>is_mt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool s_data::is_mt</td>
         </tr>
       </table>
 </div><div class="memdoc">

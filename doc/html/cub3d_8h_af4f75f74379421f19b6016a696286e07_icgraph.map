@@ -1,21 +1,28 @@
 <map id="init_dda" name="init_dda">
-<area shape="rect" id="Node000001" title="Computes the initial values for the DDA (Digital Differential Analyzer) algorithm." alt="" coords="982,55,1048,80"/>
-<area shape="rect" id="Node000002" href="$setup__ray_8c.html#a84a71e8cf93c2791b11e38f16b10bec9" title=" " alt="" coords="855,55,934,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="966,70,934,70,934,65,966,65"/>
-<area shape="rect" id="Node000003" href="$render__3d_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="701,55,807,80"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="840,70,808,70,808,65,840,65"/>
-<area shape="rect" id="Node000004" href="$draw__floor__ceiling_8c.html#a7452eeac06619134630737d59f05ce1e" title=" " alt="" coords="528,55,653,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="685,70,653,70,653,65,685,65"/>
-<area shape="rect" id="Node000005" href="$render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="401,55,480,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="512,70,480,70,480,65,512,65"/>
-<area shape="rect" id="Node000006" href="$key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="268,55,353,80"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="386,70,354,70,354,65,386,65"/>
-<area shape="rect" id="Node000007" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="143,55,220,80"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="253,70,221,70,221,65,253,65"/>
-<area shape="rect" id="Node000008" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="25,5,75,31"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="130,51,74,30,76,25,132,46"/>
-<area shape="rect" id="Node000009" href="$platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="25,55,75,80"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="127,70,75,70,75,65,127,65"/>
-<area shape="rect" id="Node000010" href="$reset__game_8c.html#acbe4b1f91ec620d6bab6d7c7eeeebc16" title=" " alt="" coords="5,104,95,130"/>
-<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="132,89,87,106,85,101,130,84"/>
+<area shape="rect" id="Node000001" title="Computes the initial values for the DDA (Digital Differential Analyzer) algorithm." alt="" coords="1298,55,1365,80"/>
+<area shape="rect" id="Node000002" href="$setup__ray_8c.html#a84a71e8cf93c2791b11e38f16b10bec9" title=" " alt="" coords="1172,55,1250,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1283,70,1251,70,1251,65,1283,65"/>
+<area shape="rect" id="Node000003" href="$render__3d_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="1018,55,1124,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1156,70,1124,70,1124,65,1156,65"/>
+<area shape="rect" id="Node000004" href="$render__walls__mt_8c.html#a81787d3666995eb1db2aec58259992ac" title=" " alt="" coords="842,55,970,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1002,70,970,70,970,65,1002,65"/>
+<area shape="rect" id="Node000005" href="$threads__prepare_8c.html#ae5b4f81d37c71e99bad2578c071abd4e" title=" " alt="" coords="697,29,789,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="827,58,789,52,790,47,827,53"/>
+<area shape="rect" id="Node000013" href="$render__walls__mt_8c.html#a8b61305004ca1682202253bd332b17d2" title=" " alt="" coords="692,79,794,104"/>
+<area shape="poly" id="edge12_Node000004_Node000013" title=" " alt="" coords="827,82,795,87,794,81,827,76"/>
+<area shape="rect" id="Node000006" href="$render__walls__mt_8c.html#a3597b39de70c2a9975d44daf424a0551" title=" " alt="" coords="528,55,644,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="682,55,645,61,644,56,681,49"/>
+<area shape="rect" id="Node000007" href="$render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="401,55,480,80"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="512,70,480,70,480,65,512,65"/>
+<area shape="rect" id="Node000008" href="$key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="268,55,353,80"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="386,70,354,70,354,65,386,65"/>
+<area shape="rect" id="Node000009" href="$key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="143,55,220,80"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="253,70,221,70,221,65,253,65"/>
+<area shape="rect" id="Node000010" href="$src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="25,5,75,31"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="130,51,74,30,76,25,132,46"/>
+<area shape="rect" id="Node000011" href="$platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="25,55,75,80"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="127,70,75,70,75,65,127,65"/>
+<area shape="rect" id="Node000012" href="$reset__game_8c.html#acbe4b1f91ec620d6bab6d7c7eeeebc16" title=" " alt="" coords="5,104,95,130"/>
+<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="132,89,87,106,85,101,130,84"/>
+<area shape="poly" id="edge13_Node000013_Node000006" title=" " alt="" coords="676,84,644,79,645,74,677,79"/>
 </map>

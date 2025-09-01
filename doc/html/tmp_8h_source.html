@@ -91,28 +91,41 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">tmp.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="tmp_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef TMP_H</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor"># define TMP_H</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor"># include &quot;<a class="code" href="my__dr__wav_8h.html">../dr_wave/my_dr_wav.h</a>&quot;</span></div>
-<div class="foldopen" id="foldopen00004" data-start="{" data-end="};">
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno"><a class="line" href="structe__tmp.html">    4</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structe__tmp.html">e_tmp</a></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>{</div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="structe__tmp.html#a7716c464e42cd02a0f4afbaf9064ec5a">    6</a></span>    <span class="keywordtype">void</span>    *<a class="code hl_variable" href="structe__tmp.html#a7716c464e42cd02a0f4afbaf9064ec5a">audio_data</a>;</div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno"><a class="line" href="structe__tmp.html#a0e8d9aa844200ed7f2e95a0cd3961b1f">    7</a></span>    <a class="code hl_typedef" href="al_8h.html#a715098c13211f3570a9288a27f87fdfa">ALenum</a>    <a class="code hl_variable" href="structe__tmp.html#a0e8d9aa844200ed7f2e95a0cd3961b1f">format</a>;</div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="structe__tmp.html#a8b30cb025c0c0d2fee4bb5406d3367e6">    8</a></span>    <a class="code hl_typedef" href="al_8h.html#ab966c4d5d554fee3ae4e5c7774e83c7e">ALsizei</a>  <a class="code hl_variable" href="structe__tmp.html#a8b30cb025c0c0d2fee4bb5406d3367e6">frequency</a>;</div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="structe__tmp.html#a346aa5faf57843fee98357e8ffb5a85f">    9</a></span>    <a class="code hl_typedef" href="al_8h.html#ab966c4d5d554fee3ae4e5c7774e83c7e">ALsizei</a>  <a class="code hl_variable" href="structe__tmp.html#a346aa5faf57843fee98357e8ffb5a85f">size</a>;</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="tmp_8h.html#a47f83c9528e2298e4c5af3fda4877ec2">   10</a></span>}   <a class="code hl_typedef" href="tmp_8h.html#a47f83c9528e2298e4c5af3fda4877ec2">t_tmp</a>;</div>
+<a href="tmp_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/* ************************************************************************** */</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/*                                                                            */</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/*                                                        :::      ::::::::   */</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/*   tmp.h                                              :+:      :+:    :+:   */</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/*                                                    +:+ +:+         +:+     */</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">/*   By: raphalme &lt;raphalme@student.42.fr&gt;          +#+  +:+       +#+        */</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">/*                                                +#+#+#+#+#+   +#+           */</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">/*   Created: 2025/08/26 00:39:38 by raphalme          #+#    #+#             */</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">/*   Updated: 2025/08/26 00:39:56 by raphalme         ###   ########.fr       */</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">/*                                                                            */</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">/* ************************************************************************** */</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#ifndef TMP_H</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor"># define TMP_H</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor"># include &quot;<a class="code" href="my__dr__wav_8h.html">../dr_wave/my_dr_wav.h</a>&quot;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="structe__tmp.html">   17</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code hl_struct" href="structe__tmp.html">e_tmp</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structe__tmp.html#a7716c464e42cd02a0f4afbaf9064ec5a">   19</a></span>    <span class="keywordtype">void</span>    *<a class="code hl_variable" href="structe__tmp.html#a7716c464e42cd02a0f4afbaf9064ec5a">audio_data</a>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structe__tmp.html#a0e8d9aa844200ed7f2e95a0cd3961b1f">   20</a></span>    <a class="code hl_typedef" href="al_8h.html#a715098c13211f3570a9288a27f87fdfa">ALenum</a>    <a class="code hl_variable" href="structe__tmp.html#a0e8d9aa844200ed7f2e95a0cd3961b1f">format</a>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="structe__tmp.html#a8b30cb025c0c0d2fee4bb5406d3367e6">   21</a></span>    <a class="code hl_typedef" href="al_8h.html#ab966c4d5d554fee3ae4e5c7774e83c7e">ALsizei</a>  <a class="code hl_variable" href="structe__tmp.html#a8b30cb025c0c0d2fee4bb5406d3367e6">frequency</a>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structe__tmp.html#a346aa5faf57843fee98357e8ffb5a85f">   22</a></span>    <a class="code hl_typedef" href="al_8h.html#ab966c4d5d554fee3ae4e5c7774e83c7e">ALsizei</a>  <a class="code hl_variable" href="structe__tmp.html#a346aa5faf57843fee98357e8ffb5a85f">size</a>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="tmp_8h.html#a47f83c9528e2298e4c5af3fda4877ec2">   23</a></span>}   <a class="code hl_typedef" href="tmp_8h.html#a47f83c9528e2298e4c5af3fda4877ec2">t_tmp</a>;</div>
 </div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#endif</span></div>
 <div class="ttc" id="aal_8h_html_a715098c13211f3570a9288a27f87fdfa"><div class="ttname"><a href="al_8h.html#a715098c13211f3570a9288a27f87fdfa">ALenum</a></div><div class="ttdeci">int ALenum</div><div class="ttdef"><b>Definition</b> al.h:85</div></div>
 <div class="ttc" id="aal_8h_html_ab966c4d5d554fee3ae4e5c7774e83c7e"><div class="ttname"><a href="al_8h.html#ab966c4d5d554fee3ae4e5c7774e83c7e">ALsizei</a></div><div class="ttdeci">int ALsizei</div><div class="ttdef"><b>Definition</b> al.h:82</div></div>
 <div class="ttc" id="amy__dr__wav_8h_html"><div class="ttname"><a href="my__dr__wav_8h.html">my_dr_wav.h</a></div></div>
-<div class="ttc" id="astructe__tmp_html"><div class="ttname"><a href="structe__tmp.html">e_tmp</a></div><div class="ttdef"><b>Definition</b> tmp.h:5</div></div>
-<div class="ttc" id="astructe__tmp_html_a0e8d9aa844200ed7f2e95a0cd3961b1f"><div class="ttname"><a href="structe__tmp.html#a0e8d9aa844200ed7f2e95a0cd3961b1f">e_tmp::format</a></div><div class="ttdeci">ALenum format</div><div class="ttdef"><b>Definition</b> tmp.h:7</div></div>
-<div class="ttc" id="astructe__tmp_html_a346aa5faf57843fee98357e8ffb5a85f"><div class="ttname"><a href="structe__tmp.html#a346aa5faf57843fee98357e8ffb5a85f">e_tmp::size</a></div><div class="ttdeci">ALsizei size</div><div class="ttdef"><b>Definition</b> tmp.h:9</div></div>
-<div class="ttc" id="astructe__tmp_html_a7716c464e42cd02a0f4afbaf9064ec5a"><div class="ttname"><a href="structe__tmp.html#a7716c464e42cd02a0f4afbaf9064ec5a">e_tmp::audio_data</a></div><div class="ttdeci">void * audio_data</div><div class="ttdef"><b>Definition</b> tmp.h:6</div></div>
-<div class="ttc" id="astructe__tmp_html_a8b30cb025c0c0d2fee4bb5406d3367e6"><div class="ttname"><a href="structe__tmp.html#a8b30cb025c0c0d2fee4bb5406d3367e6">e_tmp::frequency</a></div><div class="ttdeci">ALsizei frequency</div><div class="ttdef"><b>Definition</b> tmp.h:8</div></div>
+<div class="ttc" id="astructe__tmp_html"><div class="ttname"><a href="structe__tmp.html">e_tmp</a></div><div class="ttdef"><b>Definition</b> tmp.h:18</div></div>
+<div class="ttc" id="astructe__tmp_html_a0e8d9aa844200ed7f2e95a0cd3961b1f"><div class="ttname"><a href="structe__tmp.html#a0e8d9aa844200ed7f2e95a0cd3961b1f">e_tmp::format</a></div><div class="ttdeci">ALenum format</div><div class="ttdef"><b>Definition</b> tmp.h:20</div></div>
+<div class="ttc" id="astructe__tmp_html_a346aa5faf57843fee98357e8ffb5a85f"><div class="ttname"><a href="structe__tmp.html#a346aa5faf57843fee98357e8ffb5a85f">e_tmp::size</a></div><div class="ttdeci">ALsizei size</div><div class="ttdef"><b>Definition</b> tmp.h:22</div></div>
+<div class="ttc" id="astructe__tmp_html_a7716c464e42cd02a0f4afbaf9064ec5a"><div class="ttname"><a href="structe__tmp.html#a7716c464e42cd02a0f4afbaf9064ec5a">e_tmp::audio_data</a></div><div class="ttdeci">void * audio_data</div><div class="ttdef"><b>Definition</b> tmp.h:19</div></div>
+<div class="ttc" id="astructe__tmp_html_a8b30cb025c0c0d2fee4bb5406d3367e6"><div class="ttname"><a href="structe__tmp.html#a8b30cb025c0c0d2fee4bb5406d3367e6">e_tmp::frequency</a></div><div class="ttdeci">ALsizei frequency</div><div class="ttdef"><b>Definition</b> tmp.h:21</div></div>
 <div class="ttc" id="atmp_8h_html_a47f83c9528e2298e4c5af3fda4877ec2"><div class="ttname"><a href="tmp_8h.html#a47f83c9528e2298e4c5af3fda4877ec2">t_tmp</a></div><div class="ttdeci">struct e_tmp t_tmp</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->

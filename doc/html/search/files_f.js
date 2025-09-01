@@ -21,7 +21,7 @@ var searchData=
   ['platform_5ftest_2ec_18',['platform_test.c',['../platform__test_8c.html',1,'']]],
   ['player_5fcollision_2ec_19',['player_collision.c',['../player__collision_8c.html',1,'']]],
   ['player_5fdebug_2ec_20',['player_debug.c',['../player__debug_8c.html',1,'']]],
-  ['player_5fmove_2ec_21',['player_move.c',['../player__move_8c.html',1,'']]],
+  ['player_5finit_2ec_21',['player_init.c',['../player__init_8c.html',1,'']]],
   ['player_5fmove_2eh_22',['player_move.h',['../player__move_8h.html',1,'']]],
   ['player_5fmove_5fbackward_2ec_23',['player_move_backward.c',['../player__move__backward_8c.html',1,'']]],
   ['player_5fmove_5fforward_2ec_24',['player_move_forward.c',['../player__move__forward_8c.html',1,'']]],
@@ -34,9 +34,12 @@ var searchData=
   ['portaudio_2ecpp_31',['portaudio.cpp',['../portaudio_8cpp.html',1,'']]],
   ['portaudio_2eh_32',['portaudio.h',['../portaudio_8h.html',1,'']]],
   ['pragmadefs_2eh_33',['pragmadefs.h',['../pragmadefs_8h.html',1,'']]],
-  ['project_5fstructure_2emd_34',['project_structure.md',['../project__structure_8md.html',1,'']]],
-  ['pshifter_2ecpp_35',['pshifter.cpp',['../effects_2pshifter_8cpp.html',1,'(Global Namespace)'],['../_2effects_2pshifter_8cpp.html',1,'(Global Namespace)']]],
-  ['pshifter_2ecpp_2eo_2ed_36',['pshifter.cpp.o.d',['../effects_2pshifter_8cpp_8o_8d.html',1,'(Global Namespace)'],['../_2effects_2pshifter_8cpp_8o_8d.html',1,'(Global Namespace)']]],
-  ['pulseaudio_2ecpp_37',['pulseaudio.cpp',['../pulseaudio_8cpp.html',1,'']]],
-  ['pulseaudio_2eh_38',['pulseaudio.h',['../pulseaudio_8h.html',1,'']]]
+  ['print_5fdouble_5fline_5f0dec_2ec_34',['print_double_line_0dec.c',['../print__double__line__0dec_8c.html',1,'']]],
+  ['print_5fdouble_5fline_5f2dec_2ec_35',['print_double_line_2dec.c',['../print__double__line__2dec_8c.html',1,'']]],
+  ['print_5fmap_5fdebug_2ec_36',['print_map_debug.c',['../print__map__debug_8c.html',1,'']]],
+  ['project_5fstructure_2emd_37',['project_structure.md',['../project__structure_8md.html',1,'']]],
+  ['pshifter_2ecpp_38',['pshifter.cpp',['../effects_2pshifter_8cpp.html',1,'(Global Namespace)'],['../_2effects_2pshifter_8cpp.html',1,'(Global Namespace)']]],
+  ['pshifter_2ecpp_2eo_2ed_39',['pshifter.cpp.o.d',['../effects_2pshifter_8cpp_8o_8d.html',1,'(Global Namespace)'],['../_2effects_2pshifter_8cpp_8o_8d.html',1,'(Global Namespace)']]],
+  ['pulseaudio_2ecpp_40',['pulseaudio.cpp',['../pulseaudio_8cpp.html',1,'']]],
+  ['pulseaudio_2eh_41',['pulseaudio.h',['../pulseaudio_8h.html',1,'']]]
 ];

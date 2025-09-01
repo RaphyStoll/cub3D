@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['i_0',['i',['../structs__point__in__rect__vars.html#aced231deb7ae2856b46ed38dd90e6cec',1,'s_point_in_rect_vars::i'],['../structs__bounds.html#a9037e82dfacae7ec3318ab591305c096',1,'s_bounds::i'],['../structEaxEffect_1_1State1.html#a9d0a82021cf644cf3cb6499db0c490e2',1,'EaxEffect::State1::i'],['../structEaxEffect_1_1State2.html#aae3bb5292d10318926ae751efdf8ea83',1,'EaxEffect::State2::i'],['../structEaxEffect_1_1State3.html#a4987ed6a1b1f56e8c4f46035155c44b5',1,'EaxEffect::State3::i'],['../structEaxEffect_1_1State4.html#a3a5178b040d6a3833f9b12f22b351bba',1,'EaxEffect::State4::i'],['../structt__arg.html#ada3b11f7006b76612c0b917d1d0a9541',1,'t_arg::i']]],
+  ['i_0',['i',['../structs__point__in__rect__vars.html#aced231deb7ae2856b46ed38dd90e6cec',1,'s_point_in_rect_vars::i'],['../structs__bounds.html#a9037e82dfacae7ec3318ab591305c096',1,'s_bounds::i'],['../structs__map__load.html#ab669adff5661202d5004bf383026f6a7',1,'s_map_load::i'],['../structs__player__char.html#a8a53d5937da80de7ec2be5ba46de0e92',1,'s_player_char::i'],['../structs__pxl__fade.html#a51dd4b07cb3b182d4ee3925d16e5b315',1,'s_pxl_fade::i'],['../structEaxEffect_1_1State1.html#a9d0a82021cf644cf3cb6499db0c490e2',1,'EaxEffect::State1::i'],['../structEaxEffect_1_1State2.html#aae3bb5292d10318926ae751efdf8ea83',1,'EaxEffect::State2::i'],['../structEaxEffect_1_1State3.html#a4987ed6a1b1f56e8c4f46035155c44b5',1,'EaxEffect::State3::i'],['../structEaxEffect_1_1State4.html#a3a5178b040d6a3833f9b12f22b351bba',1,'EaxEffect::State4::i'],['../structt__arg.html#ada3b11f7006b76612c0b917d1d0a9541',1,'t_arg::i']]],
   ['i64vals_1',['i64vals',['../source_8cpp.html#aa53f5037e44bc4f0dca5886deb174e7e',1,'source.cpp']]],
   ['id_2',['id',['../structs__sprite__config.html#adad458eddf3bb3df638d47755b1f3076',1,'s_sprite_config::id'],['../structdrwav__chunk__header.html#a85f1b4767eeb8eca97881fd69a2899d7',1,'drwav_chunk_header::id'],['../structdrwav__cue__point.html#a418150615b3a3b5622c3d82a311e5776',1,'drwav_cue_point::id'],['../structdrwav__unknown__metadata.html#a208d4f1abb0e77ea9a07154bc7daf22f',1,'drwav_unknown_metadata::id'],['../structALeffectslot.html#a3ea51840223d348f2ec91143bcf16c0b',1,'ALeffectslot::id'],['../structALbuffer.html#af5148a3512ee94cd21809ed8d6293539',1,'ALbuffer::id'],['../structALeffect.html#aaba6570b161690a4a76d9620a7d11b39',1,'ALeffect::id'],['../structALfilter.html#a1ef11c86d7923afe364b3ef8192b645e',1,'ALfilter::id'],['../structALsource.html#afc02b64feaabed4b10c37b065dca0052',1,'ALsource::id'],['../debug_8cpp.html#a983b1fea874daca19ec6c6e4340e8e4f',1,'id:&#160;debug.cpp']]],
   ['idecayhflimit_3',['iDecayHFLimit',['../structEFXEAXREVERBPROPERTIES.html#a454d6bbeaeaf108414712439d36679ff',1,'EFXEAXREVERBPROPERTIES']]],
@@ -17,7 +17,7 @@ var searchData=
   ['img_5flist_14',['img_list',['../structmlx__win__list__s.html#aaee18121ed172b99d1859e4ccd95bcbd',1,'mlx_win_list_s::img_list'],['../structmlx__ptr__s.html#a611d9e7023b649110d5ade8c6aa2b99e',1,'mlx_ptr_s::img_list']]],
   ['in_5fuse_15',['in_use',['../structs__blur__cache__entry.html#a1311d63f8a724e681ae9cce67e647440',1,'s_blur_cache_entry::in_use'],['../structs__sound__buffer.html#ae9d3555f761e10075102888ec7181f50',1,'s_sound_buffer::in_use'],['../structs__sound__source.html#afd837220cc4fce88c88246203d74b421',1,'s_sound_source::in_use']]],
   ['index_16',['Index',['../structBFChannelConfig.html#a65f6e5079a9b4fc7b1e276e48a6f1a22',1,'BFChannelConfig']]],
-  ['index_17',['index',['../structs__entity.html#a99133356ea8af2afe3388aa6d72d6f99',1,'s_entity']]],
+  ['index_17',['index',['../structs__entity.html#a99133356ea8af2afe3388aa6d72d6f99',1,'s_entity::index'],['../structs__cache__data.html#afa5fc7daf73fad52ee3f53e1c361fb41',1,'s_cache_data::index']]],
   ['info_5farch_18',['info_arch',['../CMakeCCompilerId_8c.html#a59647e99d304ed33b15cb284c27ed391',1,'info_arch:&#160;CMakeCCompilerId.c'],['../CMakeCXXCompilerId_8cpp.html#a59647e99d304ed33b15cb284c27ed391',1,'info_arch:&#160;CMakeCXXCompilerId.cpp']]],
   ['info_5fcompiler_19',['info_compiler',['../CMakeCCompilerId_8c.html#a4b0efeb7a5d59313986b3a0390f050f6',1,'info_compiler:&#160;CMakeCCompilerId.c'],['../CMakeCXXCompilerId_8cpp.html#a4b0efeb7a5d59313986b3a0390f050f6',1,'info_compiler:&#160;CMakeCXXCompilerId.cpp']]],
   ['info_5flanguage_5fextensions_5fdefault_20',['info_language_extensions_default',['../CMakeCCompilerId_8c.html#a0f46a8a39e09d9b803c4766904fd7e99',1,'info_language_extensions_default:&#160;CMakeCCompilerId.c'],['../CMakeCXXCompilerId_8cpp.html#a0f46a8a39e09d9b803c4766904fd7e99',1,'info_language_extensions_default:&#160;CMakeCXXCompilerId.cpp']]],
@@ -48,14 +48,15 @@ var searchData=
   ['is_5fcd_5fquality_45',['is_cd_quality',['../structs__wav__analysis.html#a56e0d1f60e6835224f1faf7df695cee2',1,'s_wav_analysis']]],
   ['is_5fgame_5foptimized_46',['is_game_optimized',['../structs__wav__analysis.html#a45629d511b35f798b479b4b67aba4403',1,'s_wav_analysis']]],
   ['is_5fhigh_5fres_47',['is_high_res',['../structs__wav__analysis.html#ac196104cffc0b250544a56ab2780658a',1,'s_wav_analysis']]],
-  ['is_5fspan_5fv_48',['is_span_v',['../namespaceal_1_1detail__.html#af9d1610a3128c7125f42b611a708ce7a',1,'al::detail_']]],
-  ['is_5fstd_5farray_5fv_49',['is_std_array_v',['../namespaceal_1_1detail__.html#a8daae3ddb4142445e474501307f654d8',1,'al::detail_']]],
-  ['is_5fvalid_5fcontainer_50',['is_valid_container',['../namespaceal_1_1detail__.html#af460d1c19dbd5baa9abd050e69d78d45',1,'al::detail_']]],
-  ['is_5fvalid_5fcontainer_5ftype_51',['is_valid_container_type',['../namespaceal_1_1detail__.html#a30c2fee9b3b7729b0af6390ab9ff05f2',1,'al::detail_']]],
-  ['isdead_52',['isdead',['../structs__death.html#adbb3f5450b4a7ae3568e9fa93733f6f8',1,'s_death']]],
-  ['isle_53',['isLE',['../structdrwav.html#ab8e9e5e7d356edf4de8dbcf5a343a201',1,'drwav']]],
-  ['issequentialwrite_54',['isSequentialWrite',['../structdrwav.html#a6e048af649de76096464bef56315f190',1,'drwav']]],
-  ['isunsigned_55',['isUnsigned',['../structdrwav.html#a80fd76b9c3c8db98a6f9676ab4192fa2',1,'drwav']]],
-  ['ival_56',['ival',['../unionu__value.html#a128cc59d391ff27065f2c2fcef68bf06',1,'u_value']]],
-  ['ivals_57',['ivals',['../source_8cpp.html#a7722dbd40daef31024444c5809735391',1,'source.cpp']]]
+  ['is_5fmt_48',['is_mt',['../structs__data.html#aac49de1f765d61a203c6b39c1ad458bf',1,'s_data']]],
+  ['is_5fspan_5fv_49',['is_span_v',['../namespaceal_1_1detail__.html#af9d1610a3128c7125f42b611a708ce7a',1,'al::detail_']]],
+  ['is_5fstd_5farray_5fv_50',['is_std_array_v',['../namespaceal_1_1detail__.html#a8daae3ddb4142445e474501307f654d8',1,'al::detail_']]],
+  ['is_5fvalid_5fcontainer_51',['is_valid_container',['../namespaceal_1_1detail__.html#af460d1c19dbd5baa9abd050e69d78d45',1,'al::detail_']]],
+  ['is_5fvalid_5fcontainer_5ftype_52',['is_valid_container_type',['../namespaceal_1_1detail__.html#a30c2fee9b3b7729b0af6390ab9ff05f2',1,'al::detail_']]],
+  ['isdead_53',['isdead',['../structs__death.html#adbb3f5450b4a7ae3568e9fa93733f6f8',1,'s_death']]],
+  ['isle_54',['isLE',['../structdrwav.html#ab8e9e5e7d356edf4de8dbcf5a343a201',1,'drwav']]],
+  ['issequentialwrite_55',['isSequentialWrite',['../structdrwav.html#a6e048af649de76096464bef56315f190',1,'drwav']]],
+  ['isunsigned_56',['isUnsigned',['../structdrwav.html#a80fd76b9c3c8db98a6f9676ab4192fa2',1,'drwav']]],
+  ['ival_57',['ival',['../unionu__value.html#a128cc59d391ff27065f2c2fcef68bf06',1,'u_value']]],
+  ['ivals_58',['ivals',['../source_8cpp.html#a7722dbd40daef31024444c5809735391',1,'source.cpp']]]
 ];

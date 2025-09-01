@@ -12,7 +12,7 @@ var searchData=
   ['test_5fsingle_5fchar_9',['test_single_char',['../test__ft__strlen_8c.html#aed19463a398b051b49c336e4ba1c66f5',1,'test_ft_strlen.c']]],
   ['test_5fspaces_5fonly_10',['test_spaces_only',['../test__ft__strlen_8c.html#a01a745ad1a8d842e9c69d6ffc89b5a13',1,'test_ft_strlen.c']]],
   ['test_5fstrlen_5fcase_11',['test_strlen_case',['../test__ft__strlen_8c.html#a8de09d22042b454a9c26fcbded3ca5ba',1,'test_ft_strlen.c']]],
-  ['textures_5floader_12',['textures_loader',['../map__parser_8c.html#a203e837b91b3affd0e635ad4c446a00b',1,'map_parser.c']]],
+  ['textures_5floader_12',['textures_loader',['../cub3d_8h.html#a9ca0914bdcbebd8413d3a3cfaecd8098',1,'textures_loader(t_data *data):&#160;map_parser_2.c'],['../map__parser__2_8c.html#a9ca0914bdcbebd8413d3a3cfaecd8098',1,'textures_loader(t_data *data):&#160;map_parser_2.c']]],
   ['to_5faddress_13',['to_address',['../namespaceal.html#a6856df7f4e3f4243886be65054445d03',1,'al::to_address(T *p) noexcept'],['../namespaceal.html#a5100792e156302ae2f495a1f8bb5344f',1,'al::to_address(const T &amp;p) noexcept']]],
   ['to_5funderlying_14',['to_underlying',['../namespaceal.html#a49766c13ec1f2908508c4a549decc9aa',1,'al']]],
   ['toggle_5fdoor_15',['toggle_door',['../cub3d_8h.html#a95af5d0dde1acb4f6190497ab617f09e',1,'toggle_door(t_data *data):&#160;doors_utils.c'],['../doors__utils_8c.html#a95af5d0dde1acb4f6190497ab617f09e',1,'toggle_door(t_data *data):&#160;doors_utils.c']]],

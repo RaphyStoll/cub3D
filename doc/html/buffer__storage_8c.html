@@ -198,9 +198,9 @@ Functions</h2></td></tr>
 <div class="ttc" id="abuffer__storage_8c_html_a3e4cccaba8b9c0c5520f7c02b232e9b4"><div class="ttname"><a href="#a3e4cccaba8b9c0c5520f7c02b232e9b4">free_audio_data_if_needed</a></div><div class="ttdeci">static void free_audio_data_if_needed(t_buffer_data *buf_data)</div><div class="ttdoc">Free audio data if it exists.</div><div class="ttdef"><b>Definition</b> buffer_storage.c:87</div></div>
 <div class="ttc" id="abuffer__storage_8c_html_a8564e3a90ebe482df6886fed07676208"><div class="ttname"><a href="#a8564e3a90ebe482df6886fed07676208">set_buffer_loaded_state</a></div><div class="ttdeci">static void set_buffer_loaded_state(t_sound_buffer *buffer, ALuint buffer_id)</div><div class="ttdoc">Set buffer loaded state and ID.</div><div class="ttdef"><b>Definition</b> buffer_storage.c:77</div></div>
 <div class="ttc" id="abuffer__storage_8c_html_ab0c3d819e408ec5544dc4959d9834615"><div class="ttname"><a href="#ab0c3d819e408ec5544dc4959d9834615">duplicate_file_path</a></div><div class="ttdeci">static bool duplicate_file_path(t_sound_buffer *buffer, const char *file_path)</div><div class="ttdoc">Duplicate file path string for buffer storage.</div><div class="ttdef"><b>Definition</b> buffer_storage.c:61</div></div>
-<div class="ttc" id="astructs__audio__system_html_a17433fd0e000d01bf0ef310d6b58cc56"><div class="ttname"><a href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">s_audio_system::buffers</a></div><div class="ttdeci">t_sound_buffer * buffers</div><div class="ttdef"><b>Definition</b> audio_types.h:89</div></div>
-<div class="ttc" id="astructs__buffer__data_html_aa14feb713aa2f501a5b9acf5df8f758a"><div class="ttname"><a href="structs__buffer__data.html#aa14feb713aa2f501a5b9acf5df8f758a">s_buffer_data::buffer_id</a></div><div class="ttdeci">ALuint buffer_id</div><div class="ttdef"><b>Definition</b> audio_types.h:74</div></div>
-<div class="ttc" id="astructs__buffer__data_html_ad90e409f70a6c34ff654b2e1367d084f"><div class="ttname"><a href="structs__buffer__data.html#ad90e409f70a6c34ff654b2e1367d084f">s_buffer_data::file_path</a></div><div class="ttdeci">char * file_path</div><div class="ttdef"><b>Definition</b> audio_types.h:76</div></div>
+<div class="ttc" id="astructs__audio__system_html_a17433fd0e000d01bf0ef310d6b58cc56"><div class="ttname"><a href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">s_audio_system::buffers</a></div><div class="ttdeci">t_sound_buffer * buffers</div><div class="ttdef"><b>Definition</b> audio_types.h:96</div></div>
+<div class="ttc" id="astructs__buffer__data_html_aa14feb713aa2f501a5b9acf5df8f758a"><div class="ttname"><a href="structs__buffer__data.html#aa14feb713aa2f501a5b9acf5df8f758a">s_buffer_data::buffer_id</a></div><div class="ttdeci">ALuint buffer_id</div><div class="ttdef"><b>Definition</b> audio_types.h:81</div></div>
+<div class="ttc" id="astructs__buffer__data_html_ad90e409f70a6c34ff654b2e1367d084f"><div class="ttname"><a href="structs__buffer__data.html#ad90e409f70a6c34ff654b2e1367d084f">s_buffer_data::file_path</a></div><div class="ttdeci">char * file_path</div><div class="ttdef"><b>Definition</b> audio_types.h:83</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -586,7 +586,7 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   92</span>        buf_data-&gt;<a class="code hl_variable" href="structs__buffer__data.html#a2da98e5a72100e40b0f4463fb35fccf8">audio_data</a> = NULL;</div>
 <div class="line"><span class="lineno">   93</span>    }</div>
 <div class="line"><span class="lineno">   94</span>}</div>
-<div class="ttc" id="astructs__buffer__data_html_a2da98e5a72100e40b0f4463fb35fccf8"><div class="ttname"><a href="structs__buffer__data.html#a2da98e5a72100e40b0f4463fb35fccf8">s_buffer_data::audio_data</a></div><div class="ttdeci">char * audio_data</div><div class="ttdef"><b>Definition</b> audio_types.h:75</div></div>
+<div class="ttc" id="astructs__buffer__data_html_a2da98e5a72100e40b0f4463fb35fccf8"><div class="ttname"><a href="structs__buffer__data.html#a2da98e5a72100e40b0f4463fb35fccf8">s_buffer_data::audio_data</a></div><div class="ttdeci">char * audio_data</div><div class="ttdef"><b>Definition</b> audio_types.h:82</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -707,7 +707,7 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno">   51</span>    <span class="keywordflow">if</span> (slot == audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#ad468894933221a9c3a82b200ff953c0b">buffer_count</a>)</div>
 <div class="line"><span class="lineno">   52</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#ad468894933221a9c3a82b200ff953c0b">buffer_count</a>++;</div>
 <div class="line"><span class="lineno">   53</span>}</div>
-<div class="ttc" id="astructs__audio__system_html_ad468894933221a9c3a82b200ff953c0b"><div class="ttname"><a href="structs__audio__system.html#ad468894933221a9c3a82b200ff953c0b">s_audio_system::buffer_count</a></div><div class="ttdeci">int buffer_count</div><div class="ttdef"><b>Definition</b> audio_types.h:94</div></div>
+<div class="ttc" id="astructs__audio__system_html_ad468894933221a9c3a82b200ff953c0b"><div class="ttname"><a href="structs__audio__system.html#ad468894933221a9c3a82b200ff953c0b">s_audio_system::buffer_count</a></div><div class="ttdeci">int buffer_count</div><div class="ttdef"><b>Definition</b> audio_types.h:101</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

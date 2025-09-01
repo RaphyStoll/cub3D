@@ -13,11 +13,12 @@ var searchData=
   ['update_5fbuffer_5fcount_10',['update_buffer_count',['../buffer__storage_8c.html#a0333f3e6f109ed21cd6f467db84d367d',1,'buffer_storage.c']]],
   ['update_5fdoors_11',['update_doors',['../cub3d_8h.html#ad33fb9058ae43ceb90c130841a95cddf',1,'cub3d.h']]],
   ['update_5fsource_5fstate_12',['update_source_state',['../audio__playback_8c.html#af634b32f35095359deb7206b01d0e0aa',1,'audio_playback.c']]],
-  ['updatealleffectslotprops_13',['UpdateAllEffectSlotProps',['../auxeffectslot_8h.html#a90a301da77eefc60ad71a9545a8c240d',1,'auxeffectslot.h']]],
-  ['updateallsourceprops_14',['UpdateAllSourceProps',['../source_8cpp.html#a543d6b90beeddb283d16ab9c341ba513',1,'UpdateAllSourceProps(ALCcontext *context):&#160;source.cpp'],['../source_8h.html#a543d6b90beeddb283d16ab9c341ba513',1,'UpdateAllSourceProps(ALCcontext *context):&#160;source.cpp']]],
-  ['updatecontextprops_15',['UpdateContextProps',['../state_8cpp.html#a667c27034ae12d98f2268b4555579ee5',1,'UpdateContextProps(ALCcontext *context):&#160;state.cpp'],['../alc_2context_8h.html#a667c27034ae12d98f2268b4555579ee5',1,'UpdateContextProps(ALCcontext *context):&#160;state.cpp']]],
-  ['updatelistenerandeffects_16',['UpdateListenerAndEffects',['../almultireverb_8c.html#a69330e48c0f71fdbf5affdd4062e46f4',1,'almultireverb.c']]],
-  ['updateplayer_17',['UpdatePlayer',['../alconvolve_8c.html#a22ecac93d0e84e07766a2fb6262b8d5e',1,'UpdatePlayer(StreamPlayer *player):&#160;alconvolve.c'],['../alstream_8c.html#a22ecac93d0e84e07766a2fb6262b8d5e',1,'UpdatePlayer(StreamPlayer *player):&#160;alstream.c']]],
-  ['updateprops_18',['UpdateProps',['../state_8cpp.html#a869b9912ba8600fd42bdac349fc5a074',1,'state.cpp']]],
-  ['updateprops_19',['updateProps',['../structALeffectslot.html#a25c14c7da78e282a59af9f975c83c406',1,'ALeffectslot']]]
+  ['update_5fwall_5fdistances_13',['update_wall_distances',['../perform__dda_8c.html#a1210d1ddbdeeba6380c4210853c50f7d',1,'perform_dda.c']]],
+  ['updatealleffectslotprops_14',['UpdateAllEffectSlotProps',['../auxeffectslot_8h.html#a90a301da77eefc60ad71a9545a8c240d',1,'auxeffectslot.h']]],
+  ['updateallsourceprops_15',['UpdateAllSourceProps',['../source_8cpp.html#a543d6b90beeddb283d16ab9c341ba513',1,'UpdateAllSourceProps(ALCcontext *context):&#160;source.cpp'],['../source_8h.html#a543d6b90beeddb283d16ab9c341ba513',1,'UpdateAllSourceProps(ALCcontext *context):&#160;source.cpp']]],
+  ['updatecontextprops_16',['UpdateContextProps',['../state_8cpp.html#a667c27034ae12d98f2268b4555579ee5',1,'UpdateContextProps(ALCcontext *context):&#160;state.cpp'],['../alc_2context_8h.html#a667c27034ae12d98f2268b4555579ee5',1,'UpdateContextProps(ALCcontext *context):&#160;state.cpp']]],
+  ['updatelistenerandeffects_17',['UpdateListenerAndEffects',['../almultireverb_8c.html#a69330e48c0f71fdbf5affdd4062e46f4',1,'almultireverb.c']]],
+  ['updateplayer_18',['UpdatePlayer',['../alconvolve_8c.html#a22ecac93d0e84e07766a2fb6262b8d5e',1,'UpdatePlayer(StreamPlayer *player):&#160;alconvolve.c'],['../alstream_8c.html#a22ecac93d0e84e07766a2fb6262b8d5e',1,'UpdatePlayer(StreamPlayer *player):&#160;alstream.c']]],
+  ['updateprops_19',['UpdateProps',['../state_8cpp.html#a869b9912ba8600fd42bdac349fc5a074',1,'state.cpp']]],
+  ['updateprops_20',['updateProps',['../structALeffectslot.html#a25c14c7da78e282a59af9f975c83c406',1,'ALeffectslot']]]
 ];

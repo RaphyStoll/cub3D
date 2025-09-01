@@ -176,38 +176,38 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if all files analyzed successfully </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">   59</span>{</div>
-<div class="line"><span class="lineno">   60</span>    <a class="code hl_typedef" href="my__dr__wav_8h.html#adcbd3b045312752b0d413d348293123a">t_wav_analysis</a>    *analysis;</div>
-<div class="line"><span class="lineno">   61</span>    <span class="keywordtype">int</span>             i;</div>
-<div class="line"><span class="lineno">   62</span>    <span class="keywordtype">int</span>             optimized_count;</div>
-<div class="line"><span class="lineno">   63</span>    <span class="keywordtype">double</span>          total_size;</div>
-<div class="line"><span class="lineno">   64</span> </div>
-<div class="line"><span class="lineno">   65</span>    <span class="keywordflow">if</span> (!filepaths || <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a> &lt;= 0)</div>
-<div class="line"><span class="lineno">   66</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   67</span>    optimized_count = 0;</div>
-<div class="line"><span class="lineno">   68</span>    total_size = 0.0;</div>
-<div class="line"><span class="lineno">   69</span>    i = 0;</div>
-<div class="line"><span class="lineno">   70</span>    <span class="keywordflow">while</span> (i &lt; <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>)</div>
-<div class="line"><span class="lineno">   71</span>    {</div>
-<div class="line"><span class="lineno">   72</span>        analysis = <a class="code hl_function" href="dr__wav__file__analyser_8c.html#a35e62b61b4254b0fa46386cd9d0ede91">drwav_analyze_file</a>(filepaths[i]);</div>
-<div class="line"><span class="lineno">   73</span>        <span class="keywordflow">if</span> (analysis)</div>
-<div class="line"><span class="lineno">   74</span>        {</div>
-<div class="line"><span class="lineno">   75</span>            <a class="code hl_function" href="#abfef065256dcfcc037ba7e5d56249deb">drwav_print_summary</a>(analysis);</div>
-<div class="line"><span class="lineno">   76</span>            <span class="keywordflow">if</span> (analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a45629d511b35f798b479b4b67aba4403">is_game_optimized</a>)</div>
-<div class="line"><span class="lineno">   77</span>                optimized_count++;</div>
-<div class="line"><span class="lineno">   78</span>            total_size += analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a8953b6fa29b9a50841ff1a0edbe4426d">file_size_mb</a>;</div>
-<div class="line"><span class="lineno">   79</span>            <a class="code hl_function" href="analysis__free_8c.html#af18bd7d21921d2d2842d15792e8395af">drwav_free_analysis</a>(analysis);</div>
-<div class="line"><span class="lineno">   80</span>        }</div>
-<div class="line"><span class="lineno">   81</span>        i++;</div>
-<div class="line"><span class="lineno">   82</span>    }</div>
-<div class="line"><span class="lineno">   83</span>    <a class="code hl_function" href="#a335f2158fb661a4f6d0bf8e78b1472d8">print</a>(optimized_count, <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>, total_size);</div>
-<div class="line"><span class="lineno">   84</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">   85</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   67</span>{</div>
+<div class="line"><span class="lineno">   68</span>    <a class="code hl_typedef" href="my__dr__wav_8h.html#adcbd3b045312752b0d413d348293123a">t_wav_analysis</a>    *analysis;</div>
+<div class="line"><span class="lineno">   69</span>    <span class="keywordtype">int</span>             i;</div>
+<div class="line"><span class="lineno">   70</span>    <span class="keywordtype">int</span>             optimized_count;</div>
+<div class="line"><span class="lineno">   71</span>    <span class="keywordtype">double</span>          total_size;</div>
+<div class="line"><span class="lineno">   72</span> </div>
+<div class="line"><span class="lineno">   73</span>    <span class="keywordflow">if</span> (!filepaths || <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a> &lt;= 0)</div>
+<div class="line"><span class="lineno">   74</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">   75</span>    optimized_count = 0;</div>
+<div class="line"><span class="lineno">   76</span>    total_size = 0.0;</div>
+<div class="line"><span class="lineno">   77</span>    i = 0;</div>
+<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">while</span> (i &lt; <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>)</div>
+<div class="line"><span class="lineno">   79</span>    {</div>
+<div class="line"><span class="lineno">   80</span>        analysis = <a class="code hl_function" href="dr__wav__file__analyser_8c.html#a35e62b61b4254b0fa46386cd9d0ede91">drwav_analyze_file</a>(filepaths[i]);</div>
+<div class="line"><span class="lineno">   81</span>        <span class="keywordflow">if</span> (analysis)</div>
+<div class="line"><span class="lineno">   82</span>        {</div>
+<div class="line"><span class="lineno">   83</span>            <a class="code hl_function" href="#abfef065256dcfcc037ba7e5d56249deb">drwav_print_summary</a>(analysis);</div>
+<div class="line"><span class="lineno">   84</span>            <span class="keywordflow">if</span> (analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a45629d511b35f798b479b4b67aba4403">is_game_optimized</a>)</div>
+<div class="line"><span class="lineno">   85</span>                optimized_count++;</div>
+<div class="line"><span class="lineno">   86</span>            total_size += analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a8953b6fa29b9a50841ff1a0edbe4426d">file_size_mb</a>;</div>
+<div class="line"><span class="lineno">   87</span>            <a class="code hl_function" href="analysis__free_8c.html#af18bd7d21921d2d2842d15792e8395af">drwav_free_analysis</a>(analysis);</div>
+<div class="line"><span class="lineno">   88</span>        }</div>
+<div class="line"><span class="lineno">   89</span>        i++;</div>
+<div class="line"><span class="lineno">   90</span>    }</div>
+<div class="line"><span class="lineno">   91</span>    <a class="code hl_function" href="#a335f2158fb661a4f6d0bf8e78b1472d8">print</a>(optimized_count, <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>, total_size);</div>
+<div class="line"><span class="lineno">   92</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">   93</span>}</div>
 <div class="ttc" id="aanalysis__free_8c_html_af18bd7d21921d2d2842d15792e8395af"><div class="ttname"><a href="analysis__free_8c.html#af18bd7d21921d2d2842d15792e8395af">drwav_free_analysis</a></div><div class="ttdeci">void drwav_free_analysis(t_wav_analysis *analysis)</div><div class="ttdoc">Free analysis structure and its allocated memory.</div><div class="ttdef"><b>Definition</b> analysis_free.c:21</div></div>
 <div class="ttc" id="adebug_8cpp_html_aa0c623d20cdbc427eb21080306868179"><div class="ttname"><a href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a></div><div class="ttdeci">FORCE_ALIGN ALenum ALenum ALenum ALsizei count</div><div class="ttdef"><b>Definition</b> debug.cpp:293</div></div>
-<div class="ttc" id="adr__wav__analyser_8c_html_a335f2158fb661a4f6d0bf8e78b1472d8"><div class="ttname"><a href="#a335f2158fb661a4f6d0bf8e78b1472d8">print</a></div><div class="ttdeci">static void print(int optimized_count, int count, int total_size)</div><div class="ttdef"><b>Definition</b> dr_wav_analyser.c:87</div></div>
-<div class="ttc" id="adr__wav__analyser_8c_html_abfef065256dcfcc037ba7e5d56249deb"><div class="ttname"><a href="#abfef065256dcfcc037ba7e5d56249deb">drwav_print_summary</a></div><div class="ttdeci">void drwav_print_summary(const t_wav_analysis *analysis)</div><div class="ttdef"><b>Definition</b> dr_wav_analyser.c:102</div></div>
-<div class="ttc" id="adr__wav__file__analyser_8c_html_a35e62b61b4254b0fa46386cd9d0ede91"><div class="ttname"><a href="dr__wav__file__analyser_8c.html#a35e62b61b4254b0fa46386cd9d0ede91">drwav_analyze_file</a></div><div class="ttdeci">t_wav_analysis * drwav_analyze_file(const char *filepath)</div><div class="ttdoc">Analyze a WAV file and return detailed information.</div><div class="ttdef"><b>Definition</b> dr_wav_file_analyser.c:29</div></div>
+<div class="ttc" id="adr__wav__analyser_8c_html_a335f2158fb661a4f6d0bf8e78b1472d8"><div class="ttname"><a href="#a335f2158fb661a4f6d0bf8e78b1472d8">print</a></div><div class="ttdeci">static void print(int optimized_count, int count, int total_size)</div><div class="ttdef"><b>Definition</b> dr_wav_analyser.c:95</div></div>
+<div class="ttc" id="adr__wav__analyser_8c_html_abfef065256dcfcc037ba7e5d56249deb"><div class="ttname"><a href="#abfef065256dcfcc037ba7e5d56249deb">drwav_print_summary</a></div><div class="ttdeci">void drwav_print_summary(const t_wav_analysis *analysis)</div><div class="ttdef"><b>Definition</b> dr_wav_analyser.c:116</div></div>
+<div class="ttc" id="adr__wav__file__analyser_8c_html_a35e62b61b4254b0fa46386cd9d0ede91"><div class="ttname"><a href="dr__wav__file__analyser_8c.html#a35e62b61b4254b0fa46386cd9d0ede91">drwav_analyze_file</a></div><div class="ttdeci">t_wav_analysis * drwav_analyze_file(const char *filepath)</div><div class="ttdoc">Analyze a WAV file and return detailed information.</div><div class="ttdef"><b>Definition</b> dr_wav_file_analyser.c:33</div></div>
 <div class="ttc" id="amy__dr__wav_8h_html_adcbd3b045312752b0d413d348293123a"><div class="ttname"><a href="my__dr__wav_8h.html#adcbd3b045312752b0d413d348293123a">t_wav_analysis</a></div><div class="ttdeci">struct s_wav_analysis t_wav_analysis</div></div>
 <div class="ttc" id="astructs__wav__analysis_html_a45629d511b35f798b479b4b67aba4403"><div class="ttname"><a href="structs__wav__analysis.html#a45629d511b35f798b479b4b67aba4403">s_wav_analysis::is_game_optimized</a></div><div class="ttdeci">bool is_game_optimized</div><div class="ttdef"><b>Definition</b> my_dr_wav.h:46</div></div>
 <div class="ttc" id="astructs__wav__analysis_html_a8953b6fa29b9a50841ff1a0edbe4426d"><div class="ttname"><a href="structs__wav__analysis.html#a8953b6fa29b9a50841ff1a0edbe4426d">s_wav_analysis::file_size_mb</a></div><div class="ttdeci">double file_size_mb</div><div class="ttdef"><b>Definition</b> my_dr_wav.h:43</div></div>
@@ -352,16 +352,16 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">  103</span>{</div>
-<div class="line"><span class="lineno">  104</span>    <span class="keywordflow">if</span> (!analysis)</div>
-<div class="line"><span class="lineno">  105</span>        return ;</div>
-<div class="line"><span class="lineno">  106</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;\n🎵 === Audio Collection Analysis ===\n\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  107</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;📁 %s | %s | %ux%u@%uHz | &quot;</span>,</div>
-<div class="line"><span class="lineno">  108</span>        analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a629b2fd1c7b9d895d544cf2d8a6e4470">filename</a>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a36947e0e80853c00b89162b2ef0c4d73">format_name</a>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">channels</a>,</div>
-<div class="line"><span class="lineno">  109</span>        analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a670987596d53689f8f6c126774522eb4">bits_per_sample</a>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ae23863c5f2f5489854b2ba9e0c4686f1">sample_rate</a>);</div>
-<div class="line"><span class="lineno">  110</span>    <a class="code hl_function" href="#ad7c94f838b4914c3aa23d7d1853db584">print_double_2dec</a>(analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a8953b6fa29b9a50841ff1a0edbe4426d">file_size_mb</a>);</div>
-<div class="line"><span class="lineno">  111</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;MB | %s\n&quot;</span>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#aab32930c93e5983046260c170c4179d8">quality_rating</a>);</div>
-<div class="line"><span class="lineno">  112</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">  117</span>{</div>
+<div class="line"><span class="lineno">  118</span>    <span class="keywordflow">if</span> (!analysis)</div>
+<div class="line"><span class="lineno">  119</span>        return ;</div>
+<div class="line"><span class="lineno">  120</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;\n🎵 === Audio Collection Analysis ===\n\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  121</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;📁 %s | %s | %ux%u@%uHz | &quot;</span>,</div>
+<div class="line"><span class="lineno">  122</span>        analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a629b2fd1c7b9d895d544cf2d8a6e4470">filename</a>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a36947e0e80853c00b89162b2ef0c4d73">format_name</a>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">channels</a>,</div>
+<div class="line"><span class="lineno">  123</span>        analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a670987596d53689f8f6c126774522eb4">bits_per_sample</a>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ae23863c5f2f5489854b2ba9e0c4686f1">sample_rate</a>);</div>
+<div class="line"><span class="lineno">  124</span>    <a class="code hl_function" href="#ad7c94f838b4914c3aa23d7d1853db584">print_double_2dec</a>(analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#a8953b6fa29b9a50841ff1a0edbe4426d">file_size_mb</a>);</div>
+<div class="line"><span class="lineno">  125</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;MB | %s\n&quot;</span>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#aab32930c93e5983046260c170c4179d8">quality_rating</a>);</div>
+<div class="line"><span class="lineno">  126</span>}</div>
 <div class="ttc" id="adr__wav__analyser_8c_html_ad7c94f838b4914c3aa23d7d1853db584"><div class="ttname"><a href="#ad7c94f838b4914c3aa23d7d1853db584">print_double_2dec</a></div><div class="ttdeci">static void print_double_2dec(double v)</div><div class="ttdef"><b>Definition</b> dr_wav_analyser.c:42</div></div>
 <div class="ttc" id="aft__debug_8h_html_aa9dce60b6115aff15d563fb64e7f834b"><div class="ttname"><a href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a></div><div class="ttdeci">int ft_dprintf(int fd, const char *format,...)</div><div class="ttdef"><b>Definition</b> ft_printf.c:81</div></div>
 <div class="ttc" id="astructs__wav__analysis_html_a36947e0e80853c00b89162b2ef0c4d73"><div class="ttname"><a href="structs__wav__analysis.html#a36947e0e80853c00b89162b2ef0c4d73">s_wav_analysis::format_name</a></div><div class="ttdeci">char * format_name</div><div class="ttdef"><b>Definition</b> my_dr_wav.h:51</div></div>
@@ -546,19 +546,25 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   88</span>{</div>
-<div class="line"><span class="lineno">   89</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;\n📊 Collection Summary:\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   90</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;  Total Files: %d\n&quot;</span>, <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>);</div>
-<div class="line"><span class="lineno">   91</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;  Game Optimized: %d/%d (&quot;</span>, optimized_count, <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>);</div>
-<div class="line"><span class="lineno">   92</span>    <a class="code hl_function" href="#a88533e1987dd65c683519c94522b20ac">print_percent_1dec</a>(optimized_count, <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>);</div>
-<div class="line"><span class="lineno">   93</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;%%)\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   94</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;  Total Size: &quot;</span>);</div>
-<div class="line"><span class="lineno">   95</span>    <a class="code hl_function" href="#ad7c94f838b4914c3aa23d7d1853db584">print_double_2dec</a>((<span class="keywordtype">double</span>)total_size);</div>
-<div class="line"><span class="lineno">   96</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot; MB\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   97</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;  Average Size: &quot;</span>);</div>
-<div class="line"><span class="lineno">   98</span>    <a class="code hl_function" href="#ad7c94f838b4914c3aa23d7d1853db584">print_double_2dec</a>((<span class="keywordtype">double</span>)total_size / (<span class="keywordtype">double</span>)(<a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a> &gt; 0 ? <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a> : 1));</div>
-<div class="line"><span class="lineno">   99</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot; MB\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  100</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   96</span>{</div>
+<div class="line"><span class="lineno">   97</span>    <span class="keywordtype">int</span> divisor;</div>
+<div class="line"><span class="lineno">   98</span> </div>
+<div class="line"><span class="lineno">   99</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;\n📊 Collection Summary:\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  100</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;  Total Files: %d\n&quot;</span>, <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>);</div>
+<div class="line"><span class="lineno">  101</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;  Game Optimized: %d/%d (&quot;</span>, optimized_count, <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>);</div>
+<div class="line"><span class="lineno">  102</span>    <a class="code hl_function" href="#a88533e1987dd65c683519c94522b20ac">print_percent_1dec</a>(optimized_count, <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>);</div>
+<div class="line"><span class="lineno">  103</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;%%)\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  104</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;  Total Size: &quot;</span>);</div>
+<div class="line"><span class="lineno">  105</span>    <a class="code hl_function" href="#ad7c94f838b4914c3aa23d7d1853db584">print_double_2dec</a>((<span class="keywordtype">double</span>)total_size);</div>
+<div class="line"><span class="lineno">  106</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot; MB\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  107</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;  Average Size: &quot;</span>);</div>
+<div class="line"><span class="lineno">  108</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a> &gt; 0)</div>
+<div class="line"><span class="lineno">  109</span>        divisor = <a class="code hl_variable" href="debug_8cpp.html#aa0c623d20cdbc427eb21080306868179">count</a>;</div>
+<div class="line"><span class="lineno">  110</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  111</span>        divisor = 1;</div>
+<div class="line"><span class="lineno">  112</span>    <a class="code hl_function" href="#ad7c94f838b4914c3aa23d7d1853db584">print_double_2dec</a>((<span class="keywordtype">double</span>)total_size / (<span class="keywordtype">double</span>)divisor);</div>
+<div class="line"><span class="lineno">  113</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot; MB\n&quot;</span>);</div>
+<div class="line"><span class="lineno">  114</span>}</div>
 <div class="ttc" id="adr__wav__analyser_8c_html_a88533e1987dd65c683519c94522b20ac"><div class="ttname"><a href="#a88533e1987dd65c683519c94522b20ac">print_percent_1dec</a></div><div class="ttdeci">static void print_percent_1dec(int part, int total)</div><div class="ttdef"><b>Definition</b> dr_wav_analyser.c:22</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -728,13 +734,21 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">   43</span>{</div>
-<div class="line"><span class="lineno">   44</span>    <span class="keywordtype">int</span> whole = (int)v;</div>
-<div class="line"><span class="lineno">   45</span>    <span class="keywordtype">int</span> frac = (int)((v - (<span class="keywordtype">double</span>)whole) * 100.0 + 0.5);</div>
-<div class="line"><span class="lineno">   46</span>    <span class="keywordflow">if</span> (frac &gt;= 100) { whole += 1; frac -= 100; }</div>
-<div class="line"><span class="lineno">   47</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;%d.&quot;</span>, whole);</div>
-<div class="line"><span class="lineno">   48</span>    <span class="keywordflow">if</span> (frac &lt; 10) <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;0&quot;</span>);</div>
-<div class="line"><span class="lineno">   49</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;%d&quot;</span>, frac);</div>
-<div class="line"><span class="lineno">   50</span>}</div>
+<div class="line"><span class="lineno">   44</span>    <span class="keywordtype">int</span> whole;</div>
+<div class="line"><span class="lineno">   45</span>    <span class="keywordtype">int</span> frac;</div>
+<div class="line"><span class="lineno">   46</span> </div>
+<div class="line"><span class="lineno">   47</span>    whole = (int)v;</div>
+<div class="line"><span class="lineno">   48</span>    frac = (int)((v - (<span class="keywordtype">double</span>)whole) * 100.0 + 0.5);</div>
+<div class="line"><span class="lineno">   49</span>    <span class="keywordflow">if</span> (frac &gt;= 100)</div>
+<div class="line"><span class="lineno">   50</span>    {</div>
+<div class="line"><span class="lineno">   51</span>        whole += 1;</div>
+<div class="line"><span class="lineno">   52</span>        frac -= 100;</div>
+<div class="line"><span class="lineno">   53</span>    }</div>
+<div class="line"><span class="lineno">   54</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;%d.&quot;</span>, whole);</div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">if</span> (frac &lt; 10)</div>
+<div class="line"><span class="lineno">   56</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;0&quot;</span>);</div>
+<div class="line"><span class="lineno">   57</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;%d&quot;</span>, frac);</div>
+<div class="line"><span class="lineno">   58</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -909,9 +923,9 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">   23</span>{</div>
-<div class="line"><span class="lineno">   24</span>    <span class="keywordtype">int</span> whole;</div>
-<div class="line"><span class="lineno">   25</span>    <span class="keywordtype">int</span> frac;</div>
-<div class="line"><span class="lineno">   26</span>    <span class="keywordtype">double</span> p;</div>
+<div class="line"><span class="lineno">   24</span>    <span class="keywordtype">int</span>     whole;</div>
+<div class="line"><span class="lineno">   25</span>    <span class="keywordtype">int</span>     frac;</div>
+<div class="line"><span class="lineno">   26</span>    <span class="keywordtype">double</span>  p;</div>
 <div class="line"><span class="lineno">   27</span> </div>
 <div class="line"><span class="lineno">   28</span>    <span class="keywordflow">if</span> (total &lt;= 0)</div>
 <div class="line"><span class="lineno">   29</span>        total = 1;</div>

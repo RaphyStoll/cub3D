@@ -1,32 +1,36 @@
 <map id="libs/audio/dr_wave/dr_wav.h" name="libs/audio/dr_wave/dr_wav.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="547,5,676,46"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="639,5,768,46"/>
 <area shape="rect" id="Node000002" href="$dr__wav__wrapper_8c.html" title=" " alt="" coords="5,190,136,231"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="540,54,149,185,128,192,127,187,147,180,538,49"/>
-<area shape="rect" id="Node000003" href="$my__dr__wav_8h.html" title=" " alt="" coords="999,94,1128,135"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="692,40,999,98,998,103,691,45"/>
-<area shape="poly" id="edge13_Node000003_Node000002" title=" " alt="" coords="984,122,554,144,319,163,222,174,148,185,122,192,121,187,147,180,221,168,318,157,553,139,984,116"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="625,50,409,109,149,185,127,192,126,187,147,180,408,104,623,45"/>
+<area shape="rect" id="Node000003" href="$my__dr__wav_8h.html" title=" " alt="" coords="1182,94,1311,135"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="784,37,1182,100,1181,105,783,42"/>
+<area shape="poly" id="edge15_Node000003_Node000002" title=" " alt="" coords="1166,120,942,128,648,141,359,160,239,172,148,185,122,192,121,187,147,180,238,166,358,154,648,135,942,122,1166,115"/>
 <area shape="rect" id="Node000004" href="$analysis__free_8c.html" title=" " alt="" coords="160,190,325,231"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="983,121,858,127,697,139,517,158,338,185,307,192,306,187,337,180,517,153,697,134,858,122,983,116"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1166,119,1012,123,806,133,572,153,454,167,338,185,306,192,305,187,337,180,453,162,572,148,805,128,1012,117,1166,114"/>
 <area shape="rect" id="Node000005" href="$check__audio__quality_8c.html" title=" " alt="" coords="349,183,499,238"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="984,124,769,144,640,162,511,185,500,188,499,183,510,180,639,157,768,139,983,118"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1166,120,1040,126,876,137,694,156,511,185,500,188,499,183,510,180,693,151,875,132,1039,120,1166,115"/>
 <area shape="rect" id="Node000006" href="$check__bit__depth_8c.html" title=" " alt="" coords="522,183,656,238"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="984,128,837,151,668,185,657,188,656,183,667,180,836,145,983,123"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1167,122,941,142,804,160,668,185,657,188,656,183,667,180,803,155,940,136,1166,117"/>
 <area shape="rect" id="Node000007" href="$check__channels_8c.html" title=" " alt="" coords="679,190,862,231"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="989,142,833,192,831,187,987,137"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="1167,131,1030,155,875,185,845,192,844,187,874,180,1029,149,1166,126"/>
 <area shape="rect" id="Node000008" href="$check__duration_8c.html" title=" " alt="" coords="886,190,1063,231"/>
-<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="1037,148,995,192,991,188,1033,144"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="1176,143,1032,192,1031,187,1175,138"/>
 <area shape="rect" id="Node000009" href="$check__file__size_8c.html" title=" " alt="" coords="1086,183,1223,238"/>
-<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="1095,144,1130,180,1126,184,1091,148"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="1219,148,1183,184,1179,180,1215,144"/>
 <area shape="rect" id="Node000010" href="$dr__wav__analyser_8c.html" title=" " alt="" coords="1247,190,1432,231"/>
-<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="1137,138,1283,187,1281,192,1135,143"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="1278,144,1322,188,1319,192,1274,147"/>
 <area shape="rect" id="Node000011" href="$dr__wav__checker_8c.html" title=" " alt="" coords="1457,190,1639,231"/>
-<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="1144,125,1285,149,1446,180,1476,187,1474,192,1445,185,1284,154,1143,130"/>
+<area shape="poly" id="edge10_Node000003_Node000011" title=" " alt="" coords="1325,137,1486,187,1484,192,1323,142"/>
 <area shape="rect" id="Node000012" href="$dr__wav__file__analyser_8c.html" title=" " alt="" coords="1663,183,1806,238"/>
-<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="1144,117,1373,137,1512,155,1651,180,1663,183,1662,188,1650,185,1512,160,1373,142,1144,123"/>
+<area shape="poly" id="edge11_Node000003_Node000012" title=" " alt="" coords="1327,123,1478,146,1651,180,1663,183,1662,188,1650,185,1477,151,1326,128"/>
 <area shape="rect" id="Node000013" href="$drwav__print__analyser_8c.html" title=" " alt="" coords="1830,183,1975,238"/>
-<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="1144,114,1274,119,1443,130,1631,150,1819,180,1830,183,1829,188,1818,185,1630,155,1442,136,1274,125,1144,120"/>
-<area shape="rect" id="Node000014" href="$file__utils_8c.html" title=" " alt="" coords="1998,190,2124,231"/>
-<area shape="poly" id="edge14_Node000003_Node000014" title=" " alt="" coords="1144,116,1578,138,1815,157,1913,168,1987,180,2013,187,2011,192,1986,185,1912,173,1814,162,1578,144,1144,121"/>
-<area shape="rect" id="Node000015" href="$tmp_8h.html" title=" " alt="" coords="2148,198,2289,223"/>
-<area shape="poly" id="edge15_Node000003_Node000015" title=" " alt="" coords="1144,115,1649,137,1931,156,2048,167,2136,180,2188,195,2186,200,2135,185,2047,173,1931,161,1649,142,1144,121"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="1327,118,1550,138,1685,156,1819,180,1830,183,1829,188,1818,185,1684,161,1549,143,1326,123"/>
+<area shape="rect" id="Node000014" href="$print__double__line__0dec_8c.html" title=" " alt="" coords="1998,183,2138,238"/>
+<area shape="poly" id="edge13_Node000003_Node000014" title=" " alt="" coords="1327,114,1454,119,1619,130,1803,150,1987,180,1998,183,1997,188,1986,185,1802,155,1619,136,1454,125,1327,120"/>
+<area shape="rect" id="Node000015" href="$print__double__line__2dec_8c.html" title=" " alt="" coords="2162,183,2302,238"/>
+<area shape="poly" id="edge14_Node000003_Node000015" title=" " alt="" coords="1327,113,1480,115,1686,125,1917,145,2035,160,2150,180,2162,183,2161,188,2149,185,2034,166,1916,150,1685,130,1480,121,1327,118"/>
+<area shape="rect" id="Node000016" href="$file__utils_8c.html" title=" " alt="" coords="2325,190,2450,231"/>
+<area shape="poly" id="edge16_Node000003_Node000016" title=" " alt="" coords="1327,115,1545,122,1830,135,2110,154,2226,166,2314,180,2339,187,2338,192,2313,185,2225,172,2109,160,1829,141,1544,128,1326,120"/>
+<area shape="rect" id="Node000017" href="$tmp_8h.html" title=" " alt="" coords="2474,198,2616,223"/>
+<area shape="poly" id="edge17_Node000003_Node000017" title=" " alt="" coords="1327,115,1573,122,1901,134,2226,154,2361,166,2463,180,2515,194,2513,200,2462,185,2360,171,2225,159,1900,140,1572,127,1327,120"/>
 </map>

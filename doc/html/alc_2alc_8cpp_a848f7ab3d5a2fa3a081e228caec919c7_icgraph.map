@@ -16,7 +16,7 @@
 <area shape="poly" id="edge76_Node000001_Node000063" title=" " alt="" coords="750,678,714,717,692,736,667,753,641,763,639,758,664,748,688,732,711,713,746,674"/>
 <area shape="rect" id="Node000064" href="$source_8cpp.html#a4152bac24e2459d652fafa065265da94" title=" " alt="" coords="446,811,665,836"/>
 <area shape="poly" id="edge77_Node000001_Node000064" title=" " alt="" coords="758,680,724,742,698,774,667,802,646,812,644,808,664,797,694,771,719,739,753,677"/>
-<area shape="rect" id="Node000003" href="$buffer__utils_8c.html#a41dbd963640425962f418afb4bd3c774" title="Create OpenAL buffer and upload audio data." alt="" coords="245,416,388,442"/>
+<area shape="rect" id="Node000003" href="$create__openal__buffer_8c.html#a8ff6e7516799aeada60c1ee76335b6cd" title=" " alt="" coords="245,416,388,442"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="493,414,388,424,388,419,493,408"/>
 <area shape="rect" id="Node000009" href="$alloopback_8c.html#aa0d27ee637091c004624986a836130d2" title=" " alt="" coords="257,712,376,738"/>
 <area shape="poly" id="edge4_Node000002_Node000009" title=" " alt="" coords="522,429,483,461,464,481,448,504,436,531,430,557,431,606,431,630,428,654,418,678,400,703,378,718,375,713,396,699,414,675,423,652,426,629,425,606,425,557,431,530,444,501,460,478,479,457,519,425"/>
@@ -46,7 +46,7 @@
 <area shape="poly" id="edge28_Node000002_Node000032" title=" " alt="" coords="521,429,481,461,463,481,448,503,436,532,428,559,423,611,428,660,437,708,444,755,445,802,432,850,419,875,400,900,385,912,368,919,366,914,383,907,396,896,414,872,427,848,440,801,439,755,432,709,422,661,417,611,423,558,431,530,444,501,459,478,478,457,517,424"/>
 <area shape="rect" id="Node000033" href="$alstream_8c.html#a22ecac93d0e84e07766a2fb6262b8d5e" title=" " alt="" coords="266,613,366,639"/>
 <area shape="poly" id="edge30_Node000002_Node000033" title=" " alt="" coords="525,429,486,462,448,504,434,531,428,556,419,580,400,604,368,621,366,616,396,600,415,577,422,554,429,529,444,501,482,459,522,425"/>
-<area shape="rect" id="Node000004" href="$buffer__utils_8c.html#a4e54ae06aa410411a50f9310184159e8" title="Create and populate an OpenAL buffer with audio data." alt="" coords="5,639,187,664"/>
+<area shape="rect" id="Node000004" href="$buffer__create__and__populate_8c.html#a4e54ae06aa410411a50f9310184159e8" title="Create and populate an OpenAL buffer with audio data." alt="" coords="5,639,187,664"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="240,452,237,455,224,469,216,484,210,513,205,545,199,562,189,580,156,615,121,640,118,636,152,611,185,577,195,559,200,543,205,512,211,482,219,466,233,451,236,448"/>
 <area shape="rect" id="Node000010" href="$alloopback_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="71,885,121,911"/>
 <area shape="poly" id="edge5_Node000009_Node000010" title=" " alt="" coords="244,747,236,751,111,887,107,883,233,747,241,742"/>
@@ -90,7 +90,7 @@
 <area shape="poly" id="edge73_Node000038_Node000030" title=" " alt="" coords="500,728,470,720,444,703,425,678,412,653,405,628,402,603,406,553,418,504,429,455,434,405,432,381,425,356,414,332,396,307,377,293,380,288,400,303,418,329,430,354,437,380,440,405,435,456,423,505,411,554,407,603,410,627,417,651,429,675,448,699,472,715,501,723"/>
 <area shape="poly" id="edge74_Node000038_Node000032" title=" " alt="" coords="501,729,472,736,448,751,433,768,426,786,424,823,422,861,415,881,400,900,385,911,368,918,366,913,382,906,396,896,410,878,417,860,419,823,421,785,429,765,444,747,470,731,499,723"/>
 <area shape="poly" id="edge75_Node000038_Node000033" title=" " alt="" coords="500,722,472,715,445,703,429,691,420,677,411,665,397,652,366,639,368,634,399,648,415,661,424,674,433,687,447,699,473,710,501,717"/>
-<area shape="rect" id="Node000039" href="$buffer__utils_8c.html#a686e7c6e784e4eb0e69eb4f9eb227a48" title="Allocate memory for buffer data storage." alt="" coords="236,663,396,688"/>
+<area shape="rect" id="Node000039" href="$buffer__utils_8c.html#aca851cdc8d329a88258d6c6df7f1118f" title="Allocate memory for buffer data storage." alt="" coords="236,663,396,688"/>
 <area shape="poly" id="edge37_Node000038_Node000039" title=" " alt="" coords="500,716,382,692,383,686,501,711"/>
 <area shape="rect" id="Node000040" href="$openal-info_8c.html#ac73b5f8178570a1bdab4b41fcce3fcff" title=" " alt="" coords="263,1109,370,1135"/>
 <area shape="poly" id="edge39_Node000038_Node000040" title=" " alt="" coords="500,727,472,735,448,751,431,772,420,793,413,814,411,835,414,878,423,922,433,965,436,1010,428,1055,416,1077,400,1100,387,1111,371,1118,369,1113,384,1106,396,1096,412,1075,422,1053,431,1009,427,966,418,923,408,879,405,835,408,813,415,791,427,769,444,747,469,730,499,722"/>

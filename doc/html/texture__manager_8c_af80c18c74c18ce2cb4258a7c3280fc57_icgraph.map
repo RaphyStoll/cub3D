@@ -1,8 +1,10 @@
 <map id="load_texture" name="load_texture">
-<area shape="rect" id="Node000001" title=" " alt="" coords="746,31,838,56"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="939,31,1032,56"/>
 <area shape="rect" id="Node000002" href="$texture__loader_8c.html#a00d9f11e071dcfdcff1270c78a949f76" title=" " alt="" coords="579,31,698,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="730,46,698,46,698,41,730,41"/>
-<area shape="rect" id="Node000003" href="$map__parser_8c.html#a203e837b91b3affd0e635ad4c446a00b" title=" " alt="" coords="420,31,531,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="923,46,698,46,698,41,923,41"/>
+<area shape="rect" id="Node000008" href="$texture__loader_8c.html#ab55cd8c95b923db3f3a713c874655a8e" title=" " alt="" coords="746,56,891,82"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="924,55,892,60,891,55,924,50"/>
+<area shape="rect" id="Node000003" href="$map__parser__2_8c.html#a9ca0914bdcbebd8413d3a3cfaecd8098" title=" " alt="" coords="420,31,531,56"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="563,46,531,46,531,41,563,41"/>
 <area shape="rect" id="Node000004" href="$map__parser_8c.html#adecbe79f928c41f2d6eb464c7b40918e" title=" " alt="" coords="287,31,372,56"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="405,46,373,46,373,41,405,41"/>
@@ -12,4 +14,5 @@
 <area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="272,56,240,62,239,57,271,51"/>
 <area shape="rect" id="Node000007" href="$reset__game_8c.html#acbe4b1f91ec620d6bab6d7c7eeeebc16" title=" " alt="" coords="5,55,95,80"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="127,70,95,70,95,65,127,65"/>
+<area shape="poly" id="edge8_Node000008_Node000002" title=" " alt="" coords="730,59,698,55,699,49,731,54"/>
 </map>

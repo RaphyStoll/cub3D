@@ -4,8 +4,8 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,851,202,758,205,763,83,855"/>
 <area shape="rect" id="Node000095" href="$src_203__game__engine_2audio_2audio__init_8c.html#a5236fc1ad91589e8246663540d733f35" title=" " alt="" coords="174,853,294,879"/>
 <area shape="poly" id="edge53_Node000001_Node000095" title=" " alt="" coords="121,864,159,864,159,869,121,869"/>
-<area shape="rect" id="Node000153" href="$src_203__game__engine_2audio_2audio__init_8c.html#a98c20605d1ee01132254614712e3cc26" title=" " alt="" coords="169,903,299,928"/>
-<area shape="poly" id="edge69_Node000001_Node000153" title=" " alt="" coords="111,877,173,895,171,900,110,882"/>
+<area shape="rect" id="Node000158" href="$src_203__game__engine_2audio_2audio__init_8c.html#a98c20605d1ee01132254614712e3cc26" title=" " alt="" coords="169,903,299,928"/>
+<area shape="poly" id="edge69_Node000001_Node000158" title=" " alt="" coords="111,877,173,895,171,900,110,882"/>
 <area shape="rect" id="Node000003" href="$libs_2audio_2audio__cleanup_8c.html#a7031358f4af0d377edc6a7267a155c02" title="Clean up the audio system and free all resources." alt="" coords="556,240,661,266"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="234,724,242,670,261,588,294,497,317,452,345,411,393,363,449,323,505,292,554,270,557,274,507,297,452,328,397,367,349,415,322,455,299,499,266,590,247,671,239,725"/>
 <area shape="rect" id="Node000020" href="$libs_2audio_2audio__init_8c.html#a0220b5ac255488d6932de213ae9bfc4f" title=" " alt="" coords="372,425,448,451"/>
@@ -100,7 +100,7 @@
 <area shape="poly" id="edge54_Node000095_Node000096" title=" " alt="" coords="273,877,300,888,369,919,366,923,298,893,271,882"/>
 <area shape="poly" id="edge58_Node000096_Node000022" title=" " alt="" coords="435,925,519,888,617,860,752,827,1002,772,1003,777,753,832,618,865,521,893,437,930"/>
 <area shape="poly" id="edge59_Node000096_Node000093" title=" " alt="" coords="421,926,462,886,519,844,551,829,553,833,522,848,466,890,425,929"/>
-<area shape="rect" id="Node000097" href="$buffer__utils_8c.html#a1fe82d125309071c04fc6a4a991f8828" title="Find a free slot in the audio buffer array." alt="" coords="539,903,678,928"/>
+<area shape="rect" id="Node000097" href="$buffer__find__free__slot_8c.html#a1fe82d125309071c04fc6a4a991f8828" title="Find a free slot in the audio buffer array." alt="" coords="539,903,678,928"/>
 <area shape="poly" id="edge55_Node000096_Node000097" title=" " alt="" coords="472,930,523,924,524,929,473,936"/>
 <area shape="rect" id="Node000098" href="$audio__buffers_8c.html#a1a175b1eb23a7917bff11c8f2c81ac8b" title=" " alt="" coords="533,952,684,978"/>
 <area shape="poly" id="edge56_Node000096_Node000098" title=" " alt="" coords="473,946,518,951,517,957,472,951"/>
@@ -108,14 +108,14 @@
 <area shape="poly" id="edge60_Node000096_Node000105" title=" " alt="" coords="439,952,521,988,540,994,538,999,519,993,436,957"/>
 <area shape="rect" id="Node000106" href="$audio__buffers_8c.html#ab1c0ed85eb0ca4dc43cdce4651043a6a" title=" " alt="" coords="544,1051,673,1076"/>
 <area shape="poly" id="edge62_Node000096_Node000106" title=" " alt="" coords="424,952,464,994,492,1017,522,1037,532,1042,529,1047,519,1042,488,1022,461,998,420,956"/>
-<area shape="rect" id="Node000152" href="$audio__buffers_8c.html#a8b447199ba53543d7048f292d7ea6449" title=" " alt="" coords="535,1100,682,1126"/>
-<area shape="poly" id="edge66_Node000096_Node000152" title=" " alt="" coords="419,953,456,1017,486,1055,522,1087,528,1091,526,1095,519,1091,482,1059,452,1020,415,956"/>
+<area shape="rect" id="Node000157" href="$audio__buffers_8c.html#a8b447199ba53543d7048f292d7ea6449" title=" " alt="" coords="535,1100,682,1126"/>
+<area shape="poly" id="edge66_Node000096_Node000157" title=" " alt="" coords="419,953,456,1017,486,1055,522,1087,528,1091,526,1095,519,1091,482,1059,452,1020,415,956"/>
 <area shape="rect" id="Node000099" href="$buffer__storage_8c.html#a66526ee1ebe356e9bb3b132b79928f3a" title="Store buffer information in audio system and finalize loading." alt="" coords="752,925,918,951"/>
 <area shape="poly" id="edge57_Node000098_Node000099" title=" " alt="" coords="684,953,736,947,737,952,684,959"/>
 <area shape="poly" id="edge61_Node000105_Node000022" title=" " alt="" coords="671,1008,813,992,880,979,925,961,947,944,967,923,1000,877,1025,830,1041,790,1046,792,1030,832,1005,880,971,927,950,948,927,966,881,984,814,997,672,1013"/>
-<area shape="rect" id="Node000107" href="$buffer__utils_8c.html#a4e54ae06aa410411a50f9310184159e8" title="Create and populate an OpenAL buffer with audio data." alt="" coords="745,1027,926,1052"/>
+<area shape="rect" id="Node000107" href="$buffer__create__and__populate_8c.html#a4e54ae06aa410411a50f9310184159e8" title="Create and populate an OpenAL buffer with audio data." alt="" coords="745,1027,926,1052"/>
 <area shape="poly" id="edge63_Node000106_Node000107" title=" " alt="" coords="673,1054,729,1048,729,1053,674,1059"/>
-<area shape="rect" id="Node000121" href="$file__utils_8c.html#ae6ac08a4d5e83f142cde04991665a583" title="Load WAV file and populate buffer data structure using dr_wav." alt="" coords="769,1076,902,1102"/>
-<area shape="poly" id="edge64_Node000106_Node000121" title=" " alt="" coords="674,1068,754,1077,753,1082,673,1073"/>
-<area shape="poly" id="edge65_Node000121_Node000022" title=" " alt="" coords="900,1077,924,1063,953,1033,977,998,997,960,1013,922,1035,848,1046,791,1051,792,1040,850,1018,924,1002,963,982,1001,957,1036,928,1067,903,1081"/>
+<area shape="rect" id="Node000125" href="$file__utils_8c.html#ae6ac08a4d5e83f142cde04991665a583" title="Load WAV file and populate buffer data structure using dr_wav." alt="" coords="769,1076,902,1102"/>
+<area shape="poly" id="edge64_Node000106_Node000125" title=" " alt="" coords="674,1068,754,1077,753,1082,673,1073"/>
+<area shape="poly" id="edge65_Node000125_Node000022" title=" " alt="" coords="900,1077,924,1063,953,1033,977,998,997,960,1013,922,1035,848,1046,791,1051,792,1040,850,1018,924,1002,963,982,1001,957,1036,928,1067,903,1081"/>
 </map>

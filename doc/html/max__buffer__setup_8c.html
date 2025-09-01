@@ -145,23 +145,24 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">    5</span>{</div>
-<div class="line"><span class="lineno">    6</span>    <span class="keywordtype">int</span> i = 0;</div>
-<div class="line"><span class="lineno">    7</span> </div>
-<div class="line"><span class="lineno">    8</span>    <span class="keywordflow">while</span> (i &lt; audio-&gt;max_buffers)</div>
-<div class="line"><span class="lineno">    9</span>    {</div>
-<div class="line"><span class="lineno">   10</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">buffers</a>[i].<a class="code hl_variable" href="structs__sound__buffer.html#ad6062f6a8ee83a8a7faf8dee67abd611">buffer_id</a> = 0;</div>
-<div class="line"><span class="lineno">   11</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">buffers</a>[i].<a class="code hl_variable" href="structs__sound__buffer.html#ab70bfee9eac84f105c5b57b670093edc">loaded</a> = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   12</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">buffers</a>[i].<a class="code hl_variable" href="structs__sound__buffer.html#ae9d3555f761e10075102888ec7181f50">in_use</a> = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   13</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">buffers</a>[i].<a class="code hl_variable" href="structs__sound__buffer.html#ab6ca8bd06cbd9dc80d8b8c85fa86495e">file_path</a> = NULL;</div>
-<div class="line"><span class="lineno">   14</span>        i++;</div>
-<div class="line"><span class="lineno">   15</span>    }</div>
-<div class="line"><span class="lineno">   16</span>}</div>
-<div class="ttc" id="astructs__audio__system_html_a17433fd0e000d01bf0ef310d6b58cc56"><div class="ttname"><a href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">s_audio_system::buffers</a></div><div class="ttdeci">t_sound_buffer * buffers</div><div class="ttdef"><b>Definition</b> audio_types.h:89</div></div>
-<div class="ttc" id="astructs__sound__buffer_html_ab6ca8bd06cbd9dc80d8b8c85fa86495e"><div class="ttname"><a href="structs__sound__buffer.html#ab6ca8bd06cbd9dc80d8b8c85fa86495e">s_sound_buffer::file_path</a></div><div class="ttdeci">char * file_path</div><div class="ttdef"><b>Definition</b> audio_types.h:28</div></div>
-<div class="ttc" id="astructs__sound__buffer_html_ab70bfee9eac84f105c5b57b670093edc"><div class="ttname"><a href="structs__sound__buffer.html#ab70bfee9eac84f105c5b57b670093edc">s_sound_buffer::loaded</a></div><div class="ttdeci">bool loaded</div><div class="ttdef"><b>Definition</b> audio_types.h:27</div></div>
-<div class="ttc" id="astructs__sound__buffer_html_ad6062f6a8ee83a8a7faf8dee67abd611"><div class="ttname"><a href="structs__sound__buffer.html#ad6062f6a8ee83a8a7faf8dee67abd611">s_sound_buffer::buffer_id</a></div><div class="ttdeci">ALuint buffer_id</div><div class="ttdef"><b>Definition</b> audio_types.h:25</div></div>
-<div class="ttc" id="astructs__sound__buffer_html_ae9d3555f761e10075102888ec7181f50"><div class="ttname"><a href="structs__sound__buffer.html#ae9d3555f761e10075102888ec7181f50">s_sound_buffer::in_use</a></div><div class="ttdeci">bool in_use</div><div class="ttdef"><b>Definition</b> audio_types.h:26</div></div>
+<div class="fragment"><div class="line"><span class="lineno">   17</span>{</div>
+<div class="line"><span class="lineno">   18</span>    <span class="keywordtype">int</span> i;</div>
+<div class="line"><span class="lineno">   19</span> </div>
+<div class="line"><span class="lineno">   20</span>    i = 0;</div>
+<div class="line"><span class="lineno">   21</span>    <span class="keywordflow">while</span> (i &lt; audio-&gt;max_buffers)</div>
+<div class="line"><span class="lineno">   22</span>    {</div>
+<div class="line"><span class="lineno">   23</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">buffers</a>[i].<a class="code hl_variable" href="structs__sound__buffer.html#ad6062f6a8ee83a8a7faf8dee67abd611">buffer_id</a> = 0;</div>
+<div class="line"><span class="lineno">   24</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">buffers</a>[i].<a class="code hl_variable" href="structs__sound__buffer.html#ab70bfee9eac84f105c5b57b670093edc">loaded</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   25</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">buffers</a>[i].<a class="code hl_variable" href="structs__sound__buffer.html#ae9d3555f761e10075102888ec7181f50">in_use</a> = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   26</span>        audio-&gt;<a class="code hl_variable" href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">buffers</a>[i].<a class="code hl_variable" href="structs__sound__buffer.html#ab6ca8bd06cbd9dc80d8b8c85fa86495e">file_path</a> = NULL;</div>
+<div class="line"><span class="lineno">   27</span>        i++;</div>
+<div class="line"><span class="lineno">   28</span>    }</div>
+<div class="line"><span class="lineno">   29</span>}</div>
+<div class="ttc" id="astructs__audio__system_html_a17433fd0e000d01bf0ef310d6b58cc56"><div class="ttname"><a href="structs__audio__system.html#a17433fd0e000d01bf0ef310d6b58cc56">s_audio_system::buffers</a></div><div class="ttdeci">t_sound_buffer * buffers</div><div class="ttdef"><b>Definition</b> audio_types.h:96</div></div>
+<div class="ttc" id="astructs__sound__buffer_html_ab6ca8bd06cbd9dc80d8b8c85fa86495e"><div class="ttname"><a href="structs__sound__buffer.html#ab6ca8bd06cbd9dc80d8b8c85fa86495e">s_sound_buffer::file_path</a></div><div class="ttdeci">char * file_path</div><div class="ttdef"><b>Definition</b> audio_types.h:35</div></div>
+<div class="ttc" id="astructs__sound__buffer_html_ab70bfee9eac84f105c5b57b670093edc"><div class="ttname"><a href="structs__sound__buffer.html#ab70bfee9eac84f105c5b57b670093edc">s_sound_buffer::loaded</a></div><div class="ttdeci">bool loaded</div><div class="ttdef"><b>Definition</b> audio_types.h:34</div></div>
+<div class="ttc" id="astructs__sound__buffer_html_ad6062f6a8ee83a8a7faf8dee67abd611"><div class="ttname"><a href="structs__sound__buffer.html#ad6062f6a8ee83a8a7faf8dee67abd611">s_sound_buffer::buffer_id</a></div><div class="ttdeci">ALuint buffer_id</div><div class="ttdef"><b>Definition</b> audio_types.h:32</div></div>
+<div class="ttc" id="astructs__sound__buffer_html_ae9d3555f761e10075102888ec7181f50"><div class="ttname"><a href="structs__sound__buffer.html#ae9d3555f761e10075102888ec7181f50">s_sound_buffer::in_use</a></div><div class="ttdeci">bool in_use</div><div class="ttdef"><b>Definition</b> audio_types.h:33</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

@@ -135,16 +135,12 @@ Include dependency graph for wav_utils.c:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:aab77cc1aea338a55f8d111393bacb820" id="r_aab77cc1aea338a55f8d111393bacb820"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab77cc1aea338a55f8d111393bacb820">validate_wav_signature</a> (char *header)</td></tr>
-<tr class="memdesc:aab77cc1aea338a55f8d111393bacb820"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate WAV file signature.  <br /></td></tr>
 <tr class="separator:aab77cc1aea338a55f8d111393bacb820"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a48044a9dc40692981667bb0d7388592b" id="r_a48044a9dc40692981667bb0d7388592b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48044a9dc40692981667bb0d7388592b">extract_wav_data_params</a> (char *<a class="el" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, size_t data_size, <a class="el" href="audio__types_8h.html#a6ebd2fe91d30b9ce72664dbf2c216244">t_wav_params</a> *params)</td></tr>
-<tr class="memdesc:a48044a9dc40692981667bb0d7388592b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract WAV data parameters from header.  <br /></td></tr>
 <tr class="separator:a48044a9dc40692981667bb0d7388592b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add2829d13a67f899a63583cfb4a70c12" id="r_add2829d13a67f899a63583cfb4a70c12"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add2829d13a67f899a63583cfb4a70c12">determine_openal_format</a> (int channels, int bits_per_sample)</td></tr>
-<tr class="memdesc:add2829d13a67f899a63583cfb4a70c12"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine OpenAL format based on audio parameters.  <br /></td></tr>
 <tr class="separator:add2829d13a67f899a63583cfb4a70c12"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab510f291ba8074537a68032c5a327213" id="r_ab510f291ba8074537a68032c5a327213"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab510f291ba8074537a68032c5a327213">find_chunk</a> (char *<a class="el" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, size_t <a class="el" href="buffer_8cpp.html#a167fd62790e8bd00d1a75ef836da3cca">size</a>, const char *chunk_id)</td></tr>
-<tr class="memdesc:ab510f291ba8074537a68032c5a327213"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find a chunk in WAV file data.  <br /></td></tr>
 <tr class="separator:ab510f291ba8074537a68032c5a327213"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad52c0cc0efcc99d5d15e134bd2ecdc2a" id="r_ad52c0cc0efcc99d5d15e134bd2ecdc2a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad52c0cc0efcc99d5d15e134bd2ecdc2a">wav_validate_and_parse</a> (char *<a class="el" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, size_t data_size, <a class="el" href="audio__types_8h.html#a6ebd2fe91d30b9ce72664dbf2c216244">t_wav_params</a> *params)</td></tr>
 <tr class="memdesc:ad52c0cc0efcc99d5d15e134bd2ecdc2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate WAV file header format and extract parameters.  <br /></td></tr>
@@ -177,27 +173,17 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Determine OpenAL format based on audio parameters. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">channels</td><td>Number of audio channels </td></tr>
-    <tr><td class="paramname">bits_per_sample</td><td>Bits per sample </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>OpenAL format constant </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">  119</span>{</div>
-<div class="line"><span class="lineno">  120</span>    <span class="keywordflow">if</span> (channels == 1)</div>
-<div class="line"><span class="lineno">  121</span>    {</div>
-<div class="line"><span class="lineno">  122</span>        <span class="keywordflow">if</span> (bits_per_sample == 8)</div>
-<div class="line"><span class="lineno">  123</span>            <span class="keywordflow">return</span> (<a class="code hl_define" href="al_8h.html#a080b2b79167228cfc29a3a2a778db59b">AL_FORMAT_MONO8</a>);</div>
-<div class="line"><span class="lineno">  124</span>        <span class="keywordflow">return</span> (<a class="code hl_define" href="al_8h.html#a9adbb1f7834f0f6aced97f9f29d6b98b">AL_FORMAT_MONO16</a>);</div>
-<div class="line"><span class="lineno">  125</span>    }</div>
-<div class="line"><span class="lineno">  126</span>    <span class="keywordflow">if</span> (bits_per_sample == 8)</div>
-<div class="line"><span class="lineno">  127</span>        <span class="keywordflow">return</span> (<a class="code hl_define" href="al_8h.html#ac64e0ed6f72e2839873f967bca1607e5">AL_FORMAT_STEREO8</a>);</div>
-<div class="line"><span class="lineno">  128</span>    <span class="keywordflow">return</span> (<a class="code hl_define" href="al_8h.html#a6009f261a5a85507fdf4756d7c2c8787">AL_FORMAT_STEREO16</a>);</div>
-<div class="line"><span class="lineno">  129</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   93</span>{</div>
+<div class="line"><span class="lineno">   94</span>    <span class="keywordflow">if</span> (channels == 1)</div>
+<div class="line"><span class="lineno">   95</span>    {</div>
+<div class="line"><span class="lineno">   96</span>        <span class="keywordflow">if</span> (bits_per_sample == 8)</div>
+<div class="line"><span class="lineno">   97</span>            <span class="keywordflow">return</span> (<a class="code hl_define" href="al_8h.html#a080b2b79167228cfc29a3a2a778db59b">AL_FORMAT_MONO8</a>);</div>
+<div class="line"><span class="lineno">   98</span>        <span class="keywordflow">return</span> (<a class="code hl_define" href="al_8h.html#a9adbb1f7834f0f6aced97f9f29d6b98b">AL_FORMAT_MONO16</a>);</div>
+<div class="line"><span class="lineno">   99</span>    }</div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordflow">if</span> (bits_per_sample == 8)</div>
+<div class="line"><span class="lineno">  101</span>        <span class="keywordflow">return</span> (<a class="code hl_define" href="al_8h.html#ac64e0ed6f72e2839873f967bca1607e5">AL_FORMAT_STEREO8</a>);</div>
+<div class="line"><span class="lineno">  102</span>    <span class="keywordflow">return</span> (<a class="code hl_define" href="al_8h.html#a6009f261a5a85507fdf4756d7c2c8787">AL_FORMAT_STEREO16</a>);</div>
+<div class="line"><span class="lineno">  103</span>}</div>
 <div class="ttc" id="aal_8h_html_a080b2b79167228cfc29a3a2a778db59b"><div class="ttname"><a href="al_8h.html#a080b2b79167228cfc29a3a2a778db59b">AL_FORMAT_MONO8</a></div><div class="ttdeci">#define AL_FORMAT_MONO8</div><div class="ttdef"><b>Definition</b> al.h:369</div></div>
 <div class="ttc" id="aal_8h_html_a6009f261a5a85507fdf4756d7c2c8787"><div class="ttname"><a href="al_8h.html#a6009f261a5a85507fdf4756d7c2c8787">AL_FORMAT_STEREO16</a></div><div class="ttdeci">#define AL_FORMAT_STEREO16</div><div class="ttdef"><b>Definition</b> al.h:375</div></div>
 <div class="ttc" id="aal_8h_html_a9adbb1f7834f0f6aced97f9f29d6b98b"><div class="ttname"><a href="al_8h.html#a9adbb1f7834f0f6aced97f9f29d6b98b">AL_FORMAT_MONO16</a></div><div class="ttdeci">#define AL_FORMAT_MONO16</div><div class="ttdef"><b>Definition</b> al.h:371</div></div>
@@ -207,7 +193,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="wav__utils_8c_add2829d13a67f899a63583cfb4a70c12_icgraph.png" border="0" usemap="#awav__utils_8c_add2829d13a67f899a63583cfb4a70c12_icgraph" alt=""/></div>
 <map name="awav__utils_8c_add2829d13a67f899a63583cfb4a70c12_icgraph" id="awav__utils_8c_add2829d13a67f899a63583cfb4a70c12_icgraph">
-<area shape="rect" title="Determine OpenAL format based on audio parameters." alt="" coords="218,5,385,31"/>
+<area shape="rect" title=" " alt="" coords="218,5,385,31"/>
 <area shape="rect" href="wav__utils_8c.html#ad52c0cc0efcc99d5d15e134bd2ecdc2a" title="Validate WAV file header format and extract parameters." alt="" coords="5,5,170,31"/>
 <area shape="poly" title=" " alt="" coords="202,21,170,21,170,16,202,16"/>
 </map>
@@ -246,70 +232,48 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Extract WAV data parameters from header. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">data</td><td>WAV file data </td></tr>
-    <tr><td class="paramname">data_size</td><td>Size of WAV file data </td></tr>
-    <tr><td class="paramname">params</td><td>Structure to store extracted parameters </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>true if successful, false otherwise </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">   73</span>{</div>
-<div class="line"><span class="lineno">   74</span>    <span class="keywordtype">int</span> fmt_offset;</div>
-<div class="line"><span class="lineno">   75</span>    <span class="keywordtype">int</span> data_offset;</div>
-<div class="line"><span class="lineno">   76</span> </div>
-<div class="line"><span class="lineno">   77</span>    <span class="comment">// Chercher le chunk &quot;fmt &quot;</span></div>
-<div class="line"><span class="lineno">   78</span>    fmt_offset = <a class="code hl_function" href="#ab510f291ba8074537a68032c5a327213">find_chunk</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, data_size, <span class="stringliteral">&quot;fmt &quot;</span>);</div>
-<div class="line"><span class="lineno">   79</span>    <span class="keywordflow">if</span> (fmt_offset &lt; 0)</div>
-<div class="line"><span class="lineno">   80</span>    {</div>
-<div class="line"><span class="lineno">   81</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(2, <span class="stringliteral">&quot;ERROR: fmt chunk not found\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   82</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   83</span>    }</div>
-<div class="line"><span class="lineno">   84</span>    </div>
-<div class="line"><span class="lineno">   85</span>    <span class="comment">// Extraire les paramètres du chunk fmt (fmt_offset + 8 pour passer l&#39;en-tête, puis offsets standard WAV)</span></div>
-<div class="line"><span class="lineno">   86</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a452b8a2db2aaf3896d5ed446d81606fd">channels</a> = *(<span class="keywordtype">short</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + fmt_offset + 10);</div>
-<div class="line"><span class="lineno">   87</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a784a26934026defb048b925698ccb6d3">sample_rate</a> = *(<span class="keywordtype">int</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + fmt_offset + 12);</div>
-<div class="line"><span class="lineno">   88</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a7a1a30efd6a0d8f16416b75c709a7113">bits_per_sample</a> = *(<span class="keywordtype">short</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + fmt_offset + 22);</div>
-<div class="line"><span class="lineno">   89</span>    </div>
-<div class="line"><span class="lineno">   90</span>    <span class="comment">// Chercher le chunk &quot;data&quot;</span></div>
-<div class="line"><span class="lineno">   91</span>    data_offset = <a class="code hl_function" href="#ab510f291ba8074537a68032c5a327213">find_chunk</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, data_size, <span class="stringliteral">&quot;data&quot;</span>);</div>
-<div class="line"><span class="lineno">   92</span>    <span class="keywordflow">if</span> (data_offset &lt; 0)</div>
-<div class="line"><span class="lineno">   93</span>    {</div>
-<div class="line"><span class="lineno">   94</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(2, <span class="stringliteral">&quot;ERROR: data chunk not found\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   95</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   96</span>    }</div>
-<div class="line"><span class="lineno">   97</span>    </div>
-<div class="line"><span class="lineno">   98</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a8f635bb4ff2bea007f9722c258621edb">data_size</a> = *(<span class="keywordtype">int</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + data_offset + 4);</div>
-<div class="line"><span class="lineno">   99</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a2088980dbd8ceba4c093ecf1a71705c4">data_offset</a> = data_offset + 8; <span class="comment">// Données après l&#39;en-tête du chunk</span></div>
-<div class="line"><span class="lineno">  100</span>    </div>
-<div class="line"><span class="lineno">  101</span>    <span class="comment">// Debug : afficher les premiers octets des données WAV brutes</span></div>
-<div class="line"><span class="lineno">  102</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;WAV raw data first 32 bytes (hex): &quot;</span>);</div>
-<div class="line"><span class="lineno">  103</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 32 &amp;&amp; i &lt; params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a8f635bb4ff2bea007f9722c258621edb">data_size</a>; i++)</div>
-<div class="line"><span class="lineno">  104</span>    {</div>
-<div class="line"><span class="lineno">  105</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;%02x &quot;</span>, ((<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a2088980dbd8ceba4c093ecf1a71705c4">data_offset</a>))[i]);</div>
-<div class="line"><span class="lineno">  106</span>    }</div>
-<div class="line"><span class="lineno">  107</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;\n&quot;</span>);</div>
-<div class="line"><span class="lineno">  108</span>    </div>
-<div class="line"><span class="lineno">  109</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">  110</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   64</span>{</div>
+<div class="line"><span class="lineno">   65</span>    <span class="keywordtype">int</span> fmt_offset;</div>
+<div class="line"><span class="lineno">   66</span>    <span class="keywordtype">int</span> data_offset;</div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordtype">int</span> i;</div>
+<div class="line"><span class="lineno">   68</span> </div>
+<div class="line"><span class="lineno">   69</span>    fmt_offset = <a class="code hl_function" href="#ab510f291ba8074537a68032c5a327213">find_chunk</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, data_size, <span class="stringliteral">&quot;fmt &quot;</span>);</div>
+<div class="line"><span class="lineno">   70</span>    <span class="keywordflow">if</span> (fmt_offset &lt; 0)</div>
+<div class="line"><span class="lineno">   71</span>        <span class="keywordflow">return</span> (<a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(2, <span class="stringliteral">&quot;ERROR: fmt chunk not found\n&quot;</span>), <span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">   72</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a452b8a2db2aaf3896d5ed446d81606fd">channels</a> = *(<span class="keywordtype">short</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + fmt_offset + 10);</div>
+<div class="line"><span class="lineno">   73</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a784a26934026defb048b925698ccb6d3">sample_rate</a> = *(<span class="keywordtype">int</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + fmt_offset + 12);</div>
+<div class="line"><span class="lineno">   74</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a7a1a30efd6a0d8f16416b75c709a7113">bits_per_sample</a> = *(<span class="keywordtype">short</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + fmt_offset + 22);</div>
+<div class="line"><span class="lineno">   75</span>    data_offset = <a class="code hl_function" href="#ab510f291ba8074537a68032c5a327213">find_chunk</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, data_size, <span class="stringliteral">&quot;data&quot;</span>);</div>
+<div class="line"><span class="lineno">   76</span>    <span class="keywordflow">if</span> (data_offset &lt; 0)</div>
+<div class="line"><span class="lineno">   77</span>        <span class="keywordflow">return</span> (<a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(2, <span class="stringliteral">&quot;ERROR: data chunk not found\n&quot;</span>), <span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">   78</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a8f635bb4ff2bea007f9722c258621edb">data_size</a> = *(<span class="keywordtype">int</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + data_offset + 4);</div>
+<div class="line"><span class="lineno">   79</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a2088980dbd8ceba4c093ecf1a71705c4">data_offset</a> = data_offset + 8;</div>
+<div class="line"><span class="lineno">   80</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;WAV raw data first 32 bytes (hex): &quot;</span>);</div>
+<div class="line"><span class="lineno">   81</span>    i = 0;</div>
+<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">while</span> (i &lt; 32 &amp;&amp; i &lt; params-&gt;data_size)</div>
+<div class="line"><span class="lineno">   83</span>    {</div>
+<div class="line"><span class="lineno">   84</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;%02x &quot;</span>,</div>
+<div class="line"><span class="lineno">   85</span>            ((<span class="keywordtype">unsigned</span> <span class="keywordtype">char</span>*)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a2088980dbd8ceba4c093ecf1a71705c4">data_offset</a>))[i]);</div>
+<div class="line"><span class="lineno">   86</span>        i++;</div>
+<div class="line"><span class="lineno">   87</span>    }</div>
+<div class="line"><span class="lineno">   88</span>    <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   89</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">   90</span>}</div>
 <div class="ttc" id="abuffer_8cpp_html_a83f1c432d4cf38e9005f93d38759690b"><div class="ttname"><a href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a></div><div class="ttdeci">AL_API ALuint ALenum const ALvoid * data</div><div class="ttdef"><b>Definition</b> buffer.cpp:744</div></div>
 <div class="ttc" id="aft__debug_8h_html_aa9dce60b6115aff15d563fb64e7f834b"><div class="ttname"><a href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a></div><div class="ttdeci">int ft_dprintf(int fd, const char *format,...)</div><div class="ttdef"><b>Definition</b> ft_printf.c:81</div></div>
-<div class="ttc" id="astructs__wav__params_html_a2088980dbd8ceba4c093ecf1a71705c4"><div class="ttname"><a href="structs__wav__params.html#a2088980dbd8ceba4c093ecf1a71705c4">s_wav_params::data_offset</a></div><div class="ttdeci">int data_offset</div><div class="ttdef"><b>Definition</b> audio_types.h:67</div></div>
-<div class="ttc" id="astructs__wav__params_html_a452b8a2db2aaf3896d5ed446d81606fd"><div class="ttname"><a href="structs__wav__params.html#a452b8a2db2aaf3896d5ed446d81606fd">s_wav_params::channels</a></div><div class="ttdeci">int channels</div><div class="ttdef"><b>Definition</b> audio_types.h:63</div></div>
-<div class="ttc" id="astructs__wav__params_html_a784a26934026defb048b925698ccb6d3"><div class="ttname"><a href="structs__wav__params.html#a784a26934026defb048b925698ccb6d3">s_wav_params::sample_rate</a></div><div class="ttdeci">int sample_rate</div><div class="ttdef"><b>Definition</b> audio_types.h:64</div></div>
-<div class="ttc" id="astructs__wav__params_html_a7a1a30efd6a0d8f16416b75c709a7113"><div class="ttname"><a href="structs__wav__params.html#a7a1a30efd6a0d8f16416b75c709a7113">s_wav_params::bits_per_sample</a></div><div class="ttdeci">int bits_per_sample</div><div class="ttdef"><b>Definition</b> audio_types.h:65</div></div>
-<div class="ttc" id="astructs__wav__params_html_a8f635bb4ff2bea007f9722c258621edb"><div class="ttname"><a href="structs__wav__params.html#a8f635bb4ff2bea007f9722c258621edb">s_wav_params::data_size</a></div><div class="ttdeci">int data_size</div><div class="ttdef"><b>Definition</b> audio_types.h:66</div></div>
-<div class="ttc" id="awav__utils_8c_html_ab510f291ba8074537a68032c5a327213"><div class="ttname"><a href="#ab510f291ba8074537a68032c5a327213">find_chunk</a></div><div class="ttdeci">static int find_chunk(char *data, size_t size, const char *chunk_id)</div><div class="ttdoc">Find a chunk in WAV file data.</div><div class="ttdef"><b>Definition</b> wav_utils.c:138</div></div>
+<div class="ttc" id="astructs__wav__params_html_a2088980dbd8ceba4c093ecf1a71705c4"><div class="ttname"><a href="structs__wav__params.html#a2088980dbd8ceba4c093ecf1a71705c4">s_wav_params::data_offset</a></div><div class="ttdeci">int data_offset</div><div class="ttdef"><b>Definition</b> audio_types.h:74</div></div>
+<div class="ttc" id="astructs__wav__params_html_a452b8a2db2aaf3896d5ed446d81606fd"><div class="ttname"><a href="structs__wav__params.html#a452b8a2db2aaf3896d5ed446d81606fd">s_wav_params::channels</a></div><div class="ttdeci">int channels</div><div class="ttdef"><b>Definition</b> audio_types.h:70</div></div>
+<div class="ttc" id="astructs__wav__params_html_a784a26934026defb048b925698ccb6d3"><div class="ttname"><a href="structs__wav__params.html#a784a26934026defb048b925698ccb6d3">s_wav_params::sample_rate</a></div><div class="ttdeci">int sample_rate</div><div class="ttdef"><b>Definition</b> audio_types.h:71</div></div>
+<div class="ttc" id="astructs__wav__params_html_a7a1a30efd6a0d8f16416b75c709a7113"><div class="ttname"><a href="structs__wav__params.html#a7a1a30efd6a0d8f16416b75c709a7113">s_wav_params::bits_per_sample</a></div><div class="ttdeci">int bits_per_sample</div><div class="ttdef"><b>Definition</b> audio_types.h:72</div></div>
+<div class="ttc" id="astructs__wav__params_html_a8f635bb4ff2bea007f9722c258621edb"><div class="ttname"><a href="structs__wav__params.html#a8f635bb4ff2bea007f9722c258621edb">s_wav_params::data_size</a></div><div class="ttdeci">int data_size</div><div class="ttdef"><b>Definition</b> audio_types.h:73</div></div>
+<div class="ttc" id="awav__utils_8c_html_ab510f291ba8074537a68032c5a327213"><div class="ttname"><a href="#ab510f291ba8074537a68032c5a327213">find_chunk</a></div><div class="ttdeci">static int find_chunk(char *data, size_t size, const char *chunk_id)</div><div class="ttdef"><b>Definition</b> wav_utils.c:105</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="wav__utils_8c_a48044a9dc40692981667bb0d7388592b_cgraph.png" border="0" usemap="#awav__utils_8c_a48044a9dc40692981667bb0d7388592b_cgraph" alt=""/></div>
 <map name="awav__utils_8c_a48044a9dc40692981667bb0d7388592b_cgraph" id="awav__utils_8c_a48044a9dc40692981667bb0d7388592b_cgraph">
-<area shape="rect" title="Extract WAV data parameters from header." alt="" coords="5,144,180,170"/>
-<area shape="rect" href="wav__utils_8c.html#ab510f291ba8074537a68032c5a327213" title="Find a chunk in WAV file data." alt="" coords="228,119,312,144"/>
+<area shape="rect" title=" " alt="" coords="5,144,180,170"/>
+<area shape="rect" href="wav__utils_8c.html#ab510f291ba8074537a68032c5a327213" title=" " alt="" coords="228,119,312,144"/>
 <area shape="poly" title=" " alt="" coords="180,142,212,137,213,142,181,147"/>
 <area shape="rect" href="ft__printf_8c.html#aa9dce60b6115aff15d563fb64e7f834b" title=" " alt="" coords="234,168,306,194"/>
 <area shape="poly" title=" " alt="" coords="181,166,219,171,218,177,180,171"/>
@@ -439,7 +403,7 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="wav__utils_8c_a48044a9dc40692981667bb0d7388592b_icgraph.png" border="0" usemap="#awav__utils_8c_a48044a9dc40692981667bb0d7388592b_icgraph" alt=""/></div>
 <map name="awav__utils_8c_a48044a9dc40692981667bb0d7388592b_icgraph" id="awav__utils_8c_a48044a9dc40692981667bb0d7388592b_icgraph">
-<area shape="rect" title="Extract WAV data parameters from header." alt="" coords="218,5,392,31"/>
+<area shape="rect" title=" " alt="" coords="218,5,392,31"/>
 <area shape="rect" href="wav__utils_8c.html#ad52c0cc0efcc99d5d15e134bd2ecdc2a" title="Validate WAV file header format and extract parameters." alt="" coords="5,5,170,31"/>
 <area shape="poly" title=" " alt="" coords="202,21,170,21,170,16,202,16"/>
 </map>
@@ -478,44 +442,29 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Find a chunk in WAV file data. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">data</td><td>WAV file data </td></tr>
-    <tr><td class="paramname">size</td><td>Size of data </td></tr>
-    <tr><td class="paramname">chunk_id</td><td>4-character chunk identifier </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Offset of chunk, or -1 if not found </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">  139</span>{</div>
-<div class="line"><span class="lineno">  140</span>    <span class="keywordtype">size_t</span>  i;</div>
-<div class="line"><span class="lineno">  141</span> </div>
-<div class="line"><span class="lineno">  142</span>    i = 12; <span class="comment">// Skip RIFF header (12 bytes)</span></div>
-<div class="line"><span class="lineno">  143</span>    <span class="keywordflow">while</span> (i + 8 &lt;= <a class="code hl_variable" href="buffer_8cpp.html#a167fd62790e8bd00d1a75ef836da3cca">size</a>)</div>
-<div class="line"><span class="lineno">  144</span>    {</div>
-<div class="line"><span class="lineno">  145</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>[i] == chunk_id[0] &amp;&amp; <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>[i + 1] == chunk_id[1] &amp;&amp;</div>
-<div class="line"><span class="lineno">  146</span>            <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>[i + 2] == chunk_id[2] &amp;&amp; <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>[i + 3] == chunk_id[3])</div>
-<div class="line"><span class="lineno">  147</span>            <span class="keywordflow">return</span> (i);</div>
-<div class="line"><span class="lineno">  148</span>        </div>
-<div class="line"><span class="lineno">  149</span>        <span class="comment">// Passer au chunk suivant (taille du chunk + 8 bytes d&#39;en-tête)</span></div>
-<div class="line"><span class="lineno">  150</span>        i += 8 + *(<span class="keywordtype">int</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + i + 4);</div>
-<div class="line"><span class="lineno">  151</span>        </div>
-<div class="line"><span class="lineno">  152</span>        <span class="comment">// Alignement sur 2 bytes pour les chunks impairs</span></div>
-<div class="line"><span class="lineno">  153</span>        <span class="keywordflow">if</span> (i % 2)</div>
-<div class="line"><span class="lineno">  154</span>            i++;</div>
-<div class="line"><span class="lineno">  155</span>    }</div>
-<div class="line"><span class="lineno">  156</span>    <span class="keywordflow">return</span> (-1);</div>
-<div class="line"><span class="lineno">  157</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">  106</span>{</div>
+<div class="line"><span class="lineno">  107</span>    <span class="keywordtype">size_t</span>  i;</div>
+<div class="line"><span class="lineno">  108</span> </div>
+<div class="line"><span class="lineno">  109</span>    i = 12;</div>
+<div class="line"><span class="lineno">  110</span>    <span class="keywordflow">while</span> (i + 8 &lt;= <a class="code hl_variable" href="buffer_8cpp.html#a167fd62790e8bd00d1a75ef836da3cca">size</a>)</div>
+<div class="line"><span class="lineno">  111</span>    {</div>
+<div class="line"><span class="lineno">  112</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>[i] == chunk_id[0] &amp;&amp; <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>[i + 1] == chunk_id[1]</div>
+<div class="line"><span class="lineno">  113</span>            &amp;&amp; <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>[i + 2] == chunk_id[2] &amp;&amp; <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>[i + 3] == chunk_id[3])</div>
+<div class="line"><span class="lineno">  114</span>            <span class="keywordflow">return</span> (i);</div>
+<div class="line"><span class="lineno">  115</span>        i += 8 + *(<span class="keywordtype">int</span> *)(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> + i + 4);</div>
+<div class="line"><span class="lineno">  116</span>        <span class="keywordflow">if</span> (i % 2)</div>
+<div class="line"><span class="lineno">  117</span>            i++;</div>
+<div class="line"><span class="lineno">  118</span>    }</div>
+<div class="line"><span class="lineno">  119</span>    <span class="keywordflow">return</span> (-1);</div>
+<div class="line"><span class="lineno">  120</span>}</div>
 <div class="ttc" id="abuffer_8cpp_html_a167fd62790e8bd00d1a75ef836da3cca"><div class="ttname"><a href="buffer_8cpp.html#a167fd62790e8bd00d1a75ef836da3cca">size</a></div><div class="ttdeci">AL_API ALuint ALenum const ALvoid ALsizei size</div><div class="ttdef"><b>Definition</b> buffer.cpp:744</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="wav__utils_8c_ab510f291ba8074537a68032c5a327213_icgraph.png" border="0" usemap="#awav__utils_8c_ab510f291ba8074537a68032c5a327213_icgraph" alt=""/></div>
 <map name="awav__utils_8c_ab510f291ba8074537a68032c5a327213_icgraph" id="awav__utils_8c_ab510f291ba8074537a68032c5a327213_icgraph">
-<area shape="rect" title="Find a chunk in WAV file data." alt="" coords="440,5,524,31"/>
-<area shape="rect" href="wav__utils_8c.html#a48044a9dc40692981667bb0d7388592b" title="Extract WAV data parameters from header." alt="" coords="218,5,392,31"/>
+<area shape="rect" title=" " alt="" coords="440,5,524,31"/>
+<area shape="rect" href="wav__utils_8c.html#a48044a9dc40692981667bb0d7388592b" title=" " alt="" coords="218,5,392,31"/>
 <area shape="poly" title=" " alt="" coords="424,21,393,21,393,16,424,16"/>
 <area shape="rect" href="wav__utils_8c.html#ad52c0cc0efcc99d5d15e134bd2ecdc2a" title="Validate WAV file header format and extract parameters." alt="" coords="5,5,170,31"/>
 <area shape="poly" title=" " alt="" coords="202,21,170,21,170,16,202,16"/>
@@ -546,33 +495,24 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Validate WAV file signature. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">header</td><td>WAV file header data </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>true if valid signature, false otherwise </dd></dl>
-<div class="fragment"><div class="line"><span class="lineno">   52</span>{</div>
-<div class="line"><span class="lineno">   53</span>    <span class="keywordflow">if</span> (header[0] != <span class="charliteral">&#39;R&#39;</span> || header[1] != <span class="charliteral">&#39;I&#39;</span> || header[2] != <span class="charliteral">&#39;F&#39;</span></div>
-<div class="line"><span class="lineno">   54</span>        || header[3] != <span class="charliteral">&#39;F&#39;</span>)</div>
+<div class="fragment"><div class="line"><span class="lineno">   49</span>{</div>
+<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">if</span> (header[0] != <span class="charliteral">&#39;R&#39;</span> || header[1] != <span class="charliteral">&#39;I&#39;</span> || header[2] != <span class="charliteral">&#39;F&#39;</span></div>
+<div class="line"><span class="lineno">   51</span>        || header[3] != <span class="charliteral">&#39;F&#39;</span>)</div>
+<div class="line"><span class="lineno">   52</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">   53</span>    <span class="keywordflow">if</span> (header[8] != <span class="charliteral">&#39;W&#39;</span> || header[9] != <span class="charliteral">&#39;A&#39;</span> || header[10] != <span class="charliteral">&#39;V&#39;</span></div>
+<div class="line"><span class="lineno">   54</span>        || header[11] != <span class="charliteral">&#39;E&#39;</span>)</div>
 <div class="line"><span class="lineno">   55</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   56</span>    <span class="keywordflow">if</span> (header[8] != <span class="charliteral">&#39;W&#39;</span> || header[9] != <span class="charliteral">&#39;A&#39;</span> || header[10] != <span class="charliteral">&#39;V&#39;</span></div>
-<div class="line"><span class="lineno">   57</span>        || header[11] != <span class="charliteral">&#39;E&#39;</span>)</div>
+<div class="line"><span class="lineno">   56</span>    <span class="keywordflow">if</span> (header[12] != <span class="charliteral">&#39;f&#39;</span> || header[13] != <span class="charliteral">&#39;m&#39;</span> || header[14] != <span class="charliteral">&#39;t&#39;</span></div>
+<div class="line"><span class="lineno">   57</span>        || header[15] != <span class="charliteral">&#39; &#39;</span>)</div>
 <div class="line"><span class="lineno">   58</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">if</span> (header[12] != <span class="charliteral">&#39;f&#39;</span> || header[13] != <span class="charliteral">&#39;m&#39;</span> || header[14] != <span class="charliteral">&#39;t&#39;</span></div>
-<div class="line"><span class="lineno">   60</span>        || header[15] != <span class="charliteral">&#39; &#39;</span>)</div>
-<div class="line"><span class="lineno">   61</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   62</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">   63</span>}</div>
+<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">   60</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="wav__utils_8c_aab77cc1aea338a55f8d111393bacb820_icgraph.png" border="0" usemap="#awav__utils_8c_aab77cc1aea338a55f8d111393bacb820_icgraph" alt=""/></div>
 <map name="awav__utils_8c_aab77cc1aea338a55f8d111393bacb820_icgraph" id="awav__utils_8c_aab77cc1aea338a55f8d111393bacb820_icgraph">
-<area shape="rect" title="Validate WAV file signature." alt="" coords="218,5,375,31"/>
+<area shape="rect" title=" " alt="" coords="218,5,375,31"/>
 <area shape="rect" href="wav__utils_8c.html#ad52c0cc0efcc99d5d15e134bd2ecdc2a" title="Validate WAV file header format and extract parameters." alt="" coords="5,5,170,31"/>
 <area shape="poly" title=" " alt="" coords="202,21,170,21,170,16,202,16"/>
 </map>
@@ -614,34 +554,34 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>true if valid WAV header, false otherwise</dd></dl>
 <p>Validates the WAV file signature and extracts audio parameters including channels, sample rate, bits per sample, and data size. Updated to handle WAV files with variable chunk sizes and metadata. </p>
-<div class="fragment"><div class="line"><span class="lineno">   34</span>{</div>
-<div class="line"><span class="lineno">   35</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> || !params || data_size &lt; 44)</div>
-<div class="line"><span class="lineno">   36</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   37</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#aab77cc1aea338a55f8d111393bacb820">validate_wav_signature</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>))</div>
+<div class="fragment"><div class="line"><span class="lineno">   36</span>{</div>
+<div class="line"><span class="lineno">   37</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a> || !params || data_size &lt; 44)</div>
 <div class="line"><span class="lineno">   38</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   39</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a48044a9dc40692981667bb0d7388592b">extract_wav_data_params</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, data_size, params))</div>
+<div class="line"><span class="lineno">   39</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#aab77cc1aea338a55f8d111393bacb820">validate_wav_signature</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>))</div>
 <div class="line"><span class="lineno">   40</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   41</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#aa84db8ca06ca4a87b45d7cc5d1c074e5">format</a> = <a class="code hl_function" href="#add2829d13a67f899a63583cfb4a70c12">determine_openal_format</a>(params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a452b8a2db2aaf3896d5ed446d81606fd">channels</a>,</div>
-<div class="line"><span class="lineno">   42</span>            params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a7a1a30efd6a0d8f16416b75c709a7113">bits_per_sample</a>);</div>
-<div class="line"><span class="lineno">   43</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">   44</span>}</div>
-<div class="ttc" id="astructs__wav__params_html_aa84db8ca06ca4a87b45d7cc5d1c074e5"><div class="ttname"><a href="structs__wav__params.html#aa84db8ca06ca4a87b45d7cc5d1c074e5">s_wav_params::format</a></div><div class="ttdeci">int format</div><div class="ttdef"><b>Definition</b> audio_types.h:68</div></div>
-<div class="ttc" id="awav__utils_8c_html_a48044a9dc40692981667bb0d7388592b"><div class="ttname"><a href="#a48044a9dc40692981667bb0d7388592b">extract_wav_data_params</a></div><div class="ttdeci">static bool extract_wav_data_params(char *data, size_t data_size, t_wav_params *params)</div><div class="ttdoc">Extract WAV data parameters from header.</div><div class="ttdef"><b>Definition</b> wav_utils.c:72</div></div>
-<div class="ttc" id="awav__utils_8c_html_aab77cc1aea338a55f8d111393bacb820"><div class="ttname"><a href="#aab77cc1aea338a55f8d111393bacb820">validate_wav_signature</a></div><div class="ttdeci">static bool validate_wav_signature(char *header)</div><div class="ttdoc">Validate WAV file signature.</div><div class="ttdef"><b>Definition</b> wav_utils.c:51</div></div>
-<div class="ttc" id="awav__utils_8c_html_add2829d13a67f899a63583cfb4a70c12"><div class="ttname"><a href="#add2829d13a67f899a63583cfb4a70c12">determine_openal_format</a></div><div class="ttdeci">static int determine_openal_format(int channels, int bits_per_sample)</div><div class="ttdoc">Determine OpenAL format based on audio parameters.</div><div class="ttdef"><b>Definition</b> wav_utils.c:118</div></div>
+<div class="line"><span class="lineno">   41</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="#a48044a9dc40692981667bb0d7388592b">extract_wav_data_params</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, data_size, params))</div>
+<div class="line"><span class="lineno">   42</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">   43</span>    params-&gt;<a class="code hl_variable" href="structs__wav__params.html#aa84db8ca06ca4a87b45d7cc5d1c074e5">format</a> = <a class="code hl_function" href="#add2829d13a67f899a63583cfb4a70c12">determine_openal_format</a>(params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a452b8a2db2aaf3896d5ed446d81606fd">channels</a>,</div>
+<div class="line"><span class="lineno">   44</span>            params-&gt;<a class="code hl_variable" href="structs__wav__params.html#a7a1a30efd6a0d8f16416b75c709a7113">bits_per_sample</a>);</div>
+<div class="line"><span class="lineno">   45</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">   46</span>}</div>
+<div class="ttc" id="astructs__wav__params_html_aa84db8ca06ca4a87b45d7cc5d1c074e5"><div class="ttname"><a href="structs__wav__params.html#aa84db8ca06ca4a87b45d7cc5d1c074e5">s_wav_params::format</a></div><div class="ttdeci">int format</div><div class="ttdef"><b>Definition</b> audio_types.h:75</div></div>
+<div class="ttc" id="awav__utils_8c_html_a48044a9dc40692981667bb0d7388592b"><div class="ttname"><a href="#a48044a9dc40692981667bb0d7388592b">extract_wav_data_params</a></div><div class="ttdeci">static bool extract_wav_data_params(char *data, size_t data_size, t_wav_params *params)</div><div class="ttdef"><b>Definition</b> wav_utils.c:62</div></div>
+<div class="ttc" id="awav__utils_8c_html_aab77cc1aea338a55f8d111393bacb820"><div class="ttname"><a href="#aab77cc1aea338a55f8d111393bacb820">validate_wav_signature</a></div><div class="ttdeci">static bool validate_wav_signature(char *header)</div><div class="ttdef"><b>Definition</b> wav_utils.c:48</div></div>
+<div class="ttc" id="awav__utils_8c_html_add2829d13a67f899a63583cfb4a70c12"><div class="ttname"><a href="#add2829d13a67f899a63583cfb4a70c12">determine_openal_format</a></div><div class="ttdeci">static int determine_openal_format(int channels, int bits_per_sample)</div><div class="ttdef"><b>Definition</b> wav_utils.c:92</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="wav__utils_8c_ad52c0cc0efcc99d5d15e134bd2ecdc2a_cgraph.png" border="0" usemap="#awav__utils_8c_ad52c0cc0efcc99d5d15e134bd2ecdc2a_cgraph" alt=""/></div>
 <map name="awav__utils_8c_ad52c0cc0efcc99d5d15e134bd2ecdc2a_cgraph" id="awav__utils_8c_ad52c0cc0efcc99d5d15e134bd2ecdc2a_cgraph">
 <area shape="rect" title="Validate WAV file header format and extract parameters." alt="" coords="5,187,170,212"/>
-<area shape="rect" href="wav__utils_8c.html#add2829d13a67f899a63583cfb4a70c12" title="Determine OpenAL format based on audio parameters." alt="" coords="221,137,388,163"/>
+<area shape="rect" href="wav__utils_8c.html#add2829d13a67f899a63583cfb4a70c12" title=" " alt="" coords="221,137,388,163"/>
 <area shape="poly" title=" " alt="" coords="147,183,230,164,231,170,148,189"/>
-<area shape="rect" href="wav__utils_8c.html#a48044a9dc40692981667bb0d7388592b" title="Extract WAV data parameters from header." alt="" coords="218,187,392,212"/>
+<area shape="rect" href="wav__utils_8c.html#a48044a9dc40692981667bb0d7388592b" title=" " alt="" coords="218,187,392,212"/>
 <area shape="poly" title=" " alt="" coords="170,197,202,197,202,202,170,202"/>
-<area shape="rect" href="wav__utils_8c.html#aab77cc1aea338a55f8d111393bacb820" title="Validate WAV file signature." alt="" coords="226,236,384,262"/>
+<area shape="rect" href="wav__utils_8c.html#aab77cc1aea338a55f8d111393bacb820" title=" " alt="" coords="226,236,384,262"/>
 <area shape="poly" title=" " alt="" coords="148,210,231,229,230,235,147,216"/>
-<area shape="rect" href="wav__utils_8c.html#ab510f291ba8074537a68032c5a327213" title="Find a chunk in WAV file data." alt="" coords="440,163,524,188"/>
+<area shape="rect" href="wav__utils_8c.html#ab510f291ba8074537a68032c5a327213" title=" " alt="" coords="440,163,524,188"/>
 <area shape="poly" title=" " alt="" coords="392,185,424,181,425,186,393,190"/>
 <area shape="rect" href="ft__printf_8c.html#aa9dce60b6115aff15d563fb64e7f834b" title=" " alt="" coords="446,212,518,238"/>
 <area shape="poly" title=" " alt="" coords="393,209,431,215,430,220,392,215"/>

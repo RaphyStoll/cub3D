@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.13.2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>cub3D: libs/winlib/open_win.c File Reference</title>
+<title>cub3D: bak/winlib/open_win.c File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -83,7 +83,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_6719ab1f1f7655efc2fa43f7eb574fd1.html">libs</a></li><li class="navelem"><a class="el" href="dir_5de0a14f045584df8c950d7bbe90f71d.html">winlib</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_23b9221cf33dd6de5f9316bf7816dd20.html">bak</a></li><li class="navelem"><a class="el" href="dir_d79d4576aa85c81c773a4438c739ccf0.html">winlib</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -93,29 +93,24 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">open_win.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;<a class="el" href="exit__code_8h_source.html">../errorlib/exit_code.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="window_8h_source.html">window.h</a>&quot;</code><br />
+<div class="textblock"><code>#include &quot;../errorlib/exit_code.h&quot;</code><br />
 <code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for open_win.c:</div>
 <div class="dyncontent">
-<div class="center"><img src="open__win_8c__incl.png" border="0" usemap="#alibs_2winlib_2open__win_8c" alt=""/></div>
-<map name="alibs_2winlib_2open__win_8c" id="alibs_2winlib_2open__win_8c">
-<area shape="rect" title=" " alt="" coords="235,5,383,31"/>
-<area shape="rect" href="exit__code_8h.html" title=" " alt="" coords="5,79,149,105"/>
-<area shape="poly" title=" " alt="" coords="270,34,132,77,130,71,269,29"/>
-<area shape="rect" href="window_8h.html" title=" " alt="" coords="173,79,248,105"/>
-<area shape="poly" title=" " alt="" coords="294,34,241,72,237,68,291,29"/>
-<area shape="rect" title=" " alt="" coords="272,79,346,105"/>
-<area shape="poly" title=" " alt="" coords="312,31,312,63,306,63,306,31"/>
-<area shape="rect" title=" " alt="" coords="371,79,431,105"/>
-<area shape="poly" title=" " alt="" coords="326,29,375,67,372,72,323,34"/>
-<area shape="rect" title=" " alt="" coords="455,79,518,105"/>
-<area shape="poly" title=" " alt="" coords="340,29,443,70,441,75,338,34"/>
-<area shape="rect" title=" " alt="" coords="150,153,270,193"/>
-<area shape="poly" title=" " alt="" coords="213,105,213,137,208,137,208,105"/>
+<div class="center"><img src="open__win_8c__incl.png" border="0" usemap="#abak_2winlib_2open__win_8c" alt=""/></div>
+<map name="abak_2winlib_2open__win_8c" id="abak_2winlib_2open__win_8c">
+<area shape="rect" title=" " alt="" coords="181,5,330,31"/>
+<area shape="rect" title=" " alt="" coords="5,79,149,105"/>
+<area shape="poly" title=" " alt="" coords="226,34,122,75,121,70,224,29"/>
+<area shape="rect" title=" " alt="" coords="173,79,248,105"/>
+<area shape="poly" title=" " alt="" coords="250,33,228,67,224,64,246,30"/>
+<area shape="rect" title=" " alt="" coords="272,79,332,105"/>
+<area shape="poly" title=" " alt="" coords="266,30,288,64,284,67,261,33"/>
+<area shape="rect" title=" " alt="" coords="356,79,419,105"/>
+<area shape="poly" title=" " alt="" coords="279,29,353,69,351,74,277,34"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -164,14 +159,14 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   20</span>{</div>
-<div class="line"><span class="lineno">   21</span>    <span class="keywordflow">if</span> (!mlx_get_screen_size(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, max_w, max_h))</div>
-<div class="line"><span class="lineno">   22</span>    {</div>
-<div class="line"><span class="lineno">   23</span>        printf(<span class="stringliteral">&quot;Screen size: %d x %d\n&quot;</span>, *max_w, *max_h);</div>
-<div class="line"><span class="lineno">   24</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
-<div class="line"><span class="lineno">   25</span>    }</div>
-<div class="line"><span class="lineno">   26</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
-<div class="line"><span class="lineno">   27</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   19</span>{</div>
+<div class="line"><span class="lineno">   20</span>    <span class="keywordflow">if</span> (!mlx_get_screen_size(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, max_w, max_h))</div>
+<div class="line"><span class="lineno">   21</span>    {</div>
+<div class="line"><span class="lineno">   22</span>        printf(<span class="stringliteral">&quot;Screen size: %d x %d\n&quot;</span>, *max_w, *max_h);</div>
+<div class="line"><span class="lineno">   23</span>        <span class="keywordflow">return</span> (<span class="keyword">false</span>);</div>
+<div class="line"><span class="lineno">   24</span>    }</div>
+<div class="line"><span class="lineno">   25</span>    <span class="keywordflow">return</span> (<span class="keyword">true</span>);</div>
+<div class="line"><span class="lineno">   26</span>}</div>
 <div class="ttc" id="astructs__window_html_ae74f238287aff649fb4ac36b25edc8ee"><div class="ttname"><a href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">s_window::mlx_ptr</a></div><div class="ttdeci">void * mlx_ptr</div><div class="ttdef"><b>Definition</b> window.h:36</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -215,16 +210,16 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   54</span>{</div>
-<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">if</span> (!win || !win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>)</div>
-<div class="line"><span class="lineno">   56</span>        return ;</div>
-<div class="line"><span class="lineno">   57</span>    <span class="keywordflow">if</span> (win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>)</div>
-<div class="line"><span class="lineno">   58</span>        <a class="code hl_function" href="mlx_8h.html#ae1b984580610900ad36dd61b8ddf68b7">mlx_destroy_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>);</div>
-<div class="line"><span class="lineno">   59</span>    win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a> = <a class="code hl_function" href="mlx_8h.html#a9db3d82110344980ee1357dba3e95416">mlx_new_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, w, h, <span class="stringliteral">&quot;Cub3D&quot;</span>);</div>
-<div class="line"><span class="lineno">   60</span>    <span class="keywordflow">if</span> (!win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>)</div>
-<div class="line"><span class="lineno">   61</span>        return ;</div>
-<div class="line"><span class="lineno">   62</span>    return ;</div>
-<div class="line"><span class="lineno">   63</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   53</span>{</div>
+<div class="line"><span class="lineno">   54</span>    <span class="keywordflow">if</span> (!win || !win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>)</div>
+<div class="line"><span class="lineno">   55</span>        return ;</div>
+<div class="line"><span class="lineno">   56</span>    <span class="keywordflow">if</span> (win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>)</div>
+<div class="line"><span class="lineno">   57</span>        <a class="code hl_function" href="mlx_8h.html#ae1b984580610900ad36dd61b8ddf68b7">mlx_destroy_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>);</div>
+<div class="line"><span class="lineno">   58</span>    win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a> = <a class="code hl_function" href="mlx_8h.html#a9db3d82110344980ee1357dba3e95416">mlx_new_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, w, h, <span class="stringliteral">&quot;Cub3D&quot;</span>);</div>
+<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">if</span> (!win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>)</div>
+<div class="line"><span class="lineno">   60</span>        return ;</div>
+<div class="line"><span class="lineno">   61</span>    return ;</div>
+<div class="line"><span class="lineno">   62</span>}</div>
 <div class="ttc" id="amlx_8h_html_a9db3d82110344980ee1357dba3e95416"><div class="ttname"><a href="mlx_8h.html#a9db3d82110344980ee1357dba3e95416">mlx_new_window</a></div><div class="ttdeci">void * mlx_new_window(void *mlx_ptr, int size_x, int size_y, char *title)</div></div>
 <div class="ttc" id="amlx_8h_html_ae1b984580610900ad36dd61b8ddf68b7"><div class="ttname"><a href="mlx_8h.html#ae1b984580610900ad36dd61b8ddf68b7">mlx_destroy_window</a></div><div class="ttdeci">int mlx_destroy_window(void *mlx_ptr, void *win_ptr)</div></div>
 <div class="ttc" id="astructs__window_html_a2d0d01e1bc036c8ffbb412df571c848f"><div class="ttname"><a href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">s_window::win_ptr</a></div><div class="ttdeci">void * win_ptr</div><div class="ttdef"><b>Definition</b> window.h:37</div></div>
@@ -257,15 +252,15 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   44</span>{</div>
-<div class="line"><span class="lineno">   45</span>    <a class="code hl_typedef" href="window_8h.html#a7b557f676b149b38940d7a189aaa36c0">t_window</a>    *win;</div>
-<div class="line"><span class="lineno">   46</span> </div>
-<div class="line"><span class="lineno">   47</span>    win = malloc(<span class="keyword">sizeof</span>(<a class="code hl_typedef" href="window_8h.html#a7b557f676b149b38940d7a189aaa36c0">t_window</a>));</div>
-<div class="line"><span class="lineno">   48</span>    <span class="keywordflow">if</span> (!win)</div>
-<div class="line"><span class="lineno">   49</span>        exit(<a class="code hl_define" href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a>);</div>
-<div class="line"><span class="lineno">   50</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="#ae497ec18a221487abdf591dac3999383">window_setup</a>(win));</div>
-<div class="line"><span class="lineno">   51</span>}</div>
-<div class="ttc" id="aopen__win_8c_html_ae497ec18a221487abdf591dac3999383"><div class="ttname"><a href="#ae497ec18a221487abdf591dac3999383">window_setup</a></div><div class="ttdeci">static t_window * window_setup(t_window *win)</div><div class="ttdef"><b>Definition</b> open_win.c:29</div></div>
+<div class="fragment"><div class="line"><span class="lineno">   43</span>{</div>
+<div class="line"><span class="lineno">   44</span>    <a class="code hl_typedef" href="window_8h.html#a7b557f676b149b38940d7a189aaa36c0">t_window</a>    *win;</div>
+<div class="line"><span class="lineno">   45</span> </div>
+<div class="line"><span class="lineno">   46</span>    win = malloc(<span class="keyword">sizeof</span>(<a class="code hl_typedef" href="window_8h.html#a7b557f676b149b38940d7a189aaa36c0">t_window</a>));</div>
+<div class="line"><span class="lineno">   47</span>    <span class="keywordflow">if</span> (!win)</div>
+<div class="line"><span class="lineno">   48</span>        exit(<a class="code hl_define" href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a>);</div>
+<div class="line"><span class="lineno">   49</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="#ae497ec18a221487abdf591dac3999383">window_setup</a>(win));</div>
+<div class="line"><span class="lineno">   50</span>}</div>
+<div class="ttc" id="aopen__win_8c_html_ae497ec18a221487abdf591dac3999383"><div class="ttname"><a href="#ae497ec18a221487abdf591dac3999383">window_setup</a></div><div class="ttdeci">static t_window * window_setup(t_window *win)</div><div class="ttdef"><b>Definition</b> open_win.c:28</div></div>
 <div class="ttc" id="atest__win__init_8c_html_a507dec5046dd9a94742b3bb3aeee3fa8"><div class="ttname"><a href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a></div><div class="ttdeci">#define WIN_ERROR</div></div>
 <div class="ttc" id="awindow_8h_html_a7b557f676b149b38940d7a189aaa36c0"><div class="ttname"><a href="window_8h.html#a7b557f676b149b38940d7a189aaa36c0">t_window</a></div><div class="ttdeci">struct s_window t_window</div></div>
 </div><!-- fragment --><div class="dynheader">
@@ -319,11 +314,11 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   66</span>{</div>
-<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">if</span> (!win || !win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a> || !win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a> || !img_ptr)</div>
-<div class="line"><span class="lineno">   68</span>        return ;</div>
-<div class="line"><span class="lineno">   69</span>    <a class="code hl_function" href="mlx_8h.html#a1ad7b1f9c61bda35cb1facec1815ba08">mlx_put_image_to_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>, img_ptr, 0, 0);</div>
-<div class="line"><span class="lineno">   70</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   65</span>{</div>
+<div class="line"><span class="lineno">   66</span>    <span class="keywordflow">if</span> (!win || !win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a> || !win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a> || !img_ptr)</div>
+<div class="line"><span class="lineno">   67</span>        return ;</div>
+<div class="line"><span class="lineno">   68</span>    <a class="code hl_function" href="mlx_8h.html#a1ad7b1f9c61bda35cb1facec1815ba08">mlx_put_image_to_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>, img_ptr, 0, 0);</div>
+<div class="line"><span class="lineno">   69</span>}</div>
 <div class="ttc" id="amlx_8h_html_a1ad7b1f9c61bda35cb1facec1815ba08"><div class="ttname"><a href="mlx_8h.html#a1ad7b1f9c61bda35cb1facec1815ba08">mlx_put_image_to_window</a></div><div class="ttdeci">int mlx_put_image_to_window(void *mlx_ptr, void *win_ptr, void *img_ptr, int x, int y)</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
@@ -360,26 +355,26 @@ Here is the call graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   30</span>{</div>
-<div class="line"><span class="lineno">   31</span>    win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a> = <a class="code hl_function" href="mlx_8h.html#ad0f5935031b5a64f1eb625190917ff19">mlx_init</a>();</div>
-<div class="line"><span class="lineno">   32</span>    <span class="keywordflow">if</span> (!win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>)</div>
-<div class="line"><span class="lineno">   33</span>        exit(<a class="code hl_define" href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a>);</div>
-<div class="line"><span class="lineno">   34</span>    win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a> = <a class="code hl_function" href="mlx_8h.html#a9db3d82110344980ee1357dba3e95416">mlx_new_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, <a class="code hl_define" href="window_8h.html#a2e6ef411e0ff00ad889788b6cde701b5">WIN_WIDTH</a>, <a class="code hl_define" href="window_8h.html#a0a33b1743038db1adbbf1045aa839b38">WIN_HEIGHT</a>, <span class="stringliteral">&quot;Cub3D&quot;</span>);</div>
-<div class="line"><span class="lineno">   35</span>    <span class="keywordflow">if</span> (!win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>)</div>
-<div class="line"><span class="lineno">   36</span>        exit(<a class="code hl_define" href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a>);</div>
-<div class="line"><span class="lineno">   37</span>    win-&gt;<a class="code hl_variable" href="structs__window.html#a5e2f31f9c79758c9ae7ec907d27826df">tile_size</a> = <a class="code hl_define" href="render__2d_8h.html#a62ecd70800687eb2d625af180c4210d7">TILE_SIZE</a>;</div>
-<div class="line"><span class="lineno">   38</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a2bc1f675303ac13b1971f92c8ba6435b">get_monitor_size</a>(win, &amp;win-&gt;<a class="code hl_variable" href="structs__window.html#a5492ea3ad401df9128d7eb3d2d0fea13">max_w</a>, &amp;win-&gt;<a class="code hl_variable" href="structs__window.html#abbf720babe165d66c4ff9bae9f4fa486">max_h</a>) == 0)</div>
-<div class="line"><span class="lineno">   39</span>        exit(<a class="code hl_define" href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a>);</div>
-<div class="line"><span class="lineno">   40</span>    <span class="keywordflow">return</span> (win);</div>
-<div class="line"><span class="lineno">   41</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   29</span>{</div>
+<div class="line"><span class="lineno">   30</span>    win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a> = <a class="code hl_function" href="mlx_8h.html#ad0f5935031b5a64f1eb625190917ff19">mlx_init</a>();</div>
+<div class="line"><span class="lineno">   31</span>    <span class="keywordflow">if</span> (!win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>)</div>
+<div class="line"><span class="lineno">   32</span>        exit(<a class="code hl_define" href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a>);</div>
+<div class="line"><span class="lineno">   33</span>    win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a> = <a class="code hl_function" href="mlx_8h.html#a9db3d82110344980ee1357dba3e95416">mlx_new_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, <a class="code hl_define" href="window_8h.html#a2e6ef411e0ff00ad889788b6cde701b5">WIN_WIDTH</a>, <a class="code hl_define" href="window_8h.html#a0a33b1743038db1adbbf1045aa839b38">WIN_HEIGHT</a>, <span class="stringliteral">&quot;Cub3D&quot;</span>);</div>
+<div class="line"><span class="lineno">   34</span>    <span class="keywordflow">if</span> (!win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>)</div>
+<div class="line"><span class="lineno">   35</span>        exit(<a class="code hl_define" href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a>);</div>
+<div class="line"><span class="lineno">   36</span>    win-&gt;<a class="code hl_variable" href="structs__window.html#a5e2f31f9c79758c9ae7ec907d27826df">tile_size</a> = <a class="code hl_define" href="window_8h.html#a62ecd70800687eb2d625af180c4210d7">TILE_SIZE</a>;</div>
+<div class="line"><span class="lineno">   37</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a2bc1f675303ac13b1971f92c8ba6435b">get_monitor_size</a>(win, &amp;win-&gt;<a class="code hl_variable" href="structs__window.html#a5492ea3ad401df9128d7eb3d2d0fea13">max_w</a>, &amp;win-&gt;<a class="code hl_variable" href="structs__window.html#abbf720babe165d66c4ff9bae9f4fa486">max_h</a>) == 0)</div>
+<div class="line"><span class="lineno">   38</span>        exit(<a class="code hl_define" href="test__win__init_8c.html#a507dec5046dd9a94742b3bb3aeee3fa8">WIN_ERROR</a>);</div>
+<div class="line"><span class="lineno">   39</span>    <span class="keywordflow">return</span> (win);</div>
+<div class="line"><span class="lineno">   40</span>}</div>
 <div class="ttc" id="amlx_8h_html_ad0f5935031b5a64f1eb625190917ff19"><div class="ttname"><a href="mlx_8h.html#ad0f5935031b5a64f1eb625190917ff19">mlx_init</a></div><div class="ttdeci">void * mlx_init()</div><div class="ttdef"><b>Definition</b> mlx_init_loop.m:43</div></div>
-<div class="ttc" id="aopen__win_8c_html_a2bc1f675303ac13b1971f92c8ba6435b"><div class="ttname"><a href="#a2bc1f675303ac13b1971f92c8ba6435b">get_monitor_size</a></div><div class="ttdeci">static bool get_monitor_size(t_window *win, int *max_w, int *max_h)</div><div class="ttdef"><b>Definition</b> open_win.c:19</div></div>
-<div class="ttc" id="arender__2d_8h_html_a62ecd70800687eb2d625af180c4210d7"><div class="ttname"><a href="render__2d_8h.html#a62ecd70800687eb2d625af180c4210d7">TILE_SIZE</a></div><div class="ttdeci">#define TILE_SIZE</div><div class="ttdef"><b>Definition</b> render_2d.h:18</div></div>
+<div class="ttc" id="aopen__win_8c_html_a2bc1f675303ac13b1971f92c8ba6435b"><div class="ttname"><a href="#a2bc1f675303ac13b1971f92c8ba6435b">get_monitor_size</a></div><div class="ttdeci">static bool get_monitor_size(t_window *win, int *max_w, int *max_h)</div><div class="ttdef"><b>Definition</b> open_win.c:18</div></div>
 <div class="ttc" id="astructs__window_html_a5492ea3ad401df9128d7eb3d2d0fea13"><div class="ttname"><a href="structs__window.html#a5492ea3ad401df9128d7eb3d2d0fea13">s_window::max_w</a></div><div class="ttdeci">int max_w</div><div class="ttdef"><b>Definition</b> window.h:39</div></div>
 <div class="ttc" id="astructs__window_html_a5e2f31f9c79758c9ae7ec907d27826df"><div class="ttname"><a href="structs__window.html#a5e2f31f9c79758c9ae7ec907d27826df">s_window::tile_size</a></div><div class="ttdeci">int tile_size</div><div class="ttdef"><b>Definition</b> window.h:38</div></div>
 <div class="ttc" id="astructs__window_html_abbf720babe165d66c4ff9bae9f4fa486"><div class="ttname"><a href="structs__window.html#abbf720babe165d66c4ff9bae9f4fa486">s_window::max_h</a></div><div class="ttdeci">int max_h</div><div class="ttdef"><b>Definition</b> window.h:40</div></div>
 <div class="ttc" id="awindow_8h_html_a0a33b1743038db1adbbf1045aa839b38"><div class="ttname"><a href="window_8h.html#a0a33b1743038db1adbbf1045aa839b38">WIN_HEIGHT</a></div><div class="ttdeci">#define WIN_HEIGHT</div><div class="ttdef"><b>Definition</b> window.h:25</div></div>
 <div class="ttc" id="awindow_8h_html_a2e6ef411e0ff00ad889788b6cde701b5"><div class="ttname"><a href="window_8h.html#a2e6ef411e0ff00ad889788b6cde701b5">WIN_WIDTH</a></div><div class="ttdeci">#define WIN_WIDTH</div><div class="ttdef"><b>Definition</b> window.h:17</div></div>
+<div class="ttc" id="awindow_8h_html_a62ecd70800687eb2d625af180c4210d7"><div class="ttname"><a href="window_8h.html#a62ecd70800687eb2d625af180c4210d7">TILE_SIZE</a></div><div class="ttdeci">#define TILE_SIZE</div><div class="ttdef"><b>Definition</b> window.h:21</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

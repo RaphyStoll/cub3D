@@ -89,6 +89,7 @@ $(function(){ initResizable(false); });
 <div id="doc-content">
 <div class="header">
   <div class="summary">
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">check_channels.c File Reference</div></div>
 </div><!--header-->
@@ -124,11 +125,47 @@ Include dependency graph for check_channels.c:</div>
 </map>
 </div>
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a19b7f1b22403d61234a92decaeb6953a" id="r_a19b7f1b22403d61234a92decaeb6953a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19b7f1b22403d61234a92decaeb6953a">CHANNELS</a>&#160;&#160;&#160;&quot;❌ Channels: %u (Too complex <a class="el" href="debug_8cpp.html#a650872fdbbcae743df70be728a1300df">for</a> most games)\n&quot;</td></tr>
+<tr class="separator:a19b7f1b22403d61234a92decaeb6953a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95a8b468380bdf6cf099f9db56bfdcb2" id="r_a95a8b468380bdf6cf099f9db56bfdcb2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95a8b468380bdf6cf099f9db56bfdcb2">RECOMMEND</a>&#160;&#160;&#160;&quot;   💡 Recommend: Convert to Mono (SFX) or Stereo (music)\n&quot;</td></tr>
+<tr class="separator:a95a8b468380bdf6cf099f9db56bfdcb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1ce543c28af738829e46359a9e5ab63e" id="r_a1ce543c28af738829e46359a9e5ab63e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ce543c28af738829e46359a9e5ab63e">checks_channels</a> (const <a class="el" href="my__dr__wav_8h.html#adcbd3b045312752b0d413d348293123a">t_wav_analysis</a> *analysis, bool *is_optimal, bool *has_issues)</td></tr>
 <tr class="separator:a1ce543c28af738829e46359a9e5ab63e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a19b7f1b22403d61234a92decaeb6953a" name="a19b7f1b22403d61234a92decaeb6953a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19b7f1b22403d61234a92decaeb6953a">&#9670;&#160;</a></span>CHANNELS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHANNELS&#160;&#160;&#160;&quot;❌ Channels: %u (Too complex <a class="el" href="debug_8cpp.html#a650872fdbbcae743df70be728a1300df">for</a> most games)\n&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a95a8b468380bdf6cf099f9db56bfdcb2" name="a95a8b468380bdf6cf099f9db56bfdcb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95a8b468380bdf6cf099f9db56bfdcb2">&#9670;&#160;</a></span>RECOMMEND</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define RECOMMEND&#160;&#160;&#160;&quot;   💡 Recommend: Convert to Mono (SFX) or Stereo (music)\n&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a1ce543c28af738829e46359a9e5ab63e" name="a1ce543c28af738829e46359a9e5ab63e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1ce543c28af738829e46359a9e5ab63e">&#9670;&#160;</a></span>checks_channels()</h2>
@@ -153,23 +190,25 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   17</span>{</div>
-<div class="line"><span class="lineno">   18</span>    <span class="keywordflow">if</span> (analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">channels</a> == 1)</div>
-<div class="line"><span class="lineno">   19</span>    {</div>
-<div class="line"><span class="lineno">   20</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;✅ Channels: Mono (Perfect for SFX)\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   21</span>    }</div>
-<div class="line"><span class="lineno">   22</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">channels</a> == 2)</div>
-<div class="line"><span class="lineno">   23</span>    {</div>
-<div class="line"><span class="lineno">   24</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;✅ Channels: Stereo (Good for music/ambiance)\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   25</span>    }</div>
-<div class="line"><span class="lineno">   26</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   27</span>    {</div>
-<div class="line"><span class="lineno">   28</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;❌ Channels: %u (Too complex for most games)\n&quot;</span>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">channels</a>);</div>
-<div class="line"><span class="lineno">   29</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;   💡 Recommend: Convert to Mono (SFX) or Stereo (music)\n&quot;</span>);</div>
-<div class="line"><span class="lineno">   30</span>        *is_optimal = <span class="keyword">false</span>;</div>
-<div class="line"><span class="lineno">   31</span>        *has_issues = <span class="keyword">true</span>;</div>
-<div class="line"><span class="lineno">   32</span>    }</div>
-<div class="line"><span class="lineno">   33</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">   20</span>{</div>
+<div class="line"><span class="lineno">   21</span>    <span class="keywordflow">if</span> (analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">channels</a> == 1)</div>
+<div class="line"><span class="lineno">   22</span>    {</div>
+<div class="line"><span class="lineno">   23</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;✅ Channels: Mono (Perfect for SFX)\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   24</span>    }</div>
+<div class="line"><span class="lineno">   25</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">channels</a> == 2)</div>
+<div class="line"><span class="lineno">   26</span>    {</div>
+<div class="line"><span class="lineno">   27</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <span class="stringliteral">&quot;✅ Channels: Stereo (Good for music/ambiance)\n&quot;</span>);</div>
+<div class="line"><span class="lineno">   28</span>    }</div>
+<div class="line"><span class="lineno">   29</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   30</span>    {</div>
+<div class="line"><span class="lineno">   31</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <a class="code hl_define" href="#a19b7f1b22403d61234a92decaeb6953a">CHANNELS</a>, analysis-&gt;<a class="code hl_variable" href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">channels</a>);</div>
+<div class="line"><span class="lineno">   32</span>        <a class="code hl_function" href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a>(1, <a class="code hl_define" href="#a95a8b468380bdf6cf099f9db56bfdcb2">RECOMMEND</a>);</div>
+<div class="line"><span class="lineno">   33</span>        *is_optimal = <span class="keyword">false</span>;</div>
+<div class="line"><span class="lineno">   34</span>        *has_issues = <span class="keyword">true</span>;</div>
+<div class="line"><span class="lineno">   35</span>    }</div>
+<div class="line"><span class="lineno">   36</span>}</div>
+<div class="ttc" id="acheck__channels_8c_html_a19b7f1b22403d61234a92decaeb6953a"><div class="ttname"><a href="#a19b7f1b22403d61234a92decaeb6953a">CHANNELS</a></div><div class="ttdeci">#define CHANNELS</div><div class="ttdef"><b>Definition</b> check_channels.c:15</div></div>
+<div class="ttc" id="acheck__channels_8c_html_a95a8b468380bdf6cf099f9db56bfdcb2"><div class="ttname"><a href="#a95a8b468380bdf6cf099f9db56bfdcb2">RECOMMEND</a></div><div class="ttdeci">#define RECOMMEND</div><div class="ttdef"><b>Definition</b> check_channels.c:16</div></div>
 <div class="ttc" id="aft__debug_8h_html_aa9dce60b6115aff15d563fb64e7f834b"><div class="ttname"><a href="ft__debug_8h.html#aa9dce60b6115aff15d563fb64e7f834b">ft_dprintf</a></div><div class="ttdeci">int ft_dprintf(int fd, const char *format,...)</div><div class="ttdef"><b>Definition</b> ft_printf.c:81</div></div>
 <div class="ttc" id="astructs__wav__analysis_html_ac2de7ff0f6af6fc335b30e2f237c8b17"><div class="ttname"><a href="structs__wav__analysis.html#ac2de7ff0f6af6fc335b30e2f237c8b17">s_wav_analysis::channels</a></div><div class="ttdeci">drwav_uint16 channels</div><div class="ttdef"><b>Definition</b> my_dr_wav.h:36</div></div>
 </div><!-- fragment --><div class="dynheader">

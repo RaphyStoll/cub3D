@@ -1,6 +1,6 @@
 <map id="audio_load_sound" name="audio_load_sound">
 <area shape="rect" id="Node000001" title="Load a sound file and create an OpenAL buffer." alt="" coords="5,211,131,236"/>
-<area shape="rect" id="Node000002" href="$buffer__utils_8c.html#a1fe82d125309071c04fc6a4a991f8828" title="Find a free slot in the audio buffer array." alt="" coords="184,5,324,31"/>
+<area shape="rect" id="Node000002" href="$buffer__find__free__slot_8c.html#a1fe82d125309071c04fc6a4a991f8828" title="Find a free slot in the audio buffer array." alt="" coords="184,5,324,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,209,108,135,139,89,177,48,194,36,197,41,180,52,143,92,113,137,77,212"/>
 <area shape="rect" id="Node000003" href="$audio__buffers_8c.html#a1a175b1eb23a7917bff11c8f2c81ac8b" title=" " alt="" coords="179,160,329,186"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,207,189,188,190,193,119,213"/>
@@ -12,8 +12,8 @@
 <area shape="poly" id="edge34_Node000001_Node000059" title=" " alt="" coords="131,221,390,221,390,226,131,226"/>
 <area shape="rect" id="Node000060" href="$audio__buffers_8c.html#ab1c0ed85eb0ca4dc43cdce4651043a6a" title=" " alt="" coords="189,261,318,287"/>
 <area shape="poly" id="edge36_Node000001_Node000060" title=" " alt="" coords="119,234,190,254,189,259,117,240"/>
-<area shape="rect" id="Node000115" href="$audio__buffers_8c.html#a8b447199ba53543d7048f292d7ea6449" title=" " alt="" coords="180,360,328,386"/>
-<area shape="poly" id="edge70_Node000001_Node000115" title=" " alt="" coords="80,235,119,289,147,320,180,347,187,351,184,355,177,351,144,324,115,293,75,239"/>
+<area shape="rect" id="Node000120" href="$audio__buffers_8c.html#a8b447199ba53543d7048f292d7ea6449" title=" " alt="" coords="180,360,328,386"/>
+<area shape="poly" id="edge70_Node000001_Node000120" title=" " alt="" coords="80,235,119,289,147,320,180,347,187,351,184,355,177,351,144,324,115,293,75,239"/>
 <area shape="rect" id="Node000004" href="$buffer__storage_8c.html#a66526ee1ebe356e9bb3b132b79928f3a" title="Store buffer information in audio system and finalize loading." alt="" coords="606,215,773,240"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="330,174,438,181,559,196,623,208,622,213,558,201,438,187,329,179"/>
 <area shape="rect" id="Node000005" href="$buffer__storage_8c.html#ab0c3d819e408ec5544dc4959d9834615" title="Duplicate file path string for buffer storage." alt="" coords="836,157,966,183"/>
@@ -66,15 +66,15 @@
 <area shape="poly" id="edge26_Node000028_Node000029" title=" " alt="" coords="1459,902,1518,902,1518,908,1459,908"/>
 <area shape="poly" id="edge28_Node000054_Node000026" title=" " alt="" coords="1136,852,1551,852,1551,857,1136,857"/>
 <area shape="poly" id="edge35_Node000059_Node000006" title=" " alt="" coords="489,208,576,161,638,135,706,112,778,98,851,95,886,99,920,109,952,123,983,143,997,157,1009,176,1032,228,1050,291,1066,362,1087,503,1098,607,1093,608,1082,504,1060,363,1045,293,1027,229,1005,179,992,160,979,147,950,127,918,114,885,105,850,100,779,103,707,118,640,140,579,166,492,213"/>
-<area shape="rect" id="Node000061" href="$buffer__utils_8c.html#a4e54ae06aa410411a50f9310184159e8" title="Create and populate an OpenAL buffer with audio data." alt="" coords="377,509,558,535"/>
+<area shape="rect" id="Node000061" href="$buffer__create__and__populate_8c.html#a4e54ae06aa410411a50f9310184159e8" title="Create and populate an OpenAL buffer with audio data." alt="" coords="377,509,558,535"/>
 <area shape="poly" id="edge37_Node000060_Node000061" title=" " alt="" coords="312,285,331,296,355,318,377,343,414,398,441,451,459,494,454,496,436,453,409,400,373,346,351,322,327,300,310,290"/>
-<area shape="rect" id="Node000084" href="$file__utils_8c.html#ae6ac08a4d5e83f142cde04991665a583" title="Load WAV file and populate buffer data structure using dr_wav." alt="" coords="402,872,534,898"/>
-<area shape="poly" id="edge52_Node000060_Node000084" title=" " alt="" coords="318,285,331,296,354,327,367,357,373,385,374,413,372,474,373,508,380,547,424,723,461,856,456,857,419,725,374,548,368,509,367,474,369,413,368,386,362,358,349,330,327,300,314,290"/>
-<area shape="rect" id="Node000062" href="$buffer__utils_8c.html#a686e7c6e784e4eb0e69eb4f9eb227a48" title="Allocate memory for buffer data storage." alt="" coords="609,472,770,498"/>
+<area shape="rect" id="Node000088" href="$file__utils_8c.html#ae6ac08a4d5e83f142cde04991665a583" title="Load WAV file and populate buffer data structure using dr_wav." alt="" coords="402,872,534,898"/>
+<area shape="poly" id="edge52_Node000060_Node000088" title=" " alt="" coords="318,285,331,296,354,327,367,357,373,385,374,413,372,474,373,508,380,547,424,723,461,856,456,857,419,725,374,548,368,509,367,474,369,413,368,386,362,358,349,330,327,300,314,290"/>
+<area shape="rect" id="Node000062" href="$buffer__utils_8c.html#aca851cdc8d329a88258d6c6df7f1118f" title="Allocate memory for buffer data storage." alt="" coords="609,472,770,498"/>
 <area shape="poly" id="edge38_Node000061_Node000062" title=" " alt="" coords="548,506,594,498,594,503,549,511"/>
-<area shape="rect" id="Node000079" href="$buffer__utils_8c.html#a900f2e9ecc37957f562176bd53d595b9" title="Clean up buffer data and free resources." alt="" coords="620,596,759,622"/>
+<area shape="rect" id="Node000079" href="$cleanup__buffer__data_8c.html#aa55c7ab874c672bddd06e44a3a061936" title=" " alt="" coords="620,596,759,622"/>
 <area shape="poly" id="edge43_Node000061_Node000079" title=" " alt="" coords="496,533,607,582,624,588,623,593,605,587,494,538"/>
-<area shape="rect" id="Node000080" href="$buffer__utils_8c.html#a41dbd963640425962f418afb4bd3c774" title="Create OpenAL buffer and upload audio data." alt="" coords="618,547,761,572"/>
+<area shape="rect" id="Node000080" href="$create__openal__buffer_8c.html#a8ff6e7516799aeada60c1ee76335b6cd" title=" " alt="" coords="618,547,761,572"/>
 <area shape="poly" id="edge44_Node000061_Node000080" title=" " alt="" coords="549,533,603,542,603,548,548,538"/>
 <area shape="poly" id="edge42_Node000062_Node000006" title=" " alt="" coords="707,469,757,437,827,405,866,393,906,389,945,393,982,408,1008,427,1029,451,1062,505,1084,561,1095,607,1090,608,1079,562,1058,507,1025,454,1004,431,980,412,944,398,906,394,867,399,829,410,760,442,710,474"/>
 <area shape="rect" id="Node000063" href="$al_8h.html#a736f19af248f7530dce6050315eaf1ed" title=" " alt="" coords="852,423,950,448"/>
@@ -90,33 +90,33 @@
 <area shape="poly" id="edge45_Node000080_Node000081" title=" " alt="" coords="756,571,774,581,792,601,799,621,806,640,822,659,840,669,837,674,819,663,802,643,794,623,787,604,771,586,753,575"/>
 <area shape="rect" id="Node000082" href="$al_8h.html#a11b7f6fc72e6a33d45e38feb41aaa378" title=" " alt="" coords="845,721,956,747"/>
 <area shape="poly" id="edge46_Node000080_Node000082" title=" " alt="" coords="759,571,774,582,788,598,795,614,799,646,803,678,810,693,823,708,833,716,830,720,819,712,806,696,798,679,794,647,790,615,783,600,771,585,756,575"/>
-<area shape="rect" id="Node000083" href="$buffer__utils_8c.html#a68b7c5f9dfd93f544f6ea4074ee5ed81" title="Debug function to dump PCM16 data from the buffer." alt="" coords="830,623,972,648"/>
+<area shape="rect" id="Node000083" href="$debug__dump__pcm16_8c.html#a1410fcbd909ebfd4cceb4d79dff75421" title=" " alt="" coords="830,623,972,648"/>
 <area shape="poly" id="edge49_Node000080_Node000083" title=" " alt="" coords="741,570,774,581,822,601,853,614,851,619,820,606,772,586,739,576"/>
 <area shape="poly" id="edge50_Node000083_Node000006" title=" " alt="" coords="972,633,1047,633,1047,638,972,638"/>
-<area shape="poly" id="edge68_Node000084_Node000006" title=" " alt="" coords="532,869,790,811,912,780,980,757,1010,736,1037,710,1079,659,1083,663,1041,714,1013,740,982,762,913,785,791,816,533,874"/>
-<area shape="rect" id="Node000085" href="$file__utils_8c.html#a560d2544299bb11d9dcb42f371c5ca42" title=" " alt="" coords="660,872,719,898"/>
-<area shape="poly" id="edge53_Node000084_Node000085" title=" " alt="" coords="534,882,644,882,644,888,534,888"/>
-<area shape="rect" id="Node000108" href="$dr__wav__wrapper_8c.html#a19bc555d03a6447907093336d02d2eec" title=" " alt="" coords="618,921,761,947"/>
-<area shape="poly" id="edge64_Node000084_Node000108" title=" " alt="" coords="529,896,614,915,613,920,528,901"/>
-<area shape="rect" id="Node000114" href="$file__utils_8c.html#ae675d1f063019e1dafeb1dd6e93d474c" title=" " alt="" coords="634,971,745,996"/>
-<area shape="poly" id="edge69_Node000084_Node000114" title=" " alt="" coords="492,896,543,926,607,957,623,963,621,968,605,962,541,931,489,901"/>
-<area shape="rect" id="Node000086" href="$dr__wav__file__analyser_8c.html#a35e62b61b4254b0fa46386cd9d0ede91" title="Analyze a WAV file and return detailed information." alt="" coords="835,971,967,996"/>
-<area shape="poly" id="edge54_Node000085_Node000086" title=" " alt="" coords="720,887,747,894,774,907,790,919,799,933,808,945,822,957,830,962,827,966,819,962,804,949,795,936,786,923,771,911,745,899,719,892"/>
-<area shape="rect" id="Node000089" href="$analysis__free_8c.html#af18bd7d21921d2d2842d15792e8395af" title="Free analysis structure and its allocated memory." alt="" coords="1029,984,1169,1010"/>
-<area shape="poly" id="edge59_Node000085_Node000089" title=" " alt="" coords="720,885,748,892,774,907,786,920,793,933,798,960,803,986,810,997,822,1007,849,1020,878,1028,938,1032,997,1025,1048,1012,1049,1017,998,1030,938,1038,877,1033,847,1025,819,1011,806,1000,798,988,792,961,788,935,782,923,771,911,746,897,719,890"/>
-<area shape="rect" id="Node000096" href="$dr__wav__checker_8c.html#ab5ee04c6e5c8a5f90b467a30e8b4df18" title="Check if WAV file is optimized for gaming with detailed feedback." alt="" coords="825,823,976,848"/>
-<area shape="poly" id="edge60_Node000085_Node000096" title=" " alt="" coords="719,875,828,850,829,855,720,881"/>
-<area shape="rect" id="Node000104" href="$drwav__print__analyser_8c.html#ad76a254c52ea213f163d693c8026fc98" title="Print detailed analysis report to stdout." alt="" coords="829,872,972,898"/>
-<area shape="poly" id="edge62_Node000085_Node000104" title=" " alt="" coords="719,882,813,882,813,888,719,888"/>
-<area shape="poly" id="edge57_Node000086_Node000006" title=" " alt="" coords="964,968,979,958,1086,662,1091,664,983,961,967,972"/>
-<area shape="poly" id="edge58_Node000086_Node000054" title=" " alt="" coords="956,968,980,957,1033,918,1075,877,1078,881,1037,922,982,962,958,973"/>
-<area shape="poly" id="edge55_Node000086_Node000089" title=" " alt="" coords="968,985,1014,988,1013,994,967,991"/>
-<area shape="rect" id="Node000091" href="$dr__wav_8h.html#acf4995813b3b22f0322863c5b4b45d24" title=" " alt="" coords="1052,1059,1146,1084"/>
-<area shape="poly" id="edge56_Node000086_Node000091" title=" " alt="" coords="933,994,1055,1049,1053,1054,931,999"/>
-<area shape="poly" id="edge61_Node000096_Node000006" title=" " alt="" coords="947,820,979,801,1013,768,1042,731,1083,661,1088,664,1047,734,1017,772,983,806,949,824"/>
-<area shape="poly" id="edge63_Node000104_Node000006" title=" " alt="" coords="963,869,979,859,1001,837,1021,813,1053,759,1075,706,1088,663,1093,664,1080,708,1057,761,1025,816,1005,841,983,863,965,874"/>
-<area shape="poly" id="edge65_Node000108_Node000091" title=" " alt="" coords="756,945,774,956,792,978,798,1000,805,1020,822,1039,847,1052,874,1063,930,1075,986,1079,1036,1077,1036,1082,986,1084,930,1080,872,1068,845,1057,819,1043,801,1023,793,1001,787,980,771,960,754,950"/>
-<area shape="rect" id="Node000109" href="$dr__wav__wrapper_8c.html#a4bc705a5810a46b458a444ce3fb71005" title=" " alt="" coords="833,921,968,947"/>
-<area shape="poly" id="edge66_Node000108_Node000109" title=" " alt="" coords="761,932,818,932,818,937,761,937"/>
-<area shape="poly" id="edge67_Node000109_Node000006" title=" " alt="" coords="964,918,979,908,1000,872,1030,804,1085,662,1090,664,1035,806,1005,875,983,912,967,923"/>
+<area shape="poly" id="edge68_Node000088_Node000006" title=" " alt="" coords="532,869,790,811,912,780,980,757,1010,736,1037,710,1079,659,1083,663,1041,714,1013,740,982,762,913,785,791,816,533,874"/>
+<area shape="rect" id="Node000089" href="$file__utils_8c.html#a560d2544299bb11d9dcb42f371c5ca42" title=" " alt="" coords="660,872,719,898"/>
+<area shape="poly" id="edge53_Node000088_Node000089" title=" " alt="" coords="534,882,644,882,644,888,534,888"/>
+<area shape="rect" id="Node000113" href="$dr__wav__wrapper_8c.html#a19bc555d03a6447907093336d02d2eec" title=" " alt="" coords="618,921,761,947"/>
+<area shape="poly" id="edge64_Node000088_Node000113" title=" " alt="" coords="529,896,614,915,613,920,528,901"/>
+<area shape="rect" id="Node000119" href="$file__utils_8c.html#ae675d1f063019e1dafeb1dd6e93d474c" title=" " alt="" coords="634,971,745,996"/>
+<area shape="poly" id="edge69_Node000088_Node000119" title=" " alt="" coords="492,896,543,926,607,957,623,963,621,968,605,962,541,931,489,901"/>
+<area shape="rect" id="Node000090" href="$dr__wav__file__analyser_8c.html#a35e62b61b4254b0fa46386cd9d0ede91" title="Analyze a WAV file and return detailed information." alt="" coords="835,971,967,996"/>
+<area shape="poly" id="edge54_Node000089_Node000090" title=" " alt="" coords="720,887,747,894,774,907,790,919,799,933,808,945,822,957,830,962,827,966,819,962,804,949,795,936,786,923,771,911,745,899,719,892"/>
+<area shape="rect" id="Node000093" href="$analysis__free_8c.html#af18bd7d21921d2d2842d15792e8395af" title="Free analysis structure and its allocated memory." alt="" coords="1029,984,1169,1010"/>
+<area shape="poly" id="edge59_Node000089_Node000093" title=" " alt="" coords="720,885,748,892,774,907,786,920,793,933,798,960,803,986,810,997,822,1007,849,1020,878,1028,938,1032,997,1025,1048,1012,1049,1017,998,1030,938,1038,877,1033,847,1025,819,1011,806,1000,798,988,792,961,788,935,782,923,771,911,746,897,719,890"/>
+<area shape="rect" id="Node000100" href="$dr__wav__checker_8c.html#ab5ee04c6e5c8a5f90b467a30e8b4df18" title="Check if WAV file is optimized for gaming with detailed feedback." alt="" coords="825,823,976,848"/>
+<area shape="poly" id="edge60_Node000089_Node000100" title=" " alt="" coords="719,875,828,850,829,855,720,881"/>
+<area shape="rect" id="Node000108" href="$drwav__print__analyser_8c.html#ad76a254c52ea213f163d693c8026fc98" title="Print detailed analysis report to stdout." alt="" coords="829,872,972,898"/>
+<area shape="poly" id="edge62_Node000089_Node000108" title=" " alt="" coords="719,882,813,882,813,888,719,888"/>
+<area shape="poly" id="edge57_Node000090_Node000006" title=" " alt="" coords="964,968,979,958,1086,662,1091,664,983,961,967,972"/>
+<area shape="poly" id="edge58_Node000090_Node000054" title=" " alt="" coords="956,968,980,957,1033,918,1075,877,1078,881,1037,922,982,962,958,973"/>
+<area shape="poly" id="edge55_Node000090_Node000093" title=" " alt="" coords="968,985,1014,988,1013,994,967,991"/>
+<area shape="rect" id="Node000095" href="$dr__wav_8h.html#acf4995813b3b22f0322863c5b4b45d24" title=" " alt="" coords="1052,1059,1146,1084"/>
+<area shape="poly" id="edge56_Node000090_Node000095" title=" " alt="" coords="933,994,1055,1049,1053,1054,931,999"/>
+<area shape="poly" id="edge61_Node000100_Node000006" title=" " alt="" coords="947,820,979,801,1013,768,1042,731,1083,661,1088,664,1047,734,1017,772,983,806,949,824"/>
+<area shape="poly" id="edge63_Node000108_Node000006" title=" " alt="" coords="963,869,979,859,1001,837,1021,813,1053,759,1075,706,1088,663,1093,664,1080,708,1057,761,1025,816,1005,841,983,863,965,874"/>
+<area shape="poly" id="edge65_Node000113_Node000095" title=" " alt="" coords="756,945,774,956,792,978,798,1000,805,1020,822,1039,847,1052,874,1063,930,1075,986,1079,1036,1077,1036,1082,986,1084,930,1080,872,1068,845,1057,819,1043,801,1023,793,1001,787,980,771,960,754,950"/>
+<area shape="rect" id="Node000114" href="$dr__wav__wrapper_8c.html#a4bc705a5810a46b458a444ce3fb71005" title=" " alt="" coords="833,921,968,947"/>
+<area shape="poly" id="edge66_Node000113_Node000114" title=" " alt="" coords="761,932,818,932,818,937,761,937"/>
+<area shape="poly" id="edge67_Node000114_Node000006" title=" " alt="" coords="964,918,979,908,1000,872,1030,804,1085,662,1090,664,1035,806,1005,875,983,912,967,923"/>
 </map>
