@@ -5,13 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 17:19:45 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 17:21:28 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 17:33:56 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 17:34:39 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
 
 void	draw_rotated_cell(t_data *data, t_draw_rot_cell d)
 {
@@ -24,7 +23,7 @@ void	draw_rotated_cell(t_data *data, t_draw_rot_cell d)
 	ctx.center_y = MINIMAP_SIZE / 2;
 	params.radius = MINIMAP_SIZE / 2.0;
 	ctx.angle = atan2(-data->player.dir_x, data->player.dir_y);
-	rotate_point((t_rot_pt){- (d.map_x - floor(data->player.pos_x)),
+	rotate_point((t_rot_pt){(-(d.map_x - floor(data->player.pos_x))),
 		-(d.map_y - floor(data->player.pos_y)), ctx.angle, &ctx.rx, &ctx.ry});
 	ctx.screen_center_x = ctx.center_x + (ctx.rx * ctx.cell_size);
 	ctx.screen_center_y = ctx.center_y + (ctx.ry * ctx.cell_size);

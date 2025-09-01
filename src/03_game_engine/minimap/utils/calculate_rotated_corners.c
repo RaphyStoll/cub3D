@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 17:00:30 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 17:00:32 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/01 17:30:38 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/01 17:30:42 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 static void	init_corners(double corner_pos[4][2], double half_size);
 static void	update_bbox(t_rect *bbox, double x, double y);
-
 
 t_rect	calculate_rotated_corners(double corners[4][2], t_rot_corner r)
 {

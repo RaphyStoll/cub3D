@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 16:56:21 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 17:19:42 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/01 17:31:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -754,5 +754,13 @@ typedef struct s_rot_corner
 	double	angle;
 	double	half_size;
 }	t_rot_corner;
+
+typedef struct s_pxl_fade
+{
+	int		i;
+	int		j;
+	int		color;
+	double	alpha;
+}	t_pxl_fade;
 
 #endif
