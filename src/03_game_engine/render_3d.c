@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 20:04:48 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 20:10:26 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/02 17:32:00 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/02 17:35:29 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,13 +112,13 @@ static bool	fps_locker(void)
 	last_frame_time = current_time;
 	return (true);
 }
+
 static void	random_doors_opening(t_data *data)
 {
 	int	door_index;
 	int	px;
 	int	py;
 	int	on_same_tile;
-	int	r;
 
 	if (!data || data->door_count <= 0)
 		return ;
@@ -129,8 +129,7 @@ static void	random_doors_opening(t_data *data)
 	{
 		on_same_tile = (px == data->doors[door_index].x
 				&& py == data->doors[door_index].y);
-		r = rand();
-		if ((r % 1000) == 0 && !on_same_tile)
+		if ((data->rand++ % 1000) == 0 && !on_same_tile)
 		{
 			if (data->doors[door_index].open_percentage < 0.999)
 				data->doors[door_index].open_percentage = 1.0;
@@ -140,9 +139,13 @@ static void	random_doors_opening(t_data *data)
 		door_index++;
 	}
 }
-
+static void	setup_random(t_data *data)
+{
+	data->rand = rand();
+}
 static void	gameplay_events(t_data *data)
 {
+	setup_random(data);
 	random_doors_opening(data);
 }
 

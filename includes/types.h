@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 20:04:16 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 20:04:41 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/02 17:30:35 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/02 17:30:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -527,6 +527,7 @@ typedef struct s_data
 	t_death			death;
 	char			*map_file_path;
 	bool			is_mt;
+	int				rand;
 }	t_data;
 
 typedef struct s_path_req

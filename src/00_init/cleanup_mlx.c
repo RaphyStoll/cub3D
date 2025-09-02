@@ -5,12 +5,20 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/01 11:42:56 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/01 11:43:52 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/02 17:24:43 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/02 17:25:16 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+#ifdef __APPLE__
+
+void	mlx_destroy_display(t_data *data)
+{
+	(void)data;
+}
+#endif
 
 void	cleanup_mlx(t_data *data)
 {

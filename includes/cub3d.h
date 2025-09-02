@@ -5,11 +5,10 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 17:07:16 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 20:04:16 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/02 17:24:28 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #ifndef CUB3D_H
 # define CUB3D_H
@@ -45,6 +44,7 @@
 # else
 #  include "../minilibx-linux/mlx.h"
 # endif
+
 
 int				main(int argc, char **argv);
 int				exit_handler(t_data *data);
