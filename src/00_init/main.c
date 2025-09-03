@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:57:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 18:57:16 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/03 15:02:47 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,9 @@ int	main(int argc, char **argv)
 		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_PARSING), cleanup(&data),
 			1);
 	//game_start_intro_music(&data);
+	if (parse_sound(&data, argv[1]) != 0)
+		return (ft_dprintf(STDERR_FILENO, ERROR_SOUND_PARSING), cleanup(&data),
+			1);
 	mlx_mouse_hide();
 	if (!DEBUG_PARSER)
 		key_hook(&data);

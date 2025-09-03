@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:30:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/02 17:30:57 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/03 15:42:17 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,27 @@
 typedef struct s_qnode	t_qnode;
 typedef struct s_data	t_data;
 typedef struct s_img	t_img;
+
+
+typedef struct s_sound
+{
+	char	*path;
+	int		sound_enable;
+	int		ambient;
+	int		menu;
+	int		game_over;
+	int		door_closing;
+	int		door_opening;
+	int		p_footsteps;
+	int 	p_breathing_slow;
+	int 	p_breathing_medium;
+	int 	p_breathing_fast;
+	int 	p_heart;
+	int		m_footsteps;
+	int		m_voices;
+
+}	t_sound;
+
 typedef struct s_img
 {
 	void			*img;
@@ -521,9 +542,8 @@ typedef struct s_data
 	t_ray			*ray;
 	t_aa			aa;
 	t_audio_system	audio_system;
-	int				audio_initialized;
-	int				intro_sound_id;
-	float			audio_volume;
+	t_sound			sounds;
+	bool				audio_initialized;
 	t_death			death;
 	char			*map_file_path;
 	bool			is_mt;

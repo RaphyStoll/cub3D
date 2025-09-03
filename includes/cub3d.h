@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/02 17:24:28 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/03 16:00:52 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,9 @@ void			cleanup_mlx(t_data *data);
 void			init_doors(t_data *data);
 t_ray			*init_ray(t_data *data);
 int				parse_map(t_data *data, char *file_path);
+int			parse_sound(t_data *data, char *file_path);
+bool		extract_sound_data(t_data *data, char *file_path);
+bool		load_all_sounds(t_data *data);
 int				parse_color(char *line);
 int				check_if_texture_path(char *str);
 int				validate_texture_extension(char *texture_path);

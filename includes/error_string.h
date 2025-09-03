@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_string.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 17:45:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 17:46:43 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/03 16:43:09 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,24 @@
 # define ERROR_C_COLOR_MISS "Error: Ceiling color or texture \
 	definition missing\n"
 # define ERROR_F_COLOR_MISS "Error: Floor color or texture definition missing\n"
+
+//pars_sound
+# define ERROR_SOUND_PARSING "Error: Failed to parse sound configuration\n"
+# define ERROR_SOUND_FILE "Error: Extract sound path not found: %s\n"
+# define ERROR_LOAD_AMBIENT "Error: Failed to load ambient sound\n"
+# define ERROR_LOAD_GAME_OVER "Error: Failed to load game over sound\n"
+# define ERROR_LOAD_MENU "Error: Failed to load menu sound\n"
+# define ERROR_LOAD_PLAYER_FOOTSTEPS "Error: Failed to load player \
+	footsteps sound\n"
+# define ERROR_LOAD_PLAYER_BREATHING_SLOW "Error: Failed to load player \
+	breathing slow sound\n"
+# define ERROR_LOAD_PLAYER_BREATHING_MEDIUM "Error: Failed to load player \
+	breathing medium sound\n"
+# define ERROR_LOAD_PLAYER_BREATHING_FAST "Error: Failed to load player \
+	breathing fast sound\n"
+# define ERROR_LOAD_PLAYER_HEART "Error: Failed to load player heart sound\n"
+# define ERROR_LOAD_MOB_FOOTSTEPS "Error: Failed to load mob footsteps sound\n"
+# define ERROR_LOAD_MOB_VOICES "Error: Failed to load mob voices sound\n"
 #endif
 
 			// safe_free((void **)&line);
