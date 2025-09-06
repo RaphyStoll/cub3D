@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 17:45:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/03 16:43:09 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 00:26:11 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,9 @@
 # define ERROR_LOAD_PLAYER_HEART "Error: Failed to load player heart sound\n"
 # define ERROR_LOAD_MOB_FOOTSTEPS "Error: Failed to load mob footsteps sound\n"
 # define ERROR_LOAD_MOB_VOICES "Error: Failed to load mob voices sound\n"
+# define ERROR_LOAD_DOOR_CLOSING "Error: Failed to load door closing sound\n"
+# define ERROR_LOAD_DOOR_OPENING "Error: Failed to load door opening sound\n"
+
 #endif
 
 			// safe_free((void **)&line);

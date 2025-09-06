@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:30:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/06 16:22:08 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 00:02:26 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,8 +114,17 @@ typedef struct s_img
 	int				height;
 }					t_img;
 
+
+typedef enum e_current_state
+{
+	START_HOVER,
+	OPTION_HOVER,
+	EXIT_HOVER
+}	t_current_state;
 typedef struct s_menu
 {
+	t_current_state current_state;
+	bool 	sounds_loaded;
 	t_img	background;
 	t_img	title;
 	t_img	start_button;

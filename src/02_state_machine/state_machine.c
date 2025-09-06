@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/06 17:18:54 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 00:06:10 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,21 +16,27 @@ bool	state_machine(t_data *data)
 {
 	if (data->state == MENU)
 	{
-		sound_play_loop(data, (t_sound_loop_args){
-			.buffer_id = data->sounds.menu,
-			.volume = 1.0f,
-			.is_3d = false,
-			.out_src = &data->sounds.src_menu
-		});
+		printf("state machine menu\n");
+		if (data->menu.sounds_loaded == false)
+		{
+			sound_play_loop(data, (t_sound_loop_args){
+				.buffer_id = data->sounds.menu,
+				.volume = 1.0f,
+				.is_3d = false,
+				.out_src = &data->sounds.src_menu
+			});
+			data->menu.sounds_loaded = true;
+		}
 		if (!load_menu(data))
 			return (false);
 		if (!calculate_menu_positions(data))
 			return (false);
-		put_menu_background(data);
-		put_menu_title(data);
-		put_menu_start_button_hover(data);
-		put_menu_option_button(data);
-		put_menu_exit_button(data);
+		if (data->menu.current_state == START_HOVER)
+			screen_start_hover(data);
+		else if (data->menu.current_state == OPTION_HOVER)
+			screen_option_hover(data);
+		else if (data->menu.current_state == EXIT_HOVER)
+			screen_exit_hover(data);
 		mlx_hook(data->win, 2, 1L << 0, handle_key_menu, data);
 		mlx_hook(data->win, 3, 1L << 1, handle_key_release_menu, data);
 		mlx_hook(data->win, 17, 0, exit_handler, data);

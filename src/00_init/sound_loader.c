@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/03 16:29:50 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/03 21:01:00 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 00:25:56 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,25 +37,32 @@ bool	load_all_sounds(t_data *data)
 
 static bool	load_ambient_sounds(t_data *data)
 {
-	return (load_sound_rel(data, "/env.wav",
-		&data->sounds.ambient, ERROR_LOAD_AMBIENT));
+	if (!load_sound_rel(data, "/Env.wav",
+		&data->sounds.ambient, ERROR_LOAD_AMBIENT))
+		return (false);
+	if (!load_sound_rel(data, "/Door_Closing.wav",
+		&data->sounds.door_closing, ERROR_LOAD_DOOR_CLOSING))
+		return (false);
+	if (!load_sound_rel(data, "/Door_Opening.wav",
+		&data->sounds.door_opening, ERROR_LOAD_DOOR_OPENING))
+	return (true);
 }
 
 static bool	load_player_sounds(t_data *data)
 {
-	if (!load_sound_rel(data, "/player/player_footsteps.wav",
+	if (!load_sound_rel(data, "/player/Player_footsteps.wav",
 		&data->sounds.p_footsteps, ERROR_LOAD_PLAYER_FOOTSTEPS))
 		return (false);
-	if (!load_sound_rel(data, "/player/breathing_slow.wav",
+	if (!load_sound_rel(data, "/player/Breating_slow.wav",
 		&data->sounds.p_breathing_slow, ERROR_LOAD_PLAYER_BREATHING_SLOW))
 		return (false);
-	if (!load_sound_rel(data, "/player/breathing_medium.wav",
+	if (!load_sound_rel(data, "/player/Breating_medium.wav",
 		&data->sounds.p_breathing_medium, ERROR_LOAD_PLAYER_BREATHING_MEDIUM))
 		return (false);
-	if (!load_sound_rel(data, "/player/breathing_fast.wav",
+	if (!load_sound_rel(data, "/player/Breating_fast.wav",
 		&data->sounds.p_breathing_fast, ERROR_LOAD_PLAYER_BREATHING_FAST))
 		return (false);
-	if (!load_sound_rel(data, "/player/heart.wav",
+	if (!load_sound_rel(data, "/player/Heart.wav",
 		&data->sounds.p_heart, ERROR_LOAD_PLAYER_HEART))
 		return (false);
 	return (true);
@@ -63,10 +70,10 @@ static bool	load_player_sounds(t_data *data)
 
 static bool	load_mob_sounds(t_data *data)
 {
-	if (!load_sound_rel(data, "/mob/mob_footsteps.wav",
+	if (!load_sound_rel(data, "/mob/Mob_footsteps.wav",
 		&data->sounds.m_footsteps, ERROR_LOAD_MOB_FOOTSTEPS))
 		return (false);
-	if (!load_sound_rel(data, "/mob/mob_voices.wav",
+	if (!load_sound_rel(data, "/mob/Mob_voice.wav",
 		&data->sounds.m_voices, ERROR_LOAD_MOB_VOICES))
 		return (false);
 	return (true);
@@ -74,10 +81,10 @@ static bool	load_mob_sounds(t_data *data)
 
 static bool	load_ui_sounds(t_data *data)
 {
-	if (!load_sound_rel(data, "/game_over.wav",
+	if (!load_sound_rel(data, "/Game_over.wav",
 		&data->sounds.game_over, ERROR_LOAD_GAME_OVER))
 		return (false);
-	if (!load_sound_rel(data, "/menu.wav",
+	if (!load_sound_rel(data, "/Menu.wav",
 		&data->sounds.menu, ERROR_LOAD_MENU))
 		return (false);
 	return (true);
