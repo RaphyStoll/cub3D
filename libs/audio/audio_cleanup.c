@@ -123,4 +123,9 @@ static void	reset_audio_system(t_audio_system *audio)
 	audio->master_volume = 0.0f;
 	audio->enabled = false;
 	audio->initialized = false;
+	if (audio->src)
+	{
+		free(audio->src);
+		audio->src = NULL;
+	}
 }
