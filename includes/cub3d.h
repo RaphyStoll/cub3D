@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 00:06:48 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 00:36:20 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -283,6 +283,7 @@ bool			put_menu_option_button(t_data *data);
 bool			put_menu_option_button_hover(t_data *data);
 bool			put_menu_exit_button(t_data *data);
 bool			put_menu_exit_button_hover(t_data *data);
+bool			update_menu_display(t_data *data, int new_state);
 
 int				is_adjacent_to_door(t_data *data, int *door_index);
 void			determine_player_door_side(t_data *data, int door_index);

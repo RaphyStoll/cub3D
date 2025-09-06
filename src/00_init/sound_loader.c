@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/03 16:29:50 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 00:25:56 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 00:39:45 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,11 +40,12 @@ static bool	load_ambient_sounds(t_data *data)
 	if (!load_sound_rel(data, "/Env.wav",
 		&data->sounds.ambient, ERROR_LOAD_AMBIENT))
 		return (false);
-	if (!load_sound_rel(data, "/Door_Closing.wav",
+	if (!load_sound_rel(data, "/door/Close_door.wav",
 		&data->sounds.door_closing, ERROR_LOAD_DOOR_CLOSING))
 		return (false);
-	if (!load_sound_rel(data, "/Door_Opening.wav",
+	if (!load_sound_rel(data, "/door/Open_door.wav",
 		&data->sounds.door_opening, ERROR_LOAD_DOOR_OPENING))
+		return (false);
 	return (true);
 }
 
