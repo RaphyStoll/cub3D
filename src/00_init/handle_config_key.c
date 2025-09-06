@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_config_key.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:53:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:54:03 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/03 21:01:54 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,6 @@ void	config_key(const int keycode, t_data *data)
 
 void	audio_key(int keycode, t_data *data)
 {
-	if ((keycode == KEY_KP_PLUS || keycode == KEY_PLUS)
-		&& data->audio_volume < 1.0)
-		data->audio_volume += 0.1;
-	else if ((keycode == KEY_KP_MINUS || keycode == KEY_MINUS)
-		&& data->audio_volume > 0.0)
-		data->audio_volume -= 0.1;
 	if (keycode == KEY_P)
 	{
 		printf("[debug] playng = %d\n", data->audio_system.src->playing);
