@@ -1,0 +1,54 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   handle_key_menu.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/31 14:54:55 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/06 17:02:33 by raphalme         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../libs/player_move/player_move.h"
+#include "cub3d.h"
+
+static void	move_key(const int keycode, t_data *data);
+static void	arrow_keys(const int keycode, t_data *data);
+static void	select_key(const int keycode, t_data *data);
+
+int	handle_key_menu(const int keycode, t_data *data)
+{
+	if (DEBUG_MODE && DEBUG_KEY)
+		ft_printf("keycode :%d\n", keycode);
+	if (keycode == KEY_ESC)
+		exit_handler(data);
+	move_key(keycode, data);
+	arrow_keys(keycode, data);
+	select_key(keycode, data);
+	return (0);
+}
+
+static void	select_key(const int keycode, t_data *data)
+{
+	if (keycode == KEY_ENTER)
+		data->keys.enter = true;
+	else if (keycode == KEY_E)
+		data->keys.enter = true;
+}
+
+static void	move_key(const int keycode, t_data *data)
+{
+	if (keycode == KEY_W)
+		data->keys.w = true;
+	else if (keycode == KEY_S)
+		data->keys.s = true;
+}
+
+static void	arrow_keys(const int keycode, t_data *data)
+{
+	if (keycode == KEY_UP)
+		data->keys.w = true;
+	else if (keycode == KEY_DOWN)
+		data->keys.s = true;
+}
