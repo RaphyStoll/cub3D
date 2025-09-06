@@ -1,5 +1,8 @@
 #include "cub3d.h"
 
+static void game_without_sound(t_data *data);
+static void game_with_sound(t_data *data);
+
 int parse_sound(t_data *data, char *file_path)
 {
 	data->sounds.sound_enable = -1;
@@ -22,7 +25,7 @@ static void game_without_sound(t_data *data)
 	data->sounds.path = NULL;
 	data->sounds.ambient = 0;
 	data->sounds.menu = 0;
-	data->sounds.game = 0;
+	data->sounds.game_over = 0;
 	data->sounds.door_closing = 0;
 	data->sounds.door_opening = 0;
 	data->sounds.p_footsteps = 0;
