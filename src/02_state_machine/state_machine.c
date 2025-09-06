@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/06 17:02:44 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:18:54 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,11 @@
 
 bool	state_machine(t_data *data)
 {
-
-	audio_stop_all_sources(&data->audio_system);
 	if (data->state == MENU)
 	{
 		sound_play_loop(data, (t_sound_loop_args){
 			.buffer_id = data->sounds.menu,
-			.volume = 0.5f,
+			.volume = 1.0f,
 			.is_3d = false,
 			.out_src = &data->sounds.src_menu
 		});

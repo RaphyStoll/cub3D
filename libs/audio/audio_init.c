@@ -47,7 +47,7 @@ bool	audio_init(t_audio_system *audio, int max_buf, int max_src,
 	}
 	set_default_audio_settings(audio);
 	audio->initialized = true;
-	printf("Audio system initialized: %d buffers, %d sources\n",
+	printf_debug("Audio system initialized: %d buffers, %d sources\n",
 		max_buf, max_src);
 	return (true);
 }
@@ -58,7 +58,7 @@ static void	print_device_list(void)
 	const ALCchar	*it;
 
 	list = NULL;
-	ft_dprintf(STDERR_FILENO, "[DEBUG] Available audio devices:\n");
+	printf_debug("[DEBUG] Available audio devices:\n");
 	if (alcIsExtensionPresent(NULL, "ALC_ENUMERATE_ALL_EXT"))
 		list = alcGetString(NULL, ALC_ALL_DEVICES_SPECIFIER);
 	else if (alcIsExtensionPresent(NULL, "ALC_ENUMERATION_EXT"))
@@ -68,7 +68,7 @@ static void	print_device_list(void)
 	it = list;
 	while (*it)
 	{
-		ft_dprintf(STDERR_FILENO, "  - %s\n", it);
+		printf_debug("  - %s\n", it);
 		it += strlen(it) + 1;
 	}
 }
@@ -83,19 +83,19 @@ static bool	initialize_openal_context(t_audio_system *audio, const char *dev)
 	if (!audio->device)
 		audio->device = alcOpenDevice(NULL);
 	if (!audio->device)
-		return (ft_dprintf(2, "Error: OpenAL device open fail\n"), false);
+		return (printf_debug("Error: OpenAL device open fail\n"), false);
 	name = alcGetString(audio->device, ALC_DEVICE_SPECIFIER);
 	if (!name)
 		name = "Unknown";
-	ft_dprintf(STDERR_FILENO, "Info: Using audio device: %s\n", name);
+	printf_debug("Info: Using audio device: %s\n", name);
 	audio->context = alcCreateContext((ALCdevice *)audio->device, NULL);
 	if (!audio->context)
-		return (ft_dprintf(2, "Error: Context create fail\n"), false);
+		return (printf_debug("Error: Context create fail\n"), false);
 	if (!alcMakeContextCurrent((ALCcontext *)audio->context))
-		return (ft_dprintf(2, "Error: Make context current fail\n"), false);
+		return (printf_debug("Error: Make context current fail\n"), false);
 	err = alGetError();
 	if (err != AL_NO_ERROR)
-		ft_dprintf(2, "[AUDIO] Warn: error after context: %d\n", err);
+		printf_debug("[AUDIO] Warn: error after context: %d\n", err);
 	return (true);
 }
 
@@ -106,13 +106,13 @@ static bool	allocate_audio_resources(t_audio_system *audio)
 	audio->buffers = malloc(sizeof(t_sound_buffer) * audio->max_buffers);
 	if (!audio->buffers)
 	{
-		ft_dprintf(STDERR_FILENO, "Error: malloc buffers\n");
+		printf_debug("Error: malloc buffers\n");
 		return (false);
 	}
 	audio->sources = malloc(sizeof(t_sound_source) * audio->max_sources);
 	if (!audio->sources)
 	{
-		ft_dprintf(STDERR_FILENO, "Error: malloc sources\n");
+		printf_debug("Error: malloc sources\n");
 		return (false);
 	}
 	max_buffer_setup(audio);

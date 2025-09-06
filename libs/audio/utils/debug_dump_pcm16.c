@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 00:49:17 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 01:25:56 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 18:01:22 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,17 +51,17 @@ static void	print_samples(const t_buffer_data *buf,
 	int	i;
 
 	if (buf->format == AL_FORMAT_STEREO16)
-		ft_dprintf(1, "[AUDIO][DUMP] Premiers %d frames (stereo) :\n", frames);
+		printf_debug("[AUDIO][DUMP] Premiers %d frames (stereo) :\n", frames);
 	else
-		ft_dprintf(1, "[AUDIO][DUMP] Premiers %d frames (MONO) :\n", frames);
+		printf_debug("[AUDIO][DUMP] Premiers %d frames (MONO) :\n", frames);
 	i = 0;
 	while (i < frames)
 	{
 		if (buf->format == AL_FORMAT_STEREO16)
-			ft_dprintf(1, "F%02d: L=%6d R=%6d\n",
+			printf_debug("F%02d: L=%6d R=%6d\n",
 				i, samples[i * 2], samples[i * 2 + 1]);
 		else
-			ft_dprintf(1, "F%02d: %6d\n", i, samples[i]);
+			printf_debug("F%02d: %6d\n", i, samples[i]);
 		i++;
 	}
 }
@@ -104,10 +104,10 @@ void	debug_dump_pcm16(const t_buffer_data *buf_data)
 		return ;
 	if (has_riff_header((const unsigned char *)buf_data->audio_data,
 			buf_data->size))
-		ft_dprintf(2, "[AUDIO][WARN] PCM data semble contenir entête RIFF !\n");
+		printf_debug("[AUDIO][WARN] PCM data semble contenir entête RIFF !\n");
 	if (buf_data->format != ALMONO16 && buf_data->format != ALSTEREO16)
 	{
-		ft_dprintf(1, "[AUDIO][DEBUG] Dump PCM ignoré (format=%d pas 16-bit)\n",
+		printf_debug("[AUDIO][DEBUG] Dump PCM ignoré (format=%d pas 16-bit)\n",
 			buf_data->format);
 		return ;
 	}
@@ -117,6 +117,6 @@ void	debug_dump_pcm16(const t_buffer_data *buf_data)
 	print_samples(buf_data, samples, frames);
 	compute_stats(samples, total_samples, &st);
 	if (st.limit > 0)
-		ft_dprintf(1, AUDIO_STAT, st.minv, st.maxv, (st.acc / st.limit),
+		printf_debug( AUDIO_STAT, st.minv, st.maxv, (st.acc / st.limit),
 			st.limit, (st.maxv - st.minv) / 655.35f);
 }

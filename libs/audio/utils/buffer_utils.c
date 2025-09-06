@@ -29,7 +29,7 @@ bool	allocate_buffer_memory(t_buffer_data *buf_data)
 	error = alGetError();
 	if (error != AL_NO_ERROR)
 	{
-		ft_dprintf(2, "Error generating audio buffer: %s\n",
+		printf_debug("Error generating audio buffer: %s\n",
 			audio_get_error_string(error));
 		return (false);
 	}

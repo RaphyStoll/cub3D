@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   audio_playback.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 16:10:06 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 16:10:49 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/06 17:58:23 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "audio.h"
+
 #include <stdio.h>
 
 static bool	validate_source_index(t_audio_system *audio);
@@ -27,7 +28,7 @@ bool	audio_play_source(t_audio_system *audio)
 {
 	ALuint	source_id;
 
-	printf("Audio source playing\n");
+	print_debug("Audio source playing\n");
 	if (!validate_source_index(audio))
 		return (false);
 	source_id = audio->sources[audio->src->source_index].source_id;
@@ -66,10 +67,10 @@ static void	update_source_state(t_audio_system *audio, bool playing)
 	audio->sources[source_index].playing = playing;
 	audio->src->playing = playing;
 	if (playing)
-		printf("Playing source %d (buffer %d)\n", source_index,
+		printf_debug("Playing source %d (buffer %d)\n", source_index,
 			audio->sources[source_index].buffer_index);
 	else
-		printf("Stopped source %d\n", source_index);
+		printf_debug("Stopped source %d\n", source_index);
 }
 
 static void	apply_3d_positioning(t_audio_system *audio)

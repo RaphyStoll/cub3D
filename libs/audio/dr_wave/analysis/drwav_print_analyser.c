@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:34:56 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 16:51:53 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:45:19 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,23 +31,23 @@ void	drwav_print_analysis(const t_wav_analysis *analysis)
 	t_info	info;
 
 	init(&info, analysis);
-	ft_dprintf(1, "\n=== WAV File Analysis: %s ===\n", info.fname);
-	ft_dprintf(1, "📊 Basic Properties:\n");
-	ft_dprintf(1, "  Format: %s\n", info.fmtname);
-	ft_dprintf(1, "  Channels: %u ", (unsigned)analysis->channels);
-	ft_dprintf(1, "(%s)\n", info.layout);
-	ft_dprintf(1, "  Sample Rate: %u Hz\n", analysis->sample_rate);
-	ft_dprintf(1, "  Bit Depth: %u bits\n", analysis->bits_per_sample);
+	printf_debug("\n=== WAV File Analysis: %s ===\n", info.fname);
+	print_debug("📊 Basic Properties:\n");
+	printf_debug("  Format: %s\n", info.fmtname);
+	printf_debug("  Channels: %u ", (unsigned)analysis->channels);
+	printf_debug("(%s)\n", info.layout);
+	printf_debug("  Sample Rate: %u Hz\n", analysis->sample_rate);
+	printf_debug("  Bit Depth: %u bits\n", analysis->bits_per_sample);
 	print_double_line_2dec("Duration", analysis->duration_seconds, "seconds");
-	ft_dprintf(1, "\n📈 Technical Details:\n");
+	print_debug("\n📈 Technical Details:\n");
 	print_double_line_2dec("File Size", analysis->file_size_mb, "MB");
 	print_double_line_0dec("Bitrate", analysis->bitrate_kbps, "kbps");
-	ft_dprintf(1, "  Total Frames: %llu\n",
+	printf_debug("  Total Frames: %llu\n",
 		(unsigned long long)analysis->total_frames);
-	ft_dprintf(1, "  Data Size: %llu bytes\n",
+	printf_debug("  Data Size: %llu bytes\n",
 		(unsigned long long)analysis->data_size_bytes);
-	ft_dprintf(1, "\n🎮 Gaming Assessment:\n");
-	ft_dprintf(1, "  Quality Rating: %s\n", info.qrating);
+	print_debug("\n🎮 Gaming Assessment:\n");
+	printf_debug("  Quality Rating: %s\n", info.qrating);
 	print_next(analysis);
 }
 
@@ -57,16 +57,16 @@ static void	print_next(const t_wav_analysis *analysis)
 	const char	*w;
 
 	if (analysis->is_game_optimized)
-		ft_dprintf(1, "  Game Optimized: ✅ Yes\n");
+		print_debug("  Game Optimized: ✅ Yes\n");
 	else
-		ft_dprintf(1, "  Game Optimized: ❌ No\n");
+		print_debug("  Game Optimized: ❌ No\n");
 	if (analysis->needs_conversion)
-		ft_dprintf(1, "  Needs Conversion: ⚠️ Yes\n");
+		print_debug("  Needs Conversion: ⚠️ Yes\n");
 	else
-		ft_dprintf(1, "  Needs Conversion: ✅ No\n");
+		print_debug("  Needs Conversion: ✅ No\n");
 	if (analysis->warning_count > 0)
 	{
-		ft_dprintf(1, "\n⚠️ Warnings:\n");
+		print_debug("\n⚠️ Warnings:\n");
 		i = -1;
 		while (i++, i < analysis->warning_count)
 		{
@@ -74,10 +74,10 @@ static void	print_next(const t_wav_analysis *analysis)
 				w = analysis->warnings[i];
 			else
 				w = "(null)";
-			ft_dprintf(1, "  • %s\n", w);
+			printf_debug("  • %s\n", w);
 		}
 	}
-	ft_dprintf(1, "\n");
+	print_debug("\n");
 }
 
 static void	init(t_info *info, const t_wav_analysis *analysis)

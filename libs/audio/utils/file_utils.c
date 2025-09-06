@@ -38,7 +38,7 @@ bool	file_load_wav_data(t_buffer_data *buf_data)
 		return (false);
 	if (!drwav_load_wav_file(buf_data->file_path, &wbuf))
 	{
-		ft_dprintf(2, "Error: Failed to load WAV file with dr_wav: %s\n",
+		printf_debug("Error: Failed to load WAV file with dr_wav: %s\n",
 			buf_data->file_path);
 		return (false);
 	}
@@ -46,7 +46,7 @@ bool	file_load_wav_data(t_buffer_data *buf_data)
 	if (ANALYS_ENABLE)
 		analys(buf_data);
 	if (AUDIO_DEBUG)
-		ft_dprintf(1, "Successfully loaded %s using dr_wav\n",
+		printf_debug("Successfully loaded %s using dr_wav\n",
 			buf_data->file_path);
 	return (true);
 }

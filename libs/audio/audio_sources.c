@@ -42,7 +42,7 @@ int	audio_create_source(t_audio_system *audio, int buffer_index, bool is_3d)
 	source_slot = find_free_source_slot(audio);
 	if (source_slot == -1)
 	{
-		fprintf(stderr, "Error: Maximum number of audio sources reached\n");
+		printf_debug("Error: Maximum number of audio sources reached\n");
 		return (-1);
 	}
 	if (!create_openal_source(&audio->sources[source_slot]))
@@ -76,7 +76,7 @@ static bool	create_openal_source(t_sound_source *source)
 	error = alGetError();
 	if (error != AL_NO_ERROR)
 	{
-		ft_dprintf(2, "Error creating audio source: %s\n",
+		printf_debug("Error creating audio source: %s\n",
 			audio_get_error_string(error));
 		return (false);
 	}

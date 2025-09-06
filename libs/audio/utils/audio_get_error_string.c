@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 00:39:13 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 00:39:15 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:36:44 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,13 +58,13 @@ static const char	*get_openal_error_description(ALenum error)
 
 static void	print_openal_info(void)
 {
-	printf("OpenAL Vendor: %s\n", alGetString(AL_VENDOR));
-	printf("OpenAL Version: %s\n", alGetString(AL_VERSION));
-	printf("OpenAL Renderer: %s\n", alGetString(AL_RENDERER));
+	printf_debug("OpenAL Vendor: %s\n", alGetString(AL_VENDOR));
+	printf_debug("OpenAL Version: %s\n", alGetString(AL_VERSION));
+	printf_debug("OpenAL Renderer: %s\n", alGetString(AL_RENDERER));
 	if (check_openal_extension("AL_EXT_float32"))
-		printf("Float32 extension: Available\n");
+		printf_debug("Float32 extension: Available\n");
 	else
-		printf("Float32 extension: Not available\n");
+		printf_debug("Float32 extension: Not available\n");
 }
 
 static bool	check_openal_extension(const char *extension)
@@ -82,7 +82,7 @@ static bool	check_openal_extension(const char *extension)
 static void	log_audio_operation(const char *operation, bool success)
 {
 	if (success)
-		printf("Audio: %s - SUCCESS\n", operation);
+		printf_debug("Audio: %s - SUCCESS\n", operation);
 	else
-		printf("Audio: %s - FAILED\n", operation);
+		printf_debug("Audio: %s - FAILED\n", operation);
 }

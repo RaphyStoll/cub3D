@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:34:42 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 18:10:08 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:42:03 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,13 @@ static void	print_duration_line(double seconds, const char *note)
 		whole += 1;
 		frac -= 100;
 	}
-	ft_dprintf(1, "✅ Duration: %uz.", whole);
+	printf_debug("✅ Duration: %uz.", whole);
 	if (frac < 10)
-		ft_dprintf(1, "0");
-	ft_dprintf(1, "%ds", frac);
+		print_debug("0");
+	printf_debug("%ds", frac);
 	if (note && *note)
-		ft_dprintf(1, " %s", note);
-	ft_dprintf(1, "\n");
+		printf_debug(" %s", note);
+	print_debug("\n");
 }
 
 void	check_duration(const t_wav_analysis *analysis, bool *is_optimal,
@@ -52,17 +52,17 @@ void	check_duration(const t_wav_analysis *analysis, bool *is_optimal,
 	}
 	else if (analysis->duration_seconds <= 120.0)
 	{
-		ft_dprintf(1, "⚠️  ");
+		print_debug("⚠️  ");
 		print_duration_line(analysis->duration_seconds, MSG_LONG);
-		ft_dprintf(1, MSG_SPLIT);
+		print_debug(MSG_SPLIT);
 		*has_issues = true;
 	}
 	else
 	{
-		ft_dprintf(1, "❌ ");
+		print_debug("❌ ");
 		print_duration_line(analysis->duration_seconds,
 			"(Too long for memory loading)");
-		ft_dprintf(1, "  💡 Recommend: Use streaming or split into segments\n");
+		print_debug("  💡 Recommend: Use streaming or split into segments\n");
 		*is_optimal = false;
 		*has_issues = true;
 	}

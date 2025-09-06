@@ -68,24 +68,24 @@ static bool	extract_wav_data_params(char *data, size_t data_size,
 
 	fmt_offset = find_chunk(data, data_size, "fmt ");
 	if (fmt_offset < 0)
-		return (ft_dprintf(2, "ERROR: fmt chunk not found\n"), false);
+		return (printf_debug("ERROR: fmt chunk not found\n"), false);
 	params->channels = *(short *)(data + fmt_offset + 10);
 	params->sample_rate = *(int *)(data + fmt_offset + 12);
 	params->bits_per_sample = *(short *)(data + fmt_offset + 22);
 	data_offset = find_chunk(data, data_size, "data");
 	if (data_offset < 0)
-		return (ft_dprintf(2, "ERROR: data chunk not found\n"), false);
+		return (printf_debug("ERROR: data chunk not found\n"), false);
 	params->data_size = *(int *)(data + data_offset + 4);
 	params->data_offset = data_offset + 8;
-	ft_dprintf(1, "WAV raw data first 32 bytes (hex): ");
+	printf_debug("WAV raw data first 32 bytes (hex): ");
 	i = 0;
 	while (i < 32 && i < params->data_size)
 	{
-		ft_dprintf(1, "%02x ",
+		printf_debug("%02x ",
 			((unsigned char*)(data + params->data_offset))[i]);
 		i++;
 	}
-	ft_dprintf(1, "\n");
+	print_debug("\n");
 	return (true);
 }
 

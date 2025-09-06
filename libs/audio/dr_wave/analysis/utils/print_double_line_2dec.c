@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 16:06:22 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 16:30:57 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:39:52 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,12 @@ void	print_double_line_2dec(const char *label, double value,
 		whole += 1;
 		frac -= 100;
 	}
-	ft_dprintf(1, "  %s: %d.", label, whole);
+	printf_debug("  %s: %d.", label, whole);
 	if (frac < 10)
-		ft_dprintf(1, "0");
-	ft_dprintf(1, "%d", frac);
+		printf_debug("0");
+	printf_debug("%d", frac);
 	if (unit && *unit)
-		ft_dprintf(1, " %s\n", unit);
+		printf_debug(" %s\n", unit);
 	else
-		ft_dprintf(1, "\n");
+		printf_debug("\n");
 }

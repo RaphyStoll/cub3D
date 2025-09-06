@@ -17,7 +17,18 @@ int parse_sound(t_data *data, char *file_path)
 
 static void game_with_sound(t_data *data)
 {
-	load_all_sounds(data);
+	if (!game_audio_init(data))
+	{
+		print_debug("Error: audio init failed, disabling sounds\n");
+		game_without_sound(data);
+		return ;
+	}
+	if (!load_all_sounds(data))
+	{
+		print_debug("Error: loading sounds failed, disabling sounds\n");
+		game_without_sound(data);
+		return ;
+	}
 }
 
 static void game_without_sound(t_data *data)

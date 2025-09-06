@@ -43,7 +43,7 @@ t_wav_analysis	*drwav_analyze_file(const char *filepath)
 	analysis->filename = ft_strdup(filepath);
 	if (!drwav_init_file(&wav, filepath, NULL))
 	{
-		ft_dprintf(2, "ERROR: Cannot open WAV file: %s\n", filepath);
+		printf_debug("ERROR: Cannot open WAV file: %s\n", filepath);
 		return (drwav_free_analysis(analysis), NULL);
 	}
 	if (!analyze_wav_properties(&wav, analysis))

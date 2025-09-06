@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_debug.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/24 14:52:48 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/24 14:53:03 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/06 17:56:52 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 # include <semaphore.h>
 # include <stdbool.h>
 # include <stddef.h>
-# include <ft_snprintf.h>
+# include "ft_snprintf.h"
 
 extern int		g_debug_fd;
 extern int		g_debug_mode;

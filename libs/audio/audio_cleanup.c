@@ -30,12 +30,12 @@ void	audio_cleanup(t_audio_system *audio)
 {
 	if (!audio || !audio->initialized)
 		return ;
-	printf("Cleaning up audio system...\n");
+	print_debug("Cleaning up audio system...\n");
 	cleanup_audio_sources(audio);
 	cleanup_audio_buffers(audio);
 	cleanup_openal_context(audio);
 	reset_audio_system(audio);
-	printf("Audio system cleaned up\n");
+	print_debug("Audio system cleaned up\n");
 }
 
 /**

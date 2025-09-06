@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/07 14:01:49 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 18:13:32 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:58:47 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@
 # include <stdbool.h>
 # include "../../../includes/colors.h"
 # include "../../libft/includes/libft.h"
+# include "../libft/includes/ft_debug.h"
+# include "../libft/includes/ft_snprintf.h"
 
 typedef struct s_wav_analysis
 {

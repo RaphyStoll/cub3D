@@ -63,7 +63,7 @@ static bool	duplicate_file_path(t_sound_buffer *buffer, const char *file_path)
 	buffer->file_path = ft_strdup(file_path);
 	if (!buffer->file_path)
 	{
-		ft_dprintf(2, "Error: Failed to duplicate file path\n");
+		print_debug("Error: Failed to duplicate file path\n");
 		return (false);
 	}
 	return (true);

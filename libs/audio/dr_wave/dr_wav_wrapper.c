@@ -53,7 +53,7 @@ static bool	wav_init_from_file(const char *filepath, drwav *wav)
 		return (false);
 	if (!drwav_init_file(wav, filepath, NULL))
 	{
-		ft_dprintf(2, "ERROR: Failed to open WAV file: %s\n", filepath);
+		printf_debug("ERROR: Failed to open WAV file: %s\n", filepath);
 		return (false);
 	}
 	return (true);
@@ -70,7 +70,7 @@ static bool	wav_alloc_samples(const drwav *wav, drwav_int16 **out_samples,
 	*out_samples = (drwav_int16 *)malloc(total * sizeof(drwav_int16));
 	if (!*out_samples)
 	{
-		ft_dprintf(2, "ERROR: Failed to allocate memory for audio data\n");
+		printf_debug("ERROR: Failed to allocate memory for audio data\n");
 		return (false);
 	}
 	*out_total_samples = total;
@@ -86,7 +86,7 @@ static void	wav_read_all_frames_s16(drwav *wav, drwav_int16 *samples)
 	frames_read = drwav_read_pcm_frames_s16(wav, wav->totalPCMFrameCount,
 			samples);
 	if (frames_read != wav->totalPCMFrameCount)
-		ft_dprintf(2, "WARNING: Read %llu frames, expected %llu\n",
+		printf_debug("WARNING: Read %llu frames, expected %llu\n",
 			frames_read, wav->totalPCMFrameCount);
 }
 
@@ -100,7 +100,7 @@ static bool	wav_select_openal_format(const drwav *wav, ALenum *format)
 		*format = AL_FORMAT_STEREO16;
 	else
 	{
-		ft_dprintf(2, "ERROR: Unsupported channel count: %u\n", wav->channels);
+		printf_debug("ERROR: Unsupported channel count: %u\n", wav->channels);
 		return (false);
 	}
 	return (true);

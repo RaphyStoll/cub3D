@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 16:06:08 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 16:30:50 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:39:34 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	print_double_line_0dec(const char *label, double value,
 		value = 0;
 	rounded = (int)(value + 0.5);
 	if (unit && *unit)
-		ft_dprintf(1, "  %s: %d %s\n", label, rounded, unit);
+		printf_debug("  %s: %d %s\n", label, rounded, unit);
 	else
-		ft_dprintf(1, "  %s: %d\n", label, rounded);
+		printf_debug("  %s: %d\n", label, rounded);
 }

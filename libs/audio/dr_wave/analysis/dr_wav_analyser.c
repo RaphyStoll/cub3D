@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:34:46 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 17:02:39 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:43:27 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ static void	print_percent_1dec(int part, int total)
 		whole += 1;
 		frac -= 10;
 	}
-	ft_dprintf(1, "%d.", whole);
-	ft_dprintf(1, "%d", frac);
+	printf_debug("%d.", whole);
+	printf_debug("%d", frac);
 }
 
 static void	print_double_2dec(double v)
@@ -51,10 +51,10 @@ static void	print_double_2dec(double v)
 		whole += 1;
 		frac -= 100;
 	}
-	ft_dprintf(1, "%d.", whole);
+	printf_debug("%d.", whole);
 	if (frac < 10)
-		ft_dprintf(1, "0");
-	ft_dprintf(1, "%d", frac);
+		print_debug("0");
+	printf_debug("%d", frac);
 }
 
 /**
@@ -96,31 +96,31 @@ static void	print(int optimized_count, int count, int total_size)
 {
 	int	divisor;
 
-	ft_dprintf(1, "\n📊 Collection Summary:\n");
-	ft_dprintf(1, "  Total Files: %d\n", count);
-	ft_dprintf(1, "  Game Optimized: %d/%d (", optimized_count, count);
+	printf_debug("\n📊 Collection Summary:\n");
+	printf_debug("  Total Files: %d\n", count);
+	printf_debug("  Game Optimized: %d/%d (", optimized_count, count);
 	print_percent_1dec(optimized_count, count);
-	ft_dprintf(1, "%%)\n");
-	ft_dprintf(1, "  Total Size: ");
+	printf_debug("%%)\n");
+	print_debug("  Total Size: ");
 	print_double_2dec((double)total_size);
-	ft_dprintf(1, " MB\n");
-	ft_dprintf(1, "  Average Size: ");
+	printf_debug(" MB\n");
+	print_debug("  Average Size: ");
 	if (count > 0)
 		divisor = count;
 	else
 		divisor = 1;
 	print_double_2dec((double)total_size / (double)divisor);
-	ft_dprintf(1, " MB\n");
+	print_debug(" MB\n");
 }
 
 void	drwav_print_summary(const t_wav_analysis *analysis)
 {
 	if (!analysis)
 		return ;
-	ft_dprintf(1, "\n🎵 === Audio Collection Analysis ===\n\n");
-	ft_dprintf(1, "📁 %s | %s | %ux%u@%uHz | ",
+	print_debug("\n🎵 === Audio Collection Analysis ===\n\n");
+	printf_debug("📁 %s | %s | %ux%u@%uHz | ",
 		analysis->filename, analysis->format_name, analysis->channels,
 		analysis->bits_per_sample, analysis->sample_rate);
 	print_double_2dec(analysis->file_size_mb);
-	ft_dprintf(1, "MB | %s\n", analysis->quality_rating);
+	printf_debug("MB | %s\n", analysis->quality_rating);
 }

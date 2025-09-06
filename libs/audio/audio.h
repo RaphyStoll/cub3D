@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 17:10:31 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/26 16:13:01 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:58:30 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include "audio_types.h"
 # include "../libft/includes/libft.h"
+# include "../libft/includes/ft_debug.h"
+# include "../libft/includes/ft_snprintf.h"
 # include <stdbool.h>
 
 bool		audio_init(t_audio_system *audio, int max_buffers, int max_sources,

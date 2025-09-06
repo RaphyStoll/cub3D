@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 11:34:34 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/08 13:02:39 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:40:38 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,25 @@
 void	check_quality(const t_wav_analysis *analysis, bool *is_optimal,
 		bool *has_issues)
 {
-	ft_dprintf(1, "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+	print_debug("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
 	if (analysis->filename)
-		ft_dprintf(1, "\n🎮 cub3d Analysis for: %s\n", analysis->filename);
+		printf_debug("\n🎮 cub3d Analysis for: %s\n", analysis->filename);
 	else
-		ft_dprintf(1, "\n🎮 cub3d Optimization Analysis for: Unknown file\n");
-	ft_dprintf(1, "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
+		print_debug("\n🎮 cub3d Optimization Analysis for: Unknown file\n");
+	print_debug("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n");
 	if (analysis->sample_rate == 44100 || analysis->sample_rate == 48000)
-		ft_dprintf(1, "✅ Sample Rate: %u Hz\n", analysis->sample_rate);
+		printf_debug("✅ Sample Rate: %u Hz\n", analysis->sample_rate);
 	else if (analysis->sample_rate >= 88200)
 	{
-		ft_dprintf(1, "⚠️  Sample Rate: %u Hz\n", analysis->sample_rate);
-		ft_dprintf(1, "   💡 Recommend: Convert to 44100 or 48000 Hz\n");
+		printf_debug("⚠️  Sample Rate: %u Hz\n", analysis->sample_rate);
+		print_debug("   💡 Recommend: Convert to 44100 or 48000 Hz\n");
 		*is_optimal = false;
 		*has_issues = true;
 	}
 	else
 	{
-		ft_dprintf(1, "❌ Sample Rate: %u Hz\n", analysis->sample_rate);
-		ft_dprintf(1, "   💡 Recommend: Convert to 44100 or 48000 Hz\n");
+		printf_debug("❌ Sample Rate: %u Hz\n", analysis->sample_rate);
+		print_debug("   💡 Recommend: Convert to 44100 or 48000 Hz\n");
 		*is_optimal = false;
 		*has_issues = true;
 	}

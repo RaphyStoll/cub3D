@@ -42,7 +42,7 @@ int	audio_load_sound(t_audio_system *audio, const char *file_path)
 	slot = buffer_find_free_slot(audio);
 	if (slot == -1)
 	{
-		ft_dprintf(2, "Error: Maximum number of audio buffers reached\n");
+		printf_debug("Error: Maximum number of audio buffers reached\n");
 		return (-1);
 	}
 	ft_memset(&buf_data, 0, sizeof(t_buffer_data));
@@ -82,5 +82,5 @@ static void	finalize_buffer_loading(t_audio_system *audio, int slot,
 
 static void	log_loading_result(const char *file_path, int slot)
 {
-	ft_dprintf(1, "Loaded audio file: %s (buffer %d)\n", file_path, slot);
+	printf_debug("Loaded audio file: %s (buffer %d)\n", file_path, slot);
 }

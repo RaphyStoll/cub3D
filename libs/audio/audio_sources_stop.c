@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 17:09:26 by raphalme          #+#    #+#             */
-/*   Updated: 2025/08/16 17:09:47 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:34:09 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	audio_stop_all_sources(t_audio_system *audio)
 	if (!audio || !audio->initialized)
 		return (0);
 	stop_all_active_sources(audio);
-	printf("All audio sources stopped\n");
+	print_debug("All audio sources stopped\n");
 	return (1);
 }
 
