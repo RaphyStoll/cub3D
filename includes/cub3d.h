@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/06 15:05:47 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 17:02:58 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,6 +129,8 @@ bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
 bool			state_machine(t_data *data);
 bool			load_game(t_data *data);
+bool			load_menu(t_data *data);
+bool			load_image(t_img *img, const char *path, t_data *data);
 bool			render_hybrid(t_data *data);
 void            render_walls_mt(t_data *data);
 void			move_forward(t_movectx *ctx);
@@ -273,6 +275,14 @@ int				game_toggle_all_sounds(t_data *data);
 void			game_check_intro_music(t_data *data);
 void			check_intro_music(t_data *data);
 bool			game_audio_controller(t_data *data);
+bool			put_menu_background(t_data *data);
+bool			put_menu_title(t_data *data);
+bool			put_menu_start_button(t_data *data);
+bool			put_menu_start_button_hover(t_data *data);
+bool			put_menu_option_button(t_data *data);
+bool			put_menu_option_button_hover(t_data *data);
+bool			put_menu_exit_button(t_data *data);
+bool			put_menu_exit_button_hover(t_data *data);
 
 int				is_adjacent_to_door(t_data *data, int *door_index);
 void			determine_player_door_side(t_data *data, int door_index);
@@ -327,7 +337,14 @@ void			mt_prepare(bool *flags, int count);
 void			mt_join(pthread_t *threads, bool *flags);
 void			mt_dispatch(t_mt m);
 
-bool	load_sound_rel(t_data *data, const char *rel,
+bool		load_sound_rel(t_data *data, const char *rel,
 				int *out_id, const char *err_msg);
+bool		load_menu(t_data *data);
+bool		calculate_menu_positions(t_data *data);
+bool		sound_play_loop(t_data *d, t_sound_loop_args args);
+void		start_menu(t_data *data);
+bool		load_dead_screen(t_data *data);
+int			handle_key_menu(const int keycode, t_data *data);
+int			handle_key_release_menu(const int keycode, t_data *data);
 
 #endif

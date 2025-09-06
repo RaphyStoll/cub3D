@@ -99,6 +99,8 @@ SRCFILES = 00_init/main.c \
 		   00_init/handle_key_release.c \
 		   00_init/increment_current_aa.c \
 		   00_init/increment_intensity.c \
+		   00_init/handle_key_menu.c \
+		   00_init/handle_key_release_menu.c \
 		   01_parser/sound_parser.c \
 		   01_parser/extract_sound_data.c \
 		   01_parser/map_color_parser.c \
@@ -154,7 +156,6 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/audio/sound_play_count_update.c \
 		   03_game_engine/audio/sound_play_count_stop.c \
 		   03_game_engine/audio/sound_play_bpm.c \
-		   03_game_engine/audio/sound_footsteps_helper.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/raycasting/setup_ray.c \
 		   03_game_engine/raycasting/perform_dda.c \
@@ -230,6 +231,14 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/doors/doors.c \
 		   03_game_engine/doors/doors_utils.c \
 		   03_game_engine/death/death.c \
+		   02_state_machine/state_machine.c \
+		   02_state_machine/load_menu.c \
+		   02_state_machine/load_img.c \
+		   02_state_machine/menu_put.c \
+		   02_state_machine/load_game.c \
+		   02_state_machine/load_dead_screen.c \
+		   02_state_machine/calculate_menu_positions.c \
+		   02_state_machine/start_menu.c \
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 

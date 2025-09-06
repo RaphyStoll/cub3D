@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:30:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/06 15:05:27 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 16:22:08 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,9 @@ typedef enum e_state_machine
 	OPTION,
 	DEAD
 }	t_state_machine;
+
+/* moved t_menu after t_img definition */
+
 typedef struct s_sound_loop_args
 {
 	int		buffer_id;
@@ -110,6 +113,28 @@ typedef struct s_img
 	int				width;
 	int				height;
 }					t_img;
+
+typedef struct s_menu
+{
+	t_img	background;
+	t_img	title;
+	t_img	start_button;
+	t_img	start_button_hover;
+	t_img	option_button;
+	t_img	option_button_hover;
+	t_img	exit_button;
+	t_img	exit_button_hover;
+	int		bg_x;
+	int		bg_y;
+	int		title_x;
+	int		title_y;
+	int		start_x;
+	int		start_y;
+	int		option_x;
+	int		option_y;
+	int		exit_x;
+	int		exit_y;
+}					t_menu;
 typedef struct s_bfs_ctx
 {
 	int				w;
@@ -607,7 +632,8 @@ typedef struct s_data
 	bool			is_mt;
 	int				rand;
 	t_state_machine	state;
-	int				menu_index; /* 1=start,2=options,3=exit */
+	t_menu			menu;
+
 }	t_data;
 
 typedef struct s_path_req
