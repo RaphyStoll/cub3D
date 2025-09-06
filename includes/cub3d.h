@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/04 15:03:31 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 15:05:47 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,6 +127,8 @@ void			render_column(t_data *data, t_ray *ray, int x);
 bool			rendering(t_data *data);
 bool			render_debug_2d(t_data *data);
 bool			render_3d(t_data *data);
+bool			state_machine(t_data *data);
+bool			load_game(t_data *data);
 bool			render_hybrid(t_data *data);
 void            render_walls_mt(t_data *data);
 void			move_forward(t_movectx *ctx);
