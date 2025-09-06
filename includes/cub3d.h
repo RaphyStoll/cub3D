@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/03 16:00:52 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:03:31 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -324,5 +324,8 @@ void			*render_job_worker(void *arg);
 void			mt_prepare(bool *flags, int count);
 void			mt_join(pthread_t *threads, bool *flags);
 void			mt_dispatch(t_mt m);
+
+bool	load_sound_rel(t_data *data, const char *rel,
+				int *out_id, const char *err_msg);
 
 #endif

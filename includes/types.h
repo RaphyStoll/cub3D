@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:30:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/03 15:42:17 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/05 09:53:07 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,39 @@ typedef struct s_qnode	t_qnode;
 typedef struct s_data	t_data;
 typedef struct s_img	t_img;
 
+typedef struct s_sound_loop_args
+{
+	int		buffer_id;
+	float	volume;
+	bool	is_3d;
+	int		*out_src;
+}	t_sound_loop_args;
+
+typedef struct s_sound_loops_counted_args
+{
+	int		buffer_id;
+	int		loops;
+	float	volume;
+	bool	is_3d;
+}	t_sound_loops_counted_args;
+
+typedef struct s_sound_one_shot_args
+{
+	int		buffer_id;
+	float	volume;
+	bool	is_3d;
+	float	x;
+	float	y;
+	float	z;
+	int		*out_src;
+}	t_sound_one_shot_args;
 
 typedef struct s_sound
 {
 	char	*path;
 	int		sound_enable;
+
+	// id des sons
 	int		ambient;
 	int		menu;
 	int		game_over;
@@ -40,6 +68,29 @@ typedef struct s_sound
 	int		m_footsteps;
 	int		m_voices;
 
+	// Sources créées (index dans audio->sources) */
+	int		src_ambient;
+	int		src_menu;
+	int		src_game_over;
+	int		src_p_breathing_slow;
+	int		src_p_breathing_medium;
+	int		src_p_breathing_fast;
+
+	// Pool pour les pas du joueur */
+	int		footstep_pool[8];
+	int		footstep_pool_size;
+	float	footstep_timer;
+
+	// Pulsation du coeur (one-shot périodique)
+	int		heart_pool[4];
+	int		heart_pool_size;
+	float	heart_bpm;
+	float	heart_timer;
+    
+	// Looper générique (N répétitions)
+	int		looper_src;
+	int		looper_remaining;
+	int		looper_active;
 }	t_sound;
 
 typedef struct s_img

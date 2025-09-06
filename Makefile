@@ -72,9 +72,13 @@ SRCFILES = 00_init/main.c \
 		   00_init/cleanup_aa.c \
 		   00_init/cleanup_ray.c \
 		   00_init/cleanup_mlx.c \
+		   00_init/cleanup_audio.c \
 		   00_init/minimap_init.c \
 		   00_init/init_doors.c \
 		   00_init/init_sprites.c \
+		   00_init/init_audio.c \
+		   00_init/sound_loader.c \
+		   00_init/sound_loader_helper.c \
 		   00_init/create_rgb.c \
 		   00_init/texture_loader.c \
 		   00_init/texture_manager.c \
@@ -95,6 +99,8 @@ SRCFILES = 00_init/main.c \
 		   00_init/handle_key_release.c \
 		   00_init/increment_current_aa.c \
 		   00_init/increment_intensity.c \
+		   01_parser/sound_parser.c \
+		   01_parser/extract_sound_data.c \
 		   01_parser/map_color_parser.c \
 		   01_parser/map_texture_parser.c \
 		   01_parser/map_texture_validation.c \
@@ -142,6 +148,13 @@ SRCFILES = 00_init/main.c \
 		   utils/check_color_validity.c \
 		   utils/compute_poly3.c \
 		   utils/check_momory.c \
+		   03_game_engine/audio/sound_one_shot.c \
+		   03_game_engine/audio/sound_play_loop.c \
+		   03_game_engine/audio/sound_play_count_start.c \
+		   03_game_engine/audio/sound_play_count_update.c \
+		   03_game_engine/audio/sound_play_count_stop.c \
+		   03_game_engine/audio/sound_play_bpm.c \
+		   03_game_engine/audio/sound_footsteps_helper.c \
 		   03_game_engine/render_3d.c \
 		   03_game_engine/raycasting/setup_ray.c \
 		   03_game_engine/raycasting/perform_dda.c \
@@ -212,15 +225,6 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/ennemies/enemy_walkable.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
-		   03_game_engine/audio/audio_init.c \
-		   03_game_engine/audio/audio_background.c \
-		   03_game_engine/audio/audio_cleanup.c \
-		   03_game_engine/audio/audio_controller.c \
-		   03_game_engine/audio/audio_device_manager.c \
-		   03_game_engine/audio/audio_routing.c \
-		   03_game_engine/audio/check_audio.c \
-		   03_game_engine/audio/game_check_intro_music.c \
-		   03_game_engine/audio/game_toggle_all_sounds.c \
 		   03_game_engine/antialiasing/perform_bilinear.c \
 		   03_game_engine/antialiasing/perform_bilinear_optimized.c \
 		   03_game_engine/doors/doors.c \
