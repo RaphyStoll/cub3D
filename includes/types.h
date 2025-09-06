@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:30:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/05 09:53:07 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/06 15:05:27 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,13 @@ typedef struct s_qnode	t_qnode;
 typedef struct s_data	t_data;
 typedef struct s_img	t_img;
 
+typedef enum e_state_machine
+{
+	MENU,
+	GAME,
+	OPTION,
+	DEAD
+}	t_state_machine;
 typedef struct s_sound_loop_args
 {
 	int		buffer_id;
@@ -599,6 +606,8 @@ typedef struct s_data
 	char			*map_file_path;
 	bool			is_mt;
 	int				rand;
+	t_state_machine	state;
+	int				menu_index; /* 1=start,2=options,3=exit */
 }	t_data;
 
 typedef struct s_path_req
