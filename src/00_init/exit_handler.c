@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:28:49 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/08/26 00:04:27 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 19:37:37 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 
 int	exit_handler(t_data *data)
 {
-	cleanup(data);
-	exit(0);
+	data->state = EXIT;
+	state_machine(data);
 	return (0);
 }
