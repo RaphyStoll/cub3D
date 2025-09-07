@@ -6,14 +6,35 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 16:52:07 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 19:37:13 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
+static void	print_state(t_data *data)
+{
+	if (!data)
+		return ;
+	if (data->state == MENU)
+		printf("State: MENU\n");
+	else if (data->state == GAME)
+		printf("State: GAME\n");
+	else if (data->state == OPTION)
+		printf("State: OPTION\n");
+	else if (data->state == EXIT)
+		printf("State: EXIT\n");
+	else if (data->state == DEAD)
+		printf("State: DEAD\n");
+	else
+		printf("State: UNKNOWN\n");
+}
+
 bool	state_machine(t_data *data)
 {
+	if (!data)
+		return (false);
+	print_state(data);
 	if (data->state == MENU)
 	{
 		mlx_clear_window(data->mlx, data->win);
@@ -60,11 +81,11 @@ bool	state_machine(t_data *data)
 		mlx_clear_window(data->mlx, data->win);
 		if (!load_options_menu(data))
 			return (false);
-		//TODO go to options
 	}
 	else if (data->state == EXIT)
 	{
-		exit_handler(data);
+		cleanup(data);
+		exit(0);
 		return (true);
 	}
 	return (false);
