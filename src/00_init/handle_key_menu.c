@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:54:55 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 15:59:25 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 18:12:15 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ static void	move_key(const int keycode, t_data *data)
 	if (keycode == KEY_W)
 	{
 		if (data->state == MENU)
-		select_menu(data, UP);
+			select_menu(data, UP);
 		data->keys.w = true;
 	}
 	else if (keycode == KEY_S)
