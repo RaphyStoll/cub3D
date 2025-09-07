@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_data.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 17:06:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 18:13:43 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/07 16:39:31 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ void	init_data(t_data *data)
 	init_image(data);
 	init_z_buffer(data);
 	init_minimap(data);
+	load_menu(data);
 	data->max_sprites = 100;
 	data->sprites = NULL;
 	data->max_enemies = 50;
