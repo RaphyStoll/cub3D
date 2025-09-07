@@ -57,7 +57,7 @@ OPENAL_OBJECTS = $(OPENAL_SOURCES:.cpp=.o)
 # Build OpenAL Soft static library
 openal-soft/libopenal.a: $(addprefix openal-soft/src/, $(OPENAL_OBJECTS))
 	@echo "Building OpenAL Soft static library..."
-	@ar rcs $@ $^
+	@ar rcs $@ $^ > /dev/null 2>&1
 
 openal-soft/src/%.o: openal-soft/src/%.cpp
 	@mkdir -p $(dir $@)
