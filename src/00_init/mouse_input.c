@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:58:45 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/06 23:55:30 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 13:18:48 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	handle_mouse_move(int x, int y, void *param)
 	{
 		angle = (double)dx * MOUSE_SENSITIVITY * data->player.rotspeed;
 		rotate_camera(data, angle);
-		mlx_mouse_move(data->mlx, data->win, cx, cy);
+		move_mouse_to_center(data->mlx, data->win, cx, cy);
 	}
 	return (0);
 }
