@@ -240,7 +240,6 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/load_game.c \
 		   02_state_machine/load_dead_screen.c \
 		   02_state_machine/calculate_menu_positions.c \
-		   02_state_machine/start_menu.c \
 		   02_state_machine/cache/exit_hover.c \
 		   02_state_machine/cache/option_hover.c \
 		   02_state_machine/cache/start_hover.c
