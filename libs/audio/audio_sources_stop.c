@@ -5,70 +5,85 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/16 17:09:26 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/06 17:34:09 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/07 00:00:00 by raphalme          #+#    #+#             */
+/*   Updated: 2025/09/07 22:39:08 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../audio/audio.h"
+#include "audio.h"
 #include <stdio.h>
 
-static void	stop_all_active_sources(t_audio_system *audio);
-static void	stop_single_source(t_sound_source *source);
-static void	reset_source_state(t_sound_source *source);
-static void	cleanup_source_buffers(t_sound_source *source);
+static bool	stop_source_playback(t_sound_source *source);
+static void	reset_source_playback_state(t_sound_source *source);
 
-int	audio_stop_all_sources(t_audio_system *audio)
+/**
+ * @brief Stop a specific audio source without destroying the buffer
+ * @param audio Pointer to the audio system
+ * @param source_index Index of the source to stop
+ * @return true on success, false on error
+ * 
+ * This function stops the playback of a specific source while preserving
+ * the buffer association, allowing the source to be restarted later.
+ */
+bool	audio_stop_source(t_audio_system *audio, int source_index)
 {
+	t_sound_source	*source;
+
 	if (!audio || !audio->initialized)
-		return (0);
-	stop_all_active_sources(audio);
-	print_debug("All audio sources stopped\n");
-	return (1);
+		return (false);
+	if (source_index < 0 || source_index >= audio->source_count)
+		return (false);
+	source = &audio->sources[source_index];
+	if (!source->playing)
+		return (true);
+	if (!stop_source_playback(source))
+		return (false);
+	reset_source_playback_state(source);
+	printf_debug("Stopped audio source %d (buffer preserved)\n", source_index);
+	return (true);
 }
 
-static void	stop_all_active_sources(t_audio_system *audio)
+/**
+ * @brief Stop a source by its OpenAL source ID
+ * @param audio Pointer to the audio system
+ * @param source_id OpenAL source ID
+ * @return true on success, false on error
+ */
+bool	audio_stop_source_by_id(t_audio_system *audio, ALuint source_id)
 {
 	int	i;
 
-	if (!audio->sources || audio->source_count == 0)
-		return ;
+	if (!audio || !audio->initialized || source_id == 0)
+		return (false);
 	i = 0;
 	while (i < audio->source_count)
 	{
-		if (audio->sources[i].playing)
-		{
-			stop_single_source(&audio->sources[i]);
-		}
+		if (audio->sources[i].source_id == source_id)
+			return (audio_stop_source(audio, i));
 		i++;
 	}
+	printf_debug("Warning: Source ID %u not found\n", source_id);
+	return (false);
 }
 
-static void	stop_single_source(t_sound_source *source)
+static bool	stop_source_playback(t_sound_source *source)
 {
+	ALenum	error;
+
 	if (!source || source->source_id == 0)
-		return ;
+		return (false);
 	alSourceStop(source->source_id);
-	reset_source_state(source);
-	cleanup_source_buffers(source);
+	error = alGetError();
+	if (error != AL_NO_ERROR)
+	{
+		printf_debug("Error stopping audio source: %s\n",
+			audio_get_error_string(error));
+		return (false);
+	}
+	return (true);
 }
 
-static void	reset_source_state(t_sound_source *source)
+static void	reset_source_playback_state(t_sound_source *source)
 {
 	source->playing = false;
-	source->looping = false;
-	source->volume = 0.0f;
-}
-
-static void	cleanup_source_buffers(t_sound_source *source)
-{
-	ALint	buffers_queued;
-	ALuint	buffer;
-
-	alGetSourcei(source->source_id, AL_BUFFERS_QUEUED, &buffers_queued);
-	while (buffers_queued > 0)
-	{
-		alSourceUnqueueBuffers(source->source_id, 1, &buffer);
-		buffers_queued--;
-	}
 }

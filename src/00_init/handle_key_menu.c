@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:54:55 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 18:12:15 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 22:23:13 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,30 +32,23 @@ int	handle_key_menu(const int keycode, t_data *data)
 static void	select_key(const int keycode, t_data *data)
 {
 	if (keycode == KEY_ENTER)
-	{
 		valid_menu_choice(data);
-		data->keys.enter = true;
-	}
 	else if (keycode == KEY_E)
-	{
 		valid_menu_choice(data);
-		data->keys.e = true;
-	}
 }
 
 static void	move_key(const int keycode, t_data *data)
 {
 	if (keycode == KEY_W)
 	{
+
 		if (data->state == MENU)
 			select_menu(data, UP);
-		data->keys.w = true;
 	}
 	else if (keycode == KEY_S)
 	{
 		if (data->state == MENU)
 			select_menu(data, DOWN);
-		data->keys.s = true;
 	}
 }
 

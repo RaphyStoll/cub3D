@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 17:47:16 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 22:53:50 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@
 # endif
 
 # ifndef SPRINT_FACTOR
-#  define SPRINT_FACTOR 1.4
+#  define SPRINT_FACTOR 2
 # endif
 
 # ifndef RENDER_THREADS

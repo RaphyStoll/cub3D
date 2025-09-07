@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/16 17:10:31 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/06 17:58:30 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 22:40:50 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ int			audio_create_source(t_audio_system *audio, int buffer_index,
 				bool is_3d);
 bool		audio_play_source(t_audio_system *audio);
 int			audio_stop_all_sources(t_audio_system *audio);
+bool		audio_stop_source(t_audio_system *audio, int source_index);
+bool		audio_stop_source_by_id(t_audio_system *audio, ALuint source_id);
 const char	*audio_get_error_string(ALenum error);
 void		max_buffer_setup(t_audio_system *audio);
 void		max_sources_setup(t_audio_system *audio);

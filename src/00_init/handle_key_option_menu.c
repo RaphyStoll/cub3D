@@ -1,0 +1,28 @@
+#include "cub3d.h"
+
+static void option_chose(t_data *data);
+static void select_key(const int keycode, t_data *data);
+
+int	handle_key_option_menu(const int keycode, t_data *data)
+{
+	if (DEBUG_MODE && DEBUG_KEY)
+		ft_printf("keycode :%d\n", keycode);
+	if (keycode == KEY_ESC)
+		exit_handler(data);
+	select_key(keycode, data);
+	return (0);
+}
+
+static void	select_key(const int keycode, t_data *data)
+{
+	if (keycode == KEY_ENTER)
+		option_chose(data);
+	else if (keycode == KEY_E)
+		option_chose(data);
+}
+
+static void option_chose(t_data *data)
+{
+	data->state = MENU;
+	state_machine(data);
+}

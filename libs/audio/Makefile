@@ -31,6 +31,7 @@ SRC_FILES      =	audio_buffers.c \
 					audio_init.c \
 					audio_playback.c \
 					audio_sources.c \
+					audio_all_sources_stop.c \
 					utils/audio_get_error_string.c \
 					utils/buffer_storage.c \
 					utils/buffer_utils.c \
@@ -56,7 +57,8 @@ SRC_FILES      =	audio_buffers.c \
 					dr_wave/analysis/analysis_free.c \
 					dr_wave/analysis/utils/print_double_line_0dec.c \
 					dr_wave/analysis/utils/print_double_line_2dec.c \
-					audio_sources_stop.c
+					audio_sources_stop.c \
+					audio_source_stop.c
 
 
 OBJ_FILES      = $(addprefix $(OBJ_DIR)/, $(SRC_FILES:.c=.o))

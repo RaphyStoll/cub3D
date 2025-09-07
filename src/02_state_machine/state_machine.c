@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 19:37:13 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 22:53:18 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,10 @@ bool	state_machine(t_data *data)
 		mlx_clear_window(data->mlx, data->win);
 		if (data->menu.sounds_loaded == false)
 		{
+			printf("Playing menu music\n");
 			sound_play_loop(data, (t_sound_loop_args){
 				.buffer_id = data->sounds.menu,
-				.volume = 1.0f,
+				.volume = 0.02f,
 				.is_3d = false,
 				.out_src = &data->sounds.src_menu
 			});
@@ -57,7 +58,6 @@ bool	state_machine(t_data *data)
 		else if (data->menu.current_state == EXIT_HOVER)
 			update_menu_display(data, EXIT_HOVER);
 		mlx_hook(data->win, 2, 1L << 0, handle_key_menu, data);
-		mlx_hook(data->win, 3, 1L << 1, handle_key_release_menu, data);
 		mlx_hook(data->win, 17, 0, exit_handler, data);
 		mlx_loop(data->mlx);
 		return (true);
@@ -72,13 +72,17 @@ bool	state_machine(t_data *data)
 	}
 	else if (data->state == GAME)
 		{
+			sound_stop_menu(data);
+			data->menu.sounds_loaded = false;
 			mlx_clear_window(data->mlx, data->win);
-			if (!render_3d(data))
-				return (false);
+			key_hook(data);
 		}
 	else if (data->state == OPTION)
 	{
 		mlx_clear_window(data->mlx, data->win);
+		mlx_hook(data->win, 2, 1L << 0, handle_key_option_menu, data);
+		sound_stop_menu(data);
+		data->menu.sounds_loaded = false;
 		if (!load_options_menu(data))
 			return (false);
 	}

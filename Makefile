@@ -102,8 +102,8 @@ SRCFILES = 00_init/main.c \
 		   00_init/handle_key_menu.c \
 		   00_init/mouse_hide.c \
 		   00_init/mouse_to_center.c \
-		   00_init/handle_key_release_menu.c \
 		   00_init/select_menu.c \
+		   00_init/handle_key_option_menu.c \
 		   00_init/valid_menu_choice.c \
 		   01_parser/sound_parser.c \
 		   01_parser/extract_sound_data.c \
@@ -156,6 +156,7 @@ SRCFILES = 00_init/main.c \
 		   utils/check_momory.c \
 		   03_game_engine/audio/sound_one_shot.c \
 		   03_game_engine/audio/sound_play_loop.c \
+		   03_game_engine/audio/sound_stop.c \
 		   03_game_engine/audio/sound_play_count_start.c \
 		   03_game_engine/audio/sound_play_count_update.c \
 		   03_game_engine/audio/sound_play_count_stop.c \
@@ -242,7 +243,9 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/load_game.c \
 		   02_state_machine/load_dead_screen.c \
 		   02_state_machine/calculate_menu_positions.c \
-		   02_state_machine/option_menu.c
+		   02_state_machine/option_menu.c 
+		
+
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 
 TOTAL_OBJS := $(words $(SRCOBJ))

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_key.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:54:55 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:55:03 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/07 22:49:56 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ static void	player_action_key(const int keycode, t_data *data);
 
 int	handle_key(const int keycode, t_data *data)
 {
+	printf("in handle_key\n");
 	if (DEBUG_MODE && DEBUG_KEY)
 		ft_printf("keycode :%d\n", keycode);
 	if (keycode == KEY_ESC)

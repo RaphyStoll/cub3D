@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 18:03:09 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 22:40:50 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -343,6 +343,10 @@ bool		load_sound_rel(t_data *data, const char *rel,
 bool		load_menu(t_data *data);
 bool		calculate_menu_positions(t_data *data);
 bool		sound_play_loop(t_data *d, t_sound_loop_args args);
+bool		sound_stop_source(t_data *data, int source_index);
+bool		sound_stop_menu(t_data *data);
+bool		sound_stop_ambient(t_data *data);
+bool		sound_stop_breathing(t_data *data);
 void		start_menu(t_data *data);
 bool		load_dead_screen(t_data *data);
 int			handle_key_menu(const int keycode, t_data *data);
@@ -356,5 +360,6 @@ int			mouse_hide(void *mlx, void *win);
 bool		load_options_menu(t_data *data);
 void		valid_menu_choice(t_data *data);
 void		select_menu(t_data *data, bool up_or_down);
+int			handle_key_option_menu(const int keycode, t_data *data);
 
 #endif

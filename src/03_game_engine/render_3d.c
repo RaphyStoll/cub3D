@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:32:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 16:44:50 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 22:40:30 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,9 +151,6 @@ static void	gameplay_events(t_data *data)
 
 bool	render_3d(t_data *data)
 {
-	mlx_hook(data->win, 2, 1L << 0, handle_key, data);
-	mlx_hook(data->win, 3, 1L << 1, handle_key_release, data);
-
 	if (data->keys.j || fps_locker())
 	{
 		clear_image(data);
