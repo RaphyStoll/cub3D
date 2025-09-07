@@ -6,11 +6,16 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 22:53:18 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 23:07:23 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+//TODO: printf -> print_debug
+//TODO: verifier les potentiel bugs
+//TODO: normer
+//TODO: add les son dans chaque state
 
 static void	print_state(t_data *data)
 {

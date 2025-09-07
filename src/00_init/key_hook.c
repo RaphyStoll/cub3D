@@ -6,13 +6,15 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:22:05 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 22:55:15 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 23:05:57 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../libs/player_move/player_move.h"
 #include "cub3d.h"
 
+
+//TODO: debug la souris
 void	key_hook(t_data *data)
 {
 	mlx_hook(data->win, 2, 1L << 0, handle_key, data);
