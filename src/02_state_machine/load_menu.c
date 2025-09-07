@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 15:48:20 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 16:39:57 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 18:05:39 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,15 +35,14 @@ bool	load_menu(t_data *data)
 	return (true);
 }
 
-
 static bool	load_options_img(t_data *data)
 {
 	if (!data || !data->mlx || !data->win)
 		return (false);
-	if (!load_image(&data->menu.option_menu1, "assets/ui/menu/Options_v1.xpm", data))
-		return (false);
-	if (!load_image(&data->menu.option_menu2, "assets/ui/menu/Options_v2.xpm", data))
-		return (false);
+	if (!load_image(&data->menu.option_menu1, "assets/ui/options/Option_v1.xpm", data))
+		return (printf("Error loading Option_v1.xpm\n"), false);
+	if (!load_image(&data->menu.option_menu2, "assets/ui/options/Option_v2.xpm", data))
+		return (printf("Error loading Option_v2.xpm\n"), false);
 	return (true);
 }
 
@@ -59,5 +58,3 @@ static bool	load_hover(t_data *data)
 		return (false);
 	return (true);
 }
-
-// no local load_image here to avoid duplication

@@ -3,15 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   config.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 18:15:08 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/07 17:47:16 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONFIG_H
 # define CONFIG_H
+
+#ifndef UP
+# define UP 0
+#endif
+
+#ifndef DOWN
+# define DOWN 1
+#endif
+
 
 # ifndef WIN_WIDTH
 #  define WIN_WIDTH 1600

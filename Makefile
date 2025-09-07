@@ -39,7 +39,7 @@ endif
 CC = cc
 
 ifeq ($(UNAME_S), Darwin)
-	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
+	CFLAGS = -Werror -Wextra -Wall -O3 -g -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
 	LDFLAGS_NOWARN ?= -Wl,-w
 else
 	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result
@@ -242,9 +242,7 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/load_game.c \
 		   02_state_machine/load_dead_screen.c \
 		   02_state_machine/calculate_menu_positions.c \
-		   02_state_machine/cache/exit_hover.c \
-		   02_state_machine/cache/option_hover.c \
-		   02_state_machine/cache/start_hover.c
+		   02_state_machine/option_menu.c
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 
 TOTAL_OBJS := $(words $(SRCOBJ))

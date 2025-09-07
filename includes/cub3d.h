@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 13:25:14 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 18:03:09 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -353,5 +353,8 @@ void		screen_start_hover(t_data *data);
 int			move_mouse_to_center(void *mlx, void *win, int w, int h);
 int			move_mouse_to_center(void *mlx, void *win, int w, int h);
 int			mouse_hide(void *mlx, void *win);
+bool		load_options_menu(t_data *data);
+void		valid_menu_choice(t_data *data);
+void		select_menu(t_data *data, bool up_or_down);
 
 #endif

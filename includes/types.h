@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:30:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 00:02:26 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 16:57:02 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,9 @@ typedef enum e_state_machine
 	MENU,
 	GAME,
 	OPTION,
+	EXIT,
 	DEAD
 }	t_state_machine;
-
-/* moved t_menu after t_img definition */
 
 typedef struct s_sound_loop_args
 {
@@ -133,6 +132,8 @@ typedef struct s_menu
 	t_img	option_button_hover;
 	t_img	exit_button;
 	t_img	exit_button_hover;
+	t_img	option_menu1;
+	t_img	option_menu2;
 	int		bg_x;
 	int		bg_y;
 	int		title_x;
