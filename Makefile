@@ -103,6 +103,8 @@ SRCFILES = 00_init/main.c \
 		   00_init/mouse_hide.c \
 		   00_init/mouse_to_center.c \
 		   00_init/handle_key_release_menu.c \
+		   00_init/select_menu.c \
+		   00_init/valid_menu_choice.c \
 		   01_parser/sound_parser.c \
 		   01_parser/extract_sound_data.c \
 		   01_parser/map_color_parser.c \

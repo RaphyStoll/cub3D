@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 00:37:56 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/07 16:52:07 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ bool	state_machine(t_data *data)
 {
 	if (data->state == MENU)
 	{
-		printf("state machine menu\n");
+		mlx_clear_window(data->mlx, data->win);
 		if (data->menu.sounds_loaded == false)
 		{
 			sound_play_loop(data, (t_sound_loop_args){
@@ -27,8 +27,6 @@ bool	state_machine(t_data *data)
 			});
 			data->menu.sounds_loaded = true;
 		}
-		if (!load_menu(data))
-			return (false);
 		if (!calculate_menu_positions(data))
 			return (false);
 		if (data->menu.current_state == START_HOVER)
@@ -40,19 +38,34 @@ bool	state_machine(t_data *data)
 		mlx_hook(data->win, 2, 1L << 0, handle_key_menu, data);
 		mlx_hook(data->win, 3, 1L << 1, handle_key_release_menu, data);
 		mlx_hook(data->win, 17, 0, exit_handler, data);
-		mlx_mouse_hook(data->win, handle_mouse_button, data);
 		mlx_loop(data->mlx);
 		return (true);
 	}
 	else if (data->state == DEAD)
 	{
+		mlx_clear_window(data->mlx, data->win);
 		if (!load_dead_screen(data))
 			return (false);
-		mlx_hook(data->win, 17, 0, exit_handler, data);
 		mlx_loop(data->mlx);
 		return (true);
 	}
 	else if (data->state == GAME)
-		return (load_game(data));
+		{
+			mlx_clear_window(data->mlx, data->win);
+			if (!render_3d(data))
+				return (false);
+		}
+	else if (data->state == OPTION)
+	{
+		mlx_clear_window(data->mlx, data->win);
+		if (!load_options_menu(data))
+			return (false);
+		//TODO go to options
+	}
+	else if (data->state == EXIT)
+	{
+		exit_handler(data);
+		return (true);
+	}
 	return (false);
 }
