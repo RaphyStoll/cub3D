@@ -100,6 +100,8 @@ SRCFILES = 00_init/main.c \
 		   00_init/increment_current_aa.c \
 		   00_init/increment_intensity.c \
 		   00_init/handle_key_menu.c \
+		   00_init/mouse_hide.c \
+		   00_init/mouse_to_center.c \
 		   00_init/handle_key_release_menu.c \
 		   01_parser/sound_parser.c \
 		   01_parser/extract_sound_data.c \
