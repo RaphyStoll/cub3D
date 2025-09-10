@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   key_hook.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:22:05 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:22:07 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 13:46:47 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	key_hook(t_data *data)
 	mlx_mouse_hook(data->win, handle_mouse_button, data);
 	mlx_hook(data->win, 17, 0, exit_handler, data);
 	mlx_loop_hook(data->mlx, render_key, data);
-	mlx_mouse_hide();
-	mlx_mouse_move(data->win, WIN_WIDTH / 2, WIN_HEIGHT / 2);
+	mlx_mouse_hide(data->mlx, data->win);
+	mlx_mouse_move(data->mlx, data->win, WIN_WIDTH / 2, WIN_HEIGHT / 2);
 	mlx_loop(data->mlx);
 }

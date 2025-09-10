@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_3d.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:32:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/02 17:35:29 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 13:57:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,7 +165,7 @@ bool	render_3d(t_data *data)
 		enemy_ai_update_all(data);
 		draw_all_entities(data);
 		death(data);
-		apply_blur(data);
+		//apply_blur(data);
 		draw_minimap(data);
 		aa_switch(data);
 		draw_fps_counter(data);

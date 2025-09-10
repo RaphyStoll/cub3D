@@ -243,13 +243,13 @@ all: $(NAME)
 
 $(NAME): $(MLX) $(LIBFT) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
 	@echo "$(GREEN)[cub3D] All project compiled!$(NC)"
-	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) $(LDFLAGS_NOWARN) -o $(NAME) 
+	$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) $(LDFLAGS_NOWARN) -o $(NAME) 
 	@echo "$(BLUE)\nLinking $(NAME)...$(NC)"
 	@echo "$(GREEN)all is DONE$(NC)"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 	@count=$$(cat $(PROGRESS_FILE) 2>/dev/null || echo 0); \
 	total=$(TOTAL_OBJS); [ $$total -le 0 ] && total=1; \
 	[ $$count -ge $$total ] && count=0; \
@@ -263,22 +263,22 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 
 $(LIBFT):
 	@echo "$(BLUE)Building libft...$(NC)"
-	@$(MAKE) -C $(LIBFTDIR)
+	$(MAKE) -C $(LIBFTDIR)
 	@printf "\n"
 
 $(PLAYER_MOVE):
 	@echo "$(BLUE)Building player_move libraries...$(NC)"
-	@$(MAKE) -C $(PLAYER_MOVEDIR)
+	$(MAKE) -C $(PLAYER_MOVEDIR)
 	@printf "\n"
 
 $(AUDIOLIB):
 	@echo "$(BLUE)Building audio library...$(NC)"
-	@$(MAKE) -C $(AUDIODIR)
+	$(MAKE) -C $(AUDIODIR)
 	@printf "\n"
 
 $(MLX):
 	@echo "$(BLUE)Building MLX...$(NC)"
-	@$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
+	$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
 		&& echo "\033[32m[mlx] Build succeeded!\033[0m" \
 		|| echo "\033[31m[mlx] Build failed!\033[0m"
 	@printf "\n"

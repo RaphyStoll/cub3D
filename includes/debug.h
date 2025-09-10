@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   debug.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:51:34 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 18:57:14 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 13:59:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 #  define DEBUG_POS 0
 # endif
 # ifndef DEBUG_KEY
-#  define DEBUG_KEY 0
+#  define DEBUG_KEY 1
 # endif
 
 # ifndef DEBUG_AA

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mouse_input.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:58:45 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:00:06 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 13:49:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	handle_mouse_move(int x, int y, void *param)
 	{
 		angle = (double)dx * MOUSE_SENSITIVITY * data->player.rotspeed;
 		rotate_camera(data, angle);
-		mlx_mouse_move(data->win, cx, cy);
+		mlx_mouse_move(data->mlx, data->win, cx, cy);
 	}
 	return (0);
 }
