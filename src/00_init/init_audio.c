@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/14 20:10:28 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/06 17:28:22 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/08 11:34:02 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	game_audio_init(t_data *data)
 
 static int	init_audio_system(t_data *data)
 {
-	if (!audio_init(&data->audio_system, 32, 16, NULL))
+	if (!audio_init(&data->audio_system, MAX_AUDIO_BUFFER, MAX_AUDIO_SOURCES, NULL))
 	{
 		print_debug("Error: Failed to initialize audio system\n");
 		return (false);
