@@ -105,6 +105,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/select_menu.c \
 		   00_init/handle_key_option_menu.c \
 		   00_init/valid_menu_choice.c \
+		   00_init/sound_loader_foodsteps.c \
 		   01_parser/sound_parser.c \
 		   01_parser/extract_sound_data.c \
 		   01_parser/map_color_parser.c \
