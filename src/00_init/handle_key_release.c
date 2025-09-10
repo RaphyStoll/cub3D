@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 18:33:17 by raphaelferr       #+#    #+#             */
-/*   Updated: 2025/09/07 22:49:50 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/08 09:26:46 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ static void	other_key_release(const int keycode, t_data *data);
  */
 int	handle_key_release(const int keycode, t_data *data)
 {
-	printf("in handle_key_release\n");
 	move_key_release(keycode, data);
 	arrow_keys_release(keycode, data);
 	player_action_key_release(keycode, data);
