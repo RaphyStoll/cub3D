@@ -1,4 +1,4 @@
-/* ************************************************************************** */
+ /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
@@ -66,6 +66,10 @@ typedef struct s_sound
 	// id des sons
 	int		ambient;
 	int		menu;
+	int		menu_switch;
+	int		menu_select_game;
+	int		menu_select_option;
+	int		menu_select_exit;
 	int		game_over;
 	int		door_closing;
 	int		door_opening;
@@ -80,6 +84,9 @@ typedef struct s_sound
 	// Sources créées (index dans audio->sources) */
 	int		src_ambient;
 	int		src_menu;
+	int		src_menu_select_game;
+	int		src_menu_select_option;
+	int		src_menu_select_exit;
 	int		src_game_over;
 	int		src_p_breathing_slow;
 	int		src_p_breathing_medium;
@@ -467,6 +474,7 @@ typedef struct s_player
 	double	plane_y;
 	double	movespeed;
 	double	rotspeed;
+	unsigned int heart_pulse;
 }	t_player;
 
 typedef struct s_ray
