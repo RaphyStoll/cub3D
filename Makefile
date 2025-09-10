@@ -95,6 +95,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/handle_key_release.c \
 		   00_init/increment_current_aa.c \
 		   00_init/increment_intensity.c \
+		   00_init/init_mouse.c \
 		   01_parser/map_color_parser.c \
 		   01_parser/map_texture_parser.c \
 		   01_parser/map_texture_validation.c \
@@ -226,6 +227,15 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/doors/doors.c \
 		   03_game_engine/doors/doors_utils.c \
 		   03_game_engine/death/death.c \
+		   03_game_engine/gameplay/random_doors.c \
+		   03_game_engine/raycasting/render_colum.c \
+		   03_game_engine/gameplay/game_over.c \
+		   utils/clear_img.c \
+		   utils/print_xpm.c \
+		   utils/fps_locker.c \
+		   utils/get_fps.c \
+		   03_game_engine/gameplay/gamplay_events.c \
+		   utils/draw_infos.c \
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   doors_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 19:59:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 19:59:48 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 16:40:06 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,4 +45,18 @@ void	toggle_door(t_data *data)
 			if (!on_same_tile)
 				data->doors[door_index].open_percentage = 0.0;
 	}
+}
+
+int	is_door_at(t_data *data, int map_x, int map_y)
+{
+	int	i;
+
+	i = 0;
+	while (i < data->door_count)
+	{
+		if (data->doors[i].x == map_x && data->doors[i].y == map_y)
+			return (1);
+		i++;
+	}
+	return (0);
 }

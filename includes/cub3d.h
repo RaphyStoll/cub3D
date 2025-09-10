@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/02 17:24:28 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 17:02:08 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -322,4 +322,13 @@ void			mt_prepare(bool *flags, int count);
 void			mt_join(pthread_t *threads, bool *flags);
 void			mt_dispatch(t_mt m);
 
+int				is_door_at(t_data *data, int map_x, int map_y);
+void			random_doors_opening(t_data *data);
+void	print_game_over(t_data *data);
+void	clear_image(t_data *data);
+void	print_xpm(t_data *data, char *xpm_path);
+bool	fps_locker(void);
+void	calculate_fps(t_data *data);
+void	gameplay_events(t_data *data);
+void	draw_fps_counter(t_data *data);
 #endif
