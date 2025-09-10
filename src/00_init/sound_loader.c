@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/03 16:29:50 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 00:39:45 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/09 17:38:30 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ static bool	load_player_sounds(t_data *data);
 static bool	load_mob_sounds(t_data *data);
 static bool	load_ambient_sounds(t_data *data);
 static bool	load_ui_sounds(t_data *data);
-
 
 bool	load_all_sounds(t_data *data)
 {
@@ -31,6 +30,8 @@ bool	load_all_sounds(t_data *data)
 	if (!load_mob_sounds(data))
 		return (false);
 	if (!load_ui_sounds(data))
+		return (false);
+	if (!load_footstep_sounds(data))
 		return (false);
 	return (true);
 }
@@ -51,7 +52,7 @@ static bool	load_ambient_sounds(t_data *data)
 
 static bool	load_player_sounds(t_data *data)
 {
-	if (!load_sound_rel(data, "/player/Player_footsteps.wav",
+	if (!load_sound_rel(data, "/player/footsteps/Player_footsteps_1.wav",
 		&data->sounds.p_footsteps, ERROR_LOAD_PLAYER_FOOTSTEPS))
 		return (false);
 	if (!load_sound_rel(data, "/player/Breating_slow.wav",
@@ -87,6 +88,15 @@ static bool	load_ui_sounds(t_data *data)
 		return (false);
 	if (!load_sound_rel(data, "/Menu.wav",
 		&data->sounds.menu, ERROR_LOAD_MENU))
+		return (false);
+	if(!load_sound_rel(data, "/Menu_effect.wav",
+		&data->sounds.menu_switch, ERROR_LOAD_MENU_SWITCH))
+		return (false);
+	if (!load_sound_rel(data, "/Menu_start_game.wav",
+		&data->sounds.menu_select_game, ERROR_LOAD_MENU_SELECT_GAME))
+		return (false);
+	if (!load_sound_rel(data, "/Menu_exit.wav",
+		&data->sounds.menu_select_exit, ERROR_LOAD_MENU_SELECT_EXIT))
 		return (false);
 	return (true);
 }
