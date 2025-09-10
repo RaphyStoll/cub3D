@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 17:02:08 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 18:57:22 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -282,7 +282,7 @@ int				enemy_find_next_step_struct(t_path_req *req);
 int				is_walkable_for_enemy(t_data *data, int x, int y);
 
 char			**backup_map_grid(t_data *data);
-void			free_map_backup(char **backup, int height);
+void			free_map_backup(t_data *data);
 void			restore_map_after_flood_fill(t_data *data, char **backup);
 
 void			death(t_data *data);
@@ -331,4 +331,5 @@ bool	fps_locker(void);
 void	calculate_fps(t_data *data);
 void	gameplay_events(t_data *data);
 void	draw_fps_counter(t_data *data);
+void	cleanup_minimap(t_data *data);
 #endif

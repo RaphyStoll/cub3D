@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:48:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 18:49:54 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 18:57:37 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,13 @@ void	cleanup(t_data *data)
 	cleanup_aa(data);
 	cleanup_sprites(data);
 	cleanup_map_grid(data);
+	//free_map_backup(data);
+	cleanup_minimap(data);
 	cleanup_map_textures(data);
 	cleanup_texture_images(data);
 	cleanup_blur_filter(data);
 	game_audio_cleanup(data);
+	cleanup_blur_lookup(data);
 	cleanup_mlx(data);
 	if (DEBUG_MODE)
 		close_debug_fd();

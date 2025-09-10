@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:30:09 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 13:52:23 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 17:05:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static void	apply_fade_pixel(t_data *data, int i, int j, t_fade *f)
 	int		color;
 	double	alpha;
 
-	dist = fast_sqrt(&data->blur_lookup,(pow(i - f->center_x, 2)
+	dist = fast_sqrt(&data->blur_lookup, (pow(i - f->center_x, 2)
 				+ pow(j - f->center_y, 2)));
 	if (dist > f->max_dist)
 	{

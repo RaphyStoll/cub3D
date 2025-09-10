@@ -300,6 +300,8 @@ $(TEST_BIN_DIR):
 $(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(MLX) | $(TEST_BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS)
 
+valgrind:
+	valgrind --track-origins=yes --leak-check=full --log-file=valgrind.log --show-leak-kinds=all --track-fds=all --max-stackframe=2100856 --default-suppressions=yes --suppressions=valgrind.supp --gen-suppressions=yes ./cub3D maps/good/dungeon.cub
 ci-test: \
 $(LIBFT) $(MLX) \
 $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))

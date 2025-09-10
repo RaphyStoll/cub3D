@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/01 18:15:08 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 17:17:54 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@
 # define MAX_DOORS 50
 # define BLUR_LOOKUP_SIZE 65536
 # define BLUR_CACHE_SIZE 65536
+# define BLUR_CACHE 1
 
 # define AA_MERGE_MAX 30
 
@@ -60,8 +61,8 @@
 # define MINIMAP_RADIUS 45
 # define MINIMAP_TILE_MULTIPLIER 1.2
 # define MINIMAP_FADE_RATIO 0.0 //base 0.7
-# define MINIMAP_BASE_OPACITY 0.9
-# define MINIMAP_INNER_OPACITY 0xFF
+# define MINIMAP_BASE_OPACITY 1.0
+# define MINIMAP_INNER_OPACITY 1
 # define PLAYER_COLOR 0xFFE0E0E0
 # define MINIMAP_TILE_COLOR 0xFF990000
 # define MINIMAP_WALL_COLOR 0x6F202020

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_parser.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 16:10:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 16:11:25 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 20:12:24 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,9 @@ int	parse_map(t_data *data, char *file_path)
 	if (flood_fill_validation(data, (int)(data->player.pos_x - 0.5),
 		(int)(data->player.pos_y - 0.5)))
 		return (1);
+	free_2d_array(&data->map.grid);
 	data->map.grid = data->map.backup;
-	printf_debug("End of floodfill, map reset on backup");
+	printf_debug("End of floodfill, map reset on backup\n");
 	print_map_debug(data);
 	if (initialize_game_objects(data))
 		return (1);

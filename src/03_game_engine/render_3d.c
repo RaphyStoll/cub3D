@@ -6,19 +6,11 @@
 /*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:32:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 17:01:47 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 17:45:47 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../libs/player_move/player_move.h"
-#include "types.h"
-#include "keycodes.h"
 #include "cub3d.h"
-#include "libft.h"
-#include <math.h>
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
 
 bool	render_3d(t_data *data)
 {
@@ -36,7 +28,7 @@ bool	render_3d(t_data *data)
 		enemy_ai_update_all(data);
 		draw_all_entities(data);
 		death(data);
-		//apply_blur(data);
+		apply_blur(data);
 		draw_minimap(data);
 		aa_switch(data);
 		draw_fps_counter(data);
@@ -44,5 +36,3 @@ bool	render_3d(t_data *data)
 	}
 	return (true);
 }
-
-

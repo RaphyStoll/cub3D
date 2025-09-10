@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 17:06:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 13:56:21 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 19:21:51 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ void	init_data(t_data *data)
 
 static void	init_mlx_context(t_data *data)
 {
+	data->mlx = NULL;
 	data->mlx = mlx_init();
 	if (!data->mlx)
 	{

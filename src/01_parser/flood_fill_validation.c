@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   flood_fill_validation.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:31:02 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 17:32:13 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 18:24:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,12 +29,12 @@ int	flood_fill_validation(t_data *data, int x, int y)
 	if (cell == '1' || cell == 'V')
 		return (0);
 	if (cell == ' ')
-		return (is_space_at_border(data, x, y));
+		return (1);
 	if (x == 0 && cell == '0')
 		return (1);
 	if (cell == '0' || cell == 'N' || cell == 'S' || cell == 'E'
 		|| cell == 'W' || cell == 'D' || cell == 'S' || cell == 'H'
-		|| (cell >= '2' && cell <= '9'))
+		|| (cell >= '2' && cell <= '9') || cell == 'O')
 		return (process_walkable_cell(data, x, y));
 	return (0);
 }

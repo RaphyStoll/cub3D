@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_grid_parser.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:16:07 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 17:16:07 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 19:17:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,8 @@ static int	calculate_map_dimensions(t_data *data, char *file_path)
 
 static int	allocate_map_grid(t_data *data)
 {
+	if (data->map.grid)
+		free_2d_array(&data->map.grid);
 	if (data->map.height == 0)
 		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_DATA), -1);
 	data->map.grid = safe_malloc_array(data->map.height + 1,

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_wall_validation.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 17:29:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 17:29:24 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 18:27:08 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static int	handle_flood_fill(t_data *data, int zero_total, int zero_visited)
 	printf_debug("Map after floodfill\n");
 	print_map_debug(data);
 	restore_map_after_flood_fill(data, data->map.backup);
-	printf_debug("=== MAP AFTER RESTORE ===\n");
+	printf_debug("=== MAP AFTER RESTORE (check if bugged?)===\n");
 	print_map_debug(data);
 	if (zero_visited == 0)
 		return (0);

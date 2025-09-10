@@ -1,0 +1,55 @@
+{
+   mlx_mouse_hide
+   Memcheck:Leak
+   match-leak-kinds: all
+   ...
+   fun:mlx_mouse_hide
+}
+
+{
+   mlx_mouse_get_pos
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:mlx_mouse_get_pos
+}
+
+{
+   mlx_mouse_move
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:mlx_mouse_move
+}
+
+{
+   XcursorSupportsARGB
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:XcursorSupportsARGB
+}
+
+{
+   _XrmInitParseInfo
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:_XrmInitParseInfo
+}
+
+{
+   _XOpenLC
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:_XOpenLC
+}
+
+{
+   _dl_open
+   Memcheck:Leak
+   match-leak-kinds: reachable
+   ...
+   fun:_dl_open
+}
