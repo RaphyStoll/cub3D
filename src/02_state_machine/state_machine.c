@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 23:07:23 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/09 17:41:08 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,23 +17,7 @@
 //TODO: normer
 //TODO: add les son dans chaque state
 
-static void	print_state(t_data *data)
-{
-	if (!data)
-		return ;
-	if (data->state == MENU)
-		printf("State: MENU\n");
-	else if (data->state == GAME)
-		printf("State: GAME\n");
-	else if (data->state == OPTION)
-		printf("State: OPTION\n");
-	else if (data->state == EXIT)
-		printf("State: EXIT\n");
-	else if (data->state == DEAD)
-		printf("State: DEAD\n");
-	else
-		printf("State: UNKNOWN\n");
-}
+static void	print_state(t_data *data);
 
 bool	state_machine(t_data *data)
 {
@@ -45,10 +29,9 @@ bool	state_machine(t_data *data)
 		mlx_clear_window(data->mlx, data->win);
 		if (data->menu.sounds_loaded == false)
 		{
-			printf("Playing menu music\n");
 			sound_play_loop(data, (t_sound_loop_args){
 				.buffer_id = data->sounds.menu,
-				.volume = 0.02f,
+				.volume = VOLUME_MENU,
 				.is_3d = false,
 				.out_src = &data->sounds.src_menu
 			});
@@ -76,12 +59,26 @@ bool	state_machine(t_data *data)
 		return (true);
 	}
 	else if (data->state == GAME)
+	{
+		sound_stop_menu(data);
+		data->menu.sounds_loaded = false;
+			sound_play_one_shot(data, (t_sound_one_shot_args){
+				.buffer_id = data->sounds.menu_select_game,
+				.volume = VOLUME_MENU_SELECT_GAME,
+				.is_3d = false,
+				.out_src = NULL});
+		if (data->menu.sounds_loaded == false)
 		{
-			sound_stop_menu(data);
-			data->menu.sounds_loaded = false;
-			mlx_clear_window(data->mlx, data->win);
-			key_hook(data);
+			sound_play_loop(data, (t_sound_loop_args){
+				.buffer_id = data->sounds.ambient,
+				.volume = VOLUME_GAME_AMBIENT,
+				.is_3d = false,
+				.out_src = &data->sounds.src_menu });
+			data->menu.sounds_loaded = true;
 		}
+		mlx_clear_window(data->mlx, data->win);
+		key_hook(data);
+	}
 	else if (data->state == OPTION)
 	{
 		mlx_clear_window(data->mlx, data->win);
@@ -93,9 +90,35 @@ bool	state_machine(t_data *data)
 	}
 	else if (data->state == EXIT)
 	{
+		sound_stop_menu(data);
+		data->menu.sounds_loaded = false;
+			sound_play_one_shot(data, (t_sound_one_shot_args){
+					.buffer_id = data->sounds.menu_select_exit,
+					.volume = VOLUME_MENU_SELECT_EXIT,
+					.is_3d = false,
+					.out_src = NULL});
+		usleep(SLEEP_EXIT);
 		cleanup(data);
 		exit(0);
 		return (true);
 	}
 	return (false);
+}
+
+static void	print_state(t_data *data)
+{
+	if (!data)
+		return ;
+	if (data->state == MENU)
+		print_debug("State: MENU\n");
+	else if (data->state == GAME)
+		print_debug("State: GAME\n");
+	else if (data->state == OPTION)
+		print_debug("State: OPTION\n");
+	else if (data->state == EXIT)
+		print_debug("State: EXIT\n");
+	else if (data->state == DEAD)
+		print_debug("State: DEAD\n");
+	else
+		print_debug("State: UNKNOWN\n");
 }
