@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 12:27:32 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/10 12:34:30 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -363,5 +363,7 @@ void		select_menu(t_data *data, bool up_or_down);
 int			handle_key_option_menu(const int keycode, t_data *data);
 bool		load_footstep_sounds(t_data *data);
 bool		sound_play_one_shot(t_data *d, t_sound_one_shot_args a);
+void		update_player_heart_pulse(t_data *data, float dt, bool moving);
+bool		sound_play_footstep(t_data *d, float base_volume);
 
 #endif
