@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 17:45:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 00:26:11 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/08 12:57:47 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,18 @@
 # define ERROR_LOAD_MOB_VOICES "Error: Failed to load mob voices sound\n"
 # define ERROR_LOAD_DOOR_CLOSING "Error: Failed to load door closing sound\n"
 # define ERROR_LOAD_DOOR_OPENING "Error: Failed to load door opening sound\n"
+# define ERROR_LOAD_FOOTSTEP_POOL_1 "Error: Failed to load footsteps (1)"
+# define ERROR_LOAD_FOOTSTEP_POOL_2 "Error: Failed to load footsteps (2)"
+# define ERROR_LOAD_FOOTSTEP_POOL_3 "Error: Failed to load footsteps (3)"
+# define ERROR_LOAD_FOOTSTEP_POOL_4 "Error: Failed to load footsteps (4)"
+# define ERROR_LOAD_FOOTSTEP_POOL_5 "Error: Failed to load footsteps (5)"
+# define ERROR_LOAD_FOOTSTEP_POOL_6 "Error: Failed to load footsteps (6)"
+# define ERROR_LOAD_FOOTSTEP_POOL_7 "Error: Failed to load footsteps (7)"
+# define ERROR_LOAD_FOOTSTEP_POOL_8 "Error: Failed to load footsteps (8)"
+# define ERROR_LOAD_MENU_SWITCH "Error: Failed to load Menu effect"
+# define ERROR_LOAD_MENU_SELECT_GAME "Error: Failed to load Menu select game"
+# define ERROR_LOAD_MENU_SELECT_OPTION "Error: Failed to load Menu select option"
+# define ERROR_LOAD_MENU_SELECT_EXIT "Error: Failed to load Menu select exit"
 
 #endif
 
