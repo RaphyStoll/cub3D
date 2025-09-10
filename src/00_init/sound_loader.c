@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/03 16:29:50 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/09 17:38:30 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/10 17:58:57 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,9 @@ static bool	load_ui_sounds(t_data *data)
 		return (false);
 	if (!load_sound_rel(data, "/Menu_exit.wav",
 		&data->sounds.menu_select_exit, ERROR_LOAD_MENU_SELECT_EXIT))
+		return (false);
+	if (!load_sound_rel(data, "/Menu_option.wav",
+		&data->sounds.menu_select_option, ERROR_LOAD_MENU_SELECT_OPTION))
 		return (false);
 	return (true);
 }
