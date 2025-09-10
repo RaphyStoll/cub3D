@@ -6,18 +6,25 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/04 13:31:01 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/06 12:59:04 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/09 14:19:15 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include "audio.h"
 
-static bool	set_src_and_play_pos(t_data *d, t_sound_one_shot_args a)
+/*
+ * BUG FIX: Avant, on mettait source_index = buffer_id (mauvais).
+ * On doit utiliser l'index de source retourné par audio_create_source().
+ * Sinon validate_source_index() échoue (slot pas encore créé) et
+ * audio_play_source() ne joue rien => impression de "latence" jusqu'à
+ * ce que suffisamment de sources soient créées.
+ */
+static bool	set_src_and_play_pos(t_data *d, t_sound_one_shot_args a, int src_index)
 {
-	if (a.buffer_id < 0)
+	if (src_index < 0)
 		return (false);
-	d->audio_system.src->source_index = a.buffer_id;
+	d->audio_system.src->source_index = src_index;
 	d->audio_system.src->volume = a.volume;
 	d->audio_system.src->looping = false;
 	d->audio_system.src->pitch = 1.0f;
@@ -37,5 +44,5 @@ bool	sound_play_one_shot(t_data *d, t_sound_one_shot_args a)
 	src = audio_create_source(&d->audio_system, a.buffer_id, a.is_3d);
 	if (a.out_src)
 		*(a.out_src) = src;
-	return (set_src_and_play_pos(d, a));
+	return (set_src_and_play_pos(d, a, src));
 }
