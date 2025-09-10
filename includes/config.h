@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/09 17:42:16 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/10 18:01:11 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,14 @@
 # define VOLUME_P_FOOTSTEP 1.0f
 #endif
 
+#ifndef VOLUME_CLOSING_DOOR
+# define VOLUME_CLOSING_DOOR 1.0f
+#endif
+
+#ifndef VOLUME_OPENING_DOOR
+# define VOLUME_OPENING_DOOR 1.0f
+#endif
+
 // timer du son d'exit 2977958 micro secondes exactement
 // a varier pour moins long ou plus long
 #ifndef SLEEP_EXIT
@@ -46,7 +54,11 @@
 # define VOLUME_GAME_AMBIENT 1.0f
 #endif
 
+#ifndef VOLUME_MENU_OPTION
+# define VOLUME_MENU_OPTION 0.5f
+#endif
 
+// config global de l'audio
 #ifndef MAX_AUDIO_SOURCES
 # define MAX_AUDIO_SOURCES 64
 #endif
@@ -55,6 +67,8 @@
 # define MAX_AUDIO_BUFFER 32
 #endif
 
+
+// macro de selection dans le menu
 #ifndef UP
 # define UP 0
 #endif
@@ -63,6 +77,7 @@
 # define DOWN 1
 #endif
 
+//----------
 
 # ifndef WIN_WIDTH
 #  define WIN_WIDTH 1600
