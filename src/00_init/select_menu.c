@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/07 16:04:03 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 17:44:01 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/09 17:37:52 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,10 @@ void select_menu(t_data *data, bool up_or_down)
 		else if (data->menu.current_state == EXIT_HOVER)
 			data->menu.current_state = START_HOVER;
 	}
+	sound_play_one_shot(data, (t_sound_one_shot_args){
+		.buffer_id = data->sounds.menu_switch,
+		.volume = VOLUME_MENU_SWITCH,
+		.is_3d = false,
+		.out_src = NULL});
 	state_machine(data);
 }
