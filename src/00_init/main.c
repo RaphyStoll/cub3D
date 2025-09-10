@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:57:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/06 17:15:40 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/08 09:13:28 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,10 @@ int	main(int argc, char **argv)
 			1);
 	//mlx_mouse_hide();
 	data.state = MENU;
+	mlx_hook(data.win, 6, 1L << 6, handle_mouse_move, &data);
+	mlx_mouse_hook(data.win, handle_mouse_button, &data);
+	mouse_hide(data.mlx, data.win);
+	move_mouse_to_center(data.mlx, data.win, WIN_WIDTH, WIN_HEIGHT);
 	if (!state_machine(&data))
 		return (false);
 	
