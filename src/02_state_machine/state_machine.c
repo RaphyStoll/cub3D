@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/09 17:41:08 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/10 18:10:41 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,6 +85,16 @@ bool	state_machine(t_data *data)
 		mlx_hook(data->win, 2, 1L << 0, handle_key_option_menu, data);
 		sound_stop_menu(data);
 		data->menu.sounds_loaded = false;
+		if (data->menu.sounds_loaded == false)
+		{
+			sound_play_loop(data, (t_sound_loop_args){
+				.buffer_id = data->sounds.menu_select_option,
+				.volume = VOLUME_MENU,
+				.is_3d = false,
+				.out_src = &data->sounds.src_menu_select_option
+			});
+			data->menu.sounds_loaded = true;
+		}
 		if (!load_options_menu(data))
 			return (false);
 	}
