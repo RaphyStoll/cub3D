@@ -6,12 +6,54 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 22:53:50 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/09 17:42:16 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONFIG_H
 # define CONFIG_H
+
+
+//volume de toutes les sources audio en one shot
+#ifndef VOLUME_MENU_SELECT_GAME
+# define VOLUME_MENU_SELECT_GAME 1.0f
+#endif
+
+#ifndef VOLUME_MENU_SELECT_EXIT
+# define VOLUME_MENU_SELECT_EXIT 0.5f
+#endif
+
+#ifndef VOLUME_MENU_SWITCH
+# define VOLUME_MENU_SWITCH 1.0f
+#endif
+
+#ifndef VOLUME_P_FOOTSTEP
+# define VOLUME_P_FOOTSTEP 1.0f
+#endif
+
+// timer du son d'exit 2977958 micro secondes exactement
+// a varier pour moins long ou plus long
+#ifndef SLEEP_EXIT
+# define SLEEP_EXIT 2977958
+#endif
+
+//volume de toutes les sources audio en loop
+#ifndef VOLUME_MENU
+# define VOLUME_MENU 0.5f
+#endif
+
+#ifndef VOLUME_GAME_AMBIENT
+# define VOLUME_GAME_AMBIENT 1.0f
+#endif
+
+
+#ifndef MAX_AUDIO_SOURCES
+# define MAX_AUDIO_SOURCES 64
+#endif
+
+#ifndef MAX_AUDIO_BUFFER
+# define MAX_AUDIO_BUFFER 32
+#endif
 
 #ifndef UP
 # define UP 0
