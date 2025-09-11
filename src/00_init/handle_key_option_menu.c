@@ -24,5 +24,7 @@ static void	select_key(const int keycode, t_data *data)
 static void option_chose(t_data *data)
 {
 	data->state = MENU;
+	sound_stop_source(data, data->sounds.src_menu_select_option);
+	data->menu.sounds_loaded = false;
 	state_machine(data);
 }

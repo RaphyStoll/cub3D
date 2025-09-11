@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:53:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/03 21:01:54 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/11 13:12:48 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static void	config_key_00(const int keycode, t_data *data)
 
 static void	config_key_01(const int keycode, t_data *data)
 {
-	if (keycode == KEY_ENTER && data->death.state == GAME_OVER)
+	if (keycode == KEY_ENTER)
 		data->keys.enter = true;
 	else if (keycode == KEY_V)
 		data->keys.v = true;
