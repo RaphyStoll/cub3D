@@ -1,9 +1,26 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   perform_bilinear.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/28 14:06:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/12 00:32:06 by raphalme         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <cub3d.h>
 #include <types.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include <math.h>
 
-static int	get_pixel_color(t_data *data, int x, int y)
+#define EDGE_THRESHOLD_LOW 20
+#define EDGE_THRESHOLD_HIGH 50
+#define SOBEL_THRESHOLD 100
+
+static int	get_pixel_safe(t_data *data, int x, int y)
 {
 	char	*pixel_addr;
 	int		pixel_index;
@@ -15,7 +32,7 @@ static int	get_pixel_color(t_data *data, int x, int y)
 	return (*(int *)pixel_addr);
 }
 
-static void	set_pixel_color(t_data *data, int x, int y, int color)
+static void	set_pixel_safe(t_data *data, int x, int y, int color)
 {
 	char	*pixel_addr;
 	int		pixel_index;
@@ -27,93 +44,96 @@ static void	set_pixel_color(t_data *data, int x, int y, int color)
 	*(int *)pixel_addr = color;
 }
 
-static int	average_colors(int *colors)
+static int	get_luminance(int color)
 {
-	int	total_r;
-	int	total_g;
-	int	total_b;
-	int	i;
+	int r = (color >> 16) & 0xFF;
+	int g = (color >> 8) & 0xFF;
+	int b = color & 0xFF;
+	
+	return (int)(0.2126 * r + 0.7152 * g + 0.0722 * b);
+}
 
-	total_r = 0;
-	total_g = 0;
-	total_b = 0;
-	i = 0;
-	while (i < 4)
+static int	sobel_edge_detection(t_data *data, int x, int y)
+{
+	int gx, gy;
+	int p[9];
+
+	p[0] = get_luminance(get_pixel_safe(data, x - 1, y - 1));
+	p[1] = get_luminance(get_pixel_safe(data, x, y - 1));
+	p[2] = get_luminance(get_pixel_safe(data, x + 1, y - 1));
+	p[3] = get_luminance(get_pixel_safe(data, x - 1, y));
+	p[4] = get_luminance(get_pixel_safe(data, x, y));
+	p[5] = get_luminance(get_pixel_safe(data, x + 1, y));
+	p[6] = get_luminance(get_pixel_safe(data, x - 1, y + 1));
+	p[7] = get_luminance(get_pixel_safe(data, x, y + 1));
+	p[8] = get_luminance(get_pixel_safe(data, x + 1, y + 1));
+	gx = -p[0] + p[2] - 2*p[3] + 2*p[5] - p[6] + p[8];
+	gy = -p[0] - 2*p[1] - p[2] + p[6] + 2*p[7] + p[8];
+	return (int)sqrt(gx * gx + gy * gy);
+}
+
+static int	gaussian_filter_adaptive(t_data *data, int x, int y, int edge_strength)
+{
+	int colors[9];
+	double weights[9];
+	double total_weight = 0.0;
+	double r = 0.0, g = 0.0, b = 0.0;
+	int i;
+
+	colors[0] = get_pixel_safe(data, x - 1, y - 1);
+	colors[1] = get_pixel_safe(data, x, y - 1);
+	colors[2] = get_pixel_safe(data, x + 1, y - 1);
+	colors[3] = get_pixel_safe(data, x - 1, y);
+	colors[4] = get_pixel_safe(data, x, y);
+	colors[5] = get_pixel_safe(data, x + 1, y);
+	colors[6] = get_pixel_safe(data, x - 1, y + 1);
+	colors[7] = get_pixel_safe(data, x, y + 1);
+	colors[8] = get_pixel_safe(data, x + 1, y + 1);
+	double base_weights[9] = {0.077, 0.123, 0.077, 0.123, 0.200, 0.123, 0.077, 0.123, 0.077};
+	double intensity_factor = (edge_strength > EDGE_THRESHOLD_HIGH) ? 0.8 : 1.2;
+	for (i = 0; i < 9; i++)
 	{
-		total_r += (colors[i] >> 16) & 0xFF;
-		total_g += (colors[i] >> 8) & 0xFF;
-		total_b += colors[i] & 0xFF;
-		i++;
+		weights[i] = (i == 4) ? base_weights[i] / intensity_factor : base_weights[i] * intensity_factor;
+		total_weight += weights[i];
 	}
-	return (create_rgb(total_r >> 2, total_g >> 2, total_b >> 2));
-}
-
-static int	apply_aa_filter(t_data *data, int x, int y)
-{
-	int	neighbor_colors[4];
-
-	neighbor_colors[0] = get_pixel_color(data, x, y);
-	neighbor_colors[1] = get_pixel_color(data, x + 1, y);
-	neighbor_colors[2] = get_pixel_color(data, x, y + 1);
-	neighbor_colors[3] = get_pixel_color(data, x + 1, y + 1);
+	for (i = 0; i < 9; i++)
+	{
+		weights[i] /= total_weight;
+		r += ((colors[i] >> 16) & 0xFF) * weights[i];
+		g += ((colors[i] >> 8) & 0xFF) * weights[i];
+		b += (colors[i] & 0xFF) * weights[i];
+	}
 	
-	return (average_colors(neighbor_colors));
-}
-
-static bool	is_edge_pixel(t_data *data, int x, int y)
-{
-	int	center_color;
-	int	right_color;
-	int	bottom_color;
-	int	color_diff_threshold;
-	int	diff_r;
-	int diff_g;
-	int diff_b;
-
-	color_diff_threshold = AA_MERGE_MAX;
-	center_color = get_pixel_color(data, x, y);
-	right_color = get_pixel_color(data, x + 1, y);
-	bottom_color = get_pixel_color(data, x, y + 1);
-
-	diff_r = abs(((center_color >> 16) & 0xFF) - ((right_color >> 16) & 0xFF));
-	diff_g = abs(((center_color >> 8) & 0xFF) - ((right_color >> 8) & 0xFF));
-	diff_b = abs((center_color & 0xFF) - (right_color & 0xFF));
-	if (diff_r > color_diff_threshold || diff_g > color_diff_threshold || diff_b > color_diff_threshold)
-		return (true);
-
-	diff_r = abs(((center_color >> 16) & 0xFF) - ((bottom_color >> 16) & 0xFF));
-	diff_g = abs(((center_color >> 8) & 0xFF) - ((bottom_color >> 8) & 0xFF));
-	diff_b = abs((center_color & 0xFF) - (bottom_color & 0xFF));
-	if (diff_r > color_diff_threshold || diff_g > color_diff_threshold || diff_b > color_diff_threshold)
-		return (true);
-	
-	return (false);
+	return (create_rgb((int)r, (int)g, (int)b));
 }
 
 void perform_bilinear(t_data *data)
 {
-	int	x;
-	int	y;
+	int	x, y;
+	int	edge_strength;
 	int	smoothed_color;
 	int	original_color;
 
-	if (!data->aa.config.enabled || data->aa.config.type != BILINEAR)
+	if (!data->aa.config.enabled)
 		return ;
-	y = 0;
-	while (y < data->img.height - 2)
+	y = 1;
+	while (y < data->img.height - 1)
 	{
-		x = 0;
-		while (x < data->img.width - 2)
+		x = 1;
+		while (x < data->img.width - 1)
 		{
-			if (is_edge_pixel(data, x, y))
+			edge_strength = sobel_edge_detection(data, x, y);
+			if (edge_strength > EDGE_THRESHOLD_LOW)
 			{
-				original_color = get_pixel_color(data, x, y);
-				smoothed_color = apply_aa_filter(data, x, y);
+				original_color = get_pixel_safe(data, x, y);
+				smoothed_color = gaussian_filter_adaptive(data, x, y, edge_strength);
 				if (DEBUG_AA)
-					printf("Pixel (%d,%d) - Original: 0x%06X, Smoothed: 0x%06X\n", 
-						x, y, original_color, smoothed_color);
-				set_pixel_color(data, x, y, smoothed_color);
+					printf("Optimized AA - Pixel (%d,%d) Edge: %d, Original: 0x%06X, Smoothed: 0x%06X\n", 
+						x, y, edge_strength, original_color, smoothed_color);
+				
+				set_pixel_safe(data, x, y, smoothed_color);
 			}
+			
 			x += data->aa.config.intensity;
 		}
 		y += data->aa.config.intensity;

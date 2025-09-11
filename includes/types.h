@@ -167,18 +167,8 @@ typedef struct s_bfs_ctx
 
 typedef enum e_aa_type
 {
-	BILINEAR,
-	BILINEAR_OPTIMIZED,
-	TRILINEAR,
 	FXAA,
-	FSAA,
-	MLAA,
-	SMAA,
-	MSAA_2X,
-	TAA,
-	MSAA_4X,
-	SSAA_2X,
-	CSAA,
+	BILINEAR,
 	AA_OVERFLOW
 }	t_aa_type;
 
