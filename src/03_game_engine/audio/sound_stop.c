@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/07 00:00:00 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 22:41:17 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:33:31 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ bool	sound_stop_ambient(t_data *data)
 	if (!data || !data->audio_initialized)
 		return (false);
 	if (data->sounds.src_ambient != -1)
-		return (audio_stop_source(&data->audio_system, data->sounds.src_ambient));
+		return (audio_stop_source(&data->audio_system,
+				data->sounds.src_ambient));
 	return (true);
 }
 
@@ -67,10 +68,13 @@ bool	sound_stop_breathing(t_data *data)
 		return (false);
 	success = true;
 	if (data->sounds.p_breathing_slow != -1)
-		success &= audio_stop_source(&data->audio_system, data->sounds.p_breathing_slow);
+		success &= audio_stop_source(&data->audio_system,
+				data->sounds.p_breathing_slow);
 	if (data->sounds.p_breathing_medium != -1)
-		success &= audio_stop_source(&data->audio_system, data->sounds.p_breathing_medium);
+		success &= audio_stop_source(&data->audio_system,
+				data->sounds.p_breathing_medium);
 	if (data->sounds.p_breathing_fast != -1)
-		success &= audio_stop_source(&data->audio_system, data->sounds.p_breathing_fast);
+		success &= audio_stop_source(&data->audio_system,
+				data->sounds.p_breathing_fast);
 	return (success);
 }

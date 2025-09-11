@@ -41,7 +41,6 @@ static void	stop_all_sounds(t_data *data)
 static void	cleanup_sounds(t_data *data)
 {
 	(void)data;
-
 }
 
 static void	cleanup_audio_system(t_data *data)

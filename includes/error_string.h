@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 17:45:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/08 12:57:47 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:21:24 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@
 	footsteps sound\n"
 # define ERROR_LOAD_PLAYER_BREATHING_SLOW "Error: Failed to load player \
 	breathing slow sound\n"
-# define ERROR_LOAD_PLAYER_BREATHING_MEDIUM "Error: Failed to load player \
+# define ERROR_LOAD_PLAYER_BREATHING_MED "Error: Failed to load player \
 	breathing medium sound\n"
 # define ERROR_LOAD_PLAYER_BREATHING_FAST "Error: Failed to load player \
 	breathing fast sound\n"

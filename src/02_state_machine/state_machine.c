@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/12 00:42:42 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:40:55 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ bool	state_machine(t_data *data)
 	}
 	else if (data->state == GAME)
 	{
-		if (!prosses_menu(data))
+		if (!prosses_game(data))
 			return (false);
 		return (true);
 	}

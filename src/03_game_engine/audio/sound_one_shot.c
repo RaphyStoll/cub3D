@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/04 13:31:01 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/09 14:19:15 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:33:43 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@
  * audio_play_source() ne joue rien => impression de "latence" jusqu'à
  * ce que suffisamment de sources soient créées.
  */
-static bool	set_src_and_play_pos(t_data *d, t_sound_one_shot_args a, int src_index)
+static bool	set_src_and_play_pos(t_data *d, t_sound_one_shot_args a,
+		int src_index)
 {
 	if (src_index < 0)
 		return (false);

@@ -6,14 +6,14 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 20:31:02 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/06 20:34:00 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:25:31 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include "../../../libs/audio/audio_types.h"
 
-void cleanup_audio_player	(t_data *data)
+void	cleanup_audio_player(t_data *data)
 {
 	if (!data)
 		return ;

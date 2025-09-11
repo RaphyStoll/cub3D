@@ -6,13 +6,13 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/07 16:04:03 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/09 17:37:52 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:23:42 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void select_menu(t_data *data, bool up_or_down)
+void	select_menu(t_data *data, bool up_or_down)
 {
 	if (up_or_down == UP)
 	{

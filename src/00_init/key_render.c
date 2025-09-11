@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 02:02:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 15:54:38 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:18:57 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,6 @@
 
 int	render_key(t_data *data)
 {
-	(void)data;
-	//game_check_intro_music(data);
 	render_3d(data);
 	return (0);
 }

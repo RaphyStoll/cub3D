@@ -1,12 +1,24 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   extract_sound_data.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/12 01:26:45 by raphalme          #+#    #+#             */
+/*   Updated: 2025/09/12 01:31:42 by raphalme         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 static bool	find_sond_line(t_data *data, char *trimmed);
 static bool	extract(int fd, t_data *data);
 
-bool extract_sound_data(t_data *data, char *file_path)
+bool	extract_sound_data(t_data *data, char *file_path)
 {
-	int fd;
-	bool found;
+	int		fd;
+	bool	found;
 
 	fd = open(file_path, O_RDONLY);
 	if (fd < 0)
@@ -19,13 +31,17 @@ bool extract_sound_data(t_data *data, char *file_path)
 
 static bool	extract(int fd, t_data *data)
 {
-	char *line;
-	bool found;
+	char	*line;
+	bool	found;
+	char	*trimmed;
 
 	found = false;
-	while ((line = get_next_line(fd)) != NULL)
+	while (true)
 	{
-		char *trimmed = ft_strtrim(line, " \t\n\r");
+		line = get_next_line(fd);
+		if (line == NULL)
+			break ;
+		trimmed = ft_strtrim(line, " \t\n\r");
 		free(line);
 		line = NULL;
 		if (!trimmed)
@@ -43,8 +59,8 @@ static bool	extract(int fd, t_data *data)
 
 static bool	find_sond_line(t_data *data, char *trimmed)
 {
-	char *p;
-	char *path;
+	char	*p;
+	char	*path;
 
 	if (!(trimmed[0] == 'A' && (trimmed[1] == ' ' || trimmed[1] == '\t')))
 		return (false);

@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 19:59:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 18:21:35 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:42:21 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,9 @@ void	toggle_door(t_data *data)
 			if (!on_same_tile)
 				data->doors[door_index].open_percentage = 0.0;
 	}
-	
 	sound_play_one_shot(data, (t_sound_one_shot_args){
-				.buffer_id = data->sounds.door_opening,
-				.volume = VOLUME_OPENING_DOOR,
-				.is_3d = false,
-				.out_src = NULL});
+		.buffer_id = data->sounds.door_opening,
+		.volume = VOLUME_OPENING_DOOR,
+		.is_3d = false,
+		.out_src = NULL});
 }

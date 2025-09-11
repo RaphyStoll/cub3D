@@ -6,13 +6,15 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 12:45:12 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/10 12:36:22 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:41:26 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include <stdlib.h>
 #include <time.h>
+
+static bool	checker(t_data *d, int *n, int *seeded);
 
 bool	sound_play_footstep(t_data *d, float base_volume)
 {
@@ -22,16 +24,8 @@ bool	sound_play_footstep(t_data *d, float base_volume)
 	int			idx;
 	float		vol;
 
-	if (!d || !d->audio_initialized)
+	if (!checker(d, &n, &seeded))
 		return (false);
-	n = d->sounds.footstep_pool_size;
-	if (n <= 0)
-		return (false);
-	if (!seeded)
-	{
-		srand((unsigned int)(time(NULL) ^ (uintptr_t)d));
-		seeded = 1;
-	}
 	idx = rand() % n;
 	if (n > 1 && idx == last_idx)
 		idx = (idx + 1) % n;
@@ -45,4 +39,19 @@ bool	sound_play_footstep(t_data *d, float base_volume)
 	return (sound_play_one_shot(d,
 			(t_sound_one_shot_args){.buffer_id = d->sounds.footstep_pool[idx],
 			.volume = vol, .is_3d = false, .out_src = NULL}));
+}
+
+static bool	checker(t_data *d, int *n, int *seeded)
+{
+	if (!d || !d->audio_initialized)
+		return (false);
+	*n = d->sounds.footstep_pool_size;
+	if (*n <= 0)
+		return (false);
+	if (!seeded)
+	{
+		srand((unsigned int)(time(NULL) ^ (uintptr_t)d));
+		*seeded = 1;
+	}
+	return (true);
 }
