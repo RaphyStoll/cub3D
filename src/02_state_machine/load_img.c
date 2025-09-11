@@ -2,7 +2,8 @@
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   load_img.c                                         :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+      */
+/*                                                    +:+ +:+
+	+:+      */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 16:12:00 by raphalme          #+#    #+#             */
@@ -16,12 +17,12 @@ bool	load_image(t_img *img, const char *path, t_data *data)
 {
 	if (!img || !path || !data)
 		return (false);
-	img->img = mlx_xpm_file_to_image(data->mlx, (char *)path,
-		&img->width, &img->height);
+	img->img = mlx_xpm_file_to_image(data->mlx, (char *)path, &img->width,
+			&img->height);
 	if (!img->img)
 		return (false);
 	img->addr = mlx_get_data_addr(img->img, &img->bits_per_pixel,
-		&img->line_length, &img->endian);
+			&img->line_length, &img->endian);
 	if (!img->addr)
 	{
 		mlx_destroy_image(data->mlx, img->img);

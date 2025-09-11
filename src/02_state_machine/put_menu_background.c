@@ -14,7 +14,7 @@
 
 static bool	draw_img(t_data *data, t_img *img, int x, int y);
 static bool	ensure_menu_buffer(t_data *data);
-static void fill_background_gradient(t_img *dst);
+static void	fill_background_gradient(t_img *dst);
 
 bool	put_menu_background(t_data *data)
 {
@@ -36,32 +36,28 @@ static bool	ensure_menu_buffer(t_data *data)
 {
 	if (!data || !data->mlx)
 		return (false);
-	if (data->menu.background.img
-		&& data->menu.background.width == WIN_WIDTH
+	if (data->menu.background.img && data->menu.background.width == WIN_WIDTH
 		&& data->menu.background.height == WIN_HEIGHT
 		&& data->menu.background.addr)
 		return (true);
 	if (data->menu.background.img)
 		mlx_destroy_image(data->mlx, data->menu.background.img);
-	data->menu.background.img = mlx_new_image(data->mlx,
-			WIN_WIDTH, WIN_HEIGHT);
+	data->menu.background.img = mlx_new_image(data->mlx, WIN_WIDTH, WIN_HEIGHT);
 	if (!data->menu.background.img)
 		return (false);
-	data->menu.background.addr = mlx_get_data_addr(
-		data->menu.background.img,
-		&data->menu.background.bits_per_pixel,
-		&data->menu.background.line_length,
-		&data->menu.background.endian);
+	data->menu.background.addr = mlx_get_data_addr(data->menu.background.img,
+			&data->menu.background.bits_per_pixel,
+			&data->menu.background.line_length, &data->menu.background.endian);
 	data->menu.background.width = WIN_WIDTH;
 	data->menu.background.height = WIN_HEIGHT;
 	return (data->menu.background.addr != NULL);
 }
 
-static void fill_background_gradient(t_img *dst)
+static void	fill_background_gradient(t_img *dst)
 {
-	int y;
-	int x;
-	int color;
+	int	y;
+	int	x;
+	int	color;
 
 	if (!dst || !dst->addr)
 		return ;

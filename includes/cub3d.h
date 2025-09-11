@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 12:34:30 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 00:27:00 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,9 +54,9 @@ void			cleanup_mlx(t_data *data);
 void			init_doors(t_data *data);
 t_ray			*init_ray(t_data *data);
 int				parse_map(t_data *data, char *file_path);
-int			parse_sound(t_data *data, char *file_path);
-bool		extract_sound_data(t_data *data, char *file_path);
-bool		load_all_sounds(t_data *data);
+int				parse_sound(t_data *data, char *file_path);
+bool			extract_sound_data(t_data *data, char *file_path);
+bool			load_all_sounds(t_data *data);
 int				parse_color(char *line);
 int				check_if_texture_path(char *str);
 int				validate_texture_extension(char *texture_path);
@@ -138,7 +138,6 @@ void			move_backward(t_movectx *ctx);
 void			move_left(t_movectx *ctx);
 void			move_right(t_movectx *ctx);
 void			rotate_player(t_movectx *ctx, double angle);
-void			key_hook(t_data *data);
 int				handle_key(const int keycode, t_data *data);
 int				handle_key_release(const int keycode, t_data *data);
 int				render_key(t_data *data);
@@ -154,8 +153,8 @@ void			calculate_virtual_camera(double player_x, double player_y,
 					double mirror_x, double mirror_y, int side,
 					double *camera_x, double *camera_y);
 double			calculate_mirror_distance(double player_x, double player_y,
-					double mirror_x, double mirror_y,
-					double final_x, double final_y);
+				double mirror_x, double mirror_y,
+				double final_x, double final_y);
 int				compute_line_height(double perp_dist, int screen_height);
 double			compute_perp_dist(t_ray *ray, t_player *player);
 void			compute_draw_limits(int line_height, int screen_height,
@@ -204,7 +203,6 @@ t_img			*allocate_filter_image(t_data *data);
 void			fill_filter_pixel(t_img *filter, t_pixel_blur p,
 					t_blur_calc *calc, t_blur_lookup *lookup);
 void			merge_filter_with_image(t_data *data, t_img *filter);
-
 void			init_blur_lookup(t_data *data);
 void			cleanup_blur_lookup(t_data *data);
 double			fast_sqrt(t_blur_lookup *lookup, double value);
@@ -253,22 +251,18 @@ void			increment_current_aa(t_data *data);
 void			increment_intensity(t_data *data);
 bool			init_aa(t_data *data);
 int				audio_stop_all_sources(t_audio_system *audio);
-
 void			rotate_img(t_data *data, int angle);
-
 int				game_start_intro_music(t_data *data);
 void			game_check_intro_music(t_data *data);
 bool			game_audio_controller(t_data *data);
 int				game_toggle_all_sounds(t_data *data);
 void			game_audio_cleanup(t_data *data);
 int				game_audio_init(t_data *data);
-
 void			game_print_openal_devices(void);
 void			game_print_openal_context_info(t_audio_system *audio);
 void			game_test_audio_output(t_audio_system *audio);
 void			game_test_simple_beep(t_audio_system *audio);
 void			game_run_full_audio_diagnostics(t_audio_system *audio);
-
 int				game_audio_init_with_best_device(t_data *data);
 void			game_print_audio_routing_info(t_data *data);
 int				game_toggle_all_sounds(t_data *data);
@@ -284,48 +278,38 @@ bool			put_menu_option_button_hover(t_data *data);
 bool			put_menu_exit_button(t_data *data);
 bool			put_menu_exit_button_hover(t_data *data);
 bool			update_menu_display(t_data *data, int new_state);
-
 int				is_adjacent_to_door(t_data *data, int *door_index);
 void			determine_player_door_side(t_data *data, int door_index);
 void			toggle_door(t_data *data);
 void			update_doors(t_data *data);
 int				is_door_passable(t_data *data, int x, int y);
 void			draw_door(t_data *data, t_ray *ray, int x);
-
 void			enemy_ai_update_one(t_data *data, t_enemy *enemy);
 void			enemy_ai_update_all(t_data *data);
 int				enemy_find_next_step_struct(t_path_req *req);
 int				is_walkable_for_enemy(t_data *data, int x, int y);
-
 char			**backup_map_grid(t_data *data);
 void			free_map_backup(char **backup, int height);
 void			restore_map_after_flood_fill(t_data *data, char **backup);
-
 void			death(t_data *data);
-
 void			camera_up(t_data *data, int n);
 void			camera_down(t_data *data, int n);
 float			compute_poly3(t_poly p);
-
 void			config_key(const int keycode, t_data *data);
 void			audio_key(int keycode, t_data *data);
-
 int				validate_map_structure(t_data *data);
 int				initialize_game_objects(t_data *data);
 int				initialize_sprites(t_data *data);
 int				textures_loader(t_data *data);
 int				validate_border_columns(t_data *data);
 int				validate_border_rows(t_data *data);
-
 int				skip_line_config(char *line, int *map_started);
 int				count_map_lines(int fd, char *line);
 int				load_map_content(t_data *data, char *file_path, int *p);
-
 int				is_space_at_border(t_data *data, int x, int y);
 int				check_flood_fill_bounds(t_data *data, int x, int y);
 int				process_walkable_cell(t_data *data, int x, int y);
 int				is_cell_walkable(char cell);
-
 t_img			*get_wall_texture(t_data *data, t_ray *ray);
 double			calculate_wall_x(t_data *data, t_ray *ray);
 int				calculate_tex_x(t_img *tex, double wall_x);
@@ -337,33 +321,38 @@ void			*render_job_worker(void *arg);
 void			mt_prepare(bool *flags, int count);
 void			mt_join(pthread_t *threads, bool *flags);
 void			mt_dispatch(t_mt m);
-
-bool		load_sound_rel(t_data *data, const char *rel,
-				int *out_id, const char *err_msg);
-bool		load_menu(t_data *data);
-bool		calculate_menu_positions(t_data *data);
-bool		sound_play_loop(t_data *d, t_sound_loop_args args);
-bool		sound_stop_source(t_data *data, int source_index);
-bool		sound_stop_menu(t_data *data);
-bool		sound_stop_ambient(t_data *data);
-bool		sound_stop_breathing(t_data *data);
-void		start_menu(t_data *data);
-bool		load_dead_screen(t_data *data);
-int			handle_key_menu(const int keycode, t_data *data);
-int			handle_key_release_menu(const int keycode, t_data *data);
-void 		screen_exit_hover(t_data *data);
-void		screen_option_hover(t_data *data);
-void		screen_start_hover(t_data *data);
-int			move_mouse_to_center(void *mlx, void *win, int w, int h);
-int			move_mouse_to_center(void *mlx, void *win, int w, int h);
-int			mouse_hide(void *mlx, void *win);
-bool		load_options_menu(t_data *data);
-void		valid_menu_choice(t_data *data);
-void		select_menu(t_data *data, bool up_or_down);
-int			handle_key_option_menu(const int keycode, t_data *data);
-bool		load_footstep_sounds(t_data *data);
-bool		sound_play_one_shot(t_data *d, t_sound_one_shot_args a);
-void		update_player_heart_pulse(t_data *data, float dt, bool moving);
-bool		sound_play_footstep(t_data *d, float base_volume);
+bool			load_sound_rel(t_data *data, const char *rel,
+					int *out_id, const char *err_msg);
+bool			load_menu(t_data *data);
+bool			calculate_menu_positions(t_data *data);
+bool			sound_play_loop(t_data *d, t_sound_loop_args args);
+bool			sound_stop_source(t_data *data, int source_index);
+bool			sound_stop_menu(t_data *data);
+bool			sound_stop_ambient(t_data *data);
+bool			sound_stop_breathing(t_data *data);
+void			start_menu(t_data *data);
+int				handle_key_menu(const int keycode, t_data *data);
+int				handle_key_release_menu(const int keycode, t_data *data);
+void 			screen_exit_hover(t_data *data);
+void			screen_option_hover(t_data *data);
+void			screen_start_hover(t_data *data);
+int				move_mouse_to_center(void *mlx, void *win, int w, int h);
+int				move_mouse_to_center(void *mlx, void *win, int w, int h);
+int				mouse_hide(void *mlx, void *win);
+void			valid_menu_choice(t_data *data);
+void			select_menu(t_data *data, bool up_or_down);
+int				handle_key_option_menu(const int keycode, t_data *data);
+bool			load_footstep_sounds(t_data *data);
+bool			sound_play_one_shot(t_data *d, t_sound_one_shot_args a);
+void			update_player_heart_pulse(t_data *data, float dt, bool moving);
+bool			sound_play_footstep(t_data *d, float base_volume);
+bool			prosses_dead(t_data *data);
+bool			prosses_menu(t_data *data);
+bool			prosses_game(t_data *data);
+bool			put_menu_title(t_data *data);
+bool			put_menu_option_button_hover(t_data *data);
+bool			put_menu_background(t_data *data);
+bool			put_menu_exit_button_hover(t_data *data);
+bool			put_menu_start_button_hover(t_data *data);
 
 #endif

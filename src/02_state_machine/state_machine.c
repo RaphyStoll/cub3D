@@ -6,16 +6,16 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/10 18:10:41 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 00:14:13 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-//TODO: printf -> print_debug
-//TODO: verifier les potentiel bugs
-//TODO: normer
-//TODO: add les son dans chaque state
+// TODO: printf -> print_debug
+// TODO: verifier les potentiel bugs
+// TODO: normer
+// TODO: add les son dans chaque state
 
 static void	print_state(t_data *data);
 
@@ -23,93 +23,42 @@ bool	state_machine(t_data *data)
 {
 	if (!data)
 		return (false);
-	print_state(data);
+	if (DEBUG_MODE == 1)
+		print_state(data);
 	if (data->state == MENU)
 	{
-		mlx_clear_window(data->mlx, data->win);
-		if (data->menu.sounds_loaded == false)
-		{
-			sound_play_loop(data, (t_sound_loop_args){
-				.buffer_id = data->sounds.menu,
-				.volume = VOLUME_MENU,
-				.is_3d = false,
-				.out_src = &data->sounds.src_menu
-			});
-			data->menu.sounds_loaded = true;
-		}
-		if (!calculate_menu_positions(data))
+		if (!prosses_menu(data))
 			return (false);
-		if (data->menu.current_state == START_HOVER)
-			update_menu_display(data, START_HOVER);
-		else if (data->menu.current_state == OPTION_HOVER)
-			update_menu_display(data, OPTION_HOVER);
-		else if (data->menu.current_state == EXIT_HOVER)
-			update_menu_display(data, EXIT_HOVER);
-		mlx_hook(data->win, 2, 1L << 0, handle_key_menu, data);
-		mlx_hook(data->win, 17, 0, exit_handler, data);
-		mlx_loop(data->mlx);
-		return (true);
-	}
-	else if (data->state == DEAD)
-	{
-		mlx_clear_window(data->mlx, data->win);
-		if (!load_dead_screen(data))
-			return (false);
-		mlx_loop(data->mlx);
 		return (true);
 	}
 	else if (data->state == GAME)
 	{
-		sound_stop_menu(data);
-		data->menu.sounds_loaded = false;
-			sound_play_one_shot(data, (t_sound_one_shot_args){
-				.buffer_id = data->sounds.menu_select_game,
-				.volume = VOLUME_MENU_SELECT_GAME,
-				.is_3d = false,
-				.out_src = NULL});
-		if (data->menu.sounds_loaded == false)
-		{
-			sound_play_loop(data, (t_sound_loop_args){
-				.buffer_id = data->sounds.ambient,
-				.volume = VOLUME_GAME_AMBIENT,
-				.is_3d = false,
-				.out_src = &data->sounds.src_menu });
-			data->menu.sounds_loaded = true;
-		}
-		mlx_clear_window(data->mlx, data->win);
-		key_hook(data);
+		if (!prosses_menu(data))
+			return (false);
+		return (true);
 	}
 	else if (data->state == OPTION)
 	{
-		mlx_clear_window(data->mlx, data->win);
-		mlx_hook(data->win, 2, 1L << 0, handle_key_option_menu, data);
-		sound_stop_menu(data);
-		data->menu.sounds_loaded = false;
-		if (data->menu.sounds_loaded == false)
-		{
-			sound_play_loop(data, (t_sound_loop_args){
-				.buffer_id = data->sounds.menu_select_option,
-				.volume = VOLUME_MENU,
-				.is_3d = false,
-				.out_src = &data->sounds.src_menu_select_option
-			});
-			data->menu.sounds_loaded = true;
-		}
-		if (!load_options_menu(data))
+		if (!prosses_option(data))
 			return (false);
+		return (true);
+	}
+	state_machine_next(data);
+	return (false);
+}
+
+static bool	state_machine_next(t_data *data)
+{
+	if (data->state == DEAD)
+	{
+		if (!load_dead_screen(data))
+			return (false);
+		return (true);
 	}
 	else if (data->state == EXIT)
 	{
-		sound_stop_menu(data);
-		data->menu.sounds_loaded = false;
-			sound_play_one_shot(data, (t_sound_one_shot_args){
-					.buffer_id = data->sounds.menu_select_exit,
-					.volume = VOLUME_MENU_SELECT_EXIT,
-					.is_3d = false,
-					.out_src = NULL});
-		usleep(SLEEP_EXIT);
-		cleanup(data);
-		exit(0);
+		if (prosses_exit(data))
+			return (false);
 		return (true);
 	}
 	return (false);

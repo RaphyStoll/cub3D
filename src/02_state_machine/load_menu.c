@@ -19,13 +19,15 @@ bool	load_menu(t_data *data)
 {
 	if (!data || !data->mlx || !data->win)
 		return (false);
-	if (!load_image(&data->menu.background, "assets/ui/menu/Background.xpm", data))
+	if (!load_image(&data->menu.background, "assets/ui/menu/Background.xpm",
+			data))
 		return (false);
 	if (!load_image(&data->menu.title, "assets/ui/menu/Title.xpm", data))
 		return (false);
 	if (!load_image(&data->menu.start_button, "assets/ui/menu/Start.xpm", data))
 		return (false);
-	if (!load_image(&data->menu.option_button, "assets/ui/menu/Option.xpm", data))
+	if (!load_image(&data->menu.option_button, "assets/ui/menu/Option.xpm",
+			data))
 		return (false);
 	if (!load_image(&data->menu.exit_button, "assets/ui/menu/Exit.xpm", data))
 		return (false);
@@ -39,9 +41,11 @@ static bool	load_options_img(t_data *data)
 {
 	if (!data || !data->mlx || !data->win)
 		return (false);
-	if (!load_image(&data->menu.option_menu1, "assets/ui/options/Option_v1.xpm", data))
+	if (!load_image(&data->menu.option_menu1, "assets/ui/options/Option_v1.xpm",
+			data))
 		return (printf("Error loading Option_v1.xpm\n"), false);
-	if (!load_image(&data->menu.option_menu2, "assets/ui/options/Option_v2.xpm", data))
+	if (!load_image(&data->menu.option_menu2, "assets/ui/options/Option_v2.xpm",
+			data))
 		return (printf("Error loading Option_v2.xpm\n"), false);
 	return (true);
 }
@@ -50,11 +54,14 @@ static bool	load_hover(t_data *data)
 {
 	if (!data || !data->mlx || !data->win)
 		return (false);
-	if (!load_image(&data->menu.start_button_hover, "assets/ui/menu/Start_Hover.xpm", data))
+	if (!load_image(&data->menu.start_button_hover,
+			"assets/ui/menu/Start_Hover.xpm", data))
 		return (false);
-	if (!load_image(&data->menu.option_button_hover, "assets/ui/menu/Option_Hover.xpm", data))
+	if (!load_image(&data->menu.option_button_hover,
+			"assets/ui/menu/Option_Hover.xpm", data))
 		return (false);
-	if (!load_image(&data->menu.exit_button_hover, "assets/ui/menu/Exit_Hover.xpm", data))
+	if (!load_image(&data->menu.exit_button_hover,
+			"assets/ui/menu/Exit_Hover.xpm", data))
 		return (false);
 	return (true);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_aa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:46:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 14:47:34 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/12 00:27:48 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,6 @@ static t_config	init_config(void)
 	config.fxaa.span_max = FXAA_SPAN_MAX_DEFAULT;
 	config.taa.alpha = TAA_ALPHA_DEFAULT;
 	config.taa.jitter_scale = TAA_JITTER_SCALE_DEFAULT;
-	// config.taa.jitter_x = 0.0f;
-	// config.taa.jitter_y = 0.0f;
 	config.taa.frame_index = 0;
 	config.taa.first_frame = true;
 	config.msaa.samples = MSAA_SAMPLES_DEFAULT;

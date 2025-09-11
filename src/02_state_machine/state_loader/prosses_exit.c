@@ -1,30 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   load_dead_screen.c                                 :+:      :+:    :+:   */
+/*   prosses_exit.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/06 14:12:55 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/06 16:45:47 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/12 00:10:01 by raphalme          #+#    #+#             */
+/*   Updated: 2025/09/12 00:10:14 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-bool	load_dead_screen(t_data *data)
+bool	prosses_exit(t_data *data)
 {
-	void	*img;
-	int		w;
-	int		h;
-
-	if (!data || !data->mlx || !data->win)
-		return (false);
-	img = mlx_xpm_file_to_image(data->mlx,
-		"assets/ui/death/dead.xpm", &w, &h);
-	if (!img)
-		return (false);
-	mlx_put_image_to_window(data->mlx, data->win, img, 0, 0);
-	mlx_destroy_image(data->mlx, img);
+	sound_stop_menu(data);
+	data->menu.sounds_loaded = false;
+	sound_play_one_shot(data,
+		(t_sound_one_shot_args){.buffer_id = data->sounds.menu_select_exit,
+		.volume = VOLUME_MENU_SELECT_EXIT, .is_3d = false, .out_src = NULL});
+	usleep(SLEEP_EXIT);
+	cleanup(data);
+	exit(0);
 	return (true);
 }

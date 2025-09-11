@@ -90,7 +90,6 @@ SRCFILES = 00_init/main.c \
 		   00_init/doors.c \
 		   00_init/aa_switch.c \
 		   00_init/sprites.c \
-		   00_init/key_hook.c \
 		   00_init/key_render.c \
 		   00_init/handle_config_key.c \
 		   00_init/mouse_input.c \
@@ -243,9 +242,10 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/load_img.c \
 		   02_state_machine/menu_put.c \
 		   02_state_machine/load_game.c \
-		   02_state_machine/load_dead_screen.c \
-		   02_state_machine/calculate_menu_positions.c \
-		   02_state_machine/option_menu.c 
+		   02_state_machine/state_loader/prosses_dead_screen.c \
+		   02_state_machine/state_loader/prosses_menu.c \
+		   02_state_machine/state_loader/prosses_game.c
+		   02_state_machine/calculate_menu_positions.c 
 		
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
