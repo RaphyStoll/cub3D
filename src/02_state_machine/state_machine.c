@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 13:46:38 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/12 00:14:13 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 00:42:42 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 // TODO: add les son dans chaque state
 
 static void	print_state(t_data *data);
+static bool	state_machine_next(t_data *data);
 
 bool	state_machine(t_data *data)
 {
@@ -51,7 +52,7 @@ static bool	state_machine_next(t_data *data)
 {
 	if (data->state == DEAD)
 	{
-		if (!load_dead_screen(data))
+		if (!prosses_dead(data))
 			return (false);
 		return (true);
 	}

@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:32:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 22:40:30 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 00:33:16 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -277,28 +277,8 @@ static void	draw_fps_counter(t_data *data)
 	sprintf(aa_intenisty, "intensity : %d", data->aa.config.intensity);
 	if (data->aa.stats.current_algo == BILINEAR)
 		sprintf(aa_type, "aa type : BILINEAR");
-	else if (data->aa.stats.current_algo == BILINEAR_OPTIMIZED)
-		sprintf(aa_type, "aa type : BILINEAR_OPTIMIZED");
-	else if (data->aa.stats.current_algo == TRILINEAR)
-		sprintf(aa_type, "aa type : TRILINEAR");
 	else if (data->aa.stats.current_algo == FXAA)
 		sprintf(aa_type, "aa type : FXAA");
-	else if (data->aa.stats.current_algo == FSAA)
-		sprintf(aa_type, "aa type : FSAA");
-	else if (data->aa.stats.current_algo == MLAA)
-		sprintf(aa_type, "aa type : MLAA");
-	else if (data->aa.stats.current_algo == SMAA)
-		sprintf(aa_type, "aa type : SMAA");
-	else if (data->aa.stats.current_algo == MSAA_2X)
-		sprintf(aa_type, "aa type : MSAA_2X");
-	else if (data->aa.stats.current_algo == TAA)
-		sprintf(aa_type, "aa type : TAA");
-	else if (data->aa.stats.current_algo == MSAA_4X)
-		sprintf(aa_type, "aa type : MSAA_4X");
-	else if (data->aa.stats.current_algo == SSAA_2X)
-		sprintf(aa_type, "aa type : SSAA_2X");
-	else if (data->aa.stats.current_algo == CSAA)
-		sprintf(aa_type, "aa type : CSAA");
 	mlx_string_put(data->mlx, data->win, 10, 20 * (pos++), 0x00FF00, fps_str);
 	mlx_string_put(data->mlx, data->win, 10, 20 * (pos++), 0x00FFFF, mt);
 	mlx_string_put(data->mlx, data->win, 10, 20 * (pos++), 0x00FFFF, fps_lock);

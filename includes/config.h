@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 18:01:11 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:13:22 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@
 # endif
 
 # ifndef WIN_HEIGHT
-#  define WIN_HEIGHT 1200
+#  define WIN_HEIGHT 1000
 # endif
 
 # ifndef MOVE_SPEED

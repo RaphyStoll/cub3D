@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 00:27:00 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 01:03:59 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -244,8 +244,8 @@ void			setup_draw_params(t_sprite *sprite, double transform_x,
 					double transform_y, int *draw_params);
 void			cleanup_aa(t_data *data);
 void			cleanup_ray(t_data *data);
+void			perform_fxaa(t_data *data);
 void			perform_bilinear(t_data *data);
-void			perform_bilinear_optimized(t_data *data);
 void			aa_switch(t_data *data);
 void			increment_current_aa(t_data *data);
 void			increment_intensity(t_data *data);
@@ -278,6 +278,7 @@ bool			put_menu_option_button_hover(t_data *data);
 bool			put_menu_exit_button(t_data *data);
 bool			put_menu_exit_button_hover(t_data *data);
 bool			update_menu_display(t_data *data, int new_state);
+bool			update_menu_display_optimized(t_data *data, int old_state, int new_state);
 int				is_adjacent_to_door(t_data *data, int *door_index);
 void			determine_player_door_side(t_data *data, int door_index);
 void			toggle_door(t_data *data);
@@ -349,6 +350,8 @@ bool			sound_play_footstep(t_data *d, float base_volume);
 bool			prosses_dead(t_data *data);
 bool			prosses_menu(t_data *data);
 bool			prosses_game(t_data *data);
+bool			prosses_exit(t_data *data);
+bool			prosses_option(t_data *data);
 bool			put_menu_title(t_data *data);
 bool			put_menu_option_button_hover(t_data *data);
 bool			put_menu_background(t_data *data);
