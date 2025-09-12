@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:53:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/11 13:12:48 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 02:06:24 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,8 +81,6 @@ static void	config_key_01(const int keycode, t_data *data)
 		set_blur_params(data, data->blur_radius - 0.02, data->blur_gradient);
 	else if (keycode == KEY_0)
 		set_blur_params(data, data->blur_radius + 0.02, data->blur_gradient);
-	else if (keycode == KEY_J)
-		increment_current_aa(data);
 	else if (keycode == KEY_K)
 		data->aa.config.enabled = !data->aa.config.enabled;
 	else if (keycode == KEY_L)

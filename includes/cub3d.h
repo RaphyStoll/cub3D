@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 01:03:59 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 02:21:14 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -357,5 +357,7 @@ bool			put_menu_option_button_hover(t_data *data);
 bool			put_menu_background(t_data *data);
 bool			put_menu_exit_button_hover(t_data *data);
 bool			put_menu_start_button_hover(t_data *data);
+int				get_pixel_color(t_data *data, int x, int y);
+void			set_pixel_color(t_data *data, int x, int y, int color);
 
 #endif

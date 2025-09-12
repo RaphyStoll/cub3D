@@ -22,6 +22,17 @@ typedef struct s_qnode	t_qnode;
 typedef struct s_data	t_data;
 typedef struct s_img	t_img;
 
+typedef struct s_edge_pixel
+{
+	int	center_color;
+	int	right_color;
+	int	bottom_color;
+	int	color_diff_threshold;
+	int	diff_r;
+	int	diff_g;
+	int	diff_b;
+}	t_edge_pixel;
+
 typedef enum e_state_machine
 {
 	MENU,
@@ -168,7 +179,6 @@ typedef struct s_bfs_ctx
 typedef enum e_aa_type
 {
 	FXAA,
-	BILINEAR,
 	AA_OVERFLOW
 }	t_aa_type;
 

@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:46:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 00:27:48 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 02:00:59 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static t_config	init_config(void)
 	t_config	config;
 
 	ft_memset(&config, 0, sizeof(t_config));
-	config.type = BILINEAR;
+	config.type = FXAA;
 	config.enabled = false;
 	config.debug_mode = false;
 	config.intensity = 1;
@@ -56,7 +56,7 @@ static	t_stats	init_stats(void)
 
 	stats.frame_time_us = 0;
 	stats.fps_impact = 0.0f;
-	stats.current_algo = BILINEAR;
+	stats.current_algo = FXAA;
 	return (stats);
 }
 

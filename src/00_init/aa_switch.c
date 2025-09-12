@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:54:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 01:09:52 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 02:02:17 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,7 @@
 void	aa_switch(t_data *data)
 {
 	if (data->aa.stats.current_algo == FXAA)
-		perform_bilinear(data);
-	else if (data->aa.stats.current_algo == BILINEAR)
-		perform_bilinear(data);
+		perform_fxaa(data);
 	mlx_put_image_to_window(data->mlx, data->win,
 		data->img.img, 0, 0);
 	return ;

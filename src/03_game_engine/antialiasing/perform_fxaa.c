@@ -1,30 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   perform_fxaa.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/12 02:09:27 by raphalme          #+#    #+#             */
+/*   Updated: 2025/09/12 02:23:36 by raphalme         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <cub3d.h>
 #include <types.h>
 #include <stdbool.h>
 #include <stdlib.h>
 
-static int	get_pixel_color(t_data *data, int x, int y)
+#define PIXEL_DEBUG "Pixel (%d,%d) - Original: 0x%06X, Smoothed: 0x%06X\n"
+
+static bool	is_edge_pixel(t_data *data, int x, int y);
+static int	apply_aa_filter(t_data *data, int x, int y);
+static int	average_colors(int *colors);
+
+void	perform_fxaa(t_data *data)
 {
-	char	*pixel_addr;
-	int		pixel_index;
+	int	x;
+	int	y;
+	int	smoothed_color;
+	int	original_color;
 
-	if (x < 0 || x >= data->img.width || y < 0 || y >= data->img.height)
-		return (0x000000);
-	pixel_index = y * data->img.line_length + x * (data->img.bits_per_pixel / 8);
-	pixel_addr = data->img.addr + pixel_index;
-	return (*(int *)pixel_addr);
-}
-
-static void	set_pixel_color(t_data *data, int x, int y, int color)
-{
-	char	*pixel_addr;
-	int		pixel_index;
-
-	if (x < 0 || x >= data->img.width || y < 0 || y >= data->img.height)
+	if (!data->aa.config.enabled || data->aa.config.type != FXAA)
 		return ;
-	pixel_index = y * data->img.line_length + x * (data->img.bits_per_pixel / 8);
-	pixel_addr = data->img.addr + pixel_index;
-	*(int *)pixel_addr = color;
+	y = 0;
+	while (y < data->img.height - 2)
+	{
+		x = 0;
+		while (x < data->img.width - 2)
+		{
+			if (is_edge_pixel(data, x, y))
+			{
+				original_color = get_pixel_color(data, x, y);
+				smoothed_color = apply_aa_filter(data, x, y);
+				if (DEBUG_AA)
+					printf(PIXEL_DEBUG, x, y, original_color, smoothed_color);
+				set_pixel_color(data, x, y, smoothed_color);
+			}
+			x += data->aa.config.intensity;
+		}
+		y += data->aa.config.intensity;
+	}
 }
 
 static int	average_colors(int *colors)
@@ -56,66 +79,36 @@ static int	apply_aa_filter(t_data *data, int x, int y)
 	neighbor_colors[1] = get_pixel_color(data, x + 1, y);
 	neighbor_colors[2] = get_pixel_color(data, x, y + 1);
 	neighbor_colors[3] = get_pixel_color(data, x + 1, y + 1);
-	
 	return (average_colors(neighbor_colors));
 }
 
 static bool	is_edge_pixel(t_data *data, int x, int y)
 {
-	int	center_color;
-	int	right_color;
-	int	bottom_color;
-	int	color_diff_threshold;
-	int	diff_r;
-	int diff_g;
-	int diff_b;
+	t_edge_pixel	px;
 
-	color_diff_threshold = AA_MERGE_MAX;
-	center_color = get_pixel_color(data, x, y);
-	right_color = get_pixel_color(data, x + 1, y);
-	bottom_color = get_pixel_color(data, x, y + 1);
-
-	diff_r = abs(((center_color >> 16) & 0xFF) - ((right_color >> 16) & 0xFF));
-	diff_g = abs(((center_color >> 8) & 0xFF) - ((right_color >> 8) & 0xFF));
-	diff_b = abs((center_color & 0xFF) - (right_color & 0xFF));
-	if (diff_r > color_diff_threshold || diff_g > color_diff_threshold || diff_b > color_diff_threshold)
+	px.color_diff_threshold = AA_MERGE_MAX;
+	px.center_color = get_pixel_color(data, x, y);
+	px.right_color = get_pixel_color(data, x + 1, y);
+	px.bottom_color = get_pixel_color(data, x, y + 1);
+	px.diff_r = abs(((px.center_color >> 16) & 0xFF)
+			- ((px.right_color >> 16) & 0xFF));
+	px.diff_g = abs(((px.center_color >> 8) & 0xFF)
+			- ((px.right_color >> 8) & 0xFF));
+	px.diff_b = abs((px.center_color & 0xFF) - (px.right_color & 0xFF));
+	if (px.diff_r > px.color_diff_threshold
+		|| px.diff_g > px.color_diff_threshold
+		|| px.diff_b > px.color_diff_threshold)
 		return (true);
-
-	diff_r = abs(((center_color >> 16) & 0xFF) - ((bottom_color >> 16) & 0xFF));
-	diff_g = abs(((center_color >> 8) & 0xFF) - ((bottom_color >> 8) & 0xFF));
-	diff_b = abs((center_color & 0xFF) - (bottom_color & 0xFF));
-	if (diff_r > color_diff_threshold || diff_g > color_diff_threshold || diff_b > color_diff_threshold)
+	px.diff_r = abs(((px.center_color >> 16) & 0xFF)
+			- ((px.bottom_color >> 16) & 0xFF));
+	px.diff_g = abs(((px.center_color >> 8) & 0xFF)
+			- ((px.bottom_color >> 8) & 0xFF));
+	px.diff_b = abs((px.center_color & 0xFF) - (px.bottom_color & 0xFF));
+	if (px.diff_r > px.color_diff_threshold
+		|| px.diff_g > px.color_diff_threshold
+		|| px.diff_b > px.color_diff_threshold)
 		return (true);
-	
 	return (false);
 }
 
-void perform_fxaa(t_data *data)
-{
-	int	x;
-	int	y;
-	int	smoothed_color;
-	int	original_color;
 
-	if (!data->aa.config.enabled || data->aa.config.type != BILINEAR)
-		return ;
-	y = 0;
-	while (y < data->img.height - 2)
-	{
-		x = 0;
-		while (x < data->img.width - 2)
-		{
-			if (is_edge_pixel(data, x, y))
-			{
-				original_color = get_pixel_color(data, x, y);
-				smoothed_color = apply_aa_filter(data, x, y);
-				if (DEBUG_AA)
-					printf("Pixel (%d,%d) - Original: 0x%06X, Smoothed: 0x%06X\n", 
-						x, y, original_color, smoothed_color);
-				set_pixel_color(data, x, y, smoothed_color);
-			}
-			x += data->aa.config.intensity;
-		}
-		y += data->aa.config.intensity;
-	}
-}

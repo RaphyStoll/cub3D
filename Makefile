@@ -233,7 +233,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
 		   03_game_engine/antialiasing/perform_fxaa.c \
-		   03_game_engine/antialiasing/perform_bilinear.c \
+		   03_game_engine/antialiasing/aa_helper.c \
 		   03_game_engine/doors/doors.c \
 		   03_game_engine/doors/doors_utils.c \
 		   03_game_engine/death/death.c \
@@ -247,10 +247,10 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/draw_menu/put_menu_start.c \
 		   02_state_machine/draw_menu/put_menu_title.c \
 		   02_state_machine/state_loader/prosses_dead.c \
-		    02_state_machine/state_loader/prosses_exit.c \
+		   02_state_machine/state_loader/prosses_exit.c \
 		   02_state_machine/state_loader/prosses_game.c \
 		   02_state_machine/state_loader/prosses_menu.c \
-			 02_state_machine/state_loader/prosses_option.c \
+		   02_state_machine/state_loader/prosses_option.c \
 		   02_state_machine/calculate_menu_positions.c 
 		
 
