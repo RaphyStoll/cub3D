@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/13 18:36:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 18:36:07 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 20:01:25 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:01:32 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -679,6 +679,7 @@ typedef struct s_map_load
 	int		map_started;
 	int		i;
 	int		j;
+	int		index;
 }	t_map_load;
 
 

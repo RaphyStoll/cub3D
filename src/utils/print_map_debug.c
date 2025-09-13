@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 19:12:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 19:14:25 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 20:16:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,11 @@ void	debug_map_loading(char *line, int line_num, const char *stage)
 {
 	char	*temp_line;
 
+	if (!DEBUG_MODE)
+		return ;
 	temp_line = NULL;
 	temp_line = ft_strdup(line);
 	ft_cancel_newline_at_end(temp_line);
-	if (!DEBUG_MODE)
-		return ;
 	printf_debug(" LOADING [%s] - Line %d: ", stage, line_num);
 	if (temp_line)
 		printf_debug("'%s'\n", temp_line);

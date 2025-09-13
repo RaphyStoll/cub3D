@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map_config.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 20:14:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/12 20:01:57 by raphaelferr      ###   ########.fr       */
+/*   Created: 2025/09/13 20:39:47 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:52:30 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,28 +19,25 @@ static int	handle_map_line(char *line);
 static int	handle_identifier_line(t_data *data, char *line,
 				int *valid_identifier);
 
-int	parse_map_config(t_data *data, int fd)
+int	parse_map_config(t_data *data)
 {
-	char	*line;
+	int		index;
 	int		valid_identifier;
 	int		process_result;
 
 	valid_identifier = 0;
-	while ((set(&line, get_next_line(fd))))
+	index = -1;
+	while (data->cub_file[++index])
 	{
-		process_result = process_config_line(data, line, &valid_identifier);
+		process_result = process_config_line(data, data->cub_file[index], &valid_identifier);
 		if (process_result == 1)
-			return (safe_free((void **)&line), 1);
+			return (1);
 		if (process_result == 2)
-		{
-			safe_free((void **)&line);
 			break ;
-		}
-		safe_free((void **)&line);
 	}
-	if (validate_required_config(data) != 0)
+	if (validate_required_config(data))
 		return (1);
-	if (validate_no_content_after_map_config(fd) != 0)
+	if (validate_no_content_after_map_config(data) != 0)
 		return (ft_dprintf(STDERR_FILENO, ERROR_CONFIG_MAP_DATA), 1);
 	printf_debug("End of config parsing - all required elements found :D\n");
 	return (0);

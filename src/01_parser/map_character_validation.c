@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 18:49:30 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 18:51:47 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 20:46:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,9 @@ static int	process_file_character_validation(t_data *data);
 
 int	validate_file_characters(t_data *data)
 {
-	// int	fd;
-
-	// fd = open(file_path, O_RDONLY);
-	// if (fd < 0)
-	// 	return (1);
 	if (process_file_character_validation(data))
 		return (1);
-	return (0); 
+	return (0);
 }
 
 static int	validate_char_range(char c, int line_num, int pos)

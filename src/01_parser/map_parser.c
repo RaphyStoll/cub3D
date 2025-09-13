@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/13 18:46:09 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 18:46:11 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 20:47:59 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:48:40 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static int	validate_file_extension(char *file_path);
 static int	validate_file_content(t_data *data);
 static int	parse_map_configuration(t_data *data, char *file_path);
-static int	parse_map_grid_data(t_data *data, char *file_path);
+static int	parse_map_grid_data(t_data *data);
 
 int	parse_map(t_data *data, char *file_path)
 {
@@ -27,7 +27,7 @@ int	parse_map(t_data *data, char *file_path)
 		return (1);
 	if (parse_map_configuration(data, file_path))
 		return (1);
-	if (parse_map_grid_data(data, file_path))
+	if (parse_map_grid_data(data))
 		return (1);
 	if (validate_map_structure(data))
 		return (1);
@@ -65,28 +65,18 @@ static int	validate_file_content(t_data *data)
 
 static int	parse_map_configuration(t_data *data, char *file_path)
 {
-	int	fd;
-
-	fd = open(file_path, O_RDONLY);
-	if (fd < 0)
-		return (ft_dprintf(STDERR_FILENO, ERROR_OPEN), 1);
 	if (data->debug_mode)
 		debug_print_file(file_path);
 	printf_debug("Start config parsing\n");
-	if (parse_map_config(data, fd) != 0)
-		return (close(fd), 1);
-	return (close(fd), 0);
+	if (parse_map_config(data))
+		return (1);
+	return (0);
 }
 
-static int	parse_map_grid_data(t_data *data, char *file_path)
+static int	parse_map_grid_data(t_data *data)
 {
-	int	fd;
-
 	printf_debug("Start map grid parsing\n");
-	fd = open(file_path, O_RDONLY);
-	if (fd < 0)
-		return (ft_dprintf(STDERR_FILENO, ERROR_OPEN), 1);
-	if (parse_map_grid(data, fd, file_path) != 0)
+	if (parse_map_grid(data) != 0)
 		return (ft_dprintf(STDERR_FILENO, ERROR_MAP_INV), 1);
 	return (0);
 }

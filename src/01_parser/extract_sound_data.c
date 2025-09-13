@@ -3,47 +3,40 @@
 /*                                                        :::      ::::::::   */
 /*   extract_sound_data.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/12 01:26:45 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/12 01:31:42 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/13 20:57:52 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:58:52 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 static bool	find_sond_line(t_data *data, char *trimmed);
-static bool	extract(int fd, t_data *data);
+static bool	extract(t_data *data);
 
-bool	extract_sound_data(t_data *data, char *file_path)
+bool	extract_sound_data(t_data *data)
 {
-	int		fd;
 	bool	found;
 
-	fd = open(file_path, O_RDONLY);
-	if (fd < 0)
-		return (false);
-	found = extract(fd, data);
+	found = extract(data);
 	data->sounds.sound_enable = found;
-	close(fd);
 	return (found);
 }
 
-static bool	extract(int fd, t_data *data)
+static bool	extract(t_data *data)
 {
-	char	*line;
 	bool	found;
+	int		index;
 	char	*trimmed;
 
+	index = -1;
 	found = false;
 	while (true)
 	{
-		line = get_next_line(fd);
-		if (line == NULL)
+		if (data->cub_file[++index] == NULL)
 			break ;
-		trimmed = ft_strtrim(line, " \t\n\r");
-		free(line);
-		line = NULL;
+		trimmed = ft_strtrim(data->cub_file[index], " \t\n\r");
 		if (!trimmed)
 			break ;
 		if (find_sond_line(data, trimmed))

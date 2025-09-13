@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 17:02:07 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 17:02:15 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 20:31:41 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:35:43 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,28 +14,26 @@
 
 static int	check_line_content(char *line);
 
-int	validate_no_content_after_map(int fd)
+int	validate_no_content_after_map(t_data *data, int index)
 {
-	char	*line;
 	int		line_num;
 
-	line_num = 0;
-	while ((set(&line, get_next_line(fd))))
+	line_num = index - 1;
+	printf_debug("validate_no_content_after_map");
+	printf_debug("\nindex %d\n line last map: %s", index, data->cub_file[index-2]);
+	print_map_debug(data);
+	while (data->cub_file[++line_num])
 	{
-		line_num++;
-		if (line[0] == '\n' || line[0] == '\0')
-		{
-			safe_free((void **)&line);
+		if (data->cub_file[line_num][0] == '\n' || data->cub_file[line_num][0] == '\0')
 			continue ;
-		}
-		if (check_line_content(line))
+		if (check_line_content(data->cub_file[line_num]))
 		{
-			ft_dprintf(STDERR_FILENO, ERROR_INVALID_CONTENT, line_num, line);
-			return (safe_free((void **)&line), close(fd), -1);
+			printf_debug("FAILDED ON %s", data->cub_file[line_num]);
+			ft_dprintf(STDERR_FILENO, ERROR_INVALID_CONTENT, line_num, data->cub_file[line_num]);
+			return (-1);
 		}
-		safe_free((void **)&line);
 	}
-	return (safe_free((void **)&line), close(fd), 0);
+	return (0);
 }
 
 static int	check_line_content(char *line)

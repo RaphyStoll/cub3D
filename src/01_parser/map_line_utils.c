@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/09 20:24:24 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/09 20:24:31 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 20:55:13 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:55:27 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,20 +27,19 @@ int	is_valid_map_line(char *line)
 	return (1);
 }
 
-char	*get_first_map_line(int fd)
+char	*get_first_map_line(t_data *data)
 {
-	char	*line;
+	int	index;
 
-	while ((set(&line, get_next_line(fd))))
+	index = -1;
+	while (data->cub_file[++index])
 	{
-		if (line[0] == '\n' || line[0] == '\0')
+		if (data->cub_file[index][0] == '\n' || data->cub_file[index][0] == '\0')
 		{
-			safe_free((void **)&line);
 			continue ;
 		}
-		if (is_valid_map_line(line))
-			return (line);
-		safe_free((void **)&line);
+		if (is_valid_map_line(data->cub_file[index]))
+			return (data->cub_file[index]);
 	}
 	return (NULL);
 }

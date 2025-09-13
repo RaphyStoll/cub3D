@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/13 18:45:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 18:45:45 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 20:58:56 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:58:57 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,24 +55,24 @@ void			init_doors(t_data *data);
 t_ray			*init_ray(t_data *data);
 int				parse_map(t_data *data, char *file_path);
 int				parse_sound(t_data *data, char *file_path);
-bool			extract_sound_data(t_data *data, char *file_path);
+bool			extract_sound_data(t_data *data);
 bool			load_all_sounds(t_data *data);
 int				parse_color(char *line);
 int				check_if_texture_path(char *str);
 int				validate_texture_extension(char *texture_path);
 int				check_duplicate_textures(t_data *data);
 int				parse_identifier(t_data *data, char *line);
-int				parse_map_config(t_data *data, int fd);
-int				validate_no_content_after_map_config(int fd);
+int				parse_map_config(t_data *data);
+int				validate_no_content_after_map_config(t_data *data);
 int				check_duplicate_texture_definitions(t_data *data, char *identifier);
 int				validate_file_content_order(t_data *data);
 int				validate_file_characters(t_data *data);
 int				validate_no_trailing_content(char *file_path);
 void			initialize_player(t_data *data, int y, int x, char direction);
-int				parse_map_grid(t_data *data, int fd, char *file_path);
-int				validate_no_content_after_map(int fd);
+int				parse_map_grid(t_data *data);
+int				validate_no_content_after_map(t_data *data, int index);
 int				count_map_lines(int fd, char *line);
-int				parse_map_from_file(t_data *data, char *filename);
+int				parse_map_from_file(t_data *data);
 int				load_texture(t_data *data, t_img *img, char *path);
 int				load_textures(t_data *data);
 int				load_all_textures(t_data *data);
@@ -108,11 +108,11 @@ int				flood_fill_validation(t_data *data, int start_x, int start_y);
 int				is_valid_map_char(char c);
 int				process_map_for_sprites(t_data *data);
 int				get_sprite_texture_id(t_data *data, int sprite_id);
-int				count_map_dimensions(t_data *data, int fd, char *first_line);
-int				load_map_from_stream(t_data *data, int fd, char *first_line);
-int				find_map_start_position(int fd, char *first_map_line);
+int				count_map_dimensions(t_data *data, char *first_line);
+int				load_map_from_stream(t_data *data, char *first_line);
+int				find_map_start_position(char *first_map_line);
 int				is_valid_map_line(char *line);
-char			*get_first_map_line(int fd);
+char			*get_first_map_line(t_data *data);
 void			initialize_map_data(t_data *data);
 int				count_total_zeros(t_data *data, int *out_x, int *out_y, int count);
 int				flood_fill_count(t_data *data, int x, int y);
@@ -306,7 +306,7 @@ int				validate_border_columns(t_data *data);
 int				validate_border_rows(t_data *data);
 int				skip_line_config(char *line, int *map_started);
 int				count_map_lines(int fd, char *line);
-int				load_map_content(t_data *data, char *file_path, int *p);
+int				load_map_content(t_data *data, int *p);
 int				is_space_at_border(t_data *data, int x, int y);
 int				check_flood_fill_bounds(t_data *data, int x, int y);
 int				process_walkable_cell(t_data *data, int x, int y);

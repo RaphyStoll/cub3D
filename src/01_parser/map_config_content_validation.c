@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 20:18:11 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 20:18:12 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 20:41:56 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:42:04 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,22 +17,19 @@ static int	is_config_redefinition(char *line);
 static int	process_content_line(char *line, int *found_map);
 static int	handle_empty_content_line(char *line);
 
-int	validate_no_content_after_map_config(int fd)
+int	validate_no_content_after_map_config(t_data *data)
 {
-	char	*line;
+	int		index;
 	int		found_map;
 
+	index = 0;
 	found_map = 0;
-	while ((set(&line, get_next_line(fd))))
+	while (data->cub_file[++index])
 	{
-		if (handle_empty_content_line(line))
-		{
-			safe_free((void **)&line);
+		if (handle_empty_content_line(data->cub_file[index]))
 			continue ;
-		}
-		if (process_content_line(line, &found_map))
-			return (safe_free((void **)&line), 1);
-		safe_free((void **)&line);
+		if (process_content_line(data->cub_file[index], &found_map))
+			return (1);
 	}
 	return (0);
 }

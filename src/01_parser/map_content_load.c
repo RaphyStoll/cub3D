@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 17:16:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 17:16:40 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 20:45:20 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 20:45:21 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,33 +17,29 @@ static void	process_sprite_char(t_data *data, char c, int i, int j);
 static int	process_player_char(t_data *data, t_player_char pc,
 				int *player_found);
 
-int	load_map_content(t_data *data, char *file_path, int *p)
+int	load_map_content(t_data *data, int *p)
 {
 	t_map_load	ml;
 
+	ml.index = -1;
 	ft_memset(&ml, 0, sizeof(t_map_load));
-	ml.fd = open(file_path, O_RDONLY);
-	if (ml.fd < 0)
-		return (ft_dprintf(STDERR_FILENO, ERROR_OPEN), -1);
-	while ((set(&ml.line, get_next_line(ml.fd))) && ml.i < data->map.height)
+	while (data->cub_file[++ml.index] && ml.i < data->map.height)
 	{
-		if (skip_line_config(ml.line, &ml.map_started))
-		{
-			safe_free((void **)&ml.line);
+		if (skip_line_config(data->cub_file[ml.index], &ml.map_started))
 			continue ;
-		}
 		if (ml.map_started)
 		{
-			debug_map_loading(ml.line, ml.i + 1, "loading");
+			debug_map_loading(data->cub_file[ml.index], ml.i + 1, "loading");
 			data->map.grid[ml.i] = safe_malloc(data->map.width + 1, data);
-			if (!data->map.grid[ml.i] || p_m_char(data, ml.line, ml.i, p) == -1)
-				return (safe_free((void **)&ml.line), close(ml.fd), -1);
+			if (!data->map.grid[ml.i] || p_m_char(data, data->cub_file[ml.index], ml.i, p) == -1)
+				return (-1);
 			ml.i++;
 		}
-		safe_free((void **)&ml.line);
+
 	}
 	data->map.grid[ml.i] = NULL;
-	return (safe_free((void **)&ml.line), validate_no_content_after_map(ml.fd));
+	print_map_debug(data);
+	return (validate_no_content_after_map(data, ml.index));
 }
 
 static int	process_player_char(t_data *data, t_player_char pc,
