@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:48:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 10:34:17 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 12:18:50 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ void	cleanup(t_data *data)
 	cleanup_blur_filter(data);
 	game_audio_cleanup(data);
 	cleanup_blur_lookup(data);
+	cleanup_menu(data);
 	cleanup_mlx(data);
 	if (DEBUG_MODE)
 		close_debug_fd();
