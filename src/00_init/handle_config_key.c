@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:53:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 02:06:24 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 12:09:54 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,16 @@ void	audio_key(int keycode, t_data *data)
 static void	config_key_00(const int keycode, t_data *data)
 {
 	if (keycode == KEY_TAB)
+	{
 		data->keys.tab = true;
+		data->fps_counter_enable = !data->fps_counter_enable;
+	}
 	else if (keycode == KEY_J)
 		data->keys.j = !data->keys.j;
-	else if (keycode == KEY_K)
+	else if (keycode == KEY_H)
 	{
-		data->keys.k = !data->keys.k;
-		data->is_mt = data->keys.k;
+		data->keys.h = !data->keys.h;
+		data->is_mt = data->keys.h;
 	}
 	else if (keycode == KEY_M)
 	{

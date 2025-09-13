@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:46:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 02:00:59 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:55:09 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ static t_config	init_config(void)
 
 	ft_memset(&config, 0, sizeof(t_config));
 	config.type = FXAA;
-	config.enabled = false;
+	config.enabled = true;
 	config.debug_mode = false;
 	config.intensity = 1;
 	config.f_intensity = AA_INTENSITY_DEFAULT;

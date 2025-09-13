@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 00:10:18 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/12 10:28:12 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:00:01 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,6 @@ bool	prosses_game(t_data *data)
 	mlx_clear_window(data->mlx, data->win);
 	mlx_hook(data->win, 2, 1L << 0, handle_key, data);
 	mlx_hook(data->win, 3, 1L << 1, handle_key_release, data);
-	mlx_hook(data->win, 17, 0, exit_handler, data);
 	mlx_loop_hook(data->mlx, render_key, data);
 	mlx_loop(data->mlx);
 	return (true);

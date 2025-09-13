@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_colum.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 16:44:19 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 16:46:58 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 11:08:26 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e);
 
-void render_column(t_data *data, t_ray *ray, int x)
+void	render_column(t_data *data, t_ray *ray, int x)
 {
 	int	y;
 	int	line_height;

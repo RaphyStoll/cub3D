@@ -405,6 +405,7 @@ typedef struct s_keys
 	bool	enter;
 	bool	k;
 	bool	j;
+	bool	h;
 }	t_keys;
 
 
@@ -644,13 +645,14 @@ typedef struct s_data
 	t_aa			aa;
 	t_audio_system	audio_system;
 	t_sound			sounds;
-	bool				audio_initialized;
+	bool			audio_initialized;
 	t_death			death;
 	char			*map_file_path;
 	bool			is_mt;
 	int				rand;
 	t_state_machine	state;
 	t_menu			menu;
+	bool			fps_counter_enable;
 
 }	t_data;
 

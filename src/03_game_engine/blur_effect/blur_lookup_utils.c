@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   blur_lookup_utils.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:33:22 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 18:34:54 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 11:06:33 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	cleanup_blur_lookup(t_data *data)
 {
 	if (data->blur_lookup.sqrt_table)
 	{
-		safe_free((void**)&data->blur_lookup.sqrt_table);
+		safe_free((void **)&data->blur_lookup.sqrt_table);
 		data->blur_lookup.sqrt_table = NULL;
 	}
 }

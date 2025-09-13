@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/12 21:04:28 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 12:36:00 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:19:18 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,19 +30,17 @@ static bool	handle_rotation(t_data *data);
  */
 void	move_player(t_data *data)
 {
-	bool    moved;
-	float   dt;
+	bool	moved;
+	float	dt;
 
 	moved = false;
 	moved = handle_forward_backward(data) || moved;
 	moved = handle_strafe(data) || moved;
 	moved = handle_rotation(data) || moved;
-
 	if (data->fps > 0)
 		dt = 1.0f / (float)data->fps;
 	else
 		dt = 0.033f;
-
 	if (moved)
 	{
 		debug_player_position(data);
@@ -55,9 +53,7 @@ void	move_player(t_data *data)
 		}
 	}
 	else
-	{
 		data->sounds.footstep_timer = 0.0f;
-	}
 }
 
 static bool	handle_forward_backward(t_data *data)

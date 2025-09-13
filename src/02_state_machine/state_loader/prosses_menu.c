@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 00:11:17 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/12 00:11:20 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 11:02:39 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ bool	prosses_menu(t_data *data)
 	else if (data->menu.current_state == EXIT_HOVER)
 		update_menu_display(data, EXIT_HOVER);
 	mlx_hook(data->win, 2, 1L << 0, handle_key_menu, data);
-	mlx_hook(data->win, 17, 0, exit_handler, data);
 	mlx_loop(data->mlx);
 	return (true);
 }

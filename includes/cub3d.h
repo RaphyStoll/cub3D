@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 10:44:27 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 12:19:37 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -367,5 +367,9 @@ void			print_game_over(t_data *data);
 bool			fps_locker(void);
 void			print_xpm(t_data *data, char *xpm_path);
 void			random_doors_opening(t_data *data);
-
+int				check_margin_collisions(t_data *data, double x,
+					double y, double margin);
+double			get_effective_speed(t_data *data);
+void			draw_fps_counter(t_data *data);
+void			cleanup_menu(t_data *data);
 #endif

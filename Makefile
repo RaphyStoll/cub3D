@@ -69,6 +69,7 @@ LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) \
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
 		   00_init/cleanup.c \
+		   00_init/cleanup_menu.c \
 		   00_init/cleanup_aa.c \
 		   00_init/cleanup_ray.c \
 		   00_init/cleanup_mlx.c \
@@ -163,6 +164,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/audio/sound_play_bpm.c \
 		   03_game_engine/audio/sound_play_footstep.c \
 		   03_game_engine/render_3d.c \
+		   03_game_engine/draw_fps_counter.c\
 		   03_game_engine/raycasting/setup_ray.c \
 		   03_game_engine/raycasting/perform_dda.c \
 		   03_game_engine/raycasting/threads_render/render_walls_mt.c \
@@ -184,9 +186,11 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/player/player_move_backward.c \
 		   03_game_engine/player/player_move_forward.c \
 		   03_game_engine/player/player_collision.c \
+		   03_game_engine/player/player_collision_helper.c \
 		   03_game_engine/player/player_debug.c \
 		   03_game_engine/player/player_rotation.c \
 		   03_game_engine/player/player_strafe.c \
+		   03_game_engine/player/player_strafe_helper.c \
 		   03_game_engine/floor_ceiling/draw_ceiling_color.c \
 		   03_game_engine/floor_ceiling/draw_ceiling_texture.c \
 		   03_game_engine/floor_ceiling/draw_floor_and_ceiling.c \
@@ -260,7 +264,6 @@ SRCFILES = 00_init/main.c \
 		   utils/fps_locker.c \
 		   utils/get_fps.c \
 		   03_game_engine/gameplay/gamplay_events.c \
-		   utils/draw_infos.c
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 
