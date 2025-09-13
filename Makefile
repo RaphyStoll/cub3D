@@ -259,7 +259,6 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/raycasting/render_colum.c \
 		   03_game_engine/gameplay/game_over.c \
 		   utils/clear_img.c \
-		   utils/print_xpm.c \
 		   utils/fps_locker.c \
 		   utils/get_fps.c \
 		   03_game_engine/gameplay/gamplay_events.c \
@@ -286,7 +285,7 @@ $(NAME): $(MLX) $(LIBFT) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 	@count=$$(cat $(PROGRESS_FILE) 2>/dev/null || echo 0); \
 	total=$(TOTAL_OBJS); [ $$total -le 0 ] && total=1; \
 	[ $$count -ge $$total ] && count=0; \
@@ -315,7 +314,7 @@ $(AUDIOLIB):
 
 $(MLX):
 	@echo "$(BLUE)Building MLX...$(NC)"
-	$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
+	@$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
 		&& echo "\033[32m[mlx] Build succeeded!\033[0m" \
 		|| echo "\033[31m[mlx] Build failed!\033[0m"
 	@printf "\n"

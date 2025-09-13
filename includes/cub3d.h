@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/13 20:58:56 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 20:58:57 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 21:01:13 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -365,7 +365,6 @@ int				is_door_at(t_data *data, int map_x, int map_y);
 void			gameplay_events(t_data *data);
 void			print_game_over(t_data *data);
 bool			fps_locker(void);
-void			print_xpm(t_data *data, char *xpm_path);
 void			random_doors_opening(t_data *data);
 int				check_margin_collisions(t_data *data, double x,
 					double y, double margin);
