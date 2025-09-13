@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 21:02:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 21:02:41 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 21:39:11 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -371,5 +371,6 @@ int				check_margin_collisions(t_data *data, double x,
 double			get_effective_speed(t_data *data);
 void			draw_fps_counter(t_data *data);
 void			cleanup_menu(t_data *data);
-bool	load_cub_file(t_data *data, char *file_path);
+bool			load_cub_file(t_data *data, char *file_path);
+void			play_door_sound(t_data *data, bool state, int door_index);
 #endif

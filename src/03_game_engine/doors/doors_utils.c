@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 19:59:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 11:07:42 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 21:37:37 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,15 +40,16 @@ void	toggle_door(t_data *data)
 		on_same_tile = (px == data->doors[door_index].x
 				&& py == data->doors[door_index].y);
 		if (data->doors[door_index].open_percentage < 0.99)
+		{
+			play_door_sound(data, false, door_index);
 			data->doors[door_index].open_percentage = 1.0;
+		}
 		else
 			if (!on_same_tile)
+			{
+				play_door_sound(data, true, door_index);
 				data->doors[door_index].open_percentage = 0.0;
-		sound_play_one_shot(data, (t_sound_one_shot_args){
-			.buffer_id = data->sounds.door_opening,
-			.volume = VOLUME_OPENING_DOOR,
-			.is_3d = false,
-			.out_src = NULL});
+			}
 	}
 }
 
@@ -64,4 +65,40 @@ int	is_door_at(t_data *data, int map_x, int map_y)
 		i++;
 	}
 	return (0);
+}
+
+static float dist_to_door(t_data *data, int door_index)
+{
+	double x1,x2,y1,y2;
+
+	x1 = data->player.pos_x;
+	y1 = data->player.pos_y;
+	x2 = data->doors[door_index].x + 0.5;
+	y2 = data->doors[door_index].y + 0.5;
+
+	double dist = sqrt(pow(fabs(x1) - fabs(x2), 2) + pow(fabs(y1) - fabs(y2), 2));
+	dist = 1 / dist;
+	if (dist > 1)
+		dist = 1;
+	return ((float)dist);
+}
+
+void	play_door_sound(t_data *data, bool state, int door_index)
+{
+	if (state)
+	{
+		sound_play_one_shot(data, (t_sound_one_shot_args){
+			.buffer_id = data->sounds.door_opening,
+			.volume = VOLUME_OPENING_DOOR * dist_to_door(data, door_index),
+			.is_3d = false,
+			.out_src = NULL});
+	}
+	else
+	{
+		sound_play_one_shot(data, (t_sound_one_shot_args){
+			.buffer_id = data->sounds.door_closing,
+			.volume = VOLUME_CLOSING_DOOR * dist_to_door(data, door_index),
+			.is_3d = false,
+			.out_src = NULL});
+	}
 }

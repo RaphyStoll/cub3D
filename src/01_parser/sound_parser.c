@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sound_parser.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 21:02:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 21:02:51 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 21:06:52 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	sound_tuto(void);
 
 int	parse_sound(t_data *data)
 {
-	printf_debug("=== PARSE SOUND FILE ===");
+	printf_debug("\n\n=== PARSE SOUND FILE ===\n");
 	data->sounds.sound_enable = -1;
 	if (!extract_sound_data(data) && data->sounds.sound_enable == -1)
 		return (ft_dprintf(STDERR_FILENO, ERROR_SOUND_PARSING), 1);
@@ -32,7 +32,7 @@ int	parse_sound(t_data *data)
 
 static void	game_with_sound(t_data *data)
 {
-	print_debug("[DEBUG] sound enable ...");
+	print_debug("[DEBUG] sound enable ...\n");
 	if (!game_audio_init(data))
 	{
 		print_debug("Error: audio init failed, disabling sounds\n");
@@ -68,10 +68,11 @@ static void	game_without_sound(t_data *data)
 
 static void	sound_tuto(void)
 {
-	printf_debug("[DEBUG] sound disable ...");
+	printf_debug("[DEBUG] sound disable ...\n");
 	printf_debug("For a better experience, please enable sound.\n");
-	printf_debug("For add 'A' in your map file \n");
+	printf_debug("For it add 'A' in your map file \n");
 	printf_debug("A = folder path to sound files whit all sound\n");
+	printf_debug("Ex: A ./assets/sounds/test\n");
 	printf_debug("pleas respect this tree:\n");
 	printf_debug(".\n");
 	printf_debug("├── door\n");
