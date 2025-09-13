@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_dimensions.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/03 20:20:28 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 20:20:28 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 19:16:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,8 @@ int	load_map_from_stream(t_data *data, int fd, char *first_line)
 	int		i;
 	char	*newline;
 
+	if (data->map.grid)
+		free_2d_array(&data->map.grid);
 	data->map.grid = (char **)safe_malloc(sizeof(char *)
 			* (data->map.height + 1), data);
 	newline = ft_strchr(first_line, '\n');

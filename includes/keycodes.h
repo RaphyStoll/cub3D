@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   keycodes.h                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:43:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 13:43:16 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 16:56:50 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@
 #  define KEY_K          107
 #  define KEY_O          111
 #  define KEY_I          34
-#  define KEY_J          39
+#  define KEY_J          106
 #  define KEY_PLUS       61
 #  define KEY_MINUS      45
 #  define KEY_KP_PLUS    65451

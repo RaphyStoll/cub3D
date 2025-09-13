@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   blur_init.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:26:33 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:26:33 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/10 17:09:15 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ void	init_blur_params(t_data *data)
 	data->blur_gradient = 3.00;
 	data->blur_filter = NULL;
 	data->blur_dirty = true;
+	data->blur_cache.enabled = BLUR_CACHE;
 }
 
 bool	need_filter_update(t_data *data, double radius, double gradient)

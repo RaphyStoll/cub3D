@@ -96,6 +96,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/exit_handler.c \
 		   00_init/handle_key.c \
 		   00_init/handle_key_release.c \
+		   00_init/init_mouse.c \
 		   00_init/increment_current_aa.c \
 		   00_init/increment_intensity.c \
 		   00_init/handle_key_menu.c \
@@ -251,8 +252,16 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/state_loader/prosses_game.c \
 		   02_state_machine/state_loader/prosses_menu.c \
 		   02_state_machine/state_loader/prosses_option.c \
-		   02_state_machine/calculate_menu_positions.c 
-		
+		   02_state_machine/calculate_menu_positions.c \
+			03_game_engine/gameplay/random_doors.c \
+		   03_game_engine/raycasting/render_colum.c \
+		   03_game_engine/gameplay/game_over.c \
+		   utils/clear_img.c \
+		   utils/print_xpm.c \
+		   utils/fps_locker.c \
+		   utils/get_fps.c \
+		   03_game_engine/gameplay/gamplay_events.c \
+		   utils/draw_infos.c \
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 
@@ -270,13 +279,13 @@ all: $(NAME)
 
 $(NAME): $(MLX) $(LIBFT) $(PLAYER_MOVE) $(AUDIOLIB) $(SRCOBJ)
 	@echo "$(GREEN)[cub3D] All project compiled!$(NC)"
-	@$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) $(LDFLAGS_NOWARN) -o $(NAME) 
+	$(CC) $(CFLAGS) $(SRCOBJ) $(ALLLIBS) $(LINKFLAGS) $(LDFLAGS_NOWARN) -o $(NAME) 
 	@echo "$(BLUE)\nLinking $(NAME)...$(NC)"
 	@echo "$(GREEN)all is DONE$(NC)"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(dir $@)
-	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 	@count=$$(cat $(PROGRESS_FILE) 2>/dev/null || echo 0); \
 	total=$(TOTAL_OBJS); [ $$total -le 0 ] && total=1; \
 	[ $$count -ge $$total ] && count=0; \
@@ -290,22 +299,22 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 
 $(LIBFT):
 	@echo "$(BLUE)Building libft...$(NC)"
-	@$(MAKE) -C $(LIBFTDIR)
+	$(MAKE) -C $(LIBFTDIR)
 	@printf "\n"
 
 $(PLAYER_MOVE):
 	@echo "$(BLUE)Building player_move libraries...$(NC)"
-	@$(MAKE) -C $(PLAYER_MOVEDIR)
+	$(MAKE) -C $(PLAYER_MOVEDIR)
 	@printf "\n"
 
 $(AUDIOLIB):
 	@echo "$(BLUE)Building audio library...$(NC)"
-	@$(MAKE) -C $(AUDIODIR)
+	$(MAKE) -C $(AUDIODIR)
 	@printf "\n"
 
 $(MLX):
 	@echo "$(BLUE)Building MLX...$(NC)"
-	@$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
+	$(MAKE) -C $(MLXDIR) > /dev/null 2>&1 \
 		&& echo "\033[32m[mlx] Build succeeded!\033[0m" \
 		|| echo "\033[31m[mlx] Build failed!\033[0m"
 	@printf "\n"
@@ -317,6 +326,8 @@ $(TEST_BIN_DIR):
 $(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(MLX) | $(TEST_BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS)
 
+valgrind:
+	valgrind --track-origins=yes --leak-check=full --log-file=valgrind.log --show-leak-kinds=all --track-fds=all --max-stackframe=2100856 --default-suppressions=yes --suppressions=valgrind.supp --gen-suppressions=yes ./cub3D maps/good/dungeon.cub
 ci-test: \
 $(LIBFT) $(MLX) \
 $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))

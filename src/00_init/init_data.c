@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 17:06:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 01:22:09 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 10:27:21 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,12 @@ void	init_data(t_data *data)
 	if (DEBUG_MODE)
 		data->debug_mode = 1;
 	printf_debug("Data initialized successfully\n");
+	init_blur_lookup(data);
 }
 
 static void	init_mlx_context(t_data *data)
 {
+	data->mlx = NULL;
 	data->mlx = mlx_init();
 	if (!data->mlx)
 	{

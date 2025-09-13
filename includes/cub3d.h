@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 02:21:14 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 10:26:53 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -290,7 +290,7 @@ void			enemy_ai_update_all(t_data *data);
 int				enemy_find_next_step_struct(t_path_req *req);
 int				is_walkable_for_enemy(t_data *data, int x, int y);
 char			**backup_map_grid(t_data *data);
-void			free_map_backup(char **backup, int height);
+void			free_map_backup(t_data *data);
 void			restore_map_after_flood_fill(t_data *data, char **backup);
 void			death(t_data *data);
 void			camera_up(t_data *data, int n);
