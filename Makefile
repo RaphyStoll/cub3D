@@ -96,7 +96,6 @@ SRCFILES = 00_init/main.c \
 		   00_init/exit_handler.c \
 		   00_init/handle_key.c \
 		   00_init/handle_key_release.c \
-		   00_init/init_mouse.c \
 		   00_init/increment_current_aa.c \
 		   00_init/increment_intensity.c \
 		   00_init/handle_key_menu.c \
@@ -253,7 +252,7 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/state_loader/prosses_menu.c \
 		   02_state_machine/state_loader/prosses_option.c \
 		   02_state_machine/calculate_menu_positions.c \
-			03_game_engine/gameplay/random_doors.c \
+		   03_game_engine/gameplay/random_doors.c \
 		   03_game_engine/raycasting/render_colum.c \
 		   03_game_engine/gameplay/game_over.c \
 		   utils/clear_img.c \

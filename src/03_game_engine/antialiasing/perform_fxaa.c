@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 02:09:27 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/12 02:23:36 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 16:12:36 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,5 +110,3 @@ static bool	is_edge_pixel(t_data *data, int x, int y)
 		return (true);
 	return (false);
 }
-
-

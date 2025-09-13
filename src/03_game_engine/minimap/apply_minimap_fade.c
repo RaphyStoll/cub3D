@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   apply_minimap_fade.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:30:09 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 17:05:09 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/12 16:23:09 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static int		get_pixel_color(t_img *img, int i, int j);
+static int		get_pixel_color_s(t_img *img, int i, int j);
 static void		set_pixel_fade(t_img *img, t_pxl_fade p);
 static void		apply_fade_pixel(t_data *data, int i, int j, t_fade *f);
 
@@ -36,7 +36,7 @@ void	apply_minimap_fade(t_data *data)
 	}
 }
 
-static int	get_pixel_color(t_img *img, int i, int j)
+static int	get_pixel_color_s(t_img *img, int i, int j)
 {
 	int	index;
 
@@ -63,7 +63,7 @@ static void	apply_fade_pixel(t_data *data, int i, int j, t_fade *f)
 		put_pixel(&data->minimap_img, i, j, 0x00000000);
 		return ;
 	}
-	color = get_pixel_color(&data->minimap_img, i, j);
+	color = get_pixel_color_s(&data->minimap_img, i, j);
 	if (color == 0x00000000)
 		return ;
 	if (dist > f->fade_start)

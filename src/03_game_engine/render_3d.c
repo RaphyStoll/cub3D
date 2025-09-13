@@ -6,11 +6,15 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:32:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 10:28:35 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/12 16:27:17 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static void	draw_fps_counter(t_data *data);
+static void	clear_image(t_data *data);
+static void	print_ray(t_ray *ray, const int l_h, const int d_s, const int d_e);
 
 bool	render_3d(t_data *data)
 {
@@ -97,22 +101,6 @@ static void	clear_image(t_data *data)
 		}
 		y++;
 	}
-}
-
-static void	calculate_fps(t_data *data)
-{
-	unsigned long	current_time;
-	unsigned long	frame_time;
-
-	current_time = get_time_in_ms();
-	if (data->last_frame_time == 0)
-		data->last_frame_time = current_time;
-	frame_time = current_time - data->last_frame_time;
-	if (frame_time > 0)
-		data->fps = 1000.0 / frame_time;
-	else
-		data->fps = 0.0;
-	data->last_frame_time = current_time;
 }
 
 static void	draw_fps_counter(t_data *data)
