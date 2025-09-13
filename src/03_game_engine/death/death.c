@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:42:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 01:43:38 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 15:34:08 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 static void	adjust_blur(t_data *data);
 static void	adjust_rotspeed(t_data *data);
 static void	adjust_movespeed(t_data *data);
-static void	death_state(t_data *data);
+//static void	death_state(t_data *data);
 
 void	death(t_data *data)
 {
@@ -42,16 +42,20 @@ void	death(t_data *data)
 	if (data->death.isdead)
 		rotate_img(data, (int)angle);
 	if (data->death.x_osc > 180)
-		death_state(data);
+		data->death.state = GAME_OVER;
+	//death_state(data);
 }
-
+/*
 static void	death_state(t_data *data)
 {
-	if (data->death.x_osc > 180)
-		data->death.state = GAME_OVER;
-	data->state = DEAD;
-	state_machine(data);
+	if (data->player_is_dead)
+	{
+		data->player_is_dead = true;
+		data->state = DEAD;
+		state_machine(data);
+	}
 }
+*/
 
 static void	adjust_blur(t_data *data)
 {

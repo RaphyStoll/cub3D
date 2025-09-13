@@ -118,6 +118,11 @@ typedef struct s_sound
 	int		looper_src;
 	int		looper_remaining;
 	int		looper_active;
+	// Etats audio par ennemi (dimension: max_enemies)
+	int     mob_audio_size;            // capacité actuelle des tableaux ci-dessous
+	float   *m_step_accum;             // accumulateur de distance pour pas par ennemi
+	int     *m_footstep_cooldown;      // cooldown frames pas
+	int     *m_voice_cooldown;         // cooldown frames voix
 }	t_sound;
 
 typedef struct s_img
@@ -130,7 +135,6 @@ typedef struct s_img
 	int				width;
 	int				height;
 }					t_img;
-
 
 typedef enum e_current_state
 {
@@ -653,7 +657,7 @@ typedef struct s_data
 	t_state_machine	state;
 	t_menu			menu;
 	bool			fps_counter_enable;
-
+	bool			player_is_dead;
 }	t_data;
 
 typedef struct s_path_req

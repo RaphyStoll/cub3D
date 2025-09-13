@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   prosses_dead_screen.c                              :+:      :+:    :+:   */
+/*   prosses_dead.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 14:12:55 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/11 22:09:20 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 15:51:58 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,24 @@ bool	prosses_dead(t_data *data)
 	void	*img;
 	int		w;
 	int		h;
-
+	
 	if (!data || !data->mlx || !data->win)
 		return (false);
-	mlx_clear_window(data->mlx, data->win);
-	img = mlx_xpm_file_to_image(data->mlx, "assets/ui/death/dead.xpm", &w, &h);
-	if (!img)
+	if (data->player_is_dead == false)
+	{
+		data->player_is_dead = true;
+		mlx_clear_window(data->mlx, data->win);
+		img = mlx_xpm_file_to_image(data->mlx, "assets/hospital/youaredead.xpm", &w, &h);
+		if (!img)
 		return (false);
-	mlx_put_image_to_window(data->mlx, data->win, img, 0, 0);
-	mlx_destroy_image(data->mlx, img);
-	return (true);
+		mlx_put_image_to_window(data->mlx, data->win, img, 0, 0);
+		sound_play_one_shot(data, (t_sound_one_shot_args){
+			.buffer_id = data->sounds.game_over,
+			.volume = VOLUME_GAME_OVER,
+			.is_3d = false,
+			.out_src = NULL});
+		mlx_destroy_image(data->mlx, img);
+		return (true);
+	}
+	return (false);
 }

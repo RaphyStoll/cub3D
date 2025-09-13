@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   player_move_backward.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 19:16:03 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/13 19:16:06 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 15:07:11 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 
 static void		calculate_backward_movement(t_data *data, double *new_x,
 					double *new_y);
-static double	get_effective_speed(t_data *data);
 
 /**
  * @brief Moves the player backward in the direction they are facing.
@@ -31,19 +30,6 @@ bool	player_move_backward(t_data *data)
 
 	calculate_backward_movement(data, &new_x, &new_y);
 	return (apply_movement(data, new_x, new_y));
-}
-
-/**
- * @brief Get the effective movement speed based on sprint state.
- *
- * @param data Pointer to the game data structure.
- * @return Effective movement speed (normal or sprinting).
- */
-static double	get_effective_speed(t_data *data)
-{
-	if (data->keys.shift)
-		return (data->player.movespeed * SPRINT_FACTOR);
-	return (data->player.movespeed);
 }
 
 static void	calculate_backward_movement(t_data *data, double *new_x,
