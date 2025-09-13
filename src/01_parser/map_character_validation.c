@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 13:45:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 17:41:02 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 18:49:30 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 18:51:47 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,18 @@
 
 static int	validate_char_range(char c, int line_num, int pos);
 static int	check_line_characters(char *line, int line_num);
-static int	process_file_character_validation(int fd);
+static int	process_file_character_validation(t_data *data);
 
-int	validate_file_characters(char *file_path)
+int	validate_file_characters(t_data *data)
 {
-	int	fd;
+	// int	fd;
 
-	fd = open(file_path, O_RDONLY);
-	if (fd < 0)
+	// fd = open(file_path, O_RDONLY);
+	// if (fd < 0)
+	// 	return (1);
+	if (process_file_character_validation(data))
 		return (1);
-	if (process_file_character_validation(fd))
-		return (close(fd), 1);
-	return (close(fd), 0);
+	return (0); 
 }
 
 static int	validate_char_range(char c, int line_num, int pos)
@@ -50,18 +50,16 @@ static int	check_line_characters(char *line, int line_num)
 	return (0);
 }
 
-static int	process_file_character_validation(int fd)
+static int	process_file_character_validation(t_data *data)
 {
-	char	*line;
 	int		line_num;
 
 	line_num = 0;
-	while ((set(&line, get_next_line(fd))))
+	while (data->cub_file[line_num])
 	{
+		if (check_line_characters(data->cub_file[line_num], line_num))
+			return (1);
 		line_num++;
-		if (check_line_characters(line, line_num))
-			return (safe_free((void **)&line), 1);
-		safe_free((void **)&line);
 	}
 	return (0);
 }

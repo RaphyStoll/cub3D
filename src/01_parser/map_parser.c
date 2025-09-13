@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   map_parser.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/31 16:10:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 20:12:24 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 18:46:09 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 18:46:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 static int	validate_file_extension(char *file_path);
-static int	validate_file_content(char *file_path);
+static int	validate_file_content(t_data *data);
 static int	parse_map_configuration(t_data *data, char *file_path);
 static int	parse_map_grid_data(t_data *data, char *file_path);
 
@@ -21,7 +21,9 @@ int	parse_map(t_data *data, char *file_path)
 {
 	if (validate_file_extension(file_path))
 		return (1);
-	if (validate_file_content(file_path))
+	if (load_cub_file(data, file_path))
+		return (1);
+	if (validate_file_content(data))
 		return (1);
 	if (parse_map_configuration(data, file_path))
 		return (1);
@@ -52,11 +54,11 @@ static int	validate_file_extension(char *file_path)
 	return (0);
 }
 
-static int	validate_file_content(char *file_path)
+static int	validate_file_content(t_data *data)
 {
-	if (validate_file_characters(file_path))
+	if (validate_file_characters(data))
 		return (1);
-	if (validate_file_content_order(file_path))
+	if (validate_file_content_order(data))
 		return (ft_dprintf(STDERR_FILENO, ERROR_CONFIG_MAP_DATA), 1);
 	return (0);
 }

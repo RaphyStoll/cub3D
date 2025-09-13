@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 12:19:37 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/13 18:45:41 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 18:45:45 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,8 +65,8 @@ int				parse_identifier(t_data *data, char *line);
 int				parse_map_config(t_data *data, int fd);
 int				validate_no_content_after_map_config(int fd);
 int				check_duplicate_texture_definitions(t_data *data, char *identifier);
-int				validate_file_content_order(char *file_path);
-int				validate_file_characters(char *file_path);
+int				validate_file_content_order(t_data *data);
+int				validate_file_characters(t_data *data);
 int				validate_no_trailing_content(char *file_path);
 void			initialize_player(t_data *data, int y, int x, char direction);
 int				parse_map_grid(t_data *data, int fd, char *file_path);
@@ -372,4 +372,5 @@ int				check_margin_collisions(t_data *data, double x,
 double			get_effective_speed(t_data *data);
 void			draw_fps_counter(t_data *data);
 void			cleanup_menu(t_data *data);
+bool	load_cub_file(t_data *data, char *file_path);
 #endif

@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/09/01 19:28:37 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/09/13 18:13:39 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -106,6 +106,7 @@ SRCFILES = 00_init/main.c \
 		   00_init/handle_key_option_menu.c \
 		   00_init/valid_menu_choice.c \
 		   00_init/sound_loader_foodsteps.c \
+		   01_parser/load_cub_file.c \
 		   01_parser/sound_parser.c \
 		   01_parser/extract_sound_data.c \
 		   01_parser/map_color_parser.c \

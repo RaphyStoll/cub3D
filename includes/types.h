@@ -1,12 +1,12 @@
- /* ************************************************************************** */
+/* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/02 17:30:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/07 16:57:02 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/13 18:36:04 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 18:36:07 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -658,6 +658,7 @@ typedef struct s_data
 	t_menu			menu;
 	bool			fps_counter_enable;
 	bool			player_is_dead;
+	char			**cub_file;
 }	t_data;
 
 typedef struct s_path_req
@@ -890,5 +891,14 @@ typedef struct s_pxl_fade
 	int		color;
 	double	alpha;
 }	t_pxl_fade;
+
+typedef struct s_load_file
+{
+	int			fd;
+	char		*line;
+	size_t		cap;
+	size_t		len;
+	char		**new_arr;
+}	t_load_file;
 
 #endif
