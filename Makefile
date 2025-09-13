@@ -7,7 +7,7 @@
 #    By: raphaelferreira <raphaelferreira@studen    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/06/25 15:53:09 by blucken           #+#    #+#              #
-#    Updated: 2025/09/13 20:56:36 by raphaelferr      ###   ########.fr        #
+#    Updated: 2025/09/13 21:04:13 by raphaelferr      ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -133,7 +133,6 @@ SRCFILES = 00_init/main.c \
 		   01_parser/map_line_counter.c \
 		   01_parser/validate_no_content_after_map.c \
 		   01_parser/map_content_load.c \
-		   01_parser/map_dimensions.c \
 		   01_parser/map_line_utils.c \
 		   01_parser/player_position_validation.c \
 		   01_parser/flood_fill_validation.c \

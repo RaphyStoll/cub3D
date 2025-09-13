@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_dimensions.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/03 20:20:28 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 19:16:36 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 21:02:59 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 21:03:37 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int	load_map_from_stream(t_data *data, int fd, char *first_line)
 	return (0);
 }
 
-int	find_map_start_position(int fd, char *first_map_line)
+int	find_map_start_position(char *first_map_line)
 {
 	char	*line;
 	int		matches;

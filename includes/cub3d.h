@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 21:01:13 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/13 21:02:38 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 21:02:41 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ void			cleanup_mlx(t_data *data);
 void			init_doors(t_data *data);
 t_ray			*init_ray(t_data *data);
 int				parse_map(t_data *data, char *file_path);
-int				parse_sound(t_data *data, char *file_path);
+int				parse_sound(t_data *data);
 bool			extract_sound_data(t_data *data);
 bool			load_all_sounds(t_data *data);
 int				parse_color(char *line);

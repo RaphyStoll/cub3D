@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sound_parser.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/12 01:25:50 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/13 20:50:06 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/13 21:02:44 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/13 21:02:51 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,11 @@ static void	game_with_sound(t_data *data);
 static void print_tree_next(void);
 static void	sound_tuto(void);
 
-int	parse_sound(t_data *data, char *file_path)
+int	parse_sound(t_data *data)
 {
 	printf_debug("=== PARSE SOUND FILE ===");
 	data->sounds.sound_enable = -1;
-	if (!extract_sound_data(data, file_path) && data->sounds.sound_enable == -1)
+	if (!extract_sound_data(data) && data->sounds.sound_enable == -1)
 		return (ft_dprintf(STDERR_FILENO, ERROR_SOUND_PARSING), 1);
 	if (data->sounds.sound_enable)
 		game_with_sound(data);
