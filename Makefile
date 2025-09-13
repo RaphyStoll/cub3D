@@ -260,7 +260,6 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/raycasting/render_colum.c \
 		   03_game_engine/gameplay/game_over.c \
 		   utils/clear_img.c \
-		   utils/print_xpm.c \
 		   utils/fps_locker.c \
 		   utils/get_fps.c \
 		   03_game_engine/gameplay/gamplay_events.c \

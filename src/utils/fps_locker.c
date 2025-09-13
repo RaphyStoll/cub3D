@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   fps_locker.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 16:57:56 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 16:58:17 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 18:06:12 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "cub3d.h"
 

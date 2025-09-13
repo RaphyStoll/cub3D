@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/07 00:00:00 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/07 22:40:50 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 18:02:14 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ bool	audio_stop_source(t_audio_system *audio, int source_index)
 		return (false);
 	source = &audio->sources[source_index];
 	if (!source->playing)
-		return (true); // Already stopped
+		return (true);
 	if (!stop_source_playback(source))
 		return (false);
 	reset_source_playback_state(source);
@@ -85,8 +85,5 @@ static bool	stop_source_playback(t_sound_source *source)
 
 static void	reset_source_playback_state(t_sound_source *source)
 {
-	// Reset only playback state, keep buffer association
 	source->playing = false;
-	// Note: We don't reset volume, pitch, position, or buffer_index
-	// This allows the source to be restarted with the same settings
 }
