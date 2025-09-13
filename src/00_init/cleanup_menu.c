@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cleanup_menu.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/13 17:25:17 by raphalme          #+#    #+#             */
+/*   Updated: 2025/09/13 17:26:13 by raphalme         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "cub3d.h"
 
 static void	sound_stop(t_data *data);
@@ -26,6 +38,7 @@ void	cleanup_menu(t_data *data)
 		mlx_destroy_image(data->mlx, data->menu.option_menu2.img);
 	sound_stop(data);
 }
+
 static void	sound_stop(t_data *data)
 {
 	if (data->sounds.src_menu)

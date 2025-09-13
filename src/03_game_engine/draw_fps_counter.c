@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 11:24:19 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/13 12:09:44 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 17:28:38 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	draw_fps_counter(t_data *data)
 	int		pos;
 
 	if (data->fps_counter_enable == false)
-		return;
+		return ;
 	pos = 1;
 	draw_fps(data, &pos);
 	draw_option(data, &pos);
