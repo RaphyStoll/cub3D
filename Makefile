@@ -42,7 +42,7 @@ ifeq ($(UNAME_S), Darwin)
 	CFLAGS = -Werror -Wextra -Wall -O3 -g -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
 	LDFLAGS_NOWARN ?= -Wl,-w
 else
-	CFLAGS = -Werror -Wextra -Wall -O3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result
+	CFLAGS = -Werror -Wextra -Wall -O3 -g3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result
 	LDFLAGS_NOWARN ?=
 endif
 

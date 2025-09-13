@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 19:59:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 21:37:37 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 22:58:54 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,13 +85,14 @@ static float dist_to_door(t_data *data, int door_index)
 
 void	play_door_sound(t_data *data, bool state, int door_index)
 {
+	return ;
 	if (state)
 	{
 		sound_play_one_shot(data, (t_sound_one_shot_args){
 			.buffer_id = data->sounds.door_opening,
 			.volume = VOLUME_OPENING_DOOR * dist_to_door(data, door_index),
 			.is_3d = false,
-			.out_src = NULL});
+			.out_src = &data->sounds.src_test});
 	}
 	else
 	{
@@ -99,6 +100,6 @@ void	play_door_sound(t_data *data, bool state, int door_index)
 			.buffer_id = data->sounds.door_closing,
 			.volume = VOLUME_CLOSING_DOOR * dist_to_door(data, door_index),
 			.is_3d = false,
-			.out_src = NULL});
+			.out_src = &data->sounds.src_test});
 	}
 }

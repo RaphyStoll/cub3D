@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   enemy_ai.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:01:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 17:08:40 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 23:39:20 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,46 @@ void	enemy_ai_update_one(t_data *data, t_enemy *enemy)
 		data->death.isdead = 1;
 }
 
+static void enemy_update_sound(t_data *data, int index)
+{
+	(void)index;
+	t_sound_one_shot_args l;
+	l.buffer_id = data->sounds.m_footsteps;
+	l.is_3d = false;
+	l.out_src = NULL;
+	data->enemies[index].distance = sqrt(pow(data->player.pos_x + data->enemies[index].pos_x, 2) + pow(data->player.pos_y + data->enemies[index].pos_y, 2));
+	data->enemies[index].distance -= 4;
+	data->enemies[index].volume = VOLUME_MOB_FOOTSTEPS * 1.0/(float)data->enemies[index].distance;
+	printf("d = %f\n", data->enemies[index].distance);
+
+	if(data->enemies[index].volume > 1.0)
+		data->enemies[index].volume = 1.0;
+	printf("%f\n",data->enemies[index].volume);
+	unsigned long delta = data->last_frame_time - data->enemies[index].last_time;
+	printf("data->last_frame_time = %ld\n", data->last_frame_time);
+	printf("data->enemies[index].last_time = %ld\n", data->enemies[index].last_time);
+	printf("delta = %ld\n", delta);
+	if(delta > 6000)
+	{
+		l.volume = data->enemies[index].volume;
+		sound_play_one_shot(data, l);
+		data->enemies[index].last_time = data->last_frame_time;
+		data->enemies[index].prev_value = 1;
+	}
+	// printf("playeded %d\n", data->sounds.src_enemy[index]);
+	// printf("bla %d\n", data->enemies[index].prev_value);
+	// if (data->sounds.src_enemy[index] > data->enemies[index].prev_value)
+	// {
+	// 	printf("played %d\n", data->sounds.src_enemy[index]);
+	// 	sound_play_one_shot(data, (t_sound_one_shot_args){
+	// 		.buffer_id = data->sounds.m_footsteps,
+	// 		.volume = VOLUME_MOB_FOOTSTEPS,
+	// 		.is_3d = false,
+	// 		.out_src = &data->sounds.src_enemy[index]});
+	// 	data->enemies[index].prev_value = data->sounds.src_enemy[index];
+	// }
+}
+
 void	enemy_ai_update_all(t_data *data)
 {
 	int		i;
@@ -101,6 +141,7 @@ void	enemy_ai_update_all(t_data *data)
 	while (i < data->enemy_count)
 	{
 		enemy_ai_update_one(data, &data->enemies[i]);
+		enemy_update_sound(data, i);
 		i++;
 	}
 }

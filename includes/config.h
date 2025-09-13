@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 17:00:18 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 22:14:11 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@
 
 // config global de l'audio
 #ifndef MAX_AUDIO_SOURCES
-# define MAX_AUDIO_SOURCES 1024
+# define MAX_AUDIO_SOURCES 64
 #endif
 
 #ifndef MAX_AUDIO_BUFFER

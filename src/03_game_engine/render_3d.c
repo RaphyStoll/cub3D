@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:32:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 17:28:23 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 23:35:32 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ bool	render_3d(t_data *data)
 		apply_blur(data);
 		draw_minimap(data);
 		aa_switch(data);
+		calculate_fps(data);
 		draw_fps_counter(data);
 		safe_free((void **)&data->ray);
 	}

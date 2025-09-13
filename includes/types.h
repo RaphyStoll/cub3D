@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:01:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 20:01:32 by blucken          ###   ########.fr       */
+/*   Updated: 2025/09/13 23:26:49 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,8 @@ typedef struct s_sound
 
 	// Sources créées (index dans audio->sources) */
 	int		src_ambient;
+	int		src_test;
+	int		src_enemy[8];
 	int		src_menu;
 	int		src_menu_select_game;
 	int		src_menu_select_option;
@@ -266,10 +268,13 @@ typedef struct s_enemy
 	double	pos_x;
 	double	pos_y;
 	int		is_active;
+	float	volume;
 	double	distance;
 	double	angle;
 	double	scale;
 	int		z_offset;
+	int		prev_value;
+	unsigned long	last_time;
 }	t_enemy;
 
 typedef struct s_sprite

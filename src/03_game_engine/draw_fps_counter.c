@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 11:24:19 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/13 17:28:38 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 23:35:38 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ static void	draw_fps(t_data *data, int *pos)
 	char	fps_str[50];
 	char	fps_lock[50];
 
-	calculate_fps(data);
 	sprintf(fps_str, "FPS: %.1f", data->fps);
 	if (!data->keys.j)
 		sprintf(fps_lock, "FPS locking : ON (J key)");

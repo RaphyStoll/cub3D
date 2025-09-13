@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:39:16 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 17:24:51 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 23:29:37 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 void	init_enemies(t_data *data)
 {
+	int time = get_time_in_ms();
+	int i = 0;
 	if (data->enemies == NULL)
 	{
 		data->enemies = (t_enemy *)safe_malloc(sizeof(t_enemy)
@@ -24,5 +26,11 @@ void	init_enemies(t_data *data)
 			printf_debug("Enemies array initialized with capacity for \
 				%d enemies\n", data->max_enemies);
 		}
+		ft_memset(&data->enemies->prev_value, -1, sizeof(int) * 8);
+	}
+	while(i < data->max_enemies)
+	{
+		data->enemies[i].last_time = time;
+		i++;
 	}
 }
