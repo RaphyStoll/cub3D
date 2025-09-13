@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 17:06:18 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 12:03:06 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 12:34:17 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ void	init_data(t_data *data)
 	data->death.x_osc = -100;
 	data->death.state = OSCILLATION;
 	data->fps_counter_enable = false;
+	data->state = MENU;
 	init_aa(data);
 	if (DEBUG_MODE)
 		data->debug_mode = 1;
