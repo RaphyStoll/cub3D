@@ -260,7 +260,7 @@ SRCFILES = 00_init/main.c \
 		   utils/fps_locker.c \
 		   utils/get_fps.c \
 		   03_game_engine/gameplay/gamplay_events.c \
-		   utils/draw_infos.c \
+		   utils/draw_infos.c
 
 SRCOBJ = $(SRCFILES:%.c=$(OBJDIR)/%.o)
 

@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/02 17:23:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 16:36:15 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/13 10:44:27 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -359,5 +359,13 @@ bool			put_menu_exit_button_hover(t_data *data);
 bool			put_menu_start_button_hover(t_data *data);
 int				get_pixel_color(t_data *data, int x, int y);
 void			set_pixel_color(t_data *data, int x, int y, int color);
+void			cleanup_minimap(t_data *data);
+void			calculate_fps(t_data *data);
+int				is_door_at(t_data *data, int map_x, int map_y);
+void			gameplay_events(t_data *data);
+void			print_game_over(t_data *data);
+bool			fps_locker(void);
+void			print_xpm(t_data *data, char *xpm_path);
+void			random_doors_opening(t_data *data);
 
 #endif
