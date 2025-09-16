@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   doors_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/01 19:59:46 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 22:58:54 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/15 17:02:05 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/15 17:02:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ static float dist_to_door(t_data *data, int door_index)
 
 void	play_door_sound(t_data *data, bool state, int door_index)
 {
-	return ;
+	//return ;
 	if (state)
 	{
 		sound_play_one_shot(data, (t_sound_one_shot_args){
