@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sound_parser.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/13 21:02:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 22:49:37 by raphalme         ###   ########.fr       */
+/*   Created: 2025/09/16 09:54:23 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/16 09:54:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ static void	sound_tuto(void)
 	print_tree_next();
 }
 
-static void print_tree_next(void)
+static void	print_tree_next(void)
 {
 	printf_debug("└── player\n");
 	printf_debug("    ├── Breating_fast.wav\n");

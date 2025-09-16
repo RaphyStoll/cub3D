@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/13 20:45:20 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 20:45:21 by blucken          ###   ########.fr       */
+/*   Created: 2025/09/16 09:05:08 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/16 09:05:11 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,8 @@ int	load_map_content(t_data *data, int *p)
 		{
 			debug_map_loading(data->cub_file[ml.index], ml.i + 1, "loading");
 			data->map.grid[ml.i] = safe_malloc(data->map.width + 1, data);
-			if (!data->map.grid[ml.i] || p_m_char(data, data->cub_file[ml.index], ml.i, p) == -1)
+			if (!data->map.grid[ml.i] || p_m_char(data,
+					data->cub_file[ml.index], ml.i, p) == -1)
 				return (-1);
 			ml.i++;
 		}
