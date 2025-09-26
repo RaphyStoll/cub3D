@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 22:14:11 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/26 07:36:55 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,10 @@
 
 #ifndef VOLUME_MOB_FOOTSTEPS
 # define VOLUME_MOB_FOOTSTEPS 1.0f
+#endif
+
+#ifndef VOLUME_MOB_CRY
+# define VOLUME_MOB_CRY 0.05f
 #endif
 
 // timer du son d'exit 2977958 micro secondes exactement

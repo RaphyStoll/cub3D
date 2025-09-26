@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:01:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 23:39:20 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/09/26 07:33:19 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,7 @@ static void enemy_update_sound(t_data *data, int index)
 	data->enemies[index].distance = sqrt(pow(data->player.pos_x + data->enemies[index].pos_x, 2) + pow(data->player.pos_y + data->enemies[index].pos_y, 2));
 	data->enemies[index].distance -= 4;
 	data->enemies[index].volume = VOLUME_MOB_FOOTSTEPS * 1.0/(float)data->enemies[index].distance;
-	printf("d = %f\n", data->enemies[index].distance);
+	printf("e_distance = %f\n", data->enemies[index].distance);
 
 	if(data->enemies[index].volume > 1.0)
 		data->enemies[index].volume = 1.0;
@@ -112,6 +112,20 @@ static void enemy_update_sound(t_data *data, int index)
 	printf("data->last_frame_time = %ld\n", data->last_frame_time);
 	printf("data->enemies[index].last_time = %ld\n", data->enemies[index].last_time);
 	printf("delta = %ld\n", delta);
+	int randed = rand() % 500;
+	if (data->enemies[index].distance <= 4)
+	{
+		printf("rand = %d\n", randed);
+		if (randed == 42)
+		{
+			sound_play_one_shot(data, (t_sound_one_shot_args){
+				.buffer_id = data->sounds.m_voices,
+				.volume = VOLUME_MOB_CRY,
+				.is_3d = false,
+				.out_src = NULL});
+		}
+
+	}
 	if(delta > 6000)
 	{
 		l.volume = data->enemies[index].volume;
