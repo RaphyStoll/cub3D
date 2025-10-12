@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 21:02:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 21:39:11 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/10/10 19:42:20 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -373,4 +373,10 @@ void			draw_fps_counter(t_data *data);
 void			cleanup_menu(t_data *data);
 bool			load_cub_file(t_data *data, char *file_path);
 void			play_door_sound(t_data *data, bool state, int door_index);
+void			play_mob_cry(t_data *data);
+void			play_and_update_mob_footstep(t_data *data,
+					t_sound_one_shot_args l, int index);
+double			calculate_enemi_dist(t_data *data, int index);
+void			enemy_ai_update_all(t_data *data);
+void			enemy_update_sound(t_data *data, int index);
 #endif
