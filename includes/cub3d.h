@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 21:02:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 21:39:11 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/10/27 19:38:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -283,6 +283,7 @@ int				is_adjacent_to_door(t_data *data, int *door_index);
 void			determine_player_door_side(t_data *data, int door_index);
 void			toggle_door(t_data *data);
 void			update_doors(t_data *data);
+int			door_index_at(t_data *data, int map_x, int map_y);
 int				is_door_passable(t_data *data, int x, int y);
 void			draw_door(t_data *data, t_ray *ray, int x);
 void			enemy_ai_update_one(t_data *data, t_enemy *enemy);

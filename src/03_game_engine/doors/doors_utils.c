@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 17:02:05 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 19:18:56 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/27 19:38:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,20 @@ int	is_door_passable(t_data *data, int x, int y)
 		i++;
 	}
 	return (0);
+}
+
+int	door_index_at(t_data *data, int map_x, int map_y)
+{
+	int i;
+
+	i = 0;
+	while (i < data->door_count)
+	{
+		if (data->doors[i].x == map_x && data->doors[i].y == map_y)
+			return (i);
+		i++;
+	}
+	return (-1);
 }
 
 void	toggle_door(t_data *data)
@@ -58,16 +72,7 @@ void	toggle_door(t_data *data)
 
 int	is_door_at(t_data *data, int map_x, int map_y)
 {
-	int	i;
-
-	i = 0;
-	while (i < data->door_count)
-	{
-		if (data->doors[i].x == map_x && data->doors[i].y == map_y)
-			return (1);
-		i++;
-	}
-	return (0);
+	return (door_index_at(data, map_x, map_y) >= 0);
 }
 
 static float dist_to_door(t_data *data, int door_index)

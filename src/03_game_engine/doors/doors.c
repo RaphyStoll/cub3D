@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:46:40 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 19:18:57 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/27 19:38:38 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,22 @@
 #include <math.h>
 #include <stdio.h>
 
-static int	find_door_index(t_data *data, t_ray *ray);
-static int	get_door_tex_x(t_img *texture, t_data *data, t_ray *ray);
+static int	get_door_tex_x(t_img *texture, t_data *data,
+			t_ray *ray, int door_index);
 
 void	draw_door(t_data *data, t_ray *ray, int x)
 {
 	t_img		*texture;
 	t_draw_door	d;
+	int			door_index;
 
 	texture = &data->door_texture;
 	if (!texture || !texture->img)
 		return ;
-	if (find_door_index(data, ray) < 0)
+	door_index = door_index_at(data, ray->map_x, ray->map_y);
+	if (door_index < 0)
 		return ;
-	d.tex_x = get_door_tex_x(texture, data, ray);
+	d.tex_x = get_door_tex_x(texture, data, ray, door_index);
 	d.y = ray->draw_start;
 	while (d.y < ray->draw_end)
 	{
@@ -69,25 +71,11 @@ int	is_adjacent_to_door(t_data *data, int *door_index)
 	return (0);
 }
 
-static int	find_door_index(t_data *data, t_ray *ray)
-{
-	int	i;
-
-	i = 0;
-	while (i < data->door_count)
-	{
-		if (data->doors[i].x == ray->map_x && data->doors[i].y == ray->map_y)
-			return (i);
-		i++;
-	}
-	return (-1);
-}
-
-static int	get_door_tex_x(t_img *texture, t_data *data, t_ray *ray)
+static int	get_door_tex_x(t_img *texture, t_data *data,
+			t_ray *ray, int door_index)
 {
 	double	wall_x;
 	int		tex_x;
-	int     door_index;
 	double  open_shift;
 
 	if (ray->side == 0)
@@ -97,7 +85,6 @@ static int	get_door_tex_x(t_img *texture, t_data *data, t_ray *ray)
 	wall_x -= floor(wall_x);
 	/* If this is a door cell, shift the sampled X by its open percentage so
 	   the texture appears to slide when opening. We shift up to half a tile. */
-	door_index = find_door_index(data, ray);
 	open_shift = 0.0;
 	if (door_index >= 0)
 		open_shift = data->doors[door_index].open_percentage * 0.5;
