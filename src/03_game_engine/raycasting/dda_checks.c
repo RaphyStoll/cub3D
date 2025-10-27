@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 14:33:27 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 19:38:38 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/27 19:59:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,18 @@ static int	door_blocks_ray(t_data *data, t_ray *ray)
 	double	hit_x;
 	double	hit_y;
 	double	impact_frac;
-	double	blocked_width;
 	double	dir_component;
+	int		door_type;
+	double	double_left_limit;
+	double	double_right_limit;
+	double	movement;
+	double	blocked_width;
 
 	door_index = door_index_at(data, ray->map_x, ray->map_y);
 	if (door_index < 0)
 		return (1);
 	open = data->doors[door_index].open_percentage;
+	door_type = data->doors[door_index].door_type;
 	if (open >= 0.99)
 		return (0);
 	if (open <= 0.0)
@@ -55,6 +60,19 @@ static int	door_blocks_ray(t_data *data, t_ray *ray)
 		impact_frac = hit_x - floor(hit_x);
 	if (impact_frac < 0.0)
 		impact_frac += 1.0;
+	if (door_type == DOOR_TYPE_DOUBLE_HINGED)
+	{
+		movement = fmin(open, 1.0) * 0.5;
+		double_left_limit = 0.5 - movement;
+		double_right_limit = 0.5 + movement;
+		if (double_left_limit < 0.0)
+			double_left_limit = 0.0;
+		if (double_right_limit > 1.0)
+			double_right_limit = 1.0;
+		if (impact_frac > double_left_limit && impact_frac < double_right_limit)
+			return (0);
+		return (1);
+	}
 	blocked_width = 1.0 - open;
 	if (blocked_width < 0.0)
 		blocked_width = 0.0;

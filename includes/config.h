@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/26 07:36:55 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/10/27 19:59:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -171,7 +171,7 @@
 # define DOOR_CLOSE_DELAY 100
 # define DOOR_TYPE_SLIDING 0
 # define DOOR_TYPE_DOUBLE_HINGED 1
-# define DEFAULT_DOOR_TYPE DOOR_TYPE_SLIDING
+# define DEFAULT_DOOR_TYPE DOOR_TYPE_DOUBLE_HINGED
 # define DOOR_TRANSPARENT_COLOR 0xFF00FF
 
 # define SPRITE_2_TRANSPARENCY 0.75

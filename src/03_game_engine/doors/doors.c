@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:46:40 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 19:48:20 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/27 19:59:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,18 +76,75 @@ static int	get_door_tex_x(t_img *texture, t_data *data,
 {
 	double	wall_x;
 	int		tex_x;
-	double  open_shift;
+	t_door	*door;
+	double	open_shift;
+	double	open;
+	double	movement;
+	double	left_limit;
+	double	right_limit;
+	double	local;
+	int		left_panel_width;
+	int		right_panel_start;
+	double	panel_width;
 
 	if (ray->side == 0)
 		wall_x = data->player.pos_y + ray->perp_wall_dist * ray->ray_dir_y;
 	else
 		wall_x = data->player.pos_x + ray->perp_wall_dist * ray->ray_dir_x;
 	wall_x -= floor(wall_x);
-	/* Shift the sampled X by the same proportion as the physical opening so the
-	   visible texture tracks the sliding door position. */
-	open_shift = 0.0;
+	door = NULL;
 	if (door_index >= 0)
-		open_shift = data->doors[door_index].open_percentage;
+		door = &data->doors[door_index];
+	if (door && door->door_type == DOOR_TYPE_DOUBLE_HINGED)
+	{
+		open = door->open_percentage;
+		if (open < 0.0)
+			open = 0.0;
+		if (open > 1.0)
+			open = 1.0;
+		movement = open * 0.5;
+		left_limit = 0.5 - movement;
+		right_limit = 0.5 + movement;
+		left_panel_width = texture->width / 2;
+		if (left_panel_width <= 0)
+			return (0);
+		right_panel_start = texture->width - left_panel_width;
+		panel_width = (double)left_panel_width;
+		if (wall_x <= left_limit)
+		{
+			local = (wall_x + movement) / 0.5;
+			if (local < 0.0)
+				local = 0.0;
+			if (local > 0.999999)
+				local = 0.999999;
+			tex_x = (int)(local * panel_width);
+			if (tex_x >= left_panel_width)
+				tex_x = left_panel_width - 1;
+		}
+		else if (wall_x >= right_limit)
+		{
+			local = (wall_x - movement - 0.5) / 0.5;
+			if (local < 0.0)
+				local = 0.0;
+			if (local > 0.999999)
+				local = 0.999999;
+			tex_x = right_panel_start + (int)(local * panel_width);
+			if (tex_x >= texture->width)
+				tex_x = texture->width - 1;
+		}
+		else
+		{
+			/* should be open gap, but clamp to center pixel as fallback */
+			tex_x = texture->width / 2;
+		}
+		if (tex_x < 0)
+			tex_x = 0;
+		return (tex_x);
+	}
+	/* Sliding (single-panel) door: shift texture by opening amount */
+	open_shift = 0.0;
+	if (door)
+		open_shift = door->open_percentage;
 	wall_x += open_shift;
 	wall_x -= floor(wall_x);
 	tex_x = (int)(wall_x * texture->width) % texture->width;
