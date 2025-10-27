@@ -3,50 +3,59 @@
 /*                                                        :::      ::::::::   */
 /*   update_doors.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: copilot <copilot@local>                     +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/10/27 19:30:00 by copilot           #+#    #+#             */
-/*   Updated: 2025/10/27 19:30:00 by copilot          ###   ########.fr       */
+/*   Created: 2025/10/27 19:30:00 by blucken           #+#    #+#             */
+/*   Updated: 2025/10/27 20:25:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-/* How much the door opens/closes per frame. Tunable. */
 #define DOOR_ANIM_STEP 0.08
+
+static void	door_reach_open(t_door *door)
+{
+	door->open_percentage = 1.0;
+	door->state = DOOR_OPEN;
+}
+
+static void	door_reach_closed(t_door *door)
+{
+	door->open_percentage = 0.0;
+	door->state = DOOR_CLOSED;
+}
+
+static void	update_door_state(t_door *door)
+{
+	if (door->state == DOOR_OPENING)
+	{
+		door->open_percentage += DOOR_ANIM_STEP;
+		if (door->open_percentage >= 1.0)
+			door_reach_open(door);
+	}
+	else if (door->state == DOOR_CLOSING)
+	{
+		door->open_percentage -= DOOR_ANIM_STEP;
+		if (door->open_percentage <= 0.0)
+			door_reach_closed(door);
+	}
+	if (door->open_percentage < 0.0)
+		door->open_percentage = 0.0;
+	if (door->open_percentage > 1.0)
+		door->open_percentage = 1.0;
+}
 
 void	update_doors(t_data *data)
 {
-    int i;
+	int		index;
 
-    if (!data)
-        return ;
-    i = 0;
-    while (i < data->door_count)
-    {
-        if (data->doors[i].state == DOOR_OPENING)
-        {
-            data->doors[i].open_percentage += DOOR_ANIM_STEP;
-            if (data->doors[i].open_percentage >= 1.0)
-            {
-                data->doors[i].open_percentage = 1.0;
-                data->doors[i].state = DOOR_OPEN;
-            }
-        }
-        else if (data->doors[i].state == DOOR_CLOSING)
-        {
-            data->doors[i].open_percentage -= DOOR_ANIM_STEP;
-            if (data->doors[i].open_percentage <= 0.0)
-            {
-                data->doors[i].open_percentage = 0.0;
-                data->doors[i].state = DOOR_CLOSED;
-            }
-        }
-        /* clamp just in case */
-        if (data->doors[i].open_percentage < 0.0)
-            data->doors[i].open_percentage = 0.0;
-        if (data->doors[i].open_percentage > 1.0)
-            data->doors[i].open_percentage = 1.0;
-        i++;
-    }
+	if (!data)
+		return ;
+	index = 0;
+	while (index < data->door_count)
+	{
+		update_door_state(&data->doors[index]);
+		index++;
+	}
 }

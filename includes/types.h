@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:01:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 23:26:49 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/10/27 20:27:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -906,5 +906,14 @@ typedef struct s_load_file
 	size_t		len;
 	char		**new_arr;
 }	t_load_file;
+
+struct s_double_tex
+{
+	int		left_width;
+	int		right_start;
+	double	movement;
+	double	left_limit;
+	double	right_limit;
+};
 
 #endif
