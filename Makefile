@@ -238,6 +238,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/antialiasing/aa_helper.c \
 		   03_game_engine/doors/doors.c \
 		   03_game_engine/doors/doors_utils.c \
+		   03_game_engine/doors/update_doors.c \
 		   03_game_engine/death/death.c \
 		   02_state_machine/state_machine.c \
 		   02_state_machine/load_menu.c \

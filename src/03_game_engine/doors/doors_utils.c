@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 17:02:05 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/15 17:02:10 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/27 19:18:56 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,16 +39,19 @@ void	toggle_door(t_data *data)
 		py = (int)data->player.pos_y;
 		on_same_tile = (px == data->doors[door_index].x
 				&& py == data->doors[door_index].y);
+		/* Start an open/close animation instead of snapping the percentage */
 		if (data->doors[door_index].open_percentage < 0.99)
 		{
+			/* request opening */
 			play_door_sound(data, false, door_index);
-			data->doors[door_index].open_percentage = 1.0;
+			data->doors[door_index].state = DOOR_OPENING;
 		}
 		else
 			if (!on_same_tile)
 			{
+				/* request closing */
 				play_door_sound(data, true, door_index);
-				data->doors[door_index].open_percentage = 0.0;
+				data->doors[door_index].state = DOOR_CLOSING;
 			}
 	}
 }
