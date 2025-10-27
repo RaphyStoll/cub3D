@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:46:40 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 19:38:38 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/27 19:48:20 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,11 +83,11 @@ static int	get_door_tex_x(t_img *texture, t_data *data,
 	else
 		wall_x = data->player.pos_x + ray->perp_wall_dist * ray->ray_dir_x;
 	wall_x -= floor(wall_x);
-	/* If this is a door cell, shift the sampled X by its open percentage so
-	   the texture appears to slide when opening. We shift up to half a tile. */
+	/* Shift the sampled X by the same proportion as the physical opening so the
+	   visible texture tracks the sliding door position. */
 	open_shift = 0.0;
 	if (door_index >= 0)
-		open_shift = data->doors[door_index].open_percentage * 0.5;
+		open_shift = data->doors[door_index].open_percentage;
 	wall_x += open_shift;
 	wall_x -= floor(wall_x);
 	tex_x = (int)(wall_x * texture->width) % texture->width;
