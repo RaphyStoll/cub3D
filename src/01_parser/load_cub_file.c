@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 18:35:26 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:33:39 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:45:18 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ bool	load_cub_file(t_data *data, char *file_path)
 					ft_dprintf(STDERR_FILENO, ERROR_MALLOC), true);
 			ft_memcpy(l.new_arr, data->cub_file, (l.len + 1) * sizeof(char *));
 			free(data->cub_file);
-			free(l.line);
+			//free(l.line);
 			data->cub_file = l.new_arr;
 		}
 		data->cub_file[l.len++] = l.line;

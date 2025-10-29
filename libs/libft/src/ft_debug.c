@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/25 17:19:55 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/03 20:24:50 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:48:35 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -264,5 +264,4 @@ bool	init_debug(void)
 	return (true);
 }
 
-/* Note: ft_vdprintf est implémenté dans ft_printf.c */
 extern int	ft_vdprintf(int fd, const char *format, va_list ap);

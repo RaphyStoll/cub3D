@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:01:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:37:11 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:46:46 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,52 +91,4 @@ void	enemy_ai_update_one(t_data *data, t_enemy *enemy)
 	ny = (int)floor(enemy->pos_y);
 	if (nx == req.tx && ny == req.ty)
 		data->death.isdead = 1;
-}
-
-static void enemy_update_sound(t_data *data, int index)
-{
-	(void)index;
-	t_sound_one_shot_args l;
-	l.buffer_id = data->sounds.m_footsteps;
-	l.is_3d = false;
-	l.out_src = NULL;
-	data->enemies[index].distance = sqrt(pow(data->player.pos_x + data->enemies[index].pos_x, 2) + pow(data->player.pos_y + data->enemies[index].pos_y, 2));
-	data->enemies[index].distance -= 4;
-	data->enemies[index].volume = VOLUME_MOB_FOOTSTEPS * 1.0/(float)data->enemies[index].distance;
-	if (data->enemies[index].volume > 1.0)
-		data->enemies[index].volume = 1.0;
-	unsigned long delta = data->last_frame_time - data->enemies[index].last_time;
-	int randed = rand() % 500;
-	if (data->enemies[index].distance <= 4)
-	{
-		if (randed == 42)
-		{
-			sound_play_one_shot(data, (t_sound_one_shot_args){
-				.buffer_id = data->sounds.m_voices,
-				.volume = VOLUME_MOB_CRY,
-				.is_3d = false,
-				.out_src = NULL});
-		}
-
-	}
-	if(delta > 6000)
-	{
-		l.volume = data->enemies[index].volume;
-		sound_play_one_shot(data, l);
-		data->enemies[index].last_time = data->last_frame_time;
-		data->enemies[index].prev_value = 1;
-	}
-}
-
-void	enemy_ai_update_all(t_data *data)
-{
-	int		i;
-
-	i = 0;
-	while (i < data->enemy_count)
-	{
-		enemy_ai_update_one(data, &data->enemies[i]);
-		enemy_update_sound(data, i);
-		i++;
-	}
 }
