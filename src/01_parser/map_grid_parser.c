@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:45:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 20:45:39 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:21:56 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,8 @@ static int	calculate_map_dimensions(t_data *data)
 		if (ml.map_started)
 		{
 			ml.j = 0;
-			while (data->cub_file[ml.index][ml.j] && data->cub_file[ml.index][ml.j] != '\n')
+			while (data->cub_file[ml.index][ml.j] &&
+				data->cub_file[ml.index][ml.j] != '\n')
 				ml.j++;
 			if (ml.j > data->map.width)
 				data->map.width = ml.j;

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:47:59 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 20:48:40 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:21:28 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ int	parse_map(t_data *data, char *file_path)
 		return (1);
 	free_2d_array(&data->map.grid);
 	data->map.grid = data->map.backup;
-	printf_debug("End of floodfill, map reset on backup\n");
 	print_map_debug(data);
 	if (initialize_game_objects(data))
 		return (1);

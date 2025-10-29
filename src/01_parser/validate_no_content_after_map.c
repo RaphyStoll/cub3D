@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:31:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 20:35:43 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:21:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,19 @@ int	validate_no_content_after_map(t_data *data, int index)
 
 	line_num = index - 1;
 	printf_debug("validate_no_content_after_map");
-	printf_debug("\nindex %d\n line last map: %s", index, data->cub_file[index-2]);
+	printf_debug("\nindex %d\n line last map: %s", index,
+		data->cub_file[index-2]);
 	print_map_debug(data);
 	while (data->cub_file[++line_num])
 	{
-		if (data->cub_file[line_num][0] == '\n' || data->cub_file[line_num][0] == '\0')
+		if (data->cub_file[line_num][0] == '\n'
+				|| data->cub_file[line_num][0] == '\0')
 			continue ;
 		if (check_line_content(data->cub_file[line_num]))
 		{
 			printf_debug("FAILDED ON %s", data->cub_file[line_num]);
-			ft_dprintf(STDERR_FILENO, ERROR_INVALID_CONTENT, line_num, data->cub_file[line_num]);
+			ft_dprintf(STDERR_FILENO, ERROR_INVALID_CONTENT, line_num,
+				data->cub_file[line_num]);
 			return (-1);
 		}
 	}

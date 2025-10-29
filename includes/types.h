@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:01:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 20:27:09 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:14:59 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -914,6 +914,22 @@ struct s_double_tex
 	double	movement;
 	double	left_limit;
 	double	right_limit;
-};
+}	;
+
+typedef struct s_door_ray
+{
+	int		door_index;
+	double	open;
+	double	dist;
+	double	hit_x;
+	double	hit_y;
+	double	impact_frac;
+	double	dir_component;
+	int		door_type;
+	double	double_left_limit;
+	double	double_right_limit;
+	double	movement;
+	double	blocked_width;
+}	t_door_ray;
 
 #endif

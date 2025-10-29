@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_enemies.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:39:16 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 23:29:37 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/10/29 16:22:26 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,11 @@
 
 void	init_enemies(t_data *data)
 {
-	int time = get_time_in_ms();
-	int i = 0;
+	int	time;
+	int	i;
+
+	time = get_time_in_ms();
+	i = 0;
 	if (data->enemies == NULL)
 	{
 		data->enemies = (t_enemy *)safe_malloc(sizeof(t_enemy)
@@ -28,7 +31,7 @@ void	init_enemies(t_data *data)
 		}
 		ft_memset(&data->enemies->prev_value, -1, sizeof(int) * 8);
 	}
-	while(i < data->max_enemies)
+	while (i < data->max_enemies)
 	{
 		data->enemies[i].last_time = time;
 		i++;

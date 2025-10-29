@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 17:00:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 19:18:57 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:17:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ void	gameplay_events(t_data *data)
 {
 	setup_random(data);
 	random_doors_opening(data);
-	/* Progress any door animations requested by toggle/random events */
 	update_doors(data);
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   blur_main.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:24:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 18:54:48 by blucken          ###   ########.fr       */
+/*   Updated: 2025/10/29 16:19:39 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ void	apply_blur(t_data *data)
 	if (!initialized)
 	{
 		init_blur_params(data);
-		//init_blur_lookup(data);
+		init_blur_lookup(data);
 		init_blur_cache(data);
 		initialized = true;
 	}
