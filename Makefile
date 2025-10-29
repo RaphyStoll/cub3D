@@ -260,6 +260,7 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/gameplay/random_doors.c \
 		   03_game_engine/raycasting/render_colum.c \
 		   03_game_engine/gameplay/game_over.c \
+		   03_game_engine/ennemies/enemy_ai_helper.c \
 		   utils/clear_img.c \
 		   utils/fps_locker.c \
 		   utils/get_fps.c \
