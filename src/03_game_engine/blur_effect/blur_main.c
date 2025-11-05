@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:24:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:31:47 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 15:13:31 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static double	ennemy_distance_min(t_data *data)
 	double	dx;
 	double	dy;
 
-	distance_min = 0.0;
+	distance_min = 15.0;
 	i = 0;
 	while (i < data->enemy_count)
 	{
