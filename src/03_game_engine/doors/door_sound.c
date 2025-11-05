@@ -6,12 +6,16 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 21:30:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/05 14:53:05 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 14:53:49 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include "config.h"
+
+static bool	audio_ready(t_data *data, int door_index);
+static int	door_sound_buffer(t_data *data, bool closing);
+static float	door_sound_volume(bool closing);
 
 void	play_door_sound(t_data *data, bool closing, int door_index)
 {

@@ -6,11 +6,32 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:45:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:21:56 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 15:00:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static int	calculate_map_dimensions(t_data *data);
+static int	allocate_map_grid(t_data *data);
+
+int	parse_map_grid(t_data *data)
+{
+	int	player_found;
+
+	player_found = 0;
+	if (calculate_map_dimensions(data) <= 0)
+		return (-1);
+	if (allocate_map_grid(data) == -1)
+		return (-1);
+	if (load_map_content(data, &player_found) == -1)
+		return (-1);
+	if (data->debug_mode)
+		print_detailed_map_info(data);
+	if (!player_found)
+		return (-1);
+	return (0);
+}
 
 static int	calculate_map_dimensions(t_data *data)
 {
@@ -53,23 +74,5 @@ static int	allocate_map_grid(t_data *data)
 	if (data->debug_mode)
 		printf_debug("Map dimensions detected: %d x %d\n",
 			data->map.width, data->map.height);
-	return (0);
-}
-
-int	parse_map_grid(t_data *data)
-{
-	int	player_found;
-
-	player_found = 0;
-	if (calculate_map_dimensions(data) <= 0)
-		return (-1);
-	if (allocate_map_grid(data) == -1)
-		return (-1);
-	if (load_map_content(data, &player_found) == -1)
-		return (-1);
-	if (data->debug_mode)
-		print_detailed_map_info(data);
-	if (!player_found)
-		return (-1);
 	return (0);
 }

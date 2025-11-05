@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 19:59:55 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 14:56:42 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -163,9 +163,10 @@
 # define ENTITY_TYPE_SPRITE 0
 # define ENTITY_TYPE_ENEMY 1
 
-# ifndef MOX_DOORS
+# ifndef MAX_DOORS
 #  define MAX_DOORS 50
 # endif
+# define DOOR_ANIM_STEP 0.08
 # define DOOR_OPEN_SPEED 0.05
 # define DOOR_OPEN_TIME 40
 # define DOOR_CLOSE_DELAY 100

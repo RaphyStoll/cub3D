@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/09 20:29:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/07/09 20:32:24 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 15:04:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@ int	parse_map_from_file(t_data *data, char *filename)
 	if (fd < 0)
 		return (ft_dprintf(STDERR_FILENO, ERROR_OPEN),
 			safe_free((void **)&first_map_line), 1);
-	find_map_start_position(fd, first_map_line);
-	load_map_from_stream(data, fd, first_map_line);
+	find_map_start_position(first_map_line);
+	load_map_from_stream(data, first_map_line);
 	if (data->debug_mode)
 		print_detailed_map_info(data);
 	return (close(fd), 0);

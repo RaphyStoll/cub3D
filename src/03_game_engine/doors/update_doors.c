@@ -6,13 +6,29 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 19:30:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 20:25:55 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 14:57:04 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-#define DOOR_ANIM_STEP 0.08
+static void	door_reach_open(t_door *door);
+static void	door_reach_closed(t_door *door);
+static void	update_door_state(t_door *door);
+
+void	update_doors(t_data *data)
+{
+	int		index;
+
+	if (!data)
+		return ;
+	index = 0;
+	while (index < data->door_count)
+	{
+		update_door_state(&data->doors[index]);
+		index++;
+	}
+}
 
 static void	door_reach_open(t_door *door)
 {
@@ -44,18 +60,4 @@ static void	update_door_state(t_door *door)
 		door->open_percentage = 0.0;
 	if (door->open_percentage > 1.0)
 		door->open_percentage = 1.0;
-}
-
-void	update_doors(t_data *data)
-{
-	int		index;
-
-	if (!data)
-		return ;
-	index = 0;
-	while (index < data->door_count)
-	{
-		update_door_state(&data->doors[index]);
-		index++;
-	}
 }
