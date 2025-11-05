@@ -6,12 +6,34 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 21:30:00 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:02:30 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 14:53:05 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 #include "config.h"
+
+void	play_door_sound(t_data *data, bool closing, int door_index)
+{
+	t_sound_one_shot_args	args;
+	t_door				*door;
+	int				buffer;
+
+	if (!audio_ready(data, door_index))
+		return ;
+	buffer = door_sound_buffer(data, closing);
+	if (buffer <= 0)
+		return ;
+	door = &data->doors[door_index];
+	args.buffer_id = buffer;
+	args.volume = door_sound_volume(closing);
+	args.is_3d = true;
+	args.x = (float)door->x;
+	args.y = (float)door->y;
+	args.z = 0.0f;
+	args.out_src = NULL;
+	sound_play_one_shot(data, args);
+}
 
 static bool	audio_ready(t_data *data, int door_index)
 {
@@ -34,26 +56,4 @@ static float	door_sound_volume(bool closing)
 	if (closing)
 		return (VOLUME_CLOSING_DOOR);
 	return (VOLUME_OPENING_DOOR);
-}
-
-void	play_door_sound(t_data *data, bool closing, int door_index)
-{
-	t_sound_one_shot_args	args;
-	t_door				*door;
-	int				buffer;
-
-	if (!audio_ready(data, door_index))
-		return ;
-	buffer = door_sound_buffer(data, closing);
-	if (buffer <= 0)
-		return ;
-	door = &data->doors[door_index];
-	args.buffer_id = buffer;
-	args.volume = door_sound_volume(closing);
-	args.is_3d = true;
-	args.x = (float)door->x;
-	args.y = (float)door->y;
-	args.z = 0.0f;
-	args.out_src = NULL;
-	sound_play_one_shot(data, args);
 }

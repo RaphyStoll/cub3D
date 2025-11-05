@@ -6,11 +6,31 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:38:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/26 19:19:55 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 14:50:55 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static void	calculate_enemy_transform(t_data *data, t_enemy *enemy,
+	double *transform_x, double *transform_y);
+static void	calculate_enemy_screen_params(t_enemy *enemy,
+	double tx, double ty, t_sprite_params *params);
+static void	calculate_enemy_draw_bounds(t_sprite_params *params);
+
+void	draw_sprite(t_data *data, t_enemy *enemy)
+{
+	double			transform_x;
+	double			transform_y;
+	t_sprite_params	params;
+	t_img			*texture;
+
+	texture = &data->textures.enemy;
+	calculate_enemy_transform(data, enemy, &transform_x, &transform_y);
+	calculate_enemy_screen_params(enemy, transform_x, transform_y, &params);
+	calculate_enemy_draw_bounds(&params);
+	draw_sprite_pixels(data, texture, &params, transform_y);
+}
 
 static void	calculate_enemy_transform(t_data *data, t_enemy *enemy,
 	double *transform_x, double *transform_y)
@@ -63,18 +83,4 @@ static void	calculate_enemy_draw_bounds(t_sprite_params *params)
 	params->draw_end_x = params->sprite_width / 2 + params->sprite_screen_x;
 	if (params->draw_end_x >= WIN_WIDTH)
 		params->draw_end_x = WIN_WIDTH - 1;
-}
-
-void	draw_sprite(t_data *data, t_enemy *enemy)
-{
-	double			transform_x;
-	double			transform_y;
-	t_sprite_params	params;
-	t_img			*texture;
-
-	texture = &data->textures.enemy;
-	calculate_enemy_transform(data, enemy, &transform_x, &transform_y);
-	calculate_enemy_screen_params(enemy, transform_x, transform_y, &params);
-	calculate_enemy_draw_bounds(&params);
-	draw_sprite_pixels(data, texture, &params, transform_y);
 }

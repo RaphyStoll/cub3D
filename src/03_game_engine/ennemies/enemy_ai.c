@@ -6,11 +6,42 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:01:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:46:46 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/05 14:50:10 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static void	move_to_cell(t_data *data, t_enemy *e, int nx, int ny);
+static void	move_direct(t_data *data, t_enemy *e, int tx, int ty);
+static int	find_next_cell(t_path_req *r, int *nx, int *ny);
+
+void	enemy_ai_update_one(t_data *data, t_enemy *enemy)
+{
+	int			nx;
+	int			ny;
+	t_path_req	req;
+
+	if (!enemy || !enemy->is_active)
+		return ;
+	req.sx = (int)floor(enemy->pos_x);
+	req.sy = (int)floor(enemy->pos_y);
+	req.tx = (int)floor(data->player.pos_x);
+	req.ty = (int)floor(data->player.pos_y);
+	req.data = data;
+	req.nx = -1;
+	req.ny = -1;
+	if (req.sx == req.tx && req.sy == req.ty)
+		return ;
+	if (find_next_cell(&req, &nx, &ny))
+		move_to_cell(data, enemy, nx, ny);
+	else
+		move_direct(data, enemy, req.tx, req.ty);
+	nx = (int)floor(enemy->pos_x);
+	ny = (int)floor(enemy->pos_y);
+	if (nx == req.tx && ny == req.ty)
+		data->death.isdead = 1;
+}
 
 static void	move_to_cell(t_data *data, t_enemy *e, int nx, int ny)
 {
@@ -66,29 +97,3 @@ static int	find_next_cell(t_path_req *r, int *nx, int *ny)
 	return (1);
 }
 
-void	enemy_ai_update_one(t_data *data, t_enemy *enemy)
-{
-	int			nx;
-	int			ny;
-	t_path_req	req;
-
-	if (!enemy || !enemy->is_active)
-		return ;
-	req.sx = (int)floor(enemy->pos_x);
-	req.sy = (int)floor(enemy->pos_y);
-	req.tx = (int)floor(data->player.pos_x);
-	req.ty = (int)floor(data->player.pos_y);
-	req.data = data;
-	req.nx = -1;
-	req.ny = -1;
-	if (req.sx == req.tx && req.sy == req.ty)
-		return ;
-	if (find_next_cell(&req, &nx, &ny))
-		move_to_cell(data, enemy, nx, ny);
-	else
-		move_direct(data, enemy, req.tx, req.ty);
-	nx = (int)floor(enemy->pos_x);
-	ny = (int)floor(enemy->pos_y);
-	if (nx == req.tx && ny == req.ty)
-		data->death.isdead = 1;
-}
