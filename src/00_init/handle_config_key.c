@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:53:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 12:09:54 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/15 15:15:40 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,11 @@ void	config_key(const int keycode, t_data *data)
 
 void	audio_key(int keycode, t_data *data)
 {
+	if (data->sounds.sound_enable == false)
+		return ;
 	if (keycode == KEY_P)
 	{
-		printf("[debug] playng = %d\n", data->audio_system.src->playing);
+		printf_debug("[debug] playng = %d\n", data->audio_system.src->playing);
 		if (data->audio_system.src->playing)
 		{
 			data->audio_system.src->playing = false;
@@ -88,6 +90,6 @@ static void	config_key_01(const int keycode, t_data *data)
 		data->aa.config.enabled = !data->aa.config.enabled;
 	else if (keycode == KEY_L)
 		increment_intensity(data);
-	else if (keycode == KEY_O)
+	else if (keycode == KEY_N)
 		data->death.isdead = !data->death.isdead;
 }

@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:46:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 11:55:09 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/15 15:09:39 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,15 +38,6 @@ static t_config	init_config(void)
 	config.debug_mode = false;
 	config.intensity = 1;
 	config.f_intensity = AA_INTENSITY_DEFAULT;
-	config.fxaa.threshold = FXAA_THRESHOLD_DEFAULT;
-	config.fxaa.reduce_min = FXAA_REDUCE_MIN_DEFAULT;
-	config.fxaa.reduce_multi = FXAA_REDUCE_MULTI_DEFAULT;
-	config.fxaa.span_max = FXAA_SPAN_MAX_DEFAULT;
-	config.taa.alpha = TAA_ALPHA_DEFAULT;
-	config.taa.jitter_scale = TAA_JITTER_SCALE_DEFAULT;
-	config.taa.frame_index = 0;
-	config.taa.first_frame = true;
-	config.msaa.samples = MSAA_SAMPLES_DEFAULT;
 	return (config);
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:01:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:14:59 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/15 15:07:21 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -188,30 +188,6 @@ typedef enum e_aa_type
 	AA_OVERFLOW
 }	t_aa_type;
 
-typedef struct s_fxaa
-{
-	float	threshold;	// 0.063 - seuil détection bords
-	float	reduce_min;	// 1.0/128.0 - réduction minimale
-	float	reduce_multi;	// 1.0/8.0 - multiplicateur
-	char	*map_file_path;
-	float	span_max;	// 8.0 - portée maximale
-}			t_fxaa;
-
-typedef struct s_taa
-{
-	float	alpha;			// 0.15 - blend factor
-	float	jitter_scale;	// 0.5 - amplitude jittering
-	t_img	history_buffer;	// frame précédente
-	int		frame_index;	// index pour séquence
-	bool	first_frame;	// première frame
-}			t_taa;
-
-typedef struct s_msaa
-{
-	int		samples;			// 2 ou 4 échantillons
-	float	sample_offsets[8];	// offsets X,Y pour échantillons
-	t_img	sample_buffer;		// buffer haute résolution
-}			t_msaa;
 
 typedef struct s_config
 {
@@ -220,9 +196,6 @@ typedef struct s_config
     bool		debug_mode;
     int			intensity;
 	float		f_intensity;
-    t_fxaa		fxaa;
-    t_taa		taa;
-    t_msaa		msaa;
 }				t_config;
 
 typedef struct s_stats

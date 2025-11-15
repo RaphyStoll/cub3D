@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:43:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 12:06:19 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/15 15:16:27 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 #  define KEY_A          0
 #  define KEY_S          1
 #  define KEY_D          2
+#  define KEY_N          45
 #  define KEY_LEFT       123
 #  define KEY_RIGHT      124
 #  define KEY_UP         126
@@ -90,6 +91,7 @@
 #  define KEY_H          104
 #  define KEY_O          111
 #  define KEY_I          34
+#  define KEY_N          110
 #  define KEY_J          106
 #  define KEY_PLUS       61
 #  define KEY_MINUS      45

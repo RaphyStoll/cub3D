@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/05 14:56:42 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/15 15:19:32 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,8 +132,6 @@
 # define BLUR_CACHE_SIZE 65536
 # define BLUR_CACHE 1
 
-# define AA_MERGE_MAX 30
-
 # define MINIMAP_SCALE 15
 # define MINIMAP_SIZE 256
 # define MINIMAP_RADIUS 45
@@ -178,20 +176,8 @@
 # define SPRITE_2_TRANSPARENCY 0.75
 # define SPRITE_3_TRANSPARENCY 0.25
 
-//? FXAA - Paramètres de qualité
-# define FXAA_THRESHOLD_DEFAULT		0.063f		// Sensibilité détection bords
-# define FXAA_REDUCE_MIN_DEFAULT		(1.0f / 128.0f)	// Réduction minimale
-# define FXAA_REDUCE_MULTI_DEFAULT	(1.0f / 8.0f)	// Multiplicateur
-# define FXAA_SPAN_MAX_DEFAULT		8.0f		// Portée maximale
-
-//? TAA - Paramètres de blend et jitter
-# define TAA_ALPHA_DEFAULT			0.15f		// Facteur de mélange
-# define TAA_JITTER_SCALE_DEFAULT	0.5f		// Amplitude
-
-//? MSAA - Nombre d'échantillons
-# define MSAA_SAMPLES_DEFAULT		2		// 2x ou 4x
-
-//? AA général - Intensité configurable
-# define AA_INTENSITY_DEFAULT		1.0f		// Intensité globale
+//? AA
+# define AA_INTENSITY_DEFAULT		1.0f
+# define AA_MERGE_MAX 30
 
 #endif
