@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 11:24:19 by raphalme          #+#    #+#             */
-/*   Updated: 2025/11/22 14:10:43 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/22 15:53:18 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,13 @@ void	draw_tab_options(t_data *data)
 
 	if (data->tab_options_enable == false)
 		return ;
-	pos = 1;
+	pos = 2;
+	calculate_fps(data);
 	draw_all_background(data);
 	draw_fps(data, &pos);
 	draw_option(data, &pos);
 	draw_aa_info(data, &pos);
-	draw_tab_all_control(data);
+	draw_tab_all_control(data, &pos);
 }
 
 static void	draw_fps(t_data *data, int *pos)
@@ -40,8 +41,8 @@ static void	draw_fps(t_data *data, int *pos)
 		sprintf(fps_lock, "FPS locking : ON (J key)");
 	else
 		sprintf(fps_lock, "FPS locking : OFF (J key)");
-	mlx_string_put(data->mlx, data->win, 10, 20 * (*pos)++, 0x00FF00, fps_str);
-	mlx_string_put(data->mlx, data->win, 10, 20 * (*pos)++, 0x00FF00, fps_lock);
+	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0x00FF00, fps_str);
+	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0x00FF00, fps_lock);
 }
 
 static void	draw_aa_info(t_data *data, int *pos)
@@ -54,8 +55,8 @@ static void	draw_aa_info(t_data *data, int *pos)
 	else
 		sprintf(aa_info, "Anti-alaising : ON (K key)");
 	sprintf(aa, "intensity : %d (L key)", data->aa.config.intensity);
-	mlx_string_put(data->mlx, data->win, 10, 20 * (*pos)++, 0xFF8000, aa_info);
-	mlx_string_put(data->mlx, data->win, 10, 20 * (*pos)++, 0xFF8000, aa);
+	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0xFF8000, aa_info);
+	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0xFF8000, aa);
 }
 
 static void	draw_option(t_data *data, int *pos)
@@ -79,9 +80,9 @@ static void	draw_option(t_data *data, int *pos)
 		sprintf(mt, "Multi-threads : OFF (H key)");
 	sprintf(blur, "Blur: R=%.2f G=%.2f [7/8=grad, 9/0=radius]",
 		data->blur_radius, data->blur_gradient);
-	mlx_string_put(data->mlx, data->win, 10, 20 * (*pos)++, 0xFFFF00, mt);
-	mlx_string_put(data->mlx, data->win, 10, 20 * (*pos)++,
+	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0xFFFF00, mt);
+	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++,
 		0xFFFF00, minimap_info);
-	mlx_string_put(data->mlx, data->win, 10, 20 * (*pos)++, 0xFFFF00, sprint);
-	mlx_string_put(data->mlx, data->win, 10, 20 * (*pos)++, 0x00FFFF, blur);
+	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0xFFFF00, sprint);
+	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0x00FFFF, blur);
 }

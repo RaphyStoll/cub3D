@@ -6,13 +6,13 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 15:28:12 by raphalme          #+#    #+#             */
-/*   Updated: 2025/11/19 15:48:01 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/22 15:42:36 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-#define X 500
+#define X 0
 #define Y 50
 
 static void	up_y(int *y);
@@ -20,14 +20,15 @@ static void	draw_global_info(t_data *data, int *x, int *y);
 static void	draw_all_config_keys(t_data *data, int *x, int *y);
 static void	draw_debug_keys(t_data *data, int *x, int *y);
 
-void	draw_tab_all_control(t_data *data)
+void	draw_tab_all_control(t_data *data, int *pos)
 {
 	int x;
 	int y;
 	char info[100];
 
-	x = X;
-	y = Y;
+	x = 25;
+	y = 250;
+	(void)pos;
 	draw_global_info(data, &x, &y);
 	sprintf(info, "List of the all shortcuts :");
 	up_y(&y);
