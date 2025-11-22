@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   enemy_ai.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:01:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/05 14:50:10 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 16:07:07 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,4 +96,3 @@ static int	find_next_cell(t_path_req *r, int *nx, int *ny)
 	*ny = r->ny;
 	return (1);
 }
-

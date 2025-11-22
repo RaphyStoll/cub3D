@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 16:41:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 21:38:53 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/22 16:10:08 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,3 @@ void	random_doors_opening(t_data *data)
 		door_index++;
 	}
 }
-

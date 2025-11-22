@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_grid_parser.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:45:37 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/05 15:00:55 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 15:59:55 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ static int	calculate_map_dimensions(t_data *data)
 
 	ml.index = -1;
 	ft_memset(&ml, 0, sizeof(t_map_load));
-
 	while (data->cub_file[++ml.index])
 	{
 		if (skip_line_config(data->cub_file[ml.index], &ml.map_started))

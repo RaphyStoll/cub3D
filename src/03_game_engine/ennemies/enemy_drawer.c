@@ -3,19 +3,19 @@
 /*                                                        :::      ::::::::   */
 /*   enemy_drawer.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:38:54 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/05 14:50:55 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 16:05:45 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 static void	calculate_enemy_transform(t_data *data, t_enemy *enemy,
-	double *transform_x, double *transform_y);
+				double *transform_x, double *transform_y);
 static void	calculate_enemy_screen_params(t_enemy *enemy,
-	double tx, double ty, t_sprite_params *params);
+				double tx, double ty, t_sprite_params *params);
 static void	calculate_enemy_draw_bounds(t_sprite_params *params);
 
 void	draw_sprite(t_data *data, t_enemy *enemy)

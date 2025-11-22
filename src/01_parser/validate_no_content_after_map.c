@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate_no_content_after_map.c                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:31:41 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:21:00 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 15:59:24 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	validate_no_content_after_map(t_data *data, int index)
 	line_num = index - 1;
 	printf_debug("validate_no_content_after_map");
 	printf_debug("\nindex %d\n line last map: %s", index,
-		data->cub_file[index-2]);
+		data->cub_file[index - 2]);
 	print_map_debug(data);
 	while (data->cub_file[++line_num])
 	{

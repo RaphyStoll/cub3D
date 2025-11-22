@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_line_utils.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:55:13 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 20:55:27 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 15:59:39 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,8 @@ char	*get_first_map_line(t_data *data)
 	index = -1;
 	while (data->cub_file[++index])
 	{
-		if (data->cub_file[index][0] == '\n' || data->cub_file[index][0] == '\0')
+		if (data->cub_file[index][0] == '\n'
+				|| data->cub_file[index][0] == '\0')
 		{
 			continue ;
 		}

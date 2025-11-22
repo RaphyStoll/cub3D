@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_map_config.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:39:47 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:21:44 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 16:04:08 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int	parse_map_config(t_data *data)
 	while (data->cub_file[++index])
 	{
 		process_result = process_config_line(data, data->cub_file[index],
-			&valid_identifier);
+				&valid_identifier);
 		if (process_result == 1)
 			return (1);
 		if (process_result == 2)

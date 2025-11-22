@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   dda_checks.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 14:33:27 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:12:48 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 16:11:25 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
-
 
 static int	door_blocks_ray(t_data *data, t_ray *ray)
 {
@@ -32,7 +31,7 @@ static int	door_blocks_ray(t_data *data, t_ray *ray)
 		if (fabs(s.dir_component) < 1e-6)
 			return (1);
 		s.dist = (ray->map_x - ray->ray_start_x
-			+ (1 - ray->step_x) / 2.0) / s.dir_component;
+				+ (1 - ray->step_x) / 2.0) / s.dir_component;
 	}
 	else
 	{
@@ -40,7 +39,7 @@ static int	door_blocks_ray(t_data *data, t_ray *ray)
 		if (fabs(s.dir_component) < 1e-6)
 			return (1);
 		s.dist = (ray->map_y - ray->ray_start_y
-			+ (1 - ray->step_y) / 2.0) / s.dir_component;
+				+ (1 - ray->step_y) / 2.0) / s.dir_component;
 	}
 	s.hit_x = ray->ray_start_x + ray->ray_dir_x * s.dist;
 	s.hit_y = ray->ray_start_y + ray->ray_dir_y * s.dist;
@@ -54,7 +53,7 @@ static int	door_blocks_ray(t_data *data, t_ray *ray)
 	{
 		s.movement = fmin(s.open, 1.0) * 0.5;
 		s.double_left_limit = 0.5 - s.movement;
-		s.double_right_limit = 0.5 +s. movement;
+		s.double_right_limit = 0.5 + s. movement;
 		if (s.double_left_limit < 0.0)
 			s.double_left_limit = 0.0;
 		if (s.double_right_limit > 1.0)

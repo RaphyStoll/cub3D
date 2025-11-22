@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sound_parser.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 09:54:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/16 09:54:36 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 16:01:11 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static void	game_without_sound(t_data *data);
 static void	game_with_sound(t_data *data);
-static void print_tree_next(void);
+static void	print_tree_next(void);
 static void	sound_tuto(void);
 
 int	parse_sound(t_data *data)
@@ -95,17 +95,17 @@ static void	print_tree_next(void)
 {
 	printf_debug("└── player\n");
 	printf_debug("    ├── Breating_fast.wav\n");
-    printf_debug("    ├── Breating_medium.wav\n");
-    printf_debug("    ├── Breating_slow.wav\n");
-    printf_debug("    ├── footsteps\n");
-    printf_debug("    │   ├── Player_footsteps_1.wav\n");
-    printf_debug("    │   ├── Player_footsteps_2.wav\n");
-    printf_debug("    │   ├── Player_footsteps_3.wav\n");
-    printf_debug("    │   ├── Player_footsteps_4.wav\n");
-    printf_debug("    │   ├── Player_footsteps_5.wav\n");
-    printf_debug("    │   ├── Player_footsteps_6.wav\n");
-    printf_debug("    │   ├── Player_footsteps_7.wav\n");
-    printf_debug("    │   └── Player_footsteps_8.wav\n");
-    printf_debug("    ├── Heart.wav\n");
-    printf_debug("    └── Wall_collision.wav\n");
+	printf_debug("    ├── Breating_medium.wav\n");
+	printf_debug("    ├── Breating_slow.wav\n");
+	printf_debug("    ├── footsteps\n");
+	printf_debug("    │   ├── Player_footsteps_1.wav\n");
+	printf_debug("    │   ├── Player_footsteps_2.wav\n");
+	printf_debug("    │   ├── Player_footsteps_3.wav\n");
+	printf_debug("    │   ├── Player_footsteps_4.wav\n");
+	printf_debug("    │   ├── Player_footsteps_5.wav\n");
+	printf_debug("    │   ├── Player_footsteps_6.wav\n");
+	printf_debug("    │   ├── Player_footsteps_7.wav\n");
+	printf_debug("    │   └── Player_footsteps_8.wav\n");
+	printf_debug("    ├── Heart.wav\n");
+	printf_debug("    └── Wall_collision.wav\n");
 }

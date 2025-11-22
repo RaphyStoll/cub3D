@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   enemy_manager.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/27 17:21:10 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/05 14:52:06 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 16:05:17 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,4 +58,3 @@ static void	set_enemy_properties(t_data *data, int x, int y)
 	data->enemies[data->enemy_count].scale = ENEMY_TYPE_SMALL;
 	data->enemies[data->enemy_count].z_offset = ENEMY_Z_OFFSET;
 }
-

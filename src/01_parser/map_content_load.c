@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_content_load.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 09:05:08 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/16 09:05:11 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 16:00:05 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ int	load_map_content(t_data *data, int *p)
 				return (-1);
 			ml.i++;
 		}
-
 	}
 	data->map.grid[ml.i] = NULL;
 	print_map_debug(data);
