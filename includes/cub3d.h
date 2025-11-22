@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 21:02:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/29 16:36:48 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 14:08:50 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -372,7 +372,9 @@ void			random_doors_opening(t_data *data);
 int				check_margin_collisions(t_data *data, double x,
 					double y, double margin);
 double			get_effective_speed(t_data *data);
-void			draw_fps_counter(t_data *data);
+void			draw_tab_options(t_data *data);
+void			draw_tab_all_control(t_data *data);
+
 void			cleanup_menu(t_data *data);
 bool			load_cub_file(t_data *data, char *file_path);
 void			play_door_sound(t_data *data, bool state, int door_index);
@@ -382,4 +384,7 @@ void			play_and_update_mob_footstep(t_data *data,
 double			calculate_enemi_dist(t_data *data, int index);
 void			enemy_ai_update_all(t_data *data);
 void			enemy_update_sound(t_data *data, int index);
+void			draw_menu_back(t_data *data, int i_y, int i_x, int height, int width);
+void			draw_text_with_background(t_data *data, int x, int y, char *text);
+void			draw_all_background(t_data *data);
 #endif

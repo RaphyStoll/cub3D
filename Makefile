@@ -162,7 +162,10 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/audio/sound_play_bpm.c \
 		   03_game_engine/audio/sound_play_footstep.c \
 		   03_game_engine/render_3d.c \
-		   03_game_engine/draw_fps_counter.c\
+		   03_game_engine/draw_all_background.c \
+		   03_game_engine/draw_menu_back.c \
+		   03_game_engine/draw_tab_options.c\
+		   03_game_engine/draw_tap_all_control.c\
 		   03_game_engine/raycasting/setup_ray.c \
 		   03_game_engine/raycasting/perform_dda.c \
 		   03_game_engine/raycasting/threads_render/render_walls_mt.c \

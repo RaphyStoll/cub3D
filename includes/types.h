@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:01:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/15 15:07:21 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/15 15:40:01 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -311,6 +311,7 @@ typedef struct s_rotated_cell_ctx
 	int		cell_size;
 	double	enlarged_cell_size;
 	int		center_x;
+
 	int		center_y;
 	double	angle;
 	double	rx;
@@ -634,7 +635,7 @@ typedef struct s_data
 	int				rand;
 	t_state_machine	state;
 	t_menu			menu;
-	bool			fps_counter_enable;
+	bool			tab_options_enable;
 	bool			player_is_dead;
 	char			**cub_file;
 }	t_data;

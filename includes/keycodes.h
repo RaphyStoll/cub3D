@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 13:43:14 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/15 15:16:27 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/19 14:47:33 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@
 #  define KEY_O          31
 #  define KEY_I          34
 #  define KEY_PLUS       24
+#  define KEY_B          11
 
 #  define KEY_MINUS      27
 #  define KEY_KP_PLUS    69
@@ -97,6 +98,7 @@
 #  define KEY_MINUS      45
 #  define KEY_KP_PLUS    65451
 #  define KEY_KP_MINUS   65453
+#  define KEY_B  	     98
 # endif
 
 #endif
