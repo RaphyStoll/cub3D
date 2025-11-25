@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.13.2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>cub3D: libs/audio/openal-soft/build/config.h Source File</title>
+<title>cub3D: includes/config.h Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -83,7 +83,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_6719ab1f1f7655efc2fa43f7eb574fd1.html">libs</a></li><li class="navelem"><a class="el" href="dir_69746d0890f5602776e5d92bd54abbdf.html">audio</a></li><li class="navelem"><a class="el" href="dir_8f1b6fdf7f9ea39699108c54eff84cd1.html">openal-soft</a></li><li class="navelem"><a class="el" href="dir_7111a94045263790875c977de6ecfc0f.html">build</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_09e761304027c904456130627fd4dcf5.html">includes</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -91,56 +91,189 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">config.h</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="config_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/* Define the alignment attribute for externally callable functions. */</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno"><a class="line" href="config_8h.html#aed0d4c73a1dfed48b53184af5f6c4eb0">    2</a></span><span class="preprocessor">#define FORCE_ALIGN </span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/* Define if HRTF data is embedded in the library */</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno"><a class="line" href="config_8h.html#a238e83470b6a7e01ed4229823737fdcc">    5</a></span><span class="preprocessor">#define ALSOFT_EMBED_HRTF_DATA</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">/* Define if we have the proc_pidpath function */</span></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno"><a class="line" href="config_8h.html#a7aab95a5c9b99ee04295104df561c7af">    8</a></span><span class="preprocessor">#define HAVE_PROC_PIDPATH</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">/* Define if we have dlfcn.h */</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="config_8h.html#a0ee1617ff2f6885ef384a3dd46f9b9d7">   11</a></span><span class="preprocessor">#define HAVE_DLFCN_H</span></div>
+<a href="config_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/* ************************************************************************** */</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment">/*                                                                            */</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">/*                                                        :::      ::::::::   */</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment">/*   config.h                                           :+:      :+:    :+:   */</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment">/*                                                    +:+ +:+         +:+     */</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">/*   By: blucken &lt;blucken@student.42.fr&gt;            +#+  +:+       +#+        */</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">/*                                                +#+#+#+#+#+   +#+           */</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">/*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">/*   Updated: 2025/11/24 16:28:52 by blucken          ###   ########.fr       */</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">/*                                                                            */</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment">/* ************************************************************************** */</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">/* Define if we have pthread_np.h */</span></div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">/* #undef HAVE_PTHREAD_NP_H */</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#ifndef CONFIG_H</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor"># define CONFIG_H</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">/* Define if we have cpuid.h */</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">/* #undef HAVE_CPUID_H */</span></div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment">/* Define if we have intrin.h */</span></div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">/* #undef HAVE_INTRIN_H */</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">//volume de toutes les sources audio en one shot</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#ifndef VOLUME_MENU_SELECT_GAME</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="config_8h.html#a7ebae3e633b87c5c6d1547c1d2203219">   19</a></span><span class="preprocessor"># define VOLUME_MENU_SELECT_GAME 1.0f</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">/* Define if we have guiddef.h */</span></div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="comment">/* #undef HAVE_GUIDDEF_H */</span></div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="comment">/* Define if we have GCC&#39;s __get_cpuid() */</span></div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment">/* #undef HAVE_GCC_GET_CPUID */</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">/* Define if we have the __cpuid() intrinsic */</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">/* #undef HAVE_CPUID_INTRINSIC */</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">/* Define if we have pthread_setschedparam() */</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="config_8h.html#a54aa1f34f3d712903512a0fb7d89cd04">   32</a></span><span class="preprocessor">#define HAVE_PTHREAD_SETSCHEDPARAM</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#ifndef VOLUME_MENU_SELECT_EXIT</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="config_8h.html#aa60f38a883b3423998462a4e2b8312bf">   23</a></span><span class="preprocessor"># define VOLUME_MENU_SELECT_EXIT 0.5f</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#ifndef VOLUME_MENU_SWITCH</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="config_8h.html#ad41b4435425b1b733fbe0f34076e8fda">   27</a></span><span class="preprocessor"># define VOLUME_MENU_SWITCH 1.0f</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#ifndef VOLUME_P_FOOTSTEP</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="config_8h.html#accfd8c42ed2db3f08d077b42c8e4e626">   31</a></span><span class="preprocessor"># define VOLUME_P_FOOTSTEP 1.0f</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">/* Define if we have pthread_setname_np() */</span></div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="config_8h.html#aed2a341af94a1a2e8609652f21aa6890">   35</a></span><span class="preprocessor">#define HAVE_PTHREAD_SETNAME_NP</span></div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">/* Define if we have pthread_set_name_np() */</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">/* #undef HAVE_PTHREAD_SET_NAME_NP */</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="comment">/* Define the installation data directory */</span></div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="comment">/* #undef ALSOFT_INSTALL_DATADIR */</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">/* Define to 1 if we have DBus/RTKit, else 0 */</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="config_8h.html#a75fcf4a0826480d83273c854e6b292ca">   44</a></span><span class="preprocessor">#define HAVE_RTKIT 0</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="preprocessor">#ifndef VOLUME_CLOSING_DOOR</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="config_8h.html#a3d822d96f108bd2c5dbf0eaa7da57d86">   35</a></span><span class="preprocessor"># define VOLUME_CLOSING_DOOR 1.0f</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#ifndef VOLUME_OPENING_DOOR</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="config_8h.html#a781fb7aa235d00a28488058b2a3f40f5">   39</a></span><span class="preprocessor"># define VOLUME_OPENING_DOOR 1.0f</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#ifndef VOLUME_GAME_OVER</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="config_8h.html#a7fc6dff428cf9ff2721a5559edbd01a1">   43</a></span><span class="preprocessor"># define VOLUME_GAME_OVER 1.0f</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment">/* Define to 1 if building for winuwp, else 0 */</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="config_8h.html#ae01f7c39dc86781fed564accfec58adb">   47</a></span><span class="preprocessor">#define ALSOFT_UWP 0</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">/* Define to 1 if building with legacy EAX API support, else 0 */</span></div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="config_8h.html#a0cc6f6e6e3f04028ce8695f92ec72473">   50</a></span><span class="preprocessor">#define ALSOFT_EAX 0</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="preprocessor">#ifndef VOLUME_MOB_FOOTSTEPS</span></div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="config_8h.html#ac216da8f8a0a24ed1c907fe188cb8c0a">   47</a></span><span class="preprocessor"># define VOLUME_MOB_FOOTSTEPS 1.0f</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span><span class="preprocessor">#ifndef VOLUME_MOB_CRY</span></div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="config_8h.html#a9f8903ede1f8333105f12f402bf25012">   51</a></span><span class="preprocessor"># define VOLUME_MOB_CRY 0.05f</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="comment">// timer du son d&#39;exit 2977958 micro secondes exactement</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">// a varier pour moins long ou plus long</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="preprocessor">#ifndef SLEEP_EXIT</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="config_8h.html#a4d0fbbba92b4a6bbaad42dc2311f216e">   57</a></span><span class="preprocessor"># define SLEEP_EXIT 2977958</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="comment">//volume de toutes les sources audio en loop</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="preprocessor">#ifndef VOLUME_MENU</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="config_8h.html#a93749616817b6f8dff3f5b7e7ab1ba84">   62</a></span><span class="preprocessor"># define VOLUME_MENU 0.5f</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span><span class="preprocessor">#ifndef VOLUME_GAME_AMBIENT</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="config_8h.html#acd940f459db77ed798c87064d8cf88ee">   66</a></span><span class="preprocessor"># define VOLUME_GAME_AMBIENT 1.0f</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="preprocessor">#ifndef VOLUME_MENU_OPTION</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="config_8h.html#a563cea847495c484892dfd04ee531789">   70</a></span><span class="preprocessor"># define VOLUME_MENU_OPTION 0.5f</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span><span class="comment">// config global de l&#39;audio</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="preprocessor">#ifndef MAX_AUDIO_SOURCES</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="config_8h.html#a53be9697789d244e6d2f29e02f3da514">   75</a></span><span class="preprocessor"># define MAX_AUDIO_SOURCES 64</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span><span class="preprocessor">#ifndef MAX_AUDIO_BUFFER</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="config_8h.html#af7f4ac978fd98d1ea2df42b306df4d30">   79</a></span><span class="preprocessor"># define MAX_AUDIO_BUFFER 64</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><span class="comment">// macro de selection dans le menu</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="preprocessor">#ifndef UP</span></div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="config_8h.html#a1965eaca47dbf3f87acdafc2208f04eb">   85</a></span><span class="preprocessor"># define UP 0</span></div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span><span class="preprocessor">#ifndef DOWN</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="config_8h.html#a4193cd1c8c2e6ebd0e056fa2364a663f">   89</a></span><span class="preprocessor"># define DOWN 1</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment">//----------</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span><span class="preprocessor"># ifndef WIN_WIDTH</span></div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="config_8h.html#a2e6ef411e0ff00ad889788b6cde701b5">   95</a></span><span class="preprocessor">#  define WIN_WIDTH 1600</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="preprocessor"># ifndef WIN_HEIGHT</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="config_8h.html#a0a33b1743038db1adbbf1045aa839b38">   99</a></span><span class="preprocessor">#  define WIN_HEIGHT 1000</span></div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><span class="preprocessor"># ifndef MOVE_SPEED</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="config_8h.html#a1701ac0f424440a3abf2e2fbea71d9e8">  103</a></span><span class="preprocessor">#  define MOVE_SPEED 0.1</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="preprocessor"># ifndef ROT_SPEED</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno"><a class="line" href="config_8h.html#a286c2d2c63e7b1bde1cdf3e12823b0b3">  107</a></span><span class="preprocessor">#  define ROT_SPEED 0.1</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="preprocessor"># ifndef MOUSE_SENSITIVITY</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno"><a class="line" href="config_8h.html#aedeb5d36b16f15c289185782926cc288">  111</a></span><span class="preprocessor">#  define MOUSE_SENSITIVITY 0.025</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span><span class="preprocessor"># ifndef TILE_SIZE</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="config_8h.html#a62ecd70800687eb2d625af180c4210d7">  115</a></span><span class="preprocessor">#  define TILE_SIZE 16</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="preprocessor"># ifndef SPRINT_FACTOR</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="config_8h.html#ae8c22c0a473b3bcae93c0c44bf17fced">  119</a></span><span class="preprocessor">#  define SPRINT_FACTOR 2</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span><span class="preprocessor"># ifndef RENDER_THREADS</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="config_8h.html#aa2d1dd204329d8eab64c0cd778ed2f95">  123</a></span><span class="preprocessor">#  define RENDER_THREADS 8</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="config_8h.html#a90afe565fb789390e574c1a48bcf2939">  126</a></span><span class="preprocessor"># define FPS_MAX 20</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="config_8h.html#aba3aefdaa8c5401c89ea4a6be35f9436">  127</a></span><span class="preprocessor"># define MAX_REFLECTIONS 10000</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="config_8h.html#af0e6ad2d08c1f314d8aa49c0aef05f4a">  128</a></span><span class="preprocessor"># define MIRROR_EPSILON 0.001</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="config_8h.html#a2ca8a6ecda1fc43a400b80dc26a35184">  130</a></span><span class="preprocessor"># define MAX_DOORS 50</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="config_8h.html#a809026c66660909120e25fe7d6ed06fb">  131</a></span><span class="preprocessor"># define BLUR_LOOKUP_SIZE 65536</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="config_8h.html#adeecb2b60cda6f094558a0d231b4a2c2">  132</a></span><span class="preprocessor"># define BLUR_CACHE_SIZE 65536</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="config_8h.html#a451f8f503dd320e10175e4b4c03ff4c7">  133</a></span><span class="preprocessor"># define BLUR_CACHE 1</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="config_8h.html#ae5a7257cbf092372441b3312f113c1dc">  135</a></span><span class="preprocessor"># define MINIMAP_SCALE 15</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno"><a class="line" href="config_8h.html#a0c6924741c71ffd61435b740c19918f4">  136</a></span><span class="preprocessor"># define MINIMAP_SIZE 256</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="config_8h.html#adf3fdaa943bec32a8871874c7c21867a">  137</a></span><span class="preprocessor"># define MINIMAP_RADIUS 45</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="config_8h.html#a4b7ae061afd0f5616bab726be470682b">  138</a></span><span class="preprocessor"># define MINIMAP_TILE_MULTIPLIER 1.2</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="config_8h.html#a80d0fda8b7ecea2bb5e2ecb271e68974">  139</a></span><span class="preprocessor"># define MINIMAP_FADE_RATIO 0.0 </span><span class="comment">//base 0.7</span></div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="config_8h.html#a9680eeb59684d9e8d41e3605787aa094">  140</a></span><span class="preprocessor"># define MINIMAP_BASE_OPACITY 1.0</span></div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="config_8h.html#aea9c2ad52356d6dbc98cb9d22f33b2fd">  141</a></span><span class="preprocessor"># define MINIMAP_INNER_OPACITY 1</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="config_8h.html#a28d88d882f8dc097928beffc901cc133">  142</a></span><span class="preprocessor"># define PLAYER_COLOR 0xFFE0E0E0</span></div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno"><a class="line" href="config_8h.html#aeaa084f551ecf505afc0665a0240c876">  143</a></span><span class="preprocessor"># define MINIMAP_TILE_COLOR 0xFF990000</span></div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno"><a class="line" href="config_8h.html#a50232d1795139435698d2981a59211d2">  144</a></span><span class="preprocessor"># define MINIMAP_WALL_COLOR 0x6F202020</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="config_8h.html#a400bd35823e259cfe9cd36dddbb6404c">  145</a></span><span class="preprocessor"># define MINIMAP_MIRROR_COLOR 0xFFFF8080</span></div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="config_8h.html#a4b8e0f92bf728ca965894809cdeede31">  146</a></span><span class="preprocessor"># define MINIMAP_DOOR_COLOR 0xFFFF22FF</span></div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="config_8h.html#ae72052a7cb8004a95a3ebc929b0e7fcd">  148</a></span><span class="preprocessor"># define GAME_OVER_PATH &quot;assets/hospital/youdiegpt.xpm&quot;</span></div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="config_8h.html#a52931bd000678183d84dfa3bc1f7dc08">  149</a></span><span class="preprocessor"># define GAME_OVER_ENTER &quot;assets/hospital/youaredead.xpm&quot;</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno"><a class="line" href="config_8h.html#aeae7ae89dc61b8815617356899792db6">  150</a></span><span class="preprocessor"># define ENEMY_DEFAULT_HEIGHT 64</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno"><a class="line" href="config_8h.html#ab37846c06054d428dc59a03f06fef16a">  151</a></span><span class="preprocessor"># define ENEMY_DEFAULT_WIDTH 64</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="config_8h.html#a97d224f022e95b5fb9b5cc65c9b79a8c">  152</a></span><span class="preprocessor"># define ENEMY_Z_OFFSET 0</span></div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="config_8h.html#a89c843c9e8737cb47b333765540ca705">  153</a></span><span class="preprocessor"># define ENEMY_SCALE 1.0</span></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span> </div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno"><a class="line" href="config_8h.html#acb401b7cf6d14fccb64e8b304c9f3ff9">  155</a></span><span class="preprocessor"># define DELTA_X 0</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno"><a class="line" href="config_8h.html#a1574d066f62fe8032313c2665e55149c">  156</a></span><span class="preprocessor"># define DELTA_Y 0</span></div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="config_8h.html#a27c9b7c87d8120e6cefe8107d52454b2">  157</a></span><span class="preprocessor"># define ENEMY_TYPE_SMALL 0.5</span></div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="config_8h.html#aba0d467fd8f63da9e159dc2c7255fbc6">  158</a></span><span class="preprocessor"># define ENEMY_TYPE_NORMAL 1.0</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="config_8h.html#ac6b34fad3307367d486557a56c77b8a5">  159</a></span><span class="preprocessor"># define ENEMY_TYPE_LARGE 1.5</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="config_8h.html#acb0f9d0de56d2a683a1d744358521819">  160</a></span><span class="preprocessor"># define ENEMY_TYPE_BOSS 2.0</span></div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="config_8h.html#a8a4e632f5ddab960d7b54c228fb67168">  161</a></span><span class="preprocessor"># define ENTITY_TYPE_SPRITE 0</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="config_8h.html#a00748a8d317a5c362e2c605009573fc0">  162</a></span><span class="preprocessor"># define ENTITY_TYPE_ENEMY 1</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span><span class="preprocessor"># ifndef MAX_DOORS</span></div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span><span class="preprocessor">#  define MAX_DOORS 50</span></div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="preprocessor"># endif</span></div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno"><a class="line" href="config_8h.html#a0cde09b621abb37d210024c0c96bf38e">  167</a></span><span class="preprocessor"># define DOOR_ANIM_STEP 0.08</span></div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="config_8h.html#a4312643137a7d1a52cce432842ff2d24">  168</a></span><span class="preprocessor"># define DOOR_OPEN_SPEED 0.05</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno"><a class="line" href="config_8h.html#aeb981ad353005166cbe672cc49a4ae06">  169</a></span><span class="preprocessor"># define DOOR_OPEN_TIME 40</span></div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="config_8h.html#ad3610838bb82f9583900b61bac499900">  170</a></span><span class="preprocessor"># define DOOR_CLOSE_DELAY 100</span></div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="config_8h.html#a4442034cd16eaadb5b423a47edd5c6ba">  171</a></span><span class="preprocessor"># define DOOR_TYPE_SLIDING 0</span></div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno"><a class="line" href="config_8h.html#a75af6789af3734d1979398ef6d745d7c">  172</a></span><span class="preprocessor"># define DOOR_TYPE_DOUBLE_HINGED 1</span></div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="config_8h.html#a06f392f0cbd11db3788fd9d32360628b">  173</a></span><span class="preprocessor"># define DEFAULT_DOOR_TYPE DOOR_TYPE_DOUBLE_HINGED</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno"><a class="line" href="config_8h.html#a8f566d1ca7573f8bc9300926fcf4fd3b">  174</a></span><span class="preprocessor"># define DOOR_TRANSPARENT_COLOR 0xFF00FF</span></div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span> </div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="config_8h.html#ace92ceda698978b7fc3615ffc1d30c99">  176</a></span><span class="preprocessor"># define SPRITE_2_TRANSPARENCY 0.75</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno"><a class="line" href="config_8h.html#a5001f7f36f950d0e0afaf5828c2cb9b1">  177</a></span><span class="preprocessor"># define SPRITE_3_TRANSPARENCY 0.25</span></div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="comment">//? AA</span></div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="config_8h.html#a2d9ee1e16e27c91fe3eec6ce77c72ddb">  180</a></span><span class="preprocessor"># define AA_INTENSITY_DEFAULT       1.0f</span></div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="config_8h.html#ab75e8b83339337f1d4b96374f9bdd81d">  181</a></span><span class="preprocessor"># define AA_MERGE_MAX 30</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span><span class="preprocessor">#endif</span></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

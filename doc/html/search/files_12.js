@@ -12,5 +12,6 @@ var searchData=
   ['time_2ec_9',['time.c',['../time_8c.html',1,'']]],
   ['tmp_2eh_10',['tmp.h',['../tmp_8h.html',1,'']]],
   ['todo_2emd_11',['TODO.md',['../TODO_8md.html',1,'']]],
-  ['types_2eh_12',['types.h',['../types_8h.html',1,'']]]
+  ['toggle_5fdoor_2ec_12',['toggle_door.c',['../toggle__door_8c.html',1,'']]],
+  ['types_2eh_13',['types.h',['../types_8h.html',1,'']]]
 ];

@@ -135,20 +135,9 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">   25</span>{</div>
 <div class="line"><span class="lineno">   26</span>    <span class="keywordflow">if</span> (mlx_ptr &amp;&amp; win_ptr)</div>
-<div class="line"><span class="lineno">   27</span>        <a class="code hl_function" href="mlx_8h.html#ac02ca4795e1eb74602326f509b9aded3">mlx_clear_window</a>(mlx_ptr, win_ptr);</div>
+<div class="line"><span class="lineno">   27</span>        mlx_clear_window(mlx_ptr, win_ptr);</div>
 <div class="line"><span class="lineno">   28</span>}</div>
-<div class="ttc" id="amlx_8h_html_ac02ca4795e1eb74602326f509b9aded3"><div class="ttname"><a href="mlx_8h.html#ac02ca4795e1eb74602326f509b9aded3">mlx_clear_window</a></div><div class="ttdeci">int mlx_clear_window(void *mlx_ptr, void *win_ptr)</div></div>
-</div><!-- fragment --><div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="win__utils_8c_a0821516a8639fe18b0a694cd4020ed87_cgraph.png" border="0" usemap="#awin__utils_8c_a0821516a8639fe18b0a694cd4020ed87_cgraph" alt=""/></div>
-<map name="awin__utils_8c_a0821516a8639fe18b0a694cd4020ed87_cgraph" id="awin__utils_8c_a0821516a8639fe18b0a694cd4020ed87_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,82,31"/>
-<area shape="rect" href="mlx_8h.html#ac02ca4795e1eb74602326f509b9aded3" title=" " alt="" coords="130,5,258,31"/>
-<area shape="poly" title=" " alt="" coords="82,16,114,16,114,21,82,21"/>
-</map>
-</div>
-
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a82a64e299dfad4a8fd8a3361d144b9d5" name="a82a64e299dfad4a8fd8a3361d144b9d5"></a>
@@ -167,25 +156,14 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 <div class="fragment"><div class="line"><span class="lineno">   16</span>{</div>
 <div class="line"><span class="lineno">   17</span>    <span class="keywordflow">if</span> (win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>)</div>
-<div class="line"><span class="lineno">   18</span>        <a class="code hl_function" href="mlx_8h.html#ae1b984580610900ad36dd61b8ddf68b7">mlx_destroy_window</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>);</div>
+<div class="line"><span class="lineno">   18</span>        mlx_destroy_window(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>);</div>
 <div class="line"><span class="lineno">   19</span>    <span class="keywordflow">if</span> (win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>)</div>
 <div class="line"><span class="lineno">   20</span>        free(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>);</div>
 <div class="line"><span class="lineno">   21</span>    free(win);</div>
 <div class="line"><span class="lineno">   22</span>}</div>
-<div class="ttc" id="amlx_8h_html_ae1b984580610900ad36dd61b8ddf68b7"><div class="ttname"><a href="mlx_8h.html#ae1b984580610900ad36dd61b8ddf68b7">mlx_destroy_window</a></div><div class="ttdeci">int mlx_destroy_window(void *mlx_ptr, void *win_ptr)</div></div>
 <div class="ttc" id="astructs__window_html_a2d0d01e1bc036c8ffbb412df571c848f"><div class="ttname"><a href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">s_window::win_ptr</a></div><div class="ttdeci">void * win_ptr</div><div class="ttdef"><b>Definition</b> window.h:37</div></div>
 <div class="ttc" id="astructs__window_html_ae74f238287aff649fb4ac36b25edc8ee"><div class="ttname"><a href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">s_window::mlx_ptr</a></div><div class="ttdeci">void * mlx_ptr</div><div class="ttdef"><b>Definition</b> window.h:36</div></div>
-</div><!-- fragment --><div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="win__utils_8c_a82a64e299dfad4a8fd8a3361d144b9d5_cgraph.png" border="0" usemap="#awin__utils_8c_a82a64e299dfad4a8fd8a3361d144b9d5_cgraph" alt=""/></div>
-<map name="awin__utils_8c_a82a64e299dfad4a8fd8a3361d144b9d5_cgraph" id="awin__utils_8c_a82a64e299dfad4a8fd8a3361d144b9d5_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,97,31"/>
-<area shape="rect" href="mlx_8h.html#ae1b984580610900ad36dd61b8ddf68b7" title=" " alt="" coords="145,5,288,31"/>
-<area shape="poly" title=" " alt="" coords="97,16,129,16,129,21,97,21"/>
-</map>
-</div>
-
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a6cf9886a458f83f86b47eeb023dfcb70" name="a6cf9886a458f83f86b47eeb023dfcb70"></a>
@@ -209,20 +187,9 @@ Here is the call graph for this function:</div>
 <div class="fragment"><div class="line"><span class="lineno">   31</span>{</div>
 <div class="line"><span class="lineno">   32</span>    <span class="keywordflow">if</span> (!win || !title)</div>
 <div class="line"><span class="lineno">   33</span>        return ;</div>
-<div class="line"><span class="lineno">   34</span>    <a class="code hl_function" href="mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0">mlx_string_put</a>(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>, 10, 10, 0xFFFFFF, title);</div>
+<div class="line"><span class="lineno">   34</span>    mlx_string_put(win-&gt;<a class="code hl_variable" href="structs__window.html#ae74f238287aff649fb4ac36b25edc8ee">mlx_ptr</a>, win-&gt;<a class="code hl_variable" href="structs__window.html#a2d0d01e1bc036c8ffbb412df571c848f">win_ptr</a>, 10, 10, 0xFFFFFF, title);</div>
 <div class="line"><span class="lineno">   35</span>}</div>
-<div class="ttc" id="amlx_8h_html_ac1a8c69575d470e3a69d03bb690884b0"><div class="ttname"><a href="mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0">mlx_string_put</a></div><div class="ttdeci">int mlx_string_put(void *mlx_ptr, void *win_ptr, int x, int y, int color, char *string)</div></div>
-</div><!-- fragment --><div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="win__utils_8c_a6cf9886a458f83f86b47eeb023dfcb70_cgraph.png" border="0" usemap="#awin__utils_8c_a6cf9886a458f83f86b47eeb023dfcb70_cgraph" alt=""/></div>
-<map name="awin__utils_8c_a6cf9886a458f83f86b47eeb023dfcb70_cgraph" id="awin__utils_8c_a6cf9886a458f83f86b47eeb023dfcb70_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,100,31"/>
-<area shape="rect" href="mlx_8h.html#ac1a8c69575d470e3a69d03bb690884b0" title=" " alt="" coords="148,5,254,31"/>
-<area shape="poly" title=" " alt="" coords="100,16,132,16,132,21,100,21"/>
-</map>
-</div>
-
+</div><!-- fragment -->
 </div>
 </div>
 </div><!-- contents -->

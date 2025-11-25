@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['zconvolve_5faccumulate_0',['zconvolve_accumulate',['../structPFFFTSetup.html#a5b81e056a38fda867859ba8105518a2e',1,'PFFFTSetup']]],
-  ['zconvolve_5fscale_5faccumulate_1',['zconvolve_scale_accumulate',['../structPFFFTSetup.html#a232f5cd1d93b26c9342ffc21697e9553',1,'PFFFTSetup']]],
-  ['zreorder_2',['zreorder',['../structPFFFTSetup.html#a40c40bb17116b0f7f3ff07aed56b05a8',1,'PFFFTSetup']]]
+  ['xplat_5fmouse_5fmove_0',['xplat_mouse_move',['../mouse__to__center_8c.html#ab339c5037f91510277410b83702b2130',1,'mouse_to_center.c']]],
+  ['xplate_5fmouse_5fhide_1',['xplate_mouse_hide',['../mouse__hide_8c.html#a9fbcceb43166162db6d531adb9d18108',1,'mouse_hide.c']]],
+  ['xplate_5fmouse_5finit_2',['xplate_mouse_init',['../init__mouse_8c.html#a5f05c8598395bf26757a9f15acf15f0a',1,'init_mouse.c']]]
 ];

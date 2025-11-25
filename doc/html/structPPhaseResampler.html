@@ -130,12 +130,12 @@ Public Member Functions</h2></td></tr>
 <div class="line"><span class="lineno">  146</span><span class="comment">     * ends before the nyquist (0.5).  Both are scaled by the downsampling</span></div>
 <div class="line"><span class="lineno">  147</span><span class="comment">     * factor.</span></div>
 <div class="line"><span class="lineno">  148</span><span class="comment">     */</span></div>
-<div class="line"><span class="lineno">  149</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [cutoff, <a class="code hl_variable" href="font_8c.html#aca34d28e3d8bcbcadb8edb4e3af24f8c">width</a>] = (mP &gt; mQ) ? std::make_tuple(0.475 / mP, 0.05 / mP)</div>
+<div class="line"><span class="lineno">  149</span>    <span class="keyword">const</span> <span class="keyword">auto</span> [cutoff, width] = (mP &gt; mQ) ? std::make_tuple(0.475 / mP, 0.05 / mP)</div>
 <div class="line"><span class="lineno">  150</span>        : std::make_tuple(0.475 / mQ, 0.05 / mQ);</div>
 <div class="line"><span class="lineno">  151</span> </div>
 <div class="line"><span class="lineno">  152</span>    <span class="comment">// A rejection of -180 dB is used for the stop band. Round up when</span></div>
 <div class="line"><span class="lineno">  153</span>    <span class="comment">// calculating the left offset to avoid increasing the transition width.</span></div>
-<div class="line"><span class="lineno">  154</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="libs_2audio_2openal-soft_2al_2debug_8h.html#a69aa29b598b851b0640aa225a9e5d61d">uint</a> l{(CalcKaiserOrder(180.0, <a class="code hl_variable" href="font_8c.html#aca34d28e3d8bcbcadb8edb4e3af24f8c">width</a>)+1) / 2};</div>
+<div class="line"><span class="lineno">  154</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="libs_2audio_2openal-soft_2al_2debug_8h.html#a69aa29b598b851b0640aa225a9e5d61d">uint</a> l{(CalcKaiserOrder(180.0, width)+1) / 2};</div>
 <div class="line"><span class="lineno">  155</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> beta{CalcKaiserBeta(180.0)};</div>
 <div class="line"><span class="lineno">  156</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> besseli_0_beta{::cyl_bessel_i(0, beta)};</div>
 <div class="line"><span class="lineno">  157</span>    mM = l*2 + 1;</div>
@@ -144,7 +144,6 @@ Public Member Functions</h2></td></tr>
 <div class="line"><span class="lineno">  160</span>    <span class="keywordflow">for</span>(<a class="code hl_typedef" href="libs_2audio_2openal-soft_2al_2debug_8h.html#a69aa29b598b851b0640aa225a9e5d61d">uint</a> i{0};i &lt; mM;i++)</div>
 <div class="line"><span class="lineno">  161</span>        mF[i] = SincFilter(l, beta, besseli_0_beta, mP, cutoff, i);</div>
 <div class="line"><span class="lineno">  162</span>}</div>
-<div class="ttc" id="afont_8c_html_aca34d28e3d8bcbcadb8edb4e3af24f8c"><div class="ttname"><a href="font_8c.html#aca34d28e3d8bcbcadb8edb4e3af24f8c">width</a></div><div class="ttdeci">unsigned int width</div><div class="ttdef"><b>Definition</b> font.c:4</div></div>
 <div class="ttc" id="alibs_2audio_2openal-soft_2al_2debug_8h_html_a69aa29b598b851b0640aa225a9e5d61d"><div class="ttname"><a href="libs_2audio_2openal-soft_2al_2debug_8h.html#a69aa29b598b851b0640aa225a9e5d61d">uint</a></div><div class="ttdeci">unsigned int uint</div><div class="ttdef"><b>Definition</b> debug.h:9</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>

@@ -1,5 +1,13 @@
 <map id="check_wall_hit" name="check_wall_hit">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,113,31"/>
-<area shape="rect" id="Node000002" href="$doors__utils_8c.html#a1e535be4b03e2270cbe247cde5da4138" title=" " alt="" coords="161,5,283,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,16,145,16,145,21,113,21"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,113,80"/>
+<area shape="rect" id="Node000002" href="$dda__checks_8c.html#a2f2f6aef4ecd53c17949a3295ec6e977" title=" " alt="" coords="164,29,280,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,57,148,51,149,56,114,62"/>
+<area shape="rect" id="Node000006" href="$doors__utils_8c.html#a1e535be4b03e2270cbe247cde5da4138" title=" " alt="" coords="161,79,283,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="114,73,146,78,145,83,113,78"/>
+<area shape="rect" id="Node000003" href="$dda__checks_8c.html#ae25269d32bceb45a338967d9e0a77d9a" title=" " alt="" coords="331,5,454,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="280,31,316,26,316,32,281,37"/>
+<area shape="rect" id="Node000005" href="$doors__utils_8c.html#a4dd2c231cf5efdd2930a4461661d2bf4" title=" " alt="" coords="342,55,444,80"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="281,48,326,55,325,60,280,53"/>
+<area shape="rect" id="Node000004" href="$dda__checks_8c.html#a34a6faf7935fd25df09eaf8f97053fca" title=" " alt="" coords="502,5,626,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="455,16,487,16,487,21,455,21"/>
 </map>

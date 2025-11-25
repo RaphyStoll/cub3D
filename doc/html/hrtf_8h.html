@@ -455,32 +455,32 @@ Here is the caller graph for this function:</div>
 <div class="line"><span class="lineno"> 1321</span>    }</div>
 <div class="line"><span class="lineno"> 1322</span> </div>
 <div class="line"><span class="lineno"> 1323</span>    std::unique_ptr&lt;HrtfStore&gt; hrtf;</div>
-<div class="line"><span class="lineno"> 1324</span>    std::array&lt;char,GetMarker03Name().size()&gt; <a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>{};</div>
-<div class="line"><span class="lineno"> 1325</span>    stream-&gt;read(<a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.data(), <a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.size());</div>
+<div class="line"><span class="lineno"> 1324</span>    std::array&lt;char,GetMarker03Name().size()&gt; magic{};</div>
+<div class="line"><span class="lineno"> 1325</span>    stream-&gt;read(magic.data(), magic.size());</div>
 <div class="line"><span class="lineno"> 1326</span>    <span class="keywordflow">if</span>(stream-&gt;gcount() &lt; <span class="keyword">static_cast&lt;</span>std::streamsize<span class="keyword">&gt;</span>(GetMarker03Name().<a class="code hl_variable" href="buffer_8cpp.html#a167fd62790e8bd00d1a75ef836da3cca">size</a>()))</div>
 <div class="line"><span class="lineno"> 1327</span>        <a class="code hl_define" href="logging_8h.html#a24e93be9c5baa3aeab7021b64e290672">ERR</a>(<span class="stringliteral">&quot;%.*s data is too short (%zu bytes)\n&quot;</span>, <a class="code hl_function" href="namespaceal.html#a3f3f586760a7a74518f93ec7d5cfab62">al::sizei</a>(<a class="code hl_variable" href="debug_8cpp.html#a026634e451f770e211da577f64dc4c2d">name</a>),<a class="code hl_variable" href="debug_8cpp.html#a026634e451f770e211da577f64dc4c2d">name</a>.data(), stream-&gt;gcount());</div>
-<div class="line"><span class="lineno"> 1328</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(GetMarker03Name() == std::string_view{<a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.data(), <a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.size()})</div>
+<div class="line"><span class="lineno"> 1328</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(GetMarker03Name() == std::string_view{magic.data(), magic.size()})</div>
 <div class="line"><span class="lineno"> 1329</span>    {</div>
 <div class="line"><span class="lineno"> 1330</span>        <a class="code hl_define" href="logging_8h.html#a5f6aa8edcd99914757600b5d3b259bb7">TRACE</a>(<span class="stringliteral">&quot;Detected data set format v3\n&quot;</span>);</div>
 <div class="line"><span class="lineno"> 1331</span>        hrtf = LoadHrtf03(*stream);</div>
 <div class="line"><span class="lineno"> 1332</span>    }</div>
-<div class="line"><span class="lineno"> 1333</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(GetMarker02Name() == std::string_view{<a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.data(), <a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.size()})</div>
+<div class="line"><span class="lineno"> 1333</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(GetMarker02Name() == std::string_view{magic.data(), magic.size()})</div>
 <div class="line"><span class="lineno"> 1334</span>    {</div>
 <div class="line"><span class="lineno"> 1335</span>        <a class="code hl_define" href="logging_8h.html#a5f6aa8edcd99914757600b5d3b259bb7">TRACE</a>(<span class="stringliteral">&quot;Detected data set format v2\n&quot;</span>);</div>
 <div class="line"><span class="lineno"> 1336</span>        hrtf = LoadHrtf02(*stream);</div>
 <div class="line"><span class="lineno"> 1337</span>    }</div>
-<div class="line"><span class="lineno"> 1338</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(GetMarker01Name() == std::string_view{<a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.data(), <a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.size()})</div>
+<div class="line"><span class="lineno"> 1338</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(GetMarker01Name() == std::string_view{magic.data(), magic.size()})</div>
 <div class="line"><span class="lineno"> 1339</span>    {</div>
 <div class="line"><span class="lineno"> 1340</span>        <a class="code hl_define" href="logging_8h.html#a5f6aa8edcd99914757600b5d3b259bb7">TRACE</a>(<span class="stringliteral">&quot;Detected data set format v1\n&quot;</span>);</div>
 <div class="line"><span class="lineno"> 1341</span>        hrtf = LoadHrtf01(*stream);</div>
 <div class="line"><span class="lineno"> 1342</span>    }</div>
-<div class="line"><span class="lineno"> 1343</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(GetMarker00Name() == std::string_view{<a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.data(), <a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.size()})</div>
+<div class="line"><span class="lineno"> 1343</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(GetMarker00Name() == std::string_view{magic.data(), magic.size()})</div>
 <div class="line"><span class="lineno"> 1344</span>    {</div>
 <div class="line"><span class="lineno"> 1345</span>        <a class="code hl_define" href="logging_8h.html#a5f6aa8edcd99914757600b5d3b259bb7">TRACE</a>(<span class="stringliteral">&quot;Detected data set format v0\n&quot;</span>);</div>
 <div class="line"><span class="lineno"> 1346</span>        hrtf = LoadHrtf00(*stream);</div>
 <div class="line"><span class="lineno"> 1347</span>    }</div>
 <div class="line"><span class="lineno"> 1348</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno"> 1349</span>        <a class="code hl_define" href="logging_8h.html#a24e93be9c5baa3aeab7021b64e290672">ERR</a>(<span class="stringliteral">&quot;Invalid header in %.*s: \&quot;%.8s\&quot;\n&quot;</span>, <a class="code hl_function" href="namespaceal.html#a3f3f586760a7a74518f93ec7d5cfab62">al::sizei</a>(<a class="code hl_variable" href="debug_8cpp.html#a026634e451f770e211da577f64dc4c2d">name</a>), <a class="code hl_variable" href="debug_8cpp.html#a026634e451f770e211da577f64dc4c2d">name</a>.data(), <a class="code hl_variable" href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a>.data());</div>
+<div class="line"><span class="lineno"> 1349</span>        <a class="code hl_define" href="logging_8h.html#a24e93be9c5baa3aeab7021b64e290672">ERR</a>(<span class="stringliteral">&quot;Invalid header in %.*s: \&quot;%.8s\&quot;\n&quot;</span>, <a class="code hl_function" href="namespaceal.html#a3f3f586760a7a74518f93ec7d5cfab62">al::sizei</a>(<a class="code hl_variable" href="debug_8cpp.html#a026634e451f770e211da577f64dc4c2d">name</a>), <a class="code hl_variable" href="debug_8cpp.html#a026634e451f770e211da577f64dc4c2d">name</a>.data(), magic.data());</div>
 <div class="line"><span class="lineno"> 1350</span>    stream.reset();</div>
 <div class="line"><span class="lineno"> 1351</span> </div>
 <div class="line"><span class="lineno"> 1352</span>    <span class="keywordflow">if</span>(!hrtf)</div>
@@ -582,7 +582,6 @@ Here is the caller graph for this function:</div>
 <div class="ttc" id="alogging_8h_html_a24e93be9c5baa3aeab7021b64e290672"><div class="ttname"><a href="logging_8h.html#a24e93be9c5baa3aeab7021b64e290672">ERR</a></div><div class="ttdeci">#define ERR(...)</div><div class="ttdef"><b>Definition</b> logging.h:34</div></div>
 <div class="ttc" id="alogging_8h_html_a5f6aa8edcd99914757600b5d3b259bb7"><div class="ttname"><a href="logging_8h.html#a5f6aa8edcd99914757600b5d3b259bb7">TRACE</a></div><div class="ttdeci">#define TRACE(...)</div><div class="ttdef"><b>Definition</b> logging.h:30</div></div>
 <div class="ttc" id="alogging_8h_html_a8f75b971030a39ef811d3526a62b36b8"><div class="ttname"><a href="logging_8h.html#a8f75b971030a39ef811d3526a62b36b8">WARN</a></div><div class="ttdeci">#define WARN(...)</div><div class="ttdef"><b>Definition</b> logging.h:32</div></div>
-<div class="ttc" id="amlx__png_8c_html_a6cd19be0eb82aefed8196c4a19fd432c"><div class="ttname"><a href="mlx__png_8c.html#a6cd19be0eb82aefed8196c4a19fd432c">magic</a></div><div class="ttdeci">unsigned char magic[PNG_MAGIC_SIZE]</div><div class="ttdef"><b>Definition</b> mlx_png.c:19</div></div>
 <div class="ttc" id="anamespaceal_html_a3f3f586760a7a74518f93ec7d5cfab62"><div class="ttname"><a href="namespaceal.html#a3f3f586760a7a74518f93ec7d5cfab62">al::sizei</a></div><div class="ttdeci">constexpr auto sizei(const std::basic_string_view&lt; Ts... &gt; str) noexcept -&gt; int</div><div class="ttdef"><b>Definition</b> alstring.h:15</div></div>
 <div class="ttc" id="astructHrtfStore_1_1Field_html"><div class="ttname"><a href="structHrtfStore_1_1Field.html">HrtfStore::Field</a></div><div class="ttdef"><b>Definition</b> hrtf.h:27</div></div>
 <div class="ttc" id="astructHrtfStore_html"><div class="ttname"><a href="structHrtfStore.html">HrtfStore</a></div><div class="ttdef"><b>Definition</b> hrtf.h:21</div></div>

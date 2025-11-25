@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.13.2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>cub3D: src/03_game_engine/audio/audio_device_manager.c File Reference</title>
+<title>cub3D: bak/audio/audio_device_manager.c File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -83,7 +83,7 @@ $(function(){ initResizable(false); });
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_c298444a69d8ef4029da32736eed7998.html">03_game_engine</a></li><li class="navelem"><a class="el" href="dir_77b6788f58228530f86e768fc2d52739.html">audio</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_23b9221cf33dd6de5f9316bf7816dd20.html">bak</a></li><li class="navelem"><a class="el" href="dir_db4bf7fa8feb19b129e1ee0d68f3a5e7.html">audio</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -97,113 +97,115 @@ $(function(){ initResizable(false); });
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for audio_device_manager.c:</div>
 <div class="dyncontent">
-<div class="center"><img src="audio__device__manager_8c__incl.png" border="0" usemap="#asrc_203__game__engine_2audio_2audio__device__manager_8c" alt=""/></div>
-<map name="asrc_203__game__engine_2audio_2audio__device__manager_8c" id="asrc_203__game__engine_2audio_2audio__device__manager_8c">
-<area shape="rect" title=" " alt="" coords="1278,5,1419,61"/>
-<area shape="rect" href="cub3d_8h.html" title=" " alt="" coords="1315,109,1382,135"/>
-<area shape="poly" title=" " alt="" coords="1351,61,1351,93,1346,93,1346,61"/>
-<area shape="rect" title=" " alt="" coords="796,271,853,297"/>
-<area shape="poly" title=" " alt="" coords="1315,136,869,272,867,267,1314,131"/>
-<area shape="rect" title=" " alt="" coords="1617,190,1680,216"/>
-<area shape="poly" title=" " alt="" coords="1383,127,1480,149,1598,180,1605,182,1603,187,1597,185,1479,154,1382,133"/>
-<area shape="rect" title=" " alt="" coords="1704,190,1766,216"/>
-<area shape="poly" title=" " alt="" coords="1383,124,1520,142,1607,158,1693,180,1697,181,1696,186,1692,185,1605,163,1519,147,1382,129"/>
-<area shape="rect" title=" " alt="" coords="418,434,492,459"/>
-<area shape="poly" title=" " alt="" coords="1314,125,1118,125,836,130,695,137,572,148,479,164,449,174,432,185,414,211,405,241,402,273,406,306,423,369,444,419,439,421,418,371,400,307,397,273,399,240,409,208,428,181,447,169,478,159,571,143,695,132,836,125,1118,119,1314,120"/>
-<area shape="rect" title=" " alt="" coords="1056,352,1124,378"/>
-<area shape="poly" title=" " alt="" coords="1314,127,1212,131,1076,141,943,158,890,170,851,185,823,202,803,220,789,242,776,272,764,314,764,326,767,334,773,338,783,340,813,338,856,331,910,326,973,328,1045,342,1051,344,1049,349,1044,348,972,333,910,332,856,336,814,343,783,345,771,343,763,337,759,327,759,313,771,270,784,239,799,216,819,198,849,180,888,165,942,153,1075,136,1211,126,1314,121"/>
-<area shape="rect" title=" " alt="" coords="1790,190,1854,216"/>
-<area shape="poly" title=" " alt="" coords="1383,122,1554,138,1666,155,1778,180,1784,182,1782,187,1777,185,1665,160,1553,143,1382,127"/>
-<area shape="rect" title=" " alt="" coords="1148,352,1208,378"/>
-<area shape="poly" title=" " alt="" coords="1315,129,1193,144,1031,172,950,192,878,215,822,242,801,257,787,273,782,284,786,295,812,313,851,324,899,330,951,332,1057,334,1102,336,1137,342,1141,344,1140,349,1136,348,1101,342,1057,339,951,338,898,335,850,329,810,318,782,299,776,284,782,270,797,253,819,238,876,210,949,187,1030,167,1192,139,1314,124"/>
-<area shape="rect" title=" " alt="" coords="1611,352,1675,378"/>
-<area shape="poly" title=" " alt="" coords="1383,127,1461,146,1507,161,1551,180,1567,191,1578,202,1589,212,1605,221,1645,230,1698,233,1823,231,1886,232,1944,237,1992,248,2010,257,2025,270,2031,284,2025,299,2002,316,1967,331,1876,350,1775,361,1690,366,1690,360,1775,356,1875,345,1965,325,1999,312,2021,295,2026,284,2021,273,2008,262,1990,253,1943,242,1886,237,1823,237,1698,238,1644,235,1603,226,1586,216,1575,206,1564,195,1548,185,1505,166,1460,151,1382,132"/>
-<area shape="rect" title=" " alt="" coords="1523,352,1587,378"/>
-<area shape="poly" title=" " alt="" coords="1383,132,1440,152,1502,180,1531,202,1544,212,1561,221,1604,230,1659,232,1791,230,1858,230,1918,235,1968,247,1988,257,2004,270,2010,284,2004,299,1990,311,1972,320,1926,332,1871,338,1811,340,1690,340,1639,342,1600,348,1594,349,1593,344,1598,342,1639,336,1690,334,1810,335,1871,333,1925,327,1970,315,1987,306,2000,295,2005,284,2000,273,1985,261,1967,252,1918,240,1857,236,1791,235,1659,238,1603,235,1559,226,1541,217,1528,207,1499,185,1438,157,1382,137"/>
-<area shape="rect" title=" " alt="" coords="1816,271,1899,297"/>
-<area shape="poly" title=" " alt="" coords="1362,133,1411,182,1439,206,1460,221,1507,240,1549,252,1587,257,1624,259,1703,260,1802,268,1801,274,1702,265,1624,265,1586,263,1548,257,1506,245,1458,226,1435,211,1408,186,1358,137"/>
-<area shape="rect" title=" " alt="" coords="1878,190,1936,216"/>
-<area shape="poly" title=" " alt="" coords="1382,121,1468,124,1589,132,1728,150,1798,163,1866,180,1871,182,1870,187,1865,185,1797,169,1727,155,1589,138,1468,129,1382,126"/>
-<area shape="rect" title=" " alt="" coords="1923,271,1990,297"/>
-<area shape="poly" title=" " alt="" coords="1373,133,1455,180,1482,203,1494,212,1511,221,1567,240,1616,251,1661,256,1704,257,1794,257,1847,260,1908,268,1907,274,1846,266,1794,263,1704,263,1660,261,1615,256,1566,245,1509,226,1491,217,1479,207,1452,185,1370,138"/>
-<area shape="rect" title=" " alt="" coords="5,352,81,378"/>
-<area shape="poly" title=" " alt="" coords="1315,126,1042,130,631,140,250,158,121,170,82,177,63,185,50,200,41,219,33,260,34,302,39,337,34,338,28,302,28,260,36,217,46,198,60,181,81,172,120,165,249,152,631,135,1042,125,1315,121"/>
-<area shape="rect" href="includes_2config_8h.html" title=" " alt="" coords="180,352,247,378"/>
-<area shape="poly" title=" " alt="" coords="1314,126,1045,130,641,139,439,147,265,157,140,170,101,177,83,185,72,204,71,225,79,247,94,268,137,309,182,342,179,346,133,314,90,272,74,249,66,226,67,203,80,181,100,172,139,164,265,152,439,142,640,134,1045,124,1314,121"/>
-<area shape="rect" href="includes_2debug_8h.html" title=" " alt="" coords="93,190,161,216"/>
-<area shape="poly" title=" " alt="" coords="1314,126,1096,129,765,137,424,155,281,168,174,185,167,187,166,182,173,180,280,163,423,150,765,132,1096,123,1314,121"/>
-<area shape="rect" href="types_8h.html" title=" " alt="" coords="219,271,283,297"/>
-<area shape="poly" title=" " alt="" coords="1314,125,1131,125,860,131,717,138,584,149,470,164,387,185,280,264,277,260,385,180,469,159,583,143,717,132,859,125,1130,120,1314,120"/>
-<area shape="rect" href="audio__types_8h.html" title=" " alt="" coords="492,345,615,386"/>
-<area shape="poly" title=" " alt="" coords="1314,127,958,145,766,162,697,173,659,185,624,216,597,254,578,295,565,331,560,329,573,293,593,252,620,212,656,180,696,168,765,157,957,139,1314,122"/>
-<area shape="rect" href="error__string_8h.html" title=" " alt="" coords="1960,190,2057,216"/>
-<area shape="poly" title=" " alt="" coords="1383,121,1480,126,1621,135,1784,153,1949,180,1960,183,1959,188,1948,185,1783,158,1620,141,1480,131,1382,127"/>
-<area shape="rect" href="ft__debug_8h.html" title=" " alt="" coords="1307,190,1390,216"/>
-<area shape="poly" title=" " alt="" coords="1351,135,1351,174,1346,174,1346,135"/>
-<area shape="rect" href="keycodes_8h.html" title=" " alt="" coords="2082,190,2170,216"/>
-<area shape="poly" title=" " alt="" coords="1383,120,1497,122,1668,130,1867,148,1970,162,2070,180,2081,183,2080,188,2069,185,1969,167,1867,153,1667,135,1497,128,1383,126"/>
-<area shape="rect" href="platform_8h.html" title=" " alt="" coords="2162,271,2241,297"/>
-<area shape="poly" title=" " alt="" coords="1382,121,1561,123,1815,130,1941,138,2052,148,2137,162,2165,171,2183,181,2196,197,2204,217,2207,255,2202,256,2198,218,2192,200,2180,185,2163,176,2135,167,2052,153,1941,143,1815,136,1561,128,1382,126"/>
-<area shape="rect" href="libft_8h.html" title=" " alt="" coords="616,271,670,297"/>
-<area shape="poly" title=" " alt="" coords="1314,127,977,145,796,162,732,173,696,185,680,200,668,218,652,257,647,255,663,216,676,196,694,180,731,168,795,157,976,140,1314,122"/>
-<area shape="rect" href="player__move_8h.html" title=" " alt="" coords="185,183,317,223"/>
-<area shape="poly" title=" " alt="" coords="1314,126,1160,128,919,135,631,153,482,167,335,185,333,186,332,180,335,180,481,162,630,148,919,130,1160,122,1314,120"/>
-<area shape="rect" href="audio_8h.html" title=" " alt="" coords="441,190,576,216"/>
-<area shape="poly" title=" " alt="" coords="1314,127,1018,142,808,159,594,185,572,189,572,184,593,180,807,154,1017,137,1314,121"/>
-<area shape="rect" title=" " alt="" coords="2244,190,2388,216"/>
-<area shape="poly" title=" " alt="" coords="1382,121,1518,125,1726,135,1973,152,2226,180,2251,184,2250,189,2225,185,1973,157,1726,140,1518,130,1382,126"/>
-<area shape="poly" title=" " alt="" coords="147,214,221,261,218,265,144,219"/>
-<area shape="poly" title=" " alt="" coords="268,295,430,422,426,426,265,300"/>
-<area shape="poly" title=" " alt="" coords="220,300,90,349,88,344,218,295"/>
-<area shape="poly" title=" " alt="" coords="248,299,228,340,223,337,243,296"/>
-<area shape="poly" title=" " alt="" coords="284,291,478,342,476,347,283,296"/>
-<area shape="poly" title=" " alt="" coords="531,388,484,426,480,421,528,384"/>
-<area shape="rect" href="al_8h.html" title=" " alt="" coords="518,434,581,459"/>
-<area shape="poly" title=" " alt="" coords="555,386,554,418,548,418,550,386"/>
-<area shape="rect" href="alc_8h.html" title=" " alt="" coords="604,434,674,459"/>
-<area shape="poly" title=" " alt="" coords="577,384,617,421,613,425,573,388"/>
-<area shape="poly" title=" " alt="" coords="1307,211,1121,232,997,250,869,274,868,269,997,245,1120,227,1306,206"/>
-<area shape="poly" title=" " alt="" coords="1384,214,1405,221,1521,250,1636,280,1679,298,1695,309,1707,321,1713,335,1712,351,1704,369,1689,388,1669,396,1630,403,1506,414,1138,427,750,432,508,437,507,432,750,427,1138,421,1506,409,1630,398,1667,391,1685,384,1700,366,1707,350,1707,336,1702,324,1692,313,1677,303,1634,285,1520,255,1404,226,1382,219"/>
-<area shape="poly" title=" " alt="" coords="1336,218,1288,256,1226,299,1132,348,1130,343,1223,295,1285,252,1332,214"/>
-<area shape="poly" title=" " alt="" coords="1343,218,1316,255,1277,299,1245,325,1213,347,1210,342,1242,321,1273,295,1311,252,1339,215"/>
-<area shape="poly" title=" " alt="" coords="1383,214,1459,242,1522,269,1576,305,1620,340,1617,345,1573,309,1519,274,1457,247,1382,219"/>
-<area shape="poly" title=" " alt="" coords="1388,214,1439,236,1491,269,1522,303,1544,338,1540,341,1518,306,1488,273,1437,241,1386,219"/>
-<area shape="poly" title=" " alt="" coords="1384,214,1409,221,1517,240,1603,248,1690,254,1802,268,1801,274,1690,260,1602,253,1516,245,1408,226,1382,219"/>
-<area shape="poly" title=" " alt="" coords="1390,209,1459,221,1584,235,1682,242,1781,250,1908,268,1907,274,1781,255,1682,247,1583,240,1459,226,1389,215"/>
-<area shape="rect" title=" " alt="" coords="964,352,1032,378"/>
-<area shape="poly" title=" " alt="" coords="1327,219,1226,274,1181,299,1113,325,1044,348,1041,349,1039,344,1042,342,1111,320,1179,295,1223,269,1324,214"/>
-<area shape="rect" title=" " alt="" coords="1713,271,1792,297"/>
-<area shape="poly" title=" " alt="" coords="1384,214,1409,221,1488,238,1551,247,1694,269,1698,269,1697,275,1693,274,1550,253,1487,243,1408,226,1383,219"/>
-<area shape="rect" title=" " alt="" coords="1324,352,1413,378"/>
-<area shape="poly" title=" " alt="" coords="1382,214,1419,236,1436,251,1449,270,1453,292,1444,313,1427,331,1407,346,1403,342,1423,327,1440,310,1448,292,1445,272,1432,255,1416,240,1379,219"/>
-<area shape="rect" title=" " alt="" coords="877,271,958,297"/>
-<area shape="poly" title=" " alt="" coords="1307,214,974,273,973,268,1306,208"/>
-<area shape="rect" title=" " alt="" coords="1438,352,1499,378"/>
-<area shape="poly" title=" " alt="" coords="1391,214,1434,235,1454,250,1469,270,1476,287,1479,304,1477,338,1472,338,1474,305,1471,288,1465,273,1450,254,1431,239,1389,218"/>
-<area shape="rect" title=" " alt="" coords="982,271,1048,297"/>
-<area shape="poly" title=" " alt="" coords="1307,216,1064,273,1063,268,1306,211"/>
-<area shape="rect" title=" " alt="" coords="1072,271,1168,297"/>
-<area shape="poly" title=" " alt="" coords="1314,219,1171,268,1169,263,1312,214"/>
-<area shape="rect" href="ft__snprintf_8h.html" title=" " alt="" coords="1344,271,1435,297"/>
-<area shape="poly" title=" " alt="" coords="1357,215,1379,256,1374,258,1352,217"/>
-<area shape="poly" title=" " alt="" coords="1345,296,1248,317,1136,348,1131,349,1129,344,1134,342,1246,312,1343,291"/>
-<area shape="poly" title=" " alt="" coords="1353,300,1220,347,1218,348,1215,344,1218,343,1351,295"/>
-<area shape="poly" title=" " alt="" coords="1436,294,1513,315,1600,342,1604,344,1602,349,1598,348,1512,320,1434,299"/>
-<area shape="poly" title=" " alt="" coords="1416,295,1517,343,1515,348,1414,300"/>
-<area shape="poly" title=" " alt="" coords="1344,293,1208,311,1126,327,1044,348,1038,349,1037,344,1042,342,1125,322,1208,306,1344,287"/>
-<area shape="poly" title=" " alt="" coords="1389,298,1378,338,1373,337,1384,297"/>
-<area shape="poly" title=" " alt="" coords="1403,296,1448,340,1444,343,1400,299"/>
-<area shape="rect" title=" " alt="" coords="1232,352,1300,378"/>
-<area shape="poly" title=" " alt="" coords="1372,300,1299,346,1296,342,1369,295"/>
-<area shape="poly" title=" " alt="" coords="2139,214,2181,258,2177,262,2135,218"/>
-<area shape="poly" title=" " alt="" coords="671,290,689,294,789,309,868,314,946,321,1045,342,1051,344,1049,349,1044,348,945,327,867,319,788,314,688,300,670,296"/>
-<area shape="poly" title=" " alt="" coords="671,290,689,294,949,351,948,356,688,300,670,295"/>
-<area shape="rect" href="t__spec_8h.html" title=" " alt="" coords="639,352,711,378"/>
-<area shape="poly" title=" " alt="" coords="650,296,667,337,662,339,645,298"/>
-<area shape="poly" title=" " alt="" coords="254,224,254,256,248,256,248,224"/>
-<area shape="poly" title=" " alt="" coords="508,217,464,419,458,418,503,215"/>
-<area shape="poly" title=" " alt="" coords="514,216,547,329,541,331,509,217"/>
-<area shape="poly" title=" " alt="" coords="530,214,611,261,608,265,527,219"/>
+<div class="center"><img src="audio__device__manager_8c__incl.png" border="0" usemap="#abak_2audio_2audio__device__manager_8c" alt=""/></div>
+<map name="abak_2audio_2audio__device__manager_8c" id="abak_2audio_2audio__device__manager_8c">
+<area shape="rect" title=" " alt="" coords="1768,5,1926,46"/>
+<area shape="rect" href="cub3d_8h.html" title=" " alt="" coords="1813,94,1881,120"/>
+<area shape="poly" title=" " alt="" coords="1850,46,1850,78,1844,78,1844,46"/>
+<area shape="rect" title=" " alt="" coords="1725,338,1782,363"/>
+<area shape="poly" title=" " alt="" coords="1845,121,1766,324,1761,322,1840,119"/>
+<area shape="rect" title=" " alt="" coords="2155,175,2219,201"/>
+<area shape="poly" title=" " alt="" coords="1882,111,1996,131,2137,165,2144,167,2142,172,2136,170,1995,137,1881,116"/>
+<area shape="rect" title=" " alt="" coords="2243,175,2304,201"/>
+<area shape="poly" title=" " alt="" coords="1881,108,2035,124,2133,141,2232,165,2237,167,2235,172,2230,170,2132,146,2034,130,1881,113"/>
+<area shape="rect" title=" " alt="" coords="411,419,486,444"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1581,116,1235,127,903,144,782,156,712,170,668,191,628,219,590,251,557,285,501,353,465,407,461,404,497,350,553,282,587,247,625,215,666,187,710,165,781,151,902,139,1234,121,1580,111,1813,106"/>
+<area shape="rect" title=" " alt="" coords="738,419,806,444"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1626,112,1348,120,1201,127,1064,138,946,152,858,170,766,195,693,220,661,237,632,260,604,290,577,331,571,351,576,368,590,382,611,394,666,412,723,422,722,428,665,417,609,399,587,386,571,370,566,351,573,329,600,287,628,256,658,232,690,215,764,190,857,165,945,147,1063,132,1201,122,1348,115,1626,107,1813,105"/>
+<area shape="rect" title=" " alt="" coords="2328,175,2392,201"/>
+<area shape="poly" title=" " alt="" coords="1881,107,1960,111,2069,121,2193,138,2317,165,2323,167,2321,172,2316,170,2192,143,2068,126,1960,116,1881,112"/>
+<area shape="rect" title=" " alt="" coords="1674,419,1734,444"/>
+<area shape="poly" title=" " alt="" coords="1881,109,1997,128,2052,144,2074,154,2088,166,2106,193,2120,219,2128,244,2131,270,2129,296,2121,321,2107,347,2088,373,2064,390,2029,403,1985,414,1936,421,1835,430,1750,433,1750,427,1835,425,1936,416,1984,408,2027,398,2061,385,2084,369,2103,344,2116,319,2123,295,2126,270,2123,246,2115,221,2102,195,2084,169,2071,159,2051,149,1996,133,1881,114"/>
+<area shape="rect" title=" " alt="" coords="1345,419,1408,444"/>
+<area shape="poly" title=" " alt="" coords="1865,118,1917,162,1948,193,1976,228,1999,264,2012,302,2014,320,2012,338,2005,356,1993,373,1968,381,1914,390,1753,406,1424,430,1423,425,1753,401,1914,385,1966,376,1989,369,2000,353,2007,337,2009,320,2007,303,1995,267,1972,231,1944,197,1913,166,1861,122"/>
+<area shape="rect" title=" " alt="" coords="1586,419,1650,444"/>
+<area shape="poly" title=" " alt="" coords="1882,105,1919,108,1962,118,2004,136,2022,149,2037,166,2068,219,2077,245,2080,271,2078,296,2070,322,2057,347,2037,373,2009,392,1970,404,1922,411,1868,415,1758,417,1665,421,1665,416,1758,411,1868,409,1921,406,1969,399,2007,387,2033,369,2052,344,2065,320,2073,295,2075,271,2072,247,2063,222,2033,169,2018,153,2001,141,1961,123,1918,114,1881,110"/>
+<area shape="rect" title=" " alt="" coords="1806,338,1888,363"/>
+<area shape="poly" title=" " alt="" coords="1850,120,1850,322,1844,322,1844,120"/>
+<area shape="rect" title=" " alt="" coords="2417,175,2474,201"/>
+<area shape="poly" title=" " alt="" coords="1881,105,1973,107,2104,115,2254,133,2331,147,2405,165,2410,167,2408,172,2404,170,2330,152,2253,139,2103,121,1973,113,1881,111"/>
+<area shape="rect" title=" " alt="" coords="1912,338,1979,363"/>
+<area shape="poly" title=" " alt="" coords="1854,119,1937,322,1933,324,1849,121"/>
+<area shape="rect" title=" " alt="" coords="5,338,81,363"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1447,111,873,117,583,124,332,135,149,150,93,159,66,170,53,185,44,204,34,245,34,286,39,322,34,322,29,287,29,244,39,202,48,182,63,165,92,154,148,145,332,130,583,119,873,112,1447,106,1813,105"/>
+<area shape="rect" href="config_8h.html" title=" " alt="" coords="329,338,397,363"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1517,116,1068,127,648,144,505,156,461,163,439,170,422,185,408,202,387,244,374,286,368,322,363,321,369,285,382,242,403,200,418,181,436,165,460,158,504,151,647,139,1068,121,1517,111,1813,106"/>
+<area shape="rect" href="includes_2debug_8h.html" title=" " alt="" coords="301,175,369,201"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1550,112,1135,119,913,127,704,137,523,152,387,170,378,173,377,167,387,165,522,146,703,132,913,121,1135,114,1550,107,1813,105"/>
+<area shape="rect" href="types_8h.html" title=" " alt="" coords="232,256,296,282"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1489,114,990,123,740,130,522,140,364,154,315,161,291,170,279,184,271,203,266,241,260,240,266,201,274,182,288,165,314,156,363,148,522,135,739,125,990,117,1489,108,1813,106"/>
+<area shape="rect" href="audio__types_8h.html" title=" " alt="" coords="132,330,255,371"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1450,110,882,116,595,123,347,134,167,149,112,159,86,170,75,187,72,206,77,225,87,246,120,285,157,318,153,322,116,289,83,249,72,227,67,206,70,185,83,166,111,154,166,144,347,128,595,117,882,111,1450,105,1813,105"/>
+<area shape="rect" href="error__string_8h.html" title=" " alt="" coords="2498,175,2596,201"/>
+<area shape="poly" title=" " alt="" coords="1881,106,1984,110,2135,119,2310,137,2488,165,2499,168,2498,173,2486,170,2309,142,2134,124,1984,115,1881,111"/>
+<area shape="rect" href="ft__debug_8h.html" title=" " alt="" coords="1310,256,1392,282"/>
+<area shape="poly" title=" " alt="" coords="1814,122,1404,254,1402,249,1812,117"/>
+<area shape="rect" href="keycodes_8h.html" title=" " alt="" coords="2671,175,2759,201"/>
+<area shape="poly" title=" " alt="" coords="1881,105,2007,107,2198,115,2423,133,2539,147,2653,165,2666,168,2665,173,2652,170,2539,152,2423,138,2198,120,2007,112,1881,111"/>
+<area shape="rect" href="platform_8h.html" title=" " alt="" coords="2634,256,2713,282"/>
+<area shape="poly" title=" " alt="" coords="1881,106,2045,112,2274,123,2488,141,2565,152,2610,165,2629,181,2645,201,2667,241,2662,243,2641,204,2626,185,2607,170,2564,157,2487,146,2273,128,2045,117,1881,112"/>
+<area shape="rect" href="libft_8h.html" title=" " alt="" coords="822,256,875,282"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1612,113,1321,121,1175,128,1046,138,948,152,914,161,894,170,879,185,868,203,855,242,850,240,863,201,875,181,891,165,913,156,947,147,1046,133,1175,123,1321,115,1612,108,1813,106"/>
+<area shape="rect" href="player__move_8h.html" title=" " alt="" coords="96,168,227,208"/>
+<area shape="poly" title=" " alt="" coords="1813,111,1528,116,1073,126,597,144,396,156,246,170,243,171,243,165,245,165,396,151,597,139,1073,121,1528,110,1813,106"/>
+<area shape="rect" href="audio_8h.html" title=" " alt="" coords="904,175,1038,201"/>
+<area shape="poly" title=" " alt="" coords="1813,114,1054,182,1054,177,1813,109"/>
+<area shape="rect" title=" " alt="" coords="2783,175,2927,201"/>
+<area shape="poly" title=" " alt="" coords="1881,106,2023,109,2243,117,2504,135,2639,148,2771,165,2793,169,2792,174,2771,170,2638,154,2503,140,2242,123,2023,114,1881,111"/>
+<area shape="poly" title=" " alt="" coords="326,203,287,246,283,243,322,199"/>
+<area shape="poly" title=" " alt="" coords="270,282,288,324,302,348,319,369,357,395,398,413,395,418,354,400,316,373,297,351,283,326,265,284"/>
+<area shape="poly" title=" " alt="" coords="233,285,92,334,91,329,231,280"/>
+<area shape="poly" title=" " alt="" coords="281,280,338,326,335,330,278,285"/>
+<area shape="poly" title=" " alt="" coords="256,284,223,320,219,317,252,281"/>
+<area shape="poly" title=" " alt="" coords="257,368,397,412,396,417,255,373"/>
+<area shape="rect" href="al_8h.html" title=" " alt="" coords="117,419,180,444"/>
+<area shape="poly" title=" " alt="" coords="185,372,165,406,161,404,180,370"/>
+<area shape="rect" href="alc_8h.html" title=" " alt="" coords="203,419,272,444"/>
+<area shape="poly" title=" " alt="" coords="207,370,226,404,221,406,202,372"/>
+<area shape="poly" title=" " alt="" coords="1393,272,1533,291,1620,307,1706,327,1713,329,1711,334,1705,333,1619,312,1532,296,1392,277"/>
+<area shape="poly" title=" " alt="" coords="1310,276,1102,294,966,311,829,333,501,419,500,414,828,327,965,305,1102,289,1309,271"/>
+<area shape="poly" title=" " alt="" coords="1310,276,1094,295,978,311,931,321,896,332,866,348,839,368,795,409,791,405,835,364,863,344,894,328,929,316,977,306,1093,289,1309,270"/>
+<area shape="poly" title=" " alt="" coords="1393,267,1445,270,1509,279,1576,297,1608,311,1638,328,1657,344,1673,364,1696,403,1691,406,1669,367,1653,348,1635,332,1605,315,1574,302,1508,284,1445,275,1392,272"/>
+<area shape="poly" title=" " alt="" coords="1356,282,1375,403,1369,403,1350,283"/>
+<area shape="poly" title=" " alt="" coords="1393,272,1451,279,1516,290,1574,306,1596,316,1612,328,1622,346,1627,366,1626,404,1621,404,1622,366,1617,348,1608,332,1594,321,1572,311,1515,295,1450,284,1392,277"/>
+<area shape="poly" title=" " alt="" coords="1393,270,1569,288,1682,304,1796,327,1804,330,1802,335,1794,333,1681,309,1569,293,1392,276"/>
+<area shape="poly" title=" " alt="" coords="1393,268,1485,272,1612,281,1756,298,1901,327,1907,329,1906,334,1900,333,1756,304,1612,286,1485,277,1393,274"/>
+<area shape="rect" title=" " alt="" coords="860,419,928,444"/>
+<area shape="poly" title=" " alt="" coords="1309,273,1217,276,1103,285,996,303,954,316,926,332,913,347,905,365,897,403,892,402,900,364,909,344,923,328,952,311,995,298,1102,280,1217,271,1309,268"/>
+<area shape="rect" title=" " alt="" coords="1414,338,1493,363"/>
+<area shape="poly" title=" " alt="" coords="1368,280,1427,326,1424,330,1365,285"/>
+<area shape="rect" title=" " alt="" coords="1066,419,1156,444"/>
+<area shape="poly" title=" " alt="" coords="1341,284,1251,373,1208,397,1165,415,1163,410,1206,392,1248,369,1337,281"/>
+<area shape="rect" title=" " alt="" coords="1517,338,1598,363"/>
+<area shape="poly" title=" " alt="" coords="1384,280,1513,329,1511,334,1382,285"/>
+<area shape="rect" title=" " alt="" coords="1232,419,1294,444"/>
+<area shape="poly" title=" " alt="" coords="1347,284,1279,406,1275,404,1342,281"/>
+<area shape="rect" title=" " alt="" coords="1051,338,1118,363"/>
+<area shape="poly" title=" " alt="" coords="1310,283,1226,304,1130,333,1127,334,1125,329,1129,327,1225,298,1309,277"/>
+<area shape="rect" title=" " alt="" coords="1142,338,1238,363"/>
+<area shape="poly" title=" " alt="" coords="1327,285,1229,333,1227,328,1325,280"/>
+<area shape="rect" href="ft__snprintf_8h.html" title=" " alt="" coords="936,338,1027,363"/>
+<area shape="poly" title=" " alt="" coords="1310,279,1188,300,1040,333,1031,335,1029,330,1038,327,1187,295,1309,274"/>
+<area shape="poly" title=" " alt="" coords="950,366,820,415,818,410,948,361"/>
+<area shape="poly" title=" " alt="" coords="1014,361,1040,368,1132,384,1210,392,1347,395,1484,397,1565,403,1659,416,1658,421,1564,409,1484,402,1347,401,1210,397,1131,389,1038,373,1013,366"/>
+<area shape="poly" title=" " alt="" coords="1016,361,1040,368,1330,420,1329,425,1038,373,1015,366"/>
+<area shape="poly" title=" " alt="" coords="1015,361,1040,368,1148,385,1298,401,1570,424,1569,429,1297,406,1147,390,1038,373,1013,366"/>
+<area shape="poly" title=" " alt="" coords="970,366,920,410,917,406,967,362"/>
+<area shape="poly" title=" " alt="" coords="1003,361,1080,408,1077,413,1000,366"/>
+<area shape="poly" title=" " alt="" coords="1018,361,1040,368,1218,416,1217,421,1038,373,1016,366"/>
+<area shape="rect" title=" " alt="" coords="952,419,1020,444"/>
+<area shape="poly" title=" " alt="" coords="985,363,987,403,982,403,980,364"/>
+<area shape="poly" title=" " alt="" coords="2711,202,2690,243,2685,241,2706,200"/>
+<area shape="poly" title=" " alt="" coords="828,285,803,304,781,331,772,368,771,404,766,403,766,367,777,329,799,300,825,280"/>
+<area shape="poly" title=" " alt="" coords="854,282,889,403,884,404,849,283"/>
+<area shape="rect" href="t__spec_8h.html" title=" " alt="" coords="587,338,659,363"/>
+<area shape="poly" title=" " alt="" coords="822,282,673,335,671,330,820,277"/>
+<area shape="poly" title=" " alt="" coords="189,207,238,244,235,249,185,211"/>
+<area shape="poly" title=" " alt="" coords="922,204,852,223,764,251,669,288,576,332,519,371,474,410,470,406,516,367,574,328,666,283,762,246,850,218,921,199"/>
+<area shape="poly" title=" " alt="" coords="904,200,737,224,540,259,396,293,271,328,270,323,395,288,538,254,737,218,903,195"/>
+<area shape="poly" title=" " alt="" coords="1030,199,1295,254,1294,259,1029,204"/>
+<area shape="poly" title=" " alt="" coords="974,201,983,322,977,322,969,202"/>
+<area shape="poly" title=" " alt="" coords="954,204,881,250,878,246,951,199"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -247,137 +249,138 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">   32</span>        ret = <a class="code hl_function" href="#a7ee827b760db51b6a741a8386c47bade">init_with_best_device</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>);</div>
 <div class="line"><span class="lineno">   33</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (action == 1)</div>
 <div class="line"><span class="lineno">   34</span>    {</div>
-<div class="line"><span class="lineno">   35</span>        <a class="code hl_function" href="cub3d_8h.html#a99818ddece3216b592a7cac79a7404d7">game_print_audio_routing_info</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>);</div>
+<div class="line"><span class="lineno">   35</span>        <a class="code hl_function" href="audio__routing_8c.html#a99818ddece3216b592a7cac79a7404d7">game_print_audio_routing_info</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>);</div>
 <div class="line"><span class="lineno">   36</span>        ret = 1;</div>
 <div class="line"><span class="lineno">   37</span>    }</div>
 <div class="line"><span class="lineno">   38</span>    <span class="keywordflow">return</span> (ret);</div>
 <div class="line"><span class="lineno">   39</span>}</div>
 <div class="ttc" id="aaudio__device__manager_8c_html_a7ee827b760db51b6a741a8386c47bade"><div class="ttname"><a href="#a7ee827b760db51b6a741a8386c47bade">init_with_best_device</a></div><div class="ttdeci">static int init_with_best_device(t_data *data)</div><div class="ttdef"><b>Definition</b> audio_device_manager.c:73</div></div>
+<div class="ttc" id="aaudio__routing_8c_html_a99818ddece3216b592a7cac79a7404d7"><div class="ttname"><a href="audio__routing_8c.html#a99818ddece3216b592a7cac79a7404d7">game_print_audio_routing_info</a></div><div class="ttdeci">void game_print_audio_routing_info(t_data *data)</div><div class="ttdef"><b>Definition</b> audio_routing.c:18</div></div>
 <div class="ttc" id="abuffer_8cpp_html_a83f1c432d4cf38e9005f93d38759690b"><div class="ttname"><a href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a></div><div class="ttdeci">AL_API ALuint ALenum const ALvoid * data</div><div class="ttdef"><b>Definition</b> buffer.cpp:744</div></div>
-<div class="ttc" id="acub3d_8h_html_a99818ddece3216b592a7cac79a7404d7"><div class="ttname"><a href="cub3d_8h.html#a99818ddece3216b592a7cac79a7404d7">game_print_audio_routing_info</a></div><div class="ttdeci">void game_print_audio_routing_info(t_data *data)</div><div class="ttdef"><b>Definition</b> audio_routing.c:18</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="audio__device__manager_8c_a76af6aac8ec3d70370520a4695dd623d_cgraph.png" border="0" usemap="#aaudio__device__manager_8c_a76af6aac8ec3d70370520a4695dd623d_cgraph" alt=""/></div>
 <map name="aaudio__device__manager_8c_a76af6aac8ec3d70370520a4695dd623d_cgraph" id="aaudio__device__manager_8c_a76af6aac8ec3d70370520a4695dd623d_cgraph">
-<area shape="rect" title=" " alt="" coords="5,637,195,663"/>
-<area shape="rect" href="audio__routing_8c.html#a99818ddece3216b592a7cac79a7404d7" title=" " alt="" coords="243,691,440,716"/>
-<area shape="poly" title=" " alt="" coords="162,661,265,684,264,689,161,666"/>
-<area shape="rect" href="audio__device__manager_8c.html#a7ee827b760db51b6a741a8386c47bade" title=" " alt="" coords="268,557,414,583"/>
-<area shape="poly" title=" " alt="" coords="140,634,285,586,287,591,142,639"/>
-<area shape="rect" href="alc_2alc_8cpp.html#ad954f1fed1fbab2fdefc18686fb9f834" title=" " alt="" coords="930,597,1023,623"/>
-<area shape="poly" title=" " alt="" coords="434,687,914,617,915,622,434,693"/>
-<area shape="rect" href="audio__routing_8c.html#a796a8cbee8fa3adb6b252c8fde1161b4" title=" " alt="" coords="511,716,600,742"/>
-<area shape="poly" title=" " alt="" coords="441,713,496,719,495,724,440,718"/>
-<area shape="rect" href="audio__routing_8c.html#ac4524cbb0d9ed4a1c8a27678502365d1" title=" " alt="" coords="504,775,607,800"/>
-<area shape="poly" title=" " alt="" coords="378,715,508,766,506,771,376,719"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a569ca9982ba0cd55f66b823075021975" title=" " alt="" coords="1370,452,1457,478"/>
-<area shape="poly" title=" " alt="" coords="1023,610,1076,608,1138,601,1203,584,1234,572,1263,556,1279,540,1286,523,1294,504,1311,487,1332,476,1355,468,1356,474,1334,480,1314,491,1298,507,1291,525,1283,543,1266,560,1236,577,1205,589,1139,606,1076,613,1023,615"/>
-<area shape="rect" href="al_8h.html#aa9fa3df6d32d05540286c52f389a5078" title=" " alt="" coords="716,793,803,819"/>
-<area shape="poly" title=" " alt="" coords="607,790,701,798,701,803,607,795"/>
-<area shape="rect" href="error_8cpp.html#a588025332cea96721c76df9fd3d31890" title=" " alt="" coords="936,984,1016,1010"/>
-<area shape="poly" title=" " alt="" coords="374,581,485,632,625,701,648,715,672,728,722,742,764,746,804,754,826,763,849,779,878,812,911,864,965,969,960,971,906,867,874,816,846,783,823,768,803,759,763,751,721,747,670,733,646,720,622,706,482,637,371,586"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a0220b5ac255488d6932de213ae9bfc4f" title=" " alt="" coords="518,420,594,446"/>
-<area shape="poly" title=" " alt="" coords="362,555,520,452,523,456,365,559"/>
-<area shape="rect" href="audio__device__manager_8c.html#ae58e7edc7c0c9c80454febd120338cee" title=" " alt="" coords="488,550,623,590"/>
-<area shape="poly" title=" " alt="" coords="415,568,472,568,472,573,415,573"/>
-<area shape="rect" href="audio__device__manager_8c.html#a35b5cc2d84b06e8a62f4d33112683c14" title=" " alt="" coords="681,491,838,516"/>
-<area shape="poly" title=" " alt="" coords="398,554,488,536,666,511,666,516,488,541,399,559"/>
-<area shape="rect" href="error_8cpp.html#a38ca9a19c048f66bc13082c8654d022d" title=" " alt="" coords="1127,1108,1242,1134"/>
-<area shape="poly" title=" " alt="" coords="993,1008,1041,1050,1072,1074,1106,1094,1117,1100,1115,1104,1104,1099,1069,1078,1037,1054,989,1012"/>
-<area shape="rect" href="alconfig_8cpp.html#a79b0da81e4f94fcae17883a4b294d471" title=" " alt="" coords="1130,1059,1239,1084"/>
-<area shape="poly" title=" " alt="" coords="1010,1008,1106,1045,1124,1051,1122,1056,1104,1050,1008,1013"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a848f7ab3d5a2fa3a081e228caec919c7" title=" " alt="" coords="1130,1009,1239,1035"/>
-<area shape="poly" title=" " alt="" coords="1017,999,1115,1011,1114,1016,1017,1004"/>
-<area shape="rect" href="namespaceal.html#a8fcacc3a998710be3ca4ae012342625c" title=" " alt="" coords="1146,960,1224,986"/>
-<area shape="poly" title=" " alt="" coords="1017,990,1130,976,1130,982,1017,995"/>
-<area shape="rect" href="structALCcontext.html#ab9ff963efa8dc8c5b236212d8527b0fe" title=" " alt="" coords="1312,501,1515,527"/>
-<area shape="poly" title=" " alt="" coords="1238,1011,1263,996,1306,943,1340,882,1366,818,1384,752,1397,688,1404,630,1410,543,1415,543,1409,631,1402,689,1389,753,1371,819,1345,885,1310,946,1266,1000,1241,1016"/>
-<area shape="rect" href="structALCcontext.html#a25c0fbff0b03a6d78aa43a69ff96e58e" title=" " alt="" coords="1563,403,1730,428"/>
-<area shape="poly" title=" " alt="" coords="1481,498,1514,488,1566,462,1612,435,1614,440,1569,467,1516,493,1483,503"/>
-<area shape="poly" title=" " alt="" coords="1150,961,1143,951,1147,942,1161,935,1185,933,1210,936,1223,943,1221,948,1209,941,1185,939,1163,941,1151,945,1148,951,1154,958"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a61b38c9b8d3200e512e52bed773e19ab" title=" " alt="" coords="675,413,844,439"/>
-<area shape="poly" title=" " alt="" coords="594,429,659,427,660,432,594,434"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a7031358f4af0d377edc6a7267a155c02" title="Clean up the audio system and free all resources." alt="" coords="707,104,812,130"/>
-<area shape="poly" title=" " alt="" coords="563,418,739,141,744,144,568,421"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a70bf458428fe91fb7ff64d211a26fcda" title=" " alt="" coords="678,692,841,718"/>
-<area shape="poly" title=" " alt="" coords="569,445,742,678,737,681,565,448"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a2ba7f48deb48a399fdda9ac1f607c35b" title=" " alt="" coords="702,540,817,566"/>
-<area shape="poly" title=" " alt="" coords="571,444,613,485,642,507,673,526,688,533,686,538,670,531,639,512,610,489,567,448"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a481ee0855ad864f9a2506ecedcfefabd" title=" " alt="" coords="671,277,848,303"/>
-<area shape="poly" title=" " alt="" coords="574,417,726,310,729,314,577,422"/>
-<area shape="rect" href="ft__printf_8c.html#aa9dce60b6115aff15d563fb64e7f834b" title=" " alt="" coords="940,548,1012,574"/>
-<area shape="poly" title=" " alt="" coords="790,437,820,454,849,476,864,492,873,507,882,521,897,535,927,548,924,553,894,539,878,525,868,510,860,496,846,480,817,459,787,442"/>
-<area shape="rect" href="max__buffer__setup_8c.html#a96f038528a3978a15e0a7c9e53b748b0" title=" " alt="" coords="914,400,1039,426"/>
-<area shape="poly" title=" " alt="" coords="844,418,898,415,898,420,844,424"/>
-<area shape="rect" href="max__sources__setup_8c.html#a79fadb5023c537e613a3c3445968e4e9" title=" " alt="" coords="907,351,1046,376"/>
-<area shape="poly" title=" " alt="" coords="806,410,914,379,915,384,808,415"/>
-<area shape="rect" href="ft__printf_8c.html#a4de99b9da38b0ef28b9b93ac8f4ed987" title=" " alt="" coords="1145,520,1224,546"/>
-<area shape="poly" title=" " alt="" coords="1013,553,1129,538,1130,543,1013,559"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a6b6190515fddb3156799bda2c86c4044" title="Unload and destroy all audio buffers." alt="" coords="901,55,1052,80"/>
-<area shape="poly" title=" " alt="" coords="812,102,901,82,903,87,813,108"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a4021a0bb499dc746a64300dc61c07c1b" title="Stop and destroy all audio sources." alt="" coords="898,104,1055,130"/>
-<area shape="poly" title=" " alt="" coords="812,114,882,114,882,120,812,120"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#ab87b1102f4c66f003272b4d2fbb0564b" title="Clean up OpenAL context and device." alt="" coords="896,153,1057,179"/>
-<area shape="poly" title=" " alt="" coords="813,126,903,147,901,152,812,131"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#aff5aa6e66a9b42852cde4fd09602621d" title="Reset audio system structure to initial state." alt="" coords="907,5,1046,31"/>
-<area shape="poly" title=" " alt="" coords="780,101,831,71,895,40,910,34,912,39,897,45,834,76,783,106"/>
-<area shape="rect" href="al_8h.html#a11b7f6fc72e6a33d45e38feb41aaa378" title=" " alt="" coords="1129,55,1240,80"/>
-<area shape="poly" title=" " alt="" coords="1052,65,1114,65,1114,70,1052,70"/>
-<area shape="rect" href="al_8h.html#a2f6486887998aa1c5c2bd5abb47fbe34" title=" " alt="" coords="1126,153,1243,179"/>
-<area shape="poly" title=" " alt="" coords="1034,128,1113,147,1112,152,1033,133"/>
-<area shape="rect" href="al_8h.html#a3fd69ee11836e2cd559aa77d75d20122" title=" " alt="" coords="1135,104,1234,130"/>
-<area shape="poly" title=" " alt="" coords="1055,114,1120,114,1120,120,1055,120"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a8823636cbadd5dd3a22b2e621c664d1f" title=" " alt="" coords="1128,369,1241,395"/>
-<area shape="poly" title=" " alt="" coords="1044,177,1059,188,1075,210,1082,231,1084,274,1085,316,1092,336,1107,356,1116,364,1112,368,1103,360,1087,339,1080,317,1078,274,1077,232,1070,212,1055,192,1041,182"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a5aa5df3f82e20a0114eb1337e44c790a" title=" " alt="" coords="1120,419,1250,444"/>
-<area shape="poly" title=" " alt="" coords="1045,177,1059,188,1078,216,1086,244,1087,272,1084,299,1081,326,1081,353,1089,379,1107,406,1109,408,1105,411,1103,409,1084,381,1076,353,1075,326,1078,298,1081,272,1081,245,1073,218,1055,192,1042,182"/>
-<area shape="rect" href="alc_2alc_8cpp.html#ac6983203de9c6e727ecae200c3fb1351" title=" " alt="" coords="1105,320,1264,346"/>
-<area shape="poly" title=" " alt="" coords="1037,177,1058,188,1093,215,1124,246,1169,305,1165,309,1120,250,1090,219,1056,192,1034,182"/>
-<area shape="poly" title=" " alt="" coords="1233,393,1265,404,1368,443,1366,448,1263,409,1231,398"/>
-<area shape="poly" title=" " alt="" coords="1251,438,1355,454,1355,459,1250,444"/>
-<area shape="poly" title=" " alt="" coords="1246,344,1266,355,1282,371,1291,388,1299,404,1314,420,1357,445,1355,449,1311,424,1295,407,1286,390,1278,374,1263,359,1244,349"/>
-<area shape="poly" title=" " alt="" coords="1251,344,1266,355,1280,372,1287,389,1290,424,1294,457,1301,473,1314,488,1317,490,1313,494,1310,492,1296,476,1289,458,1285,424,1282,391,1275,375,1263,359,1248,348"/>
-<area shape="rect" href="classal_1_1intrusive__ptr.html#a0649aa7bb325ac942907e3b795e329d1" title=" " alt="" coords="1354,370,1473,410"/>
-<area shape="poly" title=" " alt="" coords="1240,344,1340,369,1339,374,1238,349"/>
-<area shape="rect" href="structALCcontext.html#ac952b69b6968022c3e2f743a2dcfa326" title=" " alt="" coords="1312,320,1515,346"/>
-<area shape="poly" title=" " alt="" coords="1264,330,1297,330,1297,336,1264,336"/>
-<area shape="poly" title=" " alt="" coords="1475,344,1516,356,1606,393,1603,398,1514,361,1474,349"/>
-<area shape="poly" title=" " alt="" coords="802,689,846,670,870,655,894,640,923,627,925,632,897,645,873,660,849,675,804,694"/>
-<area shape="poly" title=" " alt="" coords="818,716,849,735,870,760,880,783,887,808,898,838,964,969,959,971,893,841,882,810,875,785,865,762,846,739,815,720"/>
-<area shape="poly" title=" " alt="" coords="770,690,820,638,856,608,894,582,924,570,926,575,897,587,859,613,824,642,774,693"/>
-<area shape="poly" title=" " alt="" coords="837,689,972,661,1027,646,1055,633,1078,600,1087,566,1086,532,1080,498,1073,463,1072,427,1080,391,1103,355,1104,353,1108,357,1107,358,1085,393,1077,428,1079,462,1085,497,1091,532,1092,567,1083,602,1059,638,1029,651,973,666,838,694"/>
-<area shape="rect" href="alc_2alc_8cpp.html#aaf4c898daaa6388a175b063a6be292aa" title=" " alt="" coords="915,699,1038,724"/>
-<area shape="poly" title=" " alt="" coords="842,705,899,706,899,712,842,710"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a555e058165dd8d52e5c8c297fdcea88a" title=" " alt="" coords="921,801,1032,827"/>
-<area shape="poly" title=" " alt="" coords="803,716,849,734,900,762,944,790,942,795,897,767,847,739,801,721"/>
-<area shape="poly" title=" " alt="" coords="1010,696,1056,677,1104,657,1151,646,1190,643,1225,635,1243,626,1262,611,1275,596,1281,581,1285,550,1290,518,1297,502,1311,487,1331,474,1354,466,1356,471,1333,479,1314,491,1302,505,1295,520,1291,551,1287,583,1279,599,1266,615,1246,630,1227,640,1191,648,1152,651,1106,662,1058,682,1012,701"/>
-<area shape="rect" href="classal_1_1span.html#a6f13b24f956835593e9fb1d8306c8834" title=" " alt="" coords="1135,672,1234,698"/>
-<area shape="poly" title=" " alt="" coords="1038,701,1119,690,1120,696,1039,706"/>
-<area shape="poly" title=" " alt="" coords="998,825,1050,856,1084,872,1120,886,1159,895,1196,897,1231,890,1263,871,1283,850,1296,828,1304,805,1307,783,1303,736,1291,687,1278,637,1272,587,1274,562,1280,537,1292,512,1310,487,1331,472,1354,464,1356,469,1333,477,1314,491,1297,514,1285,538,1279,563,1277,587,1283,636,1296,686,1309,735,1313,783,1309,807,1301,830,1287,853,1266,875,1233,895,1197,902,1158,901,1119,891,1081,877,1047,861,995,830"/>
-<area shape="poly" title=" " alt="" coords="995,825,1107,915,1154,949,1151,953,1103,919,992,830"/>
-<area shape="rect" href="namespaceal.html#a714ea101b24b5e38bef14656a6ba2c28" title=" " alt="" coords="1122,771,1247,796"/>
-<area shape="poly" title=" " alt="" coords="1031,803,1107,792,1108,797,1032,809"/>
-<area shape="rect" href="classal_1_1backend__exception.html#a55d3f3852351b0ba4f5d86e36c6d107d" title=" " alt="" coords="1109,820,1260,861"/>
-<area shape="poly" title=" " alt="" coords="1032,819,1094,827,1093,832,1031,824"/>
-<area shape="rect" href="namespaceal.html#a3f3f586760a7a74518f93ec7d5cfab62" title=" " alt="" coords="1152,721,1218,747"/>
-<area shape="poly" title=" " alt="" coords="1005,798,1104,756,1136,745,1138,750,1106,761,1007,803"/>
-<area shape="poly" title=" " alt="" coords="812,564,915,591,914,597,810,569"/>
-<area shape="poly" title=" " alt="" coords="818,552,925,556,925,562,818,558"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a3a719a304faba4eb7792a46b5104ce2c" title=" " alt="" coords="900,499,1052,524"/>
-<area shape="poly" title=" " alt="" coords="817,539,890,525,891,530,818,544"/>
-<area shape="poly" title=" " alt="" coords="1053,501,1355,468,1355,474,1053,506"/>
-<area shape="rect" href="al_8h.html#a128830c84b4e4af5bedcb14a1125dd36" title=" " alt="" coords="932,252,1020,278"/>
-<area shape="poly" title=" " alt="" coords="848,277,917,269,917,274,848,283"/>
-<area shape="rect" href="al_8h.html#a06e25aec08216e278cf613c0772e12d3" title=" " alt="" coords="936,301,1017,327"/>
-<area shape="poly" title=" " alt="" coords="848,297,920,305,920,311,848,303"/>
-<area shape="rect" href="al_8h.html#ac7a021a06afe8024eb1b08ae47c3af1a" title=" " alt="" coords="932,203,1020,228"/>
-<area shape="poly" title=" " alt="" coords="793,274,895,237,916,230,918,235,897,242,795,279"/>
-<area shape="poly" title=" " alt="" coords="624,574,914,602,914,607,623,579"/>
-<area shape="poly" title=" " alt="" coords="828,515,849,525,865,540,874,555,882,570,897,584,916,594,914,599,894,588,878,573,869,558,861,543,846,530,826,519"/>
-<area shape="poly" title=" " alt="" coords="838,504,885,505,884,511,838,509"/>
-<area shape="rect" href="ft__strlen_8c.html#abbb8c6c4ed85d892e7f1509f65f5768a" title=" " alt="" coords="942,449,1010,475"/>
-<area shape="poly" title=" " alt="" coords="830,487,926,469,927,474,831,493"/>
+<area shape="rect" title=" " alt="" coords="5,817,195,843"/>
+<area shape="rect" href="audio__routing_8c.html#a99818ddece3216b592a7cac79a7404d7" title=" " alt="" coords="243,875,440,900"/>
+<area shape="poly" title=" " alt="" coords="158,841,270,868,269,873,157,846"/>
+<area shape="rect" href="audio__device__manager_8c.html#a7ee827b760db51b6a741a8386c47bade" title=" " alt="" coords="268,735,414,760"/>
+<area shape="poly" title=" " alt="" coords="139,814,286,763,288,768,141,819"/>
+<area shape="rect" href="alc_2alc_8cpp.html#ad954f1fed1fbab2fdefc18686fb9f834" title=" " alt="" coords="930,797,1023,823"/>
+<area shape="poly" title=" " alt="" coords="440,873,914,815,915,820,441,878"/>
+<area shape="rect" href="audio__routing_8c.html#a796a8cbee8fa3adb6b252c8fde1161b4" title=" " alt="" coords="511,900,600,926"/>
+<area shape="poly" title=" " alt="" coords="441,897,496,903,495,908,440,902"/>
+<area shape="rect" href="audio__routing_8c.html#ac4524cbb0d9ed4a1c8a27678502365d1" title=" " alt="" coords="504,949,607,975"/>
+<area shape="poly" title=" " alt="" coords="381,898,503,941,501,946,380,903"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a569ca9982ba0cd55f66b823075021975" title=" " alt="" coords="1370,624,1457,650"/>
+<area shape="poly" title=" " alt="" coords="1024,820,1105,836,1188,850,1222,850,1263,836,1289,820,1312,800,1351,753,1380,704,1399,663,1404,665,1385,707,1355,756,1316,804,1292,824,1265,841,1223,855,1187,856,1105,841,1023,825"/>
+<area shape="rect" href="al_8h.html#aa9fa3df6d32d05540286c52f389a5078" title=" " alt="" coords="716,949,803,975"/>
+<area shape="poly" title=" " alt="" coords="607,960,701,960,701,965,607,965"/>
+<area shape="rect" href="error_8cpp.html#a588025332cea96721c76df9fd3d31890" title=" " alt="" coords="936,252,1016,278"/>
+<area shape="poly" title=" " alt="" coords="346,733,384,659,452,547,497,486,548,426,606,371,670,324,733,294,800,276,865,266,920,262,921,267,866,271,801,281,735,299,673,328,610,375,552,429,501,489,456,550,388,662,351,735"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a0220b5ac255488d6932de213ae9bfc4f" title=" " alt="" coords="518,599,594,624"/>
+<area shape="poly" title=" " alt="" coords="362,732,520,630,523,635,365,736"/>
+<area shape="rect" href="audio__device__manager_8c.html#ae58e7edc7c0c9c80454febd120338cee" title=" " alt="" coords="488,784,623,825"/>
+<area shape="poly" title=" " alt="" coords="393,758,473,780,472,785,392,764"/>
+<area shape="rect" href="audio__device__manager_8c.html#a35b5cc2d84b06e8a62f4d33112683c14" title=" " alt="" coords="681,748,838,774"/>
+<area shape="poly" title=" " alt="" coords="415,747,666,755,666,761,415,752"/>
+<area shape="rect" href="error_8cpp.html#a38ca9a19c048f66bc13082c8654d022d" title=" " alt="" coords="1127,56,1242,82"/>
+<area shape="poly" title=" " alt="" coords="1016,258,1037,251,1055,239,1069,221,1076,204,1078,167,1081,129,1088,110,1103,91,1112,84,1115,88,1107,95,1093,112,1086,130,1084,167,1081,205,1074,224,1059,243,1040,256,1018,263"/>
+<area shape="rect" href="alconfig_8cpp.html#a79b0da81e4f94fcae17883a4b294d471" title=" " alt="" coords="1130,105,1239,131"/>
+<area shape="poly" title=" " alt="" coords="1016,257,1037,250,1055,239,1066,227,1072,216,1078,191,1085,166,1092,153,1103,140,1115,132,1118,136,1107,144,1096,156,1090,167,1084,192,1077,217,1070,230,1059,243,1039,255,1018,262"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a848f7ab3d5a2fa3a081e228caec919c7" title=" " alt="" coords="1130,155,1239,180"/>
+<area shape="poly" title=" " alt="" coords="1016,255,1056,239,1070,227,1079,215,1088,202,1104,189,1114,184,1117,188,1106,194,1092,206,1083,218,1074,230,1058,243,1018,260"/>
+<area shape="rect" href="namespaceal.html#a8fcacc3a998710be3ca4ae012342625c" title=" " alt="" coords="1146,277,1224,303"/>
+<area shape="poly" title=" " alt="" coords="1017,267,1130,281,1130,286,1017,272"/>
+<area shape="rect" href="structALCcontext.html#ab9ff963efa8dc8c5b236212d8527b0fe" title=" " alt="" coords="1312,348,1515,374"/>
+<area shape="poly" title=" " alt="" coords="1241,177,1266,189,1308,223,1346,262,1399,333,1394,337,1341,265,1305,227,1263,194,1238,182"/>
+<area shape="rect" href="structALCcontext.html#a25c0fbff0b03a6d78aa43a69ff96e58e" title=" " alt="" coords="1563,373,1730,399"/>
+<area shape="poly" title=" " alt="" coords="1515,369,1548,373,1547,378,1515,375"/>
+<area shape="poly" title=" " alt="" coords="1150,279,1143,269,1147,259,1161,253,1185,251,1210,253,1223,260,1221,265,1209,258,1185,256,1163,258,1151,263,1148,268,1154,275"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a61b38c9b8d3200e512e52bed773e19ab" title=" " alt="" coords="675,548,844,574"/>
+<area shape="poly" title=" " alt="" coords="594,600,689,575,691,581,595,605"/>
+<area shape="rect" href="ft__debug_8c.html#ac7b31d82178db1c3e045b892d9076b7f" title="A debug printing function that writes formatted output to a file descriptor." alt="" coords="930,600,1022,626"/>
+<area shape="poly" title=" " alt="" coords="594,609,915,610,915,615,594,614"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a7031358f4af0d377edc6a7267a155c02" title="Clean up the audio system and free all resources." alt="" coords="707,339,812,364"/>
+<area shape="poly" title=" " alt="" coords="565,597,737,375,741,378,569,600"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a70bf458428fe91fb7ff64d211a26fcda" title=" " alt="" coords="678,649,841,675"/>
+<area shape="poly" title=" " alt="" coords="595,618,691,642,689,648,594,623"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a2ba7f48deb48a399fdda9ac1f607c35b" title=" " alt="" coords="702,699,817,724"/>
+<area shape="poly" title=" " alt="" coords="575,623,618,654,672,685,688,691,686,696,670,690,615,658,572,627"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a481ee0855ad864f9a2506ecedcfefabd" title=" " alt="" coords="671,80,848,106"/>
+<area shape="poly" title=" " alt="" coords="560,597,745,119,750,121,565,599"/>
+<area shape="rect" href="max__buffer__setup_8c.html#a96f038528a3978a15e0a7c9e53b748b0" title=" " alt="" coords="914,501,1039,527"/>
+<area shape="poly" title=" " alt="" coords="822,545,898,528,899,533,823,550"/>
+<area shape="rect" href="max__sources__setup_8c.html#a79fadb5023c537e613a3c3445968e4e9" title=" " alt="" coords="907,551,1046,576"/>
+<area shape="poly" title=" " alt="" coords="844,559,891,560,891,565,844,565"/>
+<area shape="poly" title=" " alt="" coords="817,572,916,596,914,601,815,577"/>
+<area shape="rect" href="ft__printf_8c.html#aa9dce60b6115aff15d563fb64e7f834b" title=" " alt="" coords="1148,573,1221,599"/>
+<area shape="poly" title=" " alt="" coords="1022,604,1132,590,1133,595,1023,610"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a6b6190515fddb3156799bda2c86c4044" title="Unload and destroy all audio buffers." alt="" coords="901,301,1052,327"/>
+<area shape="poly" title=" " alt="" coords="812,340,885,327,886,332,813,345"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a4021a0bb499dc746a64300dc61c07c1b" title="Stop and destroy all audio sources." alt="" coords="898,351,1055,376"/>
+<area shape="poly" title=" " alt="" coords="812,352,882,356,882,361,812,357"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#ab87b1102f4c66f003272b4d2fbb0564b" title="Clean up OpenAL context and device." alt="" coords="896,452,1057,478"/>
+<area shape="poly" title=" " alt="" coords="787,363,938,442,935,447,785,367"/>
+<area shape="rect" href="ft__debug_8c.html#a6bea899fe6034e3f7be5ba5da1189938" title="Prints a debug message to the appropriate output." alt="" coords="932,153,1020,179"/>
+<area shape="poly" title=" " alt="" coords="766,337,813,266,850,224,894,188,917,177,919,181,897,192,854,228,818,270,770,340"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#aff5aa6e66a9b42852cde4fd09602621d" title="Reset audio system structure to initial state." alt="" coords="907,203,1046,228"/>
+<area shape="poly" title=" " alt="" coords="771,336,822,288,857,261,894,237,905,232,907,237,897,242,860,265,826,292,775,340"/>
+<area shape="rect" href="al_8h.html#a11b7f6fc72e6a33d45e38feb41aaa378" title=" " alt="" coords="1129,204,1240,230"/>
+<area shape="poly" title=" " alt="" coords="1034,298,1056,288,1070,276,1079,264,1088,251,1104,239,1113,233,1116,238,1106,243,1092,255,1083,267,1074,280,1058,292,1036,303"/>
+<area shape="rect" href="al_8h.html#a2f6486887998aa1c5c2bd5abb47fbe34" title=" " alt="" coords="1126,376,1243,402"/>
+<area shape="poly" title=" " alt="" coords="1056,370,1110,377,1110,382,1055,376"/>
+<area shape="rect" href="al_8h.html#a3fd69ee11836e2cd559aa77d75d20122" title=" " alt="" coords="1135,327,1234,352"/>
+<area shape="poly" title=" " alt="" coords="1055,352,1119,344,1120,350,1056,357"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a8823636cbadd5dd3a22b2e621c664d1f" title=" " alt="" coords="1128,524,1241,550"/>
+<area shape="poly" title=" " alt="" coords="1028,476,1058,486,1106,510,1122,516,1120,521,1104,515,1056,491,1026,481"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a5aa5df3f82e20a0114eb1337e44c790a" title=" " alt="" coords="1120,475,1250,500"/>
+<area shape="poly" title=" " alt="" coords="1057,471,1104,476,1104,481,1057,476"/>
+<area shape="rect" href="alc_2alc_8cpp.html#ac6983203de9c6e727ecae200c3fb1351" title=" " alt="" coords="1105,425,1264,451"/>
+<area shape="poly" title=" " alt="" coords="1057,452,1089,448,1090,453,1058,457"/>
+<area shape="poly" title=" " alt="" coords="1235,548,1265,558,1325,586,1377,614,1375,618,1323,591,1263,563,1234,553"/>
+<area shape="poly" title=" " alt="" coords="1241,499,1266,509,1303,533,1337,560,1392,611,1388,615,1334,564,1300,537,1263,514,1239,503"/>
+<area shape="poly" title=" " alt="" coords="1245,449,1266,460,1309,495,1346,535,1399,609,1395,612,1342,539,1305,499,1263,464,1242,454"/>
+<area shape="poly" title=" " alt="" coords="1235,422,1263,412,1287,397,1311,382,1328,376,1330,381,1313,387,1290,402,1266,417,1237,427"/>
+<area shape="rect" href="classal_1_1intrusive__ptr.html#a0649aa7bb325ac942907e3b795e329d1" title=" " alt="" coords="1354,447,1473,488"/>
+<area shape="poly" title=" " alt="" coords="1265,446,1339,455,1338,461,1264,451"/>
+<area shape="rect" href="structALCcontext.html#ac952b69b6968022c3e2f743a2dcfa326" title=" " alt="" coords="1312,397,1515,423"/>
+<area shape="poly" title=" " alt="" coords="1264,426,1297,422,1297,427,1265,431"/>
+<area shape="poly" title=" " alt="" coords="1515,397,1547,394,1548,399,1515,402"/>
+<area shape="rect" href="ft__debug_8c.html#a7aeadd686415ca44caf7247e203ba500" title="Alternative implementation of ft_dprintf when extended printf lib is not linked to the project." alt="" coords="1135,7,1234,32"/>
+<area shape="poly" title=" " alt="" coords="1020,157,1039,151,1055,140,1066,129,1072,117,1078,92,1085,67,1092,54,1103,41,1119,31,1122,36,1107,46,1096,57,1090,69,1084,93,1077,119,1070,132,1059,144,1041,155,1022,162"/>
+<area shape="poly" title=" " alt="" coords="832,673,849,684,861,697,868,710,874,735,880,761,887,772,897,784,917,796,914,800,894,788,882,776,875,762,869,737,863,712,857,700,846,688,829,678"/>
+<area shape="poly" title=" " alt="" coords="782,647,816,621,832,604,845,585,862,543,867,504,865,467,860,432,856,396,857,361,869,325,894,287,906,277,920,270,922,275,909,281,898,291,873,327,863,362,862,396,866,431,871,467,873,505,867,545,850,587,836,607,819,625,785,651"/>
+<area shape="poly" title=" " alt="" coords="819,646,915,624,916,629,820,651"/>
+<area shape="poly" title=" " alt="" coords="780,647,814,620,845,585,856,564,861,544,862,506,868,471,877,453,894,437,921,422,951,411,982,405,1014,403,1075,407,1128,418,1127,423,1074,413,1014,408,983,410,952,416,924,426,897,442,881,457,873,472,868,507,866,545,861,566,850,588,817,624,783,651"/>
+<area shape="rect" href="alc_2alc_8cpp.html#aaf4c898daaa6388a175b063a6be292aa" title=" " alt="" coords="915,649,1038,675"/>
+<area shape="poly" title=" " alt="" coords="842,660,899,660,899,665,842,665"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a555e058165dd8d52e5c8c297fdcea88a" title=" " alt="" coords="921,699,1032,724"/>
+<area shape="poly" title=" " alt="" coords="820,673,907,693,905,698,819,678"/>
+<area shape="poly" title=" " alt="" coords="1038,656,1355,638,1355,643,1039,661"/>
+<area shape="rect" href="classal_1_1span.html#a6f13b24f956835593e9fb1d8306c8834" title=" " alt="" coords="1135,675,1234,700"/>
+<area shape="poly" title=" " alt="" coords="1039,667,1120,677,1119,682,1038,672"/>
+<area shape="poly" title=" " alt="" coords="1032,717,1140,723,1203,720,1264,710,1296,700,1327,686,1380,656,1382,661,1329,691,1298,705,1265,715,1203,726,1140,728,1032,722"/>
+<area shape="poly" title=" " alt="" coords="1031,702,1044,695,1055,686,1072,662,1083,639,1090,616,1092,593,1089,547,1078,501,1068,455,1065,408,1067,385,1074,361,1086,337,1103,312,1115,302,1129,295,1132,300,1118,306,1107,316,1090,339,1079,363,1072,386,1070,409,1074,454,1084,500,1094,547,1098,593,1095,617,1088,641,1076,665,1059,689,1047,700,1033,706"/>
+<area shape="rect" href="namespaceal.html#a714ea101b24b5e38bef14656a6ba2c28" title=" " alt="" coords="1122,776,1247,802"/>
+<area shape="poly" title=" " alt="" coords="1026,722,1058,733,1106,754,1137,767,1135,772,1104,759,1056,738,1025,727"/>
+<area shape="poly" title=" " alt="" coords="819,720,849,733,865,746,874,759,883,772,897,784,916,793,914,798,894,788,879,775,870,762,861,750,846,738,817,725"/>
+<area shape="poly" title=" " alt="" coords="817,698,846,685,861,673,870,661,879,648,894,635,914,625,917,630,897,639,883,651,874,664,865,677,849,690,819,703"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a3a719a304faba4eb7792a46b5104ce2c" title=" " alt="" coords="900,748,1052,774"/>
+<area shape="poly" title=" " alt="" coords="818,722,902,741,901,747,817,727"/>
+<area shape="poly" title=" " alt="" coords="1030,772,1058,782,1082,799,1092,806,1106,812,1150,824,1186,830,1221,827,1263,812,1287,798,1309,781,1347,741,1377,699,1397,662,1402,665,1381,701,1351,744,1313,785,1290,803,1265,817,1223,832,1186,835,1149,829,1104,817,1089,810,1079,803,1056,787,1028,777"/>
+<area shape="rect" href="al_8h.html#a128830c84b4e4af5bedcb14a1125dd36" title=" " alt="" coords="932,104,1020,130"/>
+<area shape="poly" title=" " alt="" coords="848,100,917,108,917,113,848,105"/>
+<area shape="rect" href="al_8h.html#a06e25aec08216e278cf613c0772e12d3" title=" " alt="" coords="936,5,1017,31"/>
+<area shape="poly" title=" " alt="" coords="793,77,895,40,920,31,922,36,897,45,795,82"/>
+<area shape="rect" href="al_8h.html#ac7a021a06afe8024eb1b08ae47c3af1a" title=" " alt="" coords="932,55,1020,80"/>
+<area shape="poly" title=" " alt="" coords="848,80,917,72,917,77,848,85"/>
+<area shape="poly" title=" " alt="" coords="624,803,914,807,914,812,624,808"/>
+<area shape="poly" title=" " alt="" coords="820,772,915,794,914,799,819,777"/>
+<area shape="poly" title=" " alt="" coords="838,758,884,758,884,764,838,764"/>
+<area shape="rect" href="ft__strlen_8c.html#abbb8c6c4ed85d892e7f1509f65f5768a" title=" " alt="" coords="942,847,1010,872"/>
+<area shape="poly" title=" " alt="" coords="783,772,834,802,897,833,928,844,926,849,895,838,831,807,780,776"/>
 </map>
 </div>
 
@@ -503,123 +506,124 @@ Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="audio__device__manager_8c_a7ee827b760db51b6a741a8386c47bade_cgraph.png" border="0" usemap="#aaudio__device__manager_8c_a7ee827b760db51b6a741a8386c47bade_cgraph" alt=""/></div>
 <map name="aaudio__device__manager_8c_a7ee827b760db51b6a741a8386c47bade_cgraph" id="aaudio__device__manager_8c_a7ee827b760db51b6a741a8386c47bade_cgraph">
-<area shape="rect" title=" " alt="" coords="5,569,152,595"/>
-<area shape="rect" href="error_8cpp.html#a588025332cea96721c76df9fd3d31890" title=" " alt="" coords="648,191,728,216"/>
-<area shape="poly" title=" " alt="" coords="95,567,212,477,295,417,382,360,524,280,643,221,645,226,526,285,384,364,298,422,215,481,98,571"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a0220b5ac255488d6932de213ae9bfc4f" title=" " alt="" coords="229,540,306,566"/>
-<area shape="poly" title=" " alt="" coords="151,568,213,558,214,564,152,573"/>
-<area shape="rect" href="audio__device__manager_8c.html#ae58e7edc7c0c9c80454febd120338cee" title=" " alt="" coords="200,590,335,630"/>
-<area shape="poly" title=" " alt="" coords="152,590,184,595,184,600,151,596"/>
-<area shape="rect" href="audio__device__manager_8c.html#a35b5cc2d84b06e8a62f4d33112683c14" title=" " alt="" coords="393,652,549,678"/>
-<area shape="poly" title=" " alt="" coords="102,593,146,618,200,640,291,657,378,663,377,668,290,662,199,645,144,623,99,598"/>
-<area shape="rect" href="error_8cpp.html#a38ca9a19c048f66bc13082c8654d022d" title=" " alt="" coords="839,5,954,31"/>
-<area shape="poly" title=" " alt="" coords="694,189,738,119,773,76,815,40,823,35,826,40,818,44,777,80,742,122,698,192"/>
-<area shape="rect" href="alconfig_8cpp.html#a79b0da81e4f94fcae17883a4b294d471" title=" " alt="" coords="842,55,950,80"/>
-<area shape="poly" title=" " alt="" coords="699,188,747,140,779,113,815,89,827,84,829,88,818,94,783,117,750,144,703,192"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a848f7ab3d5a2fa3a081e228caec919c7" title=" " alt="" coords="842,153,951,179"/>
-<area shape="poly" title=" " alt="" coords="728,194,826,176,827,181,729,199"/>
-<area shape="rect" href="namespaceal.html#a8fcacc3a998710be3ca4ae012342625c" title=" " alt="" coords="857,227,936,252"/>
-<area shape="poly" title=" " alt="" coords="729,208,842,228,841,233,728,213"/>
-<area shape="rect" href="structALCcontext.html#ab9ff963efa8dc8c5b236212d8527b0fe" title=" " alt="" coords="1024,469,1226,495"/>
-<area shape="poly" title=" " alt="" coords="953,174,978,188,1008,218,1034,252,1076,326,1104,397,1120,453,1115,455,1099,399,1071,328,1030,255,1004,222,974,192,950,179"/>
-<area shape="rect" href="structALCcontext.html#a25c0fbff0b03a6d78aa43a69ff96e58e" title=" " alt="" coords="1274,527,1442,552"/>
-<area shape="poly" title=" " alt="" coords="1181,493,1289,520,1287,525,1180,498"/>
-<area shape="rect" href="structContextBase.html#af7fc156b764f82f2428cc1a7f31d07d1" title=" " alt="" coords="1490,527,1671,552"/>
-<area shape="poly" title=" " alt="" coords="1442,537,1474,537,1474,542,1442,542"/>
-<area shape="poly" title=" " alt="" coords="862,228,855,218,859,208,873,202,896,200,922,203,935,210,932,214,920,208,896,205,874,207,863,212,860,217,866,225"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a61b38c9b8d3200e512e52bed773e19ab" title=" " alt="" coords="387,375,555,400"/>
-<area shape="poly" title=" " alt="" coords="283,538,441,408,444,412,286,542"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a7031358f4af0d377edc6a7267a155c02" title="Clean up the audio system and free all resources." alt="" coords="419,944,523,970"/>
-<area shape="poly" title=" " alt="" coords="307,558,323,565,337,576,357,606,368,633,373,660,373,687,372,743,376,774,385,808,419,875,454,930,449,933,414,878,381,810,370,775,366,743,368,687,367,661,363,635,353,608,333,580,320,569,305,562"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a70bf458428fe91fb7ff64d211a26fcda" title=" " alt="" coords="390,499,553,524"/>
-<area shape="poly" title=" " alt="" coords="305,543,389,525,390,531,307,548"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a2ba7f48deb48a399fdda9ac1f607c35b" title=" " alt="" coords="414,548,529,574"/>
-<area shape="poly" title=" " alt="" coords="306,552,398,555,397,561,306,557"/>
-<area shape="rect" href="libs_2audio_2audio__init_8c.html#a481ee0855ad864f9a2506ecedcfefabd" title=" " alt="" coords="383,771,559,796"/>
-<area shape="poly" title=" " alt="" coords="307,559,337,576,357,604,365,631,371,658,385,689,415,727,446,758,442,762,411,730,381,692,366,660,360,632,352,606,333,580,305,564"/>
-<area shape="rect" href="ft__printf_8c.html#aa9dce60b6115aff15d563fb64e7f834b" title=" " alt="" coords="652,399,724,424"/>
-<area shape="poly" title=" " alt="" coords="556,394,636,403,636,408,556,399"/>
-<area shape="rect" href="max__buffer__setup_8c.html#a96f038528a3978a15e0a7c9e53b748b0" title=" " alt="" coords="625,300,751,326"/>
-<area shape="poly" title=" " alt="" coords="505,372,606,334,625,328,627,333,608,339,507,377"/>
-<area shape="rect" href="max__sources__setup_8c.html#a79fadb5023c537e613a3c3445968e4e9" title=" " alt="" coords="619,349,757,375"/>
-<area shape="poly" title=" " alt="" coords="556,375,603,369,603,375,556,380"/>
-<area shape="rect" href="ft__printf_8c.html#a4de99b9da38b0ef28b9b93ac8f4ed987" title=" " alt="" coords="857,104,936,130"/>
-<area shape="poly" title=" " alt="" coords="724,406,747,399,767,386,787,355,795,325,794,295,790,265,786,234,786,202,794,171,815,139,827,129,841,122,843,127,830,133,819,143,799,173,791,203,791,233,795,264,800,295,800,326,792,358,771,389,749,404,725,411"/>
-<area shape="rect" href="free__spec_8c.html#ae0cf7f5caa7b4480a6dd08a110acc8e0" title=" " alt="" coords="1082,80,1168,106"/>
-<area shape="poly" title=" " alt="" coords="936,110,1067,96,1067,102,937,115"/>
-<area shape="rect" href="ft__lstiter_8c.html#a32d8c3b03a3a863f0043426592682515" title=" " alt="" coords="1091,129,1159,155"/>
-<area shape="poly" title=" " alt="" coords="937,119,1076,134,1075,139,936,124"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a6b6190515fddb3156799bda2c86c4044" title="Unload and destroy all audio buffers." alt="" coords="612,1049,764,1075"/>
-<area shape="poly" title=" " alt="" coords="496,968,547,997,608,1029,636,1041,634,1046,606,1034,544,1002,493,973"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a4021a0bb499dc746a64300dc61c07c1b" title="Stop and destroy all audio sources." alt="" coords="609,993,767,1019"/>
-<area shape="poly" title=" " alt="" coords="524,966,614,987,613,992,523,971"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#ab87b1102f4c66f003272b4d2fbb0564b" title="Clean up OpenAL context and device." alt="" coords="607,895,769,920"/>
-<area shape="poly" title=" " alt="" coords="523,942,613,922,614,927,524,948"/>
-<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#aff5aa6e66a9b42852cde4fd09602621d" title="Reset audio system structure to initial state." alt="" coords="619,944,757,970"/>
-<area shape="poly" title=" " alt="" coords="524,954,603,954,603,960,524,960"/>
-<area shape="rect" href="al_8h.html#a11b7f6fc72e6a33d45e38feb41aaa378" title=" " alt="" coords="841,1056,952,1082"/>
-<area shape="poly" title=" " alt="" coords="764,1062,825,1064,825,1069,764,1067"/>
-<area shape="rect" href="al_8h.html#a2f6486887998aa1c5c2bd5abb47fbe34" title=" " alt="" coords="838,957,955,983"/>
-<area shape="poly" title=" " alt="" coords="765,990,822,980,823,986,766,995"/>
-<area shape="rect" href="al_8h.html#a3fd69ee11836e2cd559aa77d75d20122" title=" " alt="" coords="847,1007,946,1032"/>
-<area shape="poly" title=" " alt="" coords="767,1009,832,1013,831,1018,767,1014"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a8823636cbadd5dd3a22b2e621c664d1f" title=" " alt="" coords="840,859,953,884"/>
-<area shape="poly" title=" " alt="" coords="765,891,824,881,825,886,766,897"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a5aa5df3f82e20a0114eb1337e44c790a" title=" " alt="" coords="831,908,962,934"/>
-<area shape="poly" title=" " alt="" coords="769,910,816,913,816,918,769,915"/>
-<area shape="rect" href="alc_2alc_8cpp.html#ac6983203de9c6e727ecae200c3fb1351" title=" " alt="" coords="817,555,976,580"/>
-<area shape="poly" title=" " alt="" coords="754,892,767,882,787,853,797,825,800,797,798,769,795,710,800,677,814,642,836,612,862,588,866,592,840,616,819,645,805,679,800,710,803,769,805,797,802,826,792,855,771,885,757,896"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a569ca9982ba0cd55f66b823075021975" title=" " alt="" coords="1082,757,1168,783"/>
-<area shape="poly" title=" " alt="" coords="931,856,975,837,1082,788,1084,793,977,842,933,860"/>
-<area shape="poly" title=" " alt="" coords="951,905,975,894,1012,871,1046,844,1100,792,1104,796,1049,848,1015,875,977,899,953,910"/>
-<area shape="poly" title=" " alt="" coords="949,552,975,541,998,523,1023,505,1041,498,1043,503,1025,510,1001,527,977,546,952,557"/>
-<area shape="poly" title=" " alt="" coords="942,578,977,597,1019,632,1056,672,1109,743,1105,746,1052,675,1015,636,975,602,939,583"/>
-<area shape="rect" href="classal_1_1intrusive__ptr.html#a0649aa7bb325ac942907e3b795e329d1" title=" " alt="" coords="1066,519,1184,560"/>
-<area shape="poly" title=" " alt="" coords="976,555,1050,546,1051,551,976,560"/>
-<area shape="rect" href="structALCcontext.html#ac952b69b6968022c3e2f743a2dcfa326" title=" " alt="" coords="1024,584,1226,610"/>
-<area shape="poly" title=" " alt="" coords="976,575,1009,579,1008,585,976,580"/>
-<area shape="poly" title=" " alt="" coords="1180,581,1287,554,1289,559,1181,586"/>
-<area shape="poly" title=" " alt="" coords="485,496,521,460,557,411,573,378,580,349,588,320,605,286,630,253,657,225,661,229,634,256,610,289,593,322,586,351,578,380,562,414,525,463,489,500"/>
-<area shape="poly" title=" " alt="" coords="491,496,543,465,606,433,636,422,638,427,608,438,545,470,494,500"/>
-<area shape="poly" title=" " alt="" coords="554,512,657,520,769,534,834,548,832,553,768,539,656,525,553,518"/>
-<area shape="rect" href="alc_2alc_8cpp.html#aaf4c898daaa6388a175b063a6be292aa" title=" " alt="" coords="626,549,750,575"/>
-<area shape="poly" title=" " alt="" coords="530,522,616,543,615,548,529,528"/>
-<area shape="rect" href="alc_2alc_8cpp.html#ad954f1fed1fbab2fdefc18686fb9f834" title=" " alt="" coords="641,599,735,624"/>
-<area shape="poly" title=" " alt="" coords="538,522,561,533,576,546,586,560,594,573,609,585,628,595,626,600,606,590,590,576,581,563,572,550,558,538,536,527"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a555e058165dd8d52e5c8c297fdcea88a" title=" " alt="" coords="633,448,743,474"/>
-<area shape="poly" title=" " alt="" coords="529,495,617,475,618,480,530,501"/>
-<area shape="poly" title=" " alt="" coords="752,572,770,584,783,598,790,612,795,640,800,667,807,680,818,692,853,706,918,724,1067,756,1066,761,917,729,851,711,815,696,802,683,795,669,790,641,785,614,778,601,767,588,749,577"/>
-<area shape="rect" href="classal_1_1span.html#a6f13b24f956835593e9fb1d8306c8834" title=" " alt="" coords="847,656,946,682"/>
-<area shape="poly" title=" " alt="" coords="748,573,770,584,786,597,795,609,804,622,818,635,840,647,837,652,815,639,800,626,791,613,782,600,767,588,746,578"/>
-<area shape="poly" title=" " alt="" coords="736,616,754,623,770,633,782,647,789,660,794,688,800,713,806,725,818,736,847,753,878,765,945,779,1010,781,1066,777,1067,783,1010,787,944,784,877,770,845,758,815,740,802,728,795,715,789,689,784,662,778,650,767,638,752,628,734,621"/>
-<area shape="poly" title=" " alt="" coords="742,450,767,435,782,414,789,393,790,350,791,306,799,284,815,262,841,245,844,250,818,265,803,286,796,307,795,350,795,394,787,417,770,439,745,455"/>
-<area shape="poly" title=" " alt="" coords="706,472,771,535,793,565,803,578,818,591,859,610,896,617,933,624,977,641,1014,665,1049,692,1103,744,1100,748,1045,696,1011,669,975,646,932,629,895,623,858,616,815,595,799,582,789,569,767,539,702,476"/>
-<area shape="rect" href="namespaceal.html#a714ea101b24b5e38bef14656a6ba2c28" title=" " alt="" coords="834,391,958,416"/>
-<area shape="poly" title=" " alt="" coords="737,445,832,418,833,424,738,450"/>
-<area shape="rect" href="classal_1_1backend__exception.html#a55d3f3852351b0ba4f5d86e36c6d107d" title=" " alt="" coords="821,440,972,481"/>
-<area shape="poly" title=" " alt="" coords="743,458,805,458,805,464,743,464"/>
-<area shape="rect" href="namespaceal.html#a3f3f586760a7a74518f93ec7d5cfab62" title=" " alt="" coords="863,505,930,531"/>
-<area shape="poly" title=" " alt="" coords="738,472,849,503,848,508,737,477"/>
-<area shape="rect" href="namespaceal.html#a7ad589d193fb258b9718efda6bfb3638" title=" " alt="" coords="845,276,948,302"/>
-<area shape="poly" title=" " alt="" coords="742,449,767,435,779,420,786,406,790,375,795,344,802,328,815,312,829,302,832,306,818,316,806,331,800,345,795,376,791,407,784,423,770,439,745,454"/>
-<area shape="rect" href="classal_1_1base__exception.html#a1bd38227b22f3047e2e22e7eff809578" title=" " alt="" coords="831,326,962,366"/>
-<area shape="poly" title=" " alt="" coords="743,447,767,435,782,421,791,407,800,392,815,376,820,373,823,377,818,380,804,395,795,409,786,424,770,439,745,451"/>
-<area shape="poly" title=" " alt="" coords="528,550,558,535,569,523,575,511,581,486,587,460,594,446,606,433,635,417,638,422,609,438,598,449,592,461,586,487,580,513,573,526,561,539,530,555"/>
-<area shape="poly" title=" " alt="" coords="530,572,627,595,625,600,529,577"/>
-<area shape="rect" href="alc_2alc_8cpp.html#a3a719a304faba4eb7792a46b5104ce2c" title=" " alt="" coords="612,648,764,674"/>
-<area shape="poly" title=" " alt="" coords="494,572,545,603,608,634,623,640,621,645,606,639,543,607,491,576"/>
-<area shape="poly" title=" " alt="" coords="754,672,770,683,782,696,789,711,794,739,799,765,806,776,818,787,849,802,882,811,917,815,953,814,1020,803,1076,786,1078,791,1021,808,953,819,917,820,882,816,847,807,815,791,802,780,794,767,788,740,784,712,778,699,767,687,751,676"/>
-<area shape="rect" href="al_8h.html#a128830c84b4e4af5bedcb14a1125dd36" title=" " alt="" coords="644,845,732,871"/>
-<area shape="poly" title=" " alt="" coords="507,794,608,832,629,839,628,844,606,837,505,799"/>
-<area shape="rect" href="al_8h.html#a06e25aec08216e278cf613c0772e12d3" title=" " alt="" coords="647,747,729,772"/>
-<area shape="poly" title=" " alt="" coords="559,771,632,763,632,768,560,776"/>
-<area shape="rect" href="al_8h.html#ac7a021a06afe8024eb1b08ae47c3af1a" title=" " alt="" coords="644,796,732,822"/>
-<area shape="poly" title=" " alt="" coords="560,791,629,799,628,805,559,796"/>
-<area shape="poly" title=" " alt="" coords="335,608,626,609,626,614,335,613"/>
-<area shape="poly" title=" " alt="" coords="526,649,626,624,627,629,527,654"/>
-<area shape="poly" title=" " alt="" coords="550,661,596,660,596,665,550,666"/>
-<area shape="rect" href="ft__strlen_8c.html#abbb8c6c4ed85d892e7f1509f65f5768a" title=" " alt="" coords="654,697,722,723"/>
-<area shape="poly" title=" " alt="" coords="537,676,639,697,638,703,536,681"/>
+<area shape="rect" title=" " alt="" coords="5,857,152,883"/>
+<area shape="rect" href="error_8cpp.html#a588025332cea96721c76df9fd3d31890" title=" " alt="" coords="648,840,728,866"/>
+<area shape="poly" title=" " alt="" coords="152,865,200,864,632,852,632,857,200,869,152,870"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a0220b5ac255488d6932de213ae9bfc4f" title=" " alt="" coords="229,660,306,686"/>
+<area shape="poly" title=" " alt="" coords="90,855,241,695,245,699,94,859"/>
+<area shape="rect" href="audio__device__manager_8c.html#ae58e7edc7c0c9c80454febd120338cee" title=" " alt="" coords="200,878,335,918"/>
+<area shape="poly" title=" " alt="" coords="152,878,184,883,184,888,151,884"/>
+<area shape="rect" href="audio__device__manager_8c.html#a35b5cc2d84b06e8a62f4d33112683c14" title=" " alt="" coords="393,940,549,966"/>
+<area shape="poly" title=" " alt="" coords="102,881,146,906,200,928,291,945,378,951,377,956,290,950,199,933,144,911,99,886"/>
+<area shape="rect" href="error_8cpp.html#a38ca9a19c048f66bc13082c8654d022d" title=" " alt="" coords="839,1004,954,1030"/>
+<area shape="poly" title=" " alt="" coords="730,855,751,862,770,875,783,890,790,905,795,934,800,963,807,977,818,991,826,997,823,1001,815,995,802,980,795,965,790,935,785,906,779,892,767,879,749,867,728,860"/>
+<area shape="rect" href="alconfig_8cpp.html#a79b0da81e4f94fcae17883a4b294d471" title=" " alt="" coords="842,955,950,980"/>
+<area shape="poly" title=" " alt="" coords="730,857,750,864,770,875,787,892,795,909,803,926,818,941,829,948,827,953,815,946,799,929,790,911,782,895,767,879,748,869,728,862"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a848f7ab3d5a2fa3a081e228caec919c7" title=" " alt="" coords="842,905,951,931"/>
+<area shape="poly" title=" " alt="" coords="729,862,770,874,818,892,836,898,834,903,816,897,768,879,728,867"/>
+<area shape="rect" href="namespaceal.html#a8fcacc3a998710be3ca4ae012342625c" title=" " alt="" coords="857,856,936,882"/>
+<area shape="poly" title=" " alt="" coords="729,853,842,862,841,867,728,859"/>
+<area shape="rect" href="structALCcontext.html#ab9ff963efa8dc8c5b236212d8527b0fe" title=" " alt="" coords="1024,360,1226,386"/>
+<area shape="poly" title=" " alt="" coords="950,908,963,902,974,892,985,874,993,851,1000,792,1000,721,996,645,993,568,993,498,1001,438,1010,414,1022,395,1023,394,1027,398,1026,398,1015,416,1006,439,998,498,998,568,1002,645,1006,721,1006,792,998,852,990,876,978,896,966,906,953,913"/>
+<area shape="rect" href="structALCcontext.html#a25c0fbff0b03a6d78aa43a69ff96e58e" title=" " alt="" coords="1274,279,1442,304"/>
+<area shape="poly" title=" " alt="" coords="1189,357,1225,346,1316,309,1318,314,1227,351,1191,362"/>
+<area shape="poly" title=" " alt="" coords="862,857,855,847,859,838,873,831,896,829,922,832,935,839,932,844,920,837,896,835,874,837,863,841,860,847,866,854"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a61b38c9b8d3200e512e52bed773e19ab" title=" " alt="" coords="387,523,555,548"/>
+<area shape="poly" title=" " alt="" coords="281,657,325,620,382,577,425,553,427,558,384,582,328,624,285,661"/>
+<area shape="rect" href="ft__debug_8c.html#ac7b31d82178db1c3e045b892d9076b7f" title="A debug printing function that writes formatted output to a file descriptor." alt="" coords="642,540,734,566"/>
+<area shape="poly" title=" " alt="" coords="305,660,626,567,628,572,307,665"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a7031358f4af0d377edc6a7267a155c02" title="Clean up the audio system and free all resources." alt="" coords="419,129,523,155"/>
+<area shape="poly" title=" " alt="" coords="271,659,457,168,462,170,276,661"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a70bf458428fe91fb7ff64d211a26fcda" title=" " alt="" coords="390,660,553,686"/>
+<area shape="poly" title=" " alt="" coords="306,670,374,670,374,676,306,676"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a2ba7f48deb48a399fdda9ac1f607c35b" title=" " alt="" coords="414,759,529,784"/>
+<area shape="poly" title=" " alt="" coords="297,684,430,749,428,754,295,689"/>
+<area shape="rect" href="libs_2audio_2audio__init_8c.html#a481ee0855ad864f9a2506ecedcfefabd" title=" " alt="" coords="383,1061,559,1087"/>
+<area shape="poly" title=" " alt="" coords="276,685,332,842,385,977,415,1016,446,1049,442,1053,411,1020,381,979,327,844,271,687"/>
+<area shape="rect" href="max__buffer__setup_8c.html#a96f038528a3978a15e0a7c9e53b748b0" title=" " alt="" coords="625,491,751,516"/>
+<area shape="poly" title=" " alt="" coords="556,520,610,512,610,518,556,526"/>
+<area shape="rect" href="max__sources__setup_8c.html#a79fadb5023c537e613a3c3445968e4e9" title=" " alt="" coords="619,441,757,467"/>
+<area shape="poly" title=" " alt="" coords="501,520,606,476,624,469,626,475,608,481,503,525"/>
+<area shape="poly" title=" " alt="" coords="556,540,626,545,626,551,556,545"/>
+<area shape="rect" href="ft__printf_8c.html#aa9dce60b6115aff15d563fb64e7f834b" title=" " alt="" coords="860,351,932,376"/>
+<area shape="poly" title=" " alt="" coords="734,544,752,537,767,527,780,511,787,495,791,463,795,429,802,411,815,394,844,374,847,379,818,397,806,414,800,430,796,463,792,497,784,514,770,531,754,542,736,549"/>
+<area shape="rect" href="ft__printf_8c.html#a4de99b9da38b0ef28b9b93ac8f4ed987" title=" " alt="" coords="1086,311,1165,336"/>
+<area shape="poly" title=" " alt="" coords="933,355,1070,330,1071,336,933,360"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a6b6190515fddb3156799bda2c86c4044" title="Unload and destroy all audio buffers." alt="" coords="612,55,764,80"/>
+<area shape="poly" title=" " alt="" coords="505,126,606,89,625,83,627,88,608,94,507,131"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#a4021a0bb499dc746a64300dc61c07c1b" title="Stop and destroy all audio sources." alt="" coords="609,153,767,179"/>
+<area shape="poly" title=" " alt="" coords="524,145,594,153,594,158,524,151"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#ab87b1102f4c66f003272b4d2fbb0564b" title="Clean up OpenAL context and device." alt="" coords="607,227,769,252"/>
+<area shape="poly" title=" " alt="" coords="503,153,644,217,642,222,501,158"/>
+<area shape="rect" href="ft__debug_8c.html#a6bea899fe6034e3f7be5ba5da1189938" title="Prints a debug message to the appropriate output." alt="" coords="644,5,732,31"/>
+<area shape="poly" title=" " alt="" coords="485,127,536,85,570,61,606,40,628,31,630,35,609,45,573,65,539,89,488,131"/>
+<area shape="rect" href="libs_2audio_2audio__cleanup_8c.html#aff5aa6e66a9b42852cde4fd09602621d" title="Reset audio system structure to initial state." alt="" coords="619,104,757,130"/>
+<area shape="poly" title=" " alt="" coords="523,133,603,124,604,129,524,139"/>
+<area shape="rect" href="al_8h.html#a11b7f6fc72e6a33d45e38feb41aaa378" title=" " alt="" coords="841,55,952,80"/>
+<area shape="poly" title=" " alt="" coords="764,65,825,65,825,70,764,70"/>
+<area shape="rect" href="al_8h.html#a2f6486887998aa1c5c2bd5abb47fbe34" title=" " alt="" coords="838,104,955,130"/>
+<area shape="poly" title=" " alt="" coords="745,150,824,131,825,136,746,155"/>
+<area shape="rect" href="al_8h.html#a3fd69ee11836e2cd559aa77d75d20122" title=" " alt="" coords="847,153,946,179"/>
+<area shape="poly" title=" " alt="" coords="767,164,831,164,831,169,767,169"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a8823636cbadd5dd3a22b2e621c664d1f" title=" " alt="" coords="840,252,953,278"/>
+<area shape="poly" title=" " alt="" coords="769,247,824,253,824,259,769,252"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a5aa5df3f82e20a0114eb1337e44c790a" title=" " alt="" coords="831,301,962,327"/>
+<area shape="poly" title=" " alt="" coords="722,250,818,288,836,294,834,299,816,293,720,255"/>
+<area shape="rect" href="alc_2alc_8cpp.html#ac6983203de9c6e727ecae200c3fb1351" title=" " alt="" coords="817,203,976,228"/>
+<area shape="poly" title=" " alt="" coords="769,228,801,224,801,229,769,233"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a569ca9982ba0cd55f66b823075021975" title=" " alt="" coords="1082,409,1168,435"/>
+<area shape="poly" title=" " alt="" coords="955,273,978,287,990,301,997,315,1002,343,1007,371,1014,384,1026,396,1045,408,1068,415,1066,420,1043,413,1022,400,1010,387,1002,373,997,344,992,317,986,304,974,291,952,278"/>
+<area shape="poly" title=" " alt="" coords="957,325,978,336,993,351,1002,367,1010,382,1026,396,1046,406,1067,413,1066,418,1044,411,1022,400,1006,385,997,370,989,355,974,340,954,330"/>
+<area shape="poly" title=" " alt="" coords="961,227,978,237,990,251,997,266,1002,294,1007,321,1014,334,1026,347,1030,350,1026,354,1022,351,1010,337,1002,323,997,295,992,268,986,254,974,242,958,231"/>
+<area shape="poly" title=" " alt="" coords="963,227,978,238,993,258,1001,279,1002,319,1004,359,1011,378,1026,396,1045,409,1068,416,1066,421,1043,414,1022,400,1006,380,999,360,997,320,995,280,988,260,974,241,960,231"/>
+<area shape="rect" href="classal_1_1intrusive__ptr.html#a0649aa7bb325ac942907e3b795e329d1" title=" " alt="" coords="1066,246,1184,286"/>
+<area shape="poly" title=" " alt="" coords="958,226,1051,247,1050,252,957,232"/>
+<area shape="rect" href="structALCcontext.html#ac952b69b6968022c3e2f743a2dcfa326" title=" " alt="" coords="1024,196,1226,222"/>
+<area shape="poly" title=" " alt="" coords="976,211,1009,210,1009,215,976,216"/>
+<area shape="poly" title=" " alt="" coords="1187,220,1227,232,1317,269,1315,274,1225,237,1185,225"/>
+<area shape="rect" href="ft__debug_8c.html#a7aeadd686415ca44caf7247e203ba500" title="Alternative implementation of ft_dprintf when extended printf lib is not linked to the project." alt="" coords="847,5,946,31"/>
+<area shape="poly" title=" " alt="" coords="732,16,831,16,831,21,732,21"/>
+<area shape="poly" title=" " alt="" coords="490,684,661,828,658,832,487,688"/>
+<area shape="poly" title=" " alt="" coords="492,657,558,615,606,583,634,569,636,574,609,587,561,619,495,662"/>
+<area shape="poly" title=" " alt="" coords="512,657,607,626,656,617,696,614,732,605,749,594,767,576,782,555,792,534,801,492,798,451,790,409,781,367,779,325,788,282,799,260,815,238,816,237,820,240,819,241,803,262,793,283,784,325,787,367,795,408,804,450,806,493,797,536,787,558,771,580,752,598,734,609,697,619,656,622,608,631,514,662"/>
+<area shape="rect" href="alc_2alc_8cpp.html#aaf4c898daaa6388a175b063a6be292aa" title=" " alt="" coords="626,641,750,667"/>
+<area shape="poly" title=" " alt="" coords="553,663,611,658,611,663,554,668"/>
+<area shape="rect" href="alc_2alc_8cpp.html#ad954f1fed1fbab2fdefc18686fb9f834" title=" " alt="" coords="641,889,735,915"/>
+<area shape="poly" title=" " alt="" coords="495,684,529,710,561,745,572,764,578,782,582,815,588,846,596,861,609,876,628,889,625,893,606,880,592,864,583,848,577,816,573,783,567,766,557,748,525,714,492,688"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a555e058165dd8d52e5c8c297fdcea88a" title=" " alt="" coords="633,691,743,716"/>
+<area shape="poly" title=" " alt="" coords="554,682,617,691,617,696,553,687"/>
+<area shape="poly" title=" " alt="" coords="741,639,767,620,782,597,788,574,786,527,785,504,787,481,796,459,815,437,844,419,875,406,908,398,943,394,1009,396,1067,405,1066,410,1009,401,943,399,909,403,877,411,846,423,818,442,800,461,792,482,790,504,792,527,793,575,786,599,771,624,744,643"/>
+<area shape="rect" href="classal_1_1span.html#a6f13b24f956835593e9fb1d8306c8834" title=" " alt="" coords="847,452,946,478"/>
+<area shape="poly" title=" " alt="" coords="739,639,767,620,779,604,786,588,789,554,794,521,801,504,815,487,831,476,834,480,818,491,806,507,799,522,795,555,791,589,784,607,770,624,742,643"/>
+<area shape="poly" title=" " alt="" coords="736,906,754,913,770,924,783,939,790,955,793,986,798,1015,805,1028,818,1040,860,1062,898,1071,916,1069,935,1064,974,1040,991,1023,1007,998,1035,933,1059,851,1078,759,1106,579,1119,450,1124,451,1111,580,1084,760,1064,852,1040,934,1012,1001,995,1026,978,1044,937,1069,917,1074,897,1076,858,1067,815,1044,801,1031,793,1017,788,987,785,956,778,942,767,928,752,918,734,911"/>
+<area shape="poly" title=" " alt="" coords="706,715,818,811,865,845,861,849,815,815,702,719"/>
+<area shape="poly" title=" " alt="" coords="710,715,759,745,828,774,866,784,904,787,941,782,975,767,1012,735,1043,696,1067,653,1086,607,1109,518,1119,450,1124,451,1114,519,1091,609,1072,655,1047,699,1016,739,977,771,942,787,904,792,865,789,827,779,757,749,707,719"/>
+<area shape="rect" href="namespaceal.html#a714ea101b24b5e38bef14656a6ba2c28" title=" " alt="" coords="834,616,958,642"/>
+<area shape="poly" title=" " alt="" coords="738,688,768,677,816,652,834,645,836,650,818,657,770,682,740,693"/>
+<area shape="rect" href="classal_1_1backend__exception.html#a55d3f3852351b0ba4f5d86e36c6d107d" title=" " alt="" coords="821,666,972,706"/>
+<area shape="poly" title=" " alt="" coords="743,696,805,691,805,696,744,702"/>
+<area shape="rect" href="namespaceal.html#a3f3f586760a7a74518f93ec7d5cfab62" title=" " alt="" coords="863,731,930,756"/>
+<area shape="poly" title=" " alt="" coords="744,711,849,732,848,737,743,717"/>
+<area shape="rect" href="namespaceal.html#a7ad589d193fb258b9718efda6bfb3638" title=" " alt="" coords="845,501,948,527"/>
+<area shape="poly" title=" " alt="" coords="742,692,767,677,780,661,787,644,790,609,793,574,801,556,815,538,829,527,832,531,819,541,805,558,799,575,795,610,792,645,785,664,770,682,745,697"/>
+<area shape="rect" href="classal_1_1base__exception.html#a1bd38227b22f3047e2e22e7eff809578" title=" " alt="" coords="831,551,962,592"/>
+<area shape="poly" title=" " alt="" coords="742,690,767,677,783,660,791,641,798,621,815,602,819,598,822,603,819,605,803,624,796,643,788,662,770,682,745,695"/>
+<area shape="poly" title=" " alt="" coords="489,756,522,730,557,696,581,662,605,627,658,574,662,578,609,631,586,665,561,700,526,734,493,760"/>
+<area shape="poly" title=" " alt="" coords="488,783,538,828,572,854,609,876,628,884,625,889,606,881,569,858,535,832,484,787"/>
+<area shape="rect" href="alc_2alc_8cpp.html#a3a719a304faba4eb7792a46b5104ce2c" title=" " alt="" coords="612,939,764,964"/>
+<area shape="poly" title=" " alt="" coords="482,783,530,851,566,891,609,925,616,930,614,934,606,930,563,895,526,854,478,786"/>
+<area shape="poly" title=" " alt="" coords="754,963,770,973,782,987,789,1001,794,1029,799,1054,806,1066,818,1076,860,1098,898,1106,917,1105,935,1100,974,1076,992,1057,1009,1032,1038,962,1062,874,1081,777,1107,586,1119,451,1125,451,1113,587,1086,778,1067,875,1043,963,1013,1034,996,1061,978,1080,937,1105,917,1110,898,1112,858,1103,815,1080,802,1069,794,1056,788,1030,784,1002,778,990,767,978,751,967"/>
+<area shape="rect" href="al_8h.html#a128830c84b4e4af5bedcb14a1125dd36" title=" " alt="" coords="644,1087,732,1112"/>
+<area shape="poly" title=" " alt="" coords="560,1082,629,1090,628,1095,559,1087"/>
+<area shape="rect" href="al_8h.html#a06e25aec08216e278cf613c0772e12d3" title=" " alt="" coords="647,1136,729,1162"/>
+<area shape="poly" title=" " alt="" coords="507,1085,608,1122,634,1131,632,1136,606,1127,505,1090"/>
+<area shape="rect" href="al_8h.html#ac7a021a06afe8024eb1b08ae47c3af1a" title=" " alt="" coords="644,1037,732,1063"/>
+<area shape="poly" title=" " alt="" coords="559,1062,629,1054,629,1059,560,1067"/>
+<area shape="poly" title=" " alt="" coords="335,896,626,899,626,904,335,901"/>
+<area shape="poly" title=" " alt="" coords="529,937,625,914,627,919,530,942"/>
+<area shape="poly" title=" " alt="" coords="550,950,596,949,596,955,550,955"/>
+<area shape="rect" href="ft__strlen_8c.html#abbb8c6c4ed85d892e7f1509f65f5768a" title=" " alt="" coords="654,988,722,1014"/>
+<area shape="poly" title=" " alt="" coords="533,964,639,987,638,993,532,969"/>
 </map>
 </div>
 <div class="dynheader">

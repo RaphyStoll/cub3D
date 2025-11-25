@@ -160,17 +160,17 @@ Lecture actuelle</h2>
 <li>Commandes runtime (dans <code>handle_key</code>) :<ul>
 <li><code>P</code> : play/pause</li>
 <li><code>O</code> : toggle global enable</li>
-<li><code>+</code> / <code>-</code> : ajustement volume logique (stocké côté <code><a class="el" href="structs__data.html#a8f17858d89d994b0e3b829fb8c8f510c">t_data.audio_volume</a></code>)</li>
+<li><code>+</code> / <code>-</code> : ajustement volume logique (stocké côté <code>t_data.audio_volume</code>)</li>
 </ul>
 </li>
 </ul>
 <h1><a class="anchor" id="autotoc_md9"></a>
 Intégration dans le moteur</h1>
 <ul>
-<li>Initialisation dans <code><a class="el" href="cub3d_8h.html#a5bd55ad9d098f2f2c7c637c0bb3c5bd3">init_data()</a></code> via <code><a class="el" href="cub3d_8h.html#ab820cb5ff5f5b62f3b4737fda85886c4">game_audio_init()</a></code></li>
-<li><code><a class="el" href="cub3d_8h.html#a63cd597a6e640aa75a645f80525387b1">game_start_intro_music()</a></code> démarre la musique de fond</li>
-<li><code><a class="el" href="cub3d_8h.html#aec51adb1b1eed35c2ff78bc69f0dae2d">game_check_intro_music()</a></code> surveille état (redémarrage si besoin / logique future)</li>
-<li>Volume global synchronisable (TODO : propager <code><a class="el" href="structs__data.html#a8f17858d89d994b0e3b829fb8c8f510c">t_data.audio_volume</a></code> -&gt; alListenerf(AL_GAIN))</li>
+<li>Initialisation dans <code><a class="el" href="cub3d_8h.html#a5bd55ad9d098f2f2c7c637c0bb3c5bd3">init_data()</a></code> via <code><a class="el" href="bak_2audio_2audio__init_8c.html#ab820cb5ff5f5b62f3b4737fda85886c4">game_audio_init()</a></code></li>
+<li><code><a class="el" href="audio__background_8c.html#a63cd597a6e640aa75a645f80525387b1">game_start_intro_music()</a></code> démarre la musique de fond</li>
+<li><code><a class="el" href="game__check__intro__music_8c.html#aec51adb1b1eed35c2ff78bc69f0dae2d">game_check_intro_music()</a></code> surveille état (redémarrage si besoin / logique future)</li>
+<li>Volume global synchronisable (TODO : propager <code>t_data.audio_volume</code> -&gt; alListenerf(AL_GAIN))</li>
 </ul>
 <h1><a class="anchor" id="autotoc_md10"></a>
 Ce qui reste à faire</h1>
@@ -252,7 +252,7 @@ Exemple d'usage (pseudo-code extrait logique actuelle)</h1>
 <div class="line">    <a class="code hl_function" href="audio_8h.html#a5ca00ec1cfa4dd2c7063be5057664fbe">audio_play_source</a>(&amp;<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;audio_system);</div>
 <div class="line">}</div>
 <div class="ttc" id="aaudio_8h_html_a0ec2e752ad9361d407062bc1215600e9"><div class="ttname"><a href="audio_8h.html#a0ec2e752ad9361d407062bc1215600e9">audio_load_sound</a></div><div class="ttdeci">int audio_load_sound(t_audio_system *audio, const char *file_path)</div><div class="ttdoc">Load a sound file and create an OpenAL buffer.</div><div class="ttdef"><b>Definition</b> audio_buffers.c:35</div></div>
-<div class="ttc" id="aaudio_8h_html_a5ca00ec1cfa4dd2c7063be5057664fbe"><div class="ttname"><a href="audio_8h.html#a5ca00ec1cfa4dd2c7063be5057664fbe">audio_play_source</a></div><div class="ttdeci">bool audio_play_source(t_audio_system *audio)</div><div class="ttdoc">Play a sound from a source with optional 3D positioning and effects.</div><div class="ttdef"><b>Definition</b> audio_playback.c:26</div></div>
+<div class="ttc" id="aaudio_8h_html_a5ca00ec1cfa4dd2c7063be5057664fbe"><div class="ttname"><a href="audio_8h.html#a5ca00ec1cfa4dd2c7063be5057664fbe">audio_play_source</a></div><div class="ttdeci">bool audio_play_source(t_audio_system *audio)</div><div class="ttdoc">Play a sound from a source with optional 3D positioning and effects.</div><div class="ttdef"><b>Definition</b> audio_playback.c:27</div></div>
 <div class="ttc" id="aaudio_8h_html_a76af124a1482c3e935ef22c65eeaf5c0"><div class="ttname"><a href="audio_8h.html#a76af124a1482c3e935ef22c65eeaf5c0">audio_init</a></div><div class="ttdeci">bool audio_init(t_audio_system *audio, int max_buffers, int max_sources, const char *device_name)</div><div class="ttdef"><b>Definition</b> audio_init.c:26</div></div>
 <div class="ttc" id="aaudio_8h_html_ac31e200080a07bd3d6cb576ee9d7faf6"><div class="ttname"><a href="audio_8h.html#ac31e200080a07bd3d6cb576ee9d7faf6">audio_create_source</a></div><div class="ttdeci">int audio_create_source(t_audio_system *audio, int buffer_index, bool is_3d)</div><div class="ttdoc">Create a new audio source.</div><div class="ttdef"><b>Definition</b> audio_sources.c:32</div></div>
 <div class="ttc" id="abuffer_8cpp_html_a83f1c432d4cf38e9005f93d38759690b"><div class="ttname"><a href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a></div><div class="ttdeci">AL_API ALuint ALenum const ALvoid * data</div><div class="ttdef"><b>Definition</b> buffer.cpp:744</div></div>

@@ -1,24 +1,20 @@
 <map id="create_blur_filter" name="create_blur_filter">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,203,123,228"/>
-<area shape="rect" id="Node000002" href="$blur__alloc__img_8c.html#a3db271271d1d5d3eb1d797182f6c72fb" title=" " alt="" coords="171,80,311,106"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,200,207,113,210,117,86,204"/>
-<area shape="rect" id="Node000006" href="$blur__filter__pixel_8c.html#ab16717273e8c8591d69deaad17b822dc" title=" " alt="" coords="191,203,291,228"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="123,213,175,213,175,218,123,218"/>
-<area shape="rect" id="Node000011" href="$blur__filter__create_8c.html#a5363a19ba5de3e6937cb96795c10501a" title=" " alt="" coords="192,284,290,310"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="95,227,198,275,196,279,93,231"/>
-<area shape="rect" id="Node000003" href="$mlx_8h.html#a644454135180fe7d1aa29b96b02d52af" title=" " alt="" coords="359,5,490,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="271,77,358,40,371,34,373,39,360,45,273,82"/>
-<area shape="rect" id="Node000004" href="$mlx__int_8h.html#ac30a68e3fcb5ee97fed65ff8f6d48786" title=" " alt="" coords="367,55,482,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="311,81,352,75,352,80,312,86"/>
-<area shape="rect" id="Node000005" href="$memory__cleanup_8c.html#aed44639c6ffd699236c3d72ec395e6b2" title="Safely free a pointer and set it to NULL." alt="" coords="387,104,462,130"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="312,99,372,107,371,113,311,105"/>
-<area shape="rect" id="Node000007" href="$blur__filter__pixel_8c.html#af77ebbe0a1448326e8c99c0fb9e62f5a" title=" " alt="" coords="372,153,477,179"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="290,200,359,181,361,186,292,205"/>
-<area shape="rect" id="Node000008" href="$blur__filter__pixel_8c.html#abe94cd49c6735b7c4161e158a34aee44" title=" " alt="" coords="369,203,480,228"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="291,213,354,213,354,218,291,218"/>
-<area shape="rect" id="Node000009" href="$blur__filter__pixel_8c.html#ada243682f13c668e602e0f123307ebb9" title=" " alt="" coords="362,252,488,293"/>
-<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="285,226,347,246,346,251,284,231"/>
-<area shape="rect" id="Node000010" href="$fast__sqrt_8c.html#ae95c0882a53c5ffbdc55f4a124f45083" title=" " alt="" coords="538,289,611,315"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="489,283,523,290,522,295,488,288"/>
-<area shape="poly" id="edge11_Node000011_Node000010" title=" " alt="" coords="290,298,359,302,490,302,523,301,523,307,490,307,359,307,290,304"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,104,123,130"/>
+<area shape="rect" id="Node000002" href="$blur__alloc__img_8c.html#a3db271271d1d5d3eb1d797182f6c72fb" title=" " alt="" coords="171,31,311,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,101,193,60,195,65,98,106"/>
+<area shape="rect" id="Node000004" href="$blur__filter__pixel_8c.html#ab16717273e8c8591d69deaad17b822dc" title=" " alt="" coords="191,104,291,130"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="123,114,175,114,175,120,123,120"/>
+<area shape="rect" id="Node000009" href="$blur__filter__create_8c.html#a5363a19ba5de3e6937cb96795c10501a" title=" " alt="" coords="192,185,290,211"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="95,128,198,176,196,181,93,133"/>
+<area shape="rect" id="Node000003" href="$memory__cleanup_8c.html#aed44639c6ffd699236c3d72ec395e6b2" title="Safely free a pointer and set it to NULL." alt="" coords="384,5,460,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="311,31,368,23,369,28,312,36"/>
+<area shape="rect" id="Node000005" href="$blur__filter__pixel_8c.html#af77ebbe0a1448326e8c99c0fb9e62f5a" title=" " alt="" coords="370,55,475,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="290,101,357,82,358,88,292,106"/>
+<area shape="rect" id="Node000006" href="$blur__filter__pixel_8c.html#abe94cd49c6735b7c4161e158a34aee44" title=" " alt="" coords="366,104,478,130"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="291,114,351,114,351,120,291,120"/>
+<area shape="rect" id="Node000007" href="$blur__filter__pixel_8c.html#ada243682f13c668e602e0f123307ebb9" title=" " alt="" coords="359,154,485,194"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="285,128,345,147,344,152,283,133"/>
+<area shape="rect" id="Node000008" href="$fast__sqrt_8c.html#ae95c0882a53c5ffbdc55f4a124f45083" title=" " alt="" coords="533,191,606,216"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="486,184,518,191,517,196,485,189"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="290,200,359,204,485,204,518,203,518,208,485,209,359,209,290,205"/>
 </map>

@@ -95,7 +95,7 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">router.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &quot;config.h&quot;</code><br />
+<div class="textblock"><code>#include &quot;<a class="el" href="config_8h_source.html">config.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="router_8h_source.html">router.h</a>&quot;</code><br />
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
@@ -111,14 +111,14 @@ $(function(){ initResizable(false); });
 <code>#include &quot;<a class="el" href="alstring_8h_source.html">alstring.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="opthelpers_8h_source.html">opthelpers.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="strutils_8h_source.html">strutils.h</a>&quot;</code><br />
-<code>#include &quot;<a class="el" href="version_8h_source.html">version.h</a>&quot;</code><br />
+<code>#include &quot;version.h&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for router.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="router_8cpp__incl.png" border="0" usemap="#alibs_2audio_2openal-soft_2router_2router_8cpp" alt=""/></div>
 <map name="alibs_2audio_2openal-soft_2router_2router_8cpp" id="alibs_2audio_2openal-soft_2router_2router_8cpp">
 <area shape="rect" title=" " alt="" coords="1376,5,1520,46"/>
-<area shape="rect" title=" " alt="" coords="5,94,73,120"/>
+<area shape="rect" href="config_8h.html" title=" " alt="" coords="5,94,73,120"/>
 <area shape="poly" title=" " alt="" coords="1376,29,1158,30,840,38,469,58,278,75,91,97,88,97,87,92,91,91,278,70,469,53,840,33,1158,25,1376,24"/>
 <area shape="rect" href="router_8h.html" title=" " alt="" coords="672,94,736,120"/>
 <area shape="poly" title=" " alt="" coords="1376,37,752,103,752,98,1375,32"/>
@@ -150,7 +150,7 @@ Include dependency graph for router.cpp:</div>
 <area shape="poly" title=" " alt="" coords="1376,44,1116,96,1115,91,1375,39"/>
 <area shape="rect" href="strutils_8h.html" title=" " alt="" coords="1231,94,1303,120"/>
 <area shape="poly" title=" " alt="" coords="1404,49,1310,90,1308,85,1402,44"/>
-<area shape="rect" href="version_8h.html" title=" " alt="" coords="2239,94,2314,120"/>
+<area shape="rect" title=" " alt="" coords="2239,94,2314,120"/>
 <area shape="poly" title=" " alt="" coords="1521,27,1823,46,2021,65,2224,91,2223,96,2020,70,1823,51,1521,32"/>
 <area shape="rect" title=" " alt="" coords="549,168,633,193"/>
 <area shape="poly" title=" " alt="" coords="687,122,625,161,622,157,684,118"/>
@@ -343,7 +343,7 @@ Variables</h2></td></tr>
 <div class="line"><span class="lineno">  420</span>            <span class="keywordflow">else</span></div>
 <div class="line"><span class="lineno">  421</span>                <a class="code hl_enumeration" href="logging_8h.html#aca1fd1d8935433e6ba2e3918214e07f9">LogLevel</a> = <span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="router_8h.html#a88925d8eccbc87ebb89cd1d8beef5ecd">eLogLevel</a><span class="keyword">&gt;</span>(l);</div>
 <div class="line"><span class="lineno">  422</span>        }</div>
-<div class="line"><span class="lineno">  423</span>        <a class="code hl_define" href="logging_8h.html#a5f6aa8edcd99914757600b5d3b259bb7">TRACE</a>(<span class="stringliteral">&quot;Initializing router v0.1-%s %s\n&quot;</span>, <a class="code hl_define" href="version_8h.html#adf07b0e2bb36890b97dca9d7c985cc2f">ALSOFT_GIT_COMMIT_HASH</a>, <a class="code hl_define" href="version_8h.html#a90760dab6ede5387243e8b30669648f9">ALSOFT_GIT_BRANCH</a>);</div>
+<div class="line"><span class="lineno">  423</span>        <a class="code hl_define" href="logging_8h.html#a5f6aa8edcd99914757600b5d3b259bb7">TRACE</a>(<span class="stringliteral">&quot;Initializing router v0.1-%s %s\n&quot;</span>, ALSOFT_GIT_COMMIT_HASH, ALSOFT_GIT_BRANCH);</div>
 <div class="line"><span class="lineno">  424</span>        LoadDriverList();</div>
 <div class="line"><span class="lineno">  425</span> </div>
 <div class="line"><span class="lineno">  426</span>        <span class="keywordflow">break</span>;</div>
@@ -375,8 +375,6 @@ Variables</h2></td></tr>
 <div class="ttc" id="arouter_8h_html_a88925d8eccbc87ebb89cd1d8beef5ecda6adf97f83acf6453d4a6a4b1070f3754"><div class="ttname"><a href="router_8h.html#a88925d8eccbc87ebb89cd1d8beef5ecda6adf97f83acf6453d4a6a4b1070f3754">eLogLevel::None</a></div><div class="ttdeci">@ None</div><div class="ttdef"><b>Definition</b> router.h:185</div></div>
 <div class="ttc" id="arouter_8h_html_a88925d8eccbc87ebb89cd1d8beef5ecdadd4ec0ac4e58f7c32a01244ae91150b1"><div class="ttname"><a href="router_8h.html#a88925d8eccbc87ebb89cd1d8beef5ecdadd4ec0ac4e58f7c32a01244ae91150b1">eLogLevel::Trace</a></div><div class="ttdeci">@ Trace</div><div class="ttdef"><b>Definition</b> router.h:188</div></div>
 <div class="ttc" id="arouter_8h_html_aeca4d93ea1e7e960f4590ae4b524de9f"><div class="ttname"><a href="router_8h.html#aeca4d93ea1e7e960f4590ae4b524de9f">DriverList</a></div><div class="ttdeci">std::vector&lt; DriverIfacePtr &gt; DriverList</div><div class="ttdef"><b>Definition</b> router.h:175</div></div>
-<div class="ttc" id="aversion_8h_html_a90760dab6ede5387243e8b30669648f9"><div class="ttname"><a href="version_8h.html#a90760dab6ede5387243e8b30669648f9">ALSOFT_GIT_BRANCH</a></div><div class="ttdeci">#define ALSOFT_GIT_BRANCH</div><div class="ttdef"><b>Definition</b> version.h:6</div></div>
-<div class="ttc" id="aversion_8h_html_adf07b0e2bb36890b97dca9d7c985cc2f"><div class="ttname"><a href="version_8h.html#adf07b0e2bb36890b97dca9d7c985cc2f">ALSOFT_GIT_COMMIT_HASH</a></div><div class="ttdeci">#define ALSOFT_GIT_COMMIT_HASH</div><div class="ttdef"><b>Definition</b> version.h:9</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">

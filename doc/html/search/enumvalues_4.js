@@ -239,6 +239,8 @@ var searchData=
   ['equalizer_5feffect_236',['EQUALIZER_EFFECT',['../effect_8h.html#a349f5ca11affd7e42bb51cca9354dca5a81150e7b6b9387407696d6b1ce170b5b',1,'effect.h']]],
   ['er_237',['ER',['../api_8h.html#add4ba08c114057156b3aa667eb5192efa3393079bc83c76ada2e8e686986d99ab',1,'ER:&#160;api.h'],['../core_2effects_2base_8h.html#a1e8bed546cae110b82de0bb6b323887da1bd3a0484883ca6deaada8395a8f6e85',1,'ER:&#160;base.h']]],
   ['error_238',['Error',['../libs_2audio_2openal-soft_2al_2debug_8h.html#a001d94141485b9074d6138f95835f616a902b0d55fddef6f8d651fe1035b7d4bd',1,'Error:&#160;debug.h'],['../logging_8h.html#aca1fd1d8935433e6ba2e3918214e07f9a902b0d55fddef6f8d651fe1035b7d4bd',1,'Error:&#160;logging.h'],['../router_8h.html#a88925d8eccbc87ebb89cd1d8beef5ecda902b0d55fddef6f8d651fe1035b7d4bd',1,'Error:&#160;router.h']]],
-  ['exponent_239',['Exponent',['../core_2context_8h.html#a1cf40b1fa2e80127ec6e300f625ec266af5ccb8d51ca38e2f3329955fc0149cd4',1,'context.h']]],
-  ['exponentclamped_240',['ExponentClamped',['../core_2context_8h.html#a1cf40b1fa2e80127ec6e300f625ec266a1d71bce82674516f39e041c2988c495e',1,'context.h']]]
+  ['exit_239',['EXIT',['../types_8h.html#aecb299586f1e132a25d688da3b7a525ca7a10b5d68d31711288e1fe0fa17dbf4f',1,'types.h']]],
+  ['exit_5fhover_240',['EXIT_HOVER',['../types_8h.html#a5a0c5386e7ebeacd355bd8dd25036edca908844be5b285046053671efa314b9f4',1,'types.h']]],
+  ['exponent_241',['Exponent',['../core_2context_8h.html#a1cf40b1fa2e80127ec6e300f625ec266af5ccb8d51ca38e2f3329955fc0149cd4',1,'context.h']]],
+  ['exponentclamped_242',['ExponentClamped',['../core_2context_8h.html#a1cf40b1fa2e80127ec6e300f625ec266a1d71bce82674516f39e041c2988c495e',1,'context.h']]]
 ];

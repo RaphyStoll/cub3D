@@ -41,11 +41,10 @@ var searchData=
   ['frontcenter_38',['FrontCenter',['../devformat_8h.html#a2a8b6fdb3cf8907770875750d03281f0a3abe1785a08f01e05b7968a4c2c04a82',1,'devformat.h']]],
   ['frontleft_39',['FrontLeft',['../devformat_8h.html#a2a8b6fdb3cf8907770875750d03281f0aa3fe9ee00a95f26662c5092978d2df0d',1,'devformat.h']]],
   ['frontright_40',['FrontRight',['../devformat_8h.html#a2a8b6fdb3cf8907770875750d03281f0ae9c6623be85ac8dd34f33c3c2cbdaf56',1,'devformat.h']]],
-  ['fsaa_41',['FSAA',['../types_8h.html#a14b3174ae45217dfaab71b7ebfdcd34baa6066f3fee2aa6ff3cbab1037dad8a73',1,'types.h']]],
-  ['fshifter_5feffect_42',['FSHIFTER_EFFECT',['../effect_8h.html#a349f5ca11affd7e42bb51cca9354dca5a882aec0ea967413bfe31bdf7ec9c42bc',1,'effect.h']]],
-  ['fullsupport_43',['FullSupport',['../namespacealc.html#a47422c28d55e5bc24b3bfdf8c570ef51a28e12b1e563be9aacc5267f36a881c03',1,'alc']]],
-  ['fuma_44',['FuMa',['../ambdec_8h.html#a0f8da63331e9e213f7ee44bd60d03cc3a699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;ambdec.h'],['../devformat_8h.html#a2b5092f55fad4494d2a23f380b1d6d66a699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;devformat.h'],['../devformat_8h.html#a15b2236a892f65c93917666989aa035fa699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;devformat.h'],['../storage__formats_8h.html#ad6714f12b084cc2a8e7bd0630bbc0707a699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;storage_formats.h'],['../storage__formats_8h.html#ad70a2ce112a63dc3e2059ff5f6721dfca699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;storage_formats.h']]],
-  ['fx_5fslot_45',['fx_slot',['../call_8h.html#ae40a089479bf972c362fa8bb29b8a0afae3411c9f21ef83c53a9c1eff7d1681fa',1,'call.h']]],
-  ['fx_5fslot_5feffect_46',['fx_slot_effect',['../call_8h.html#ae40a089479bf972c362fa8bb29b8a0afaf6670d1da59c01acd7f80ab5a3b664db',1,'call.h']]],
-  ['fxaa_47',['FXAA',['../types_8h.html#a14b3174ae45217dfaab71b7ebfdcd34ba0530ba77da960687484fa61cbb46fc54',1,'types.h']]]
+  ['fshifter_5feffect_41',['FSHIFTER_EFFECT',['../effect_8h.html#a349f5ca11affd7e42bb51cca9354dca5a882aec0ea967413bfe31bdf7ec9c42bc',1,'effect.h']]],
+  ['fullsupport_42',['FullSupport',['../namespacealc.html#a47422c28d55e5bc24b3bfdf8c570ef51a28e12b1e563be9aacc5267f36a881c03',1,'alc']]],
+  ['fuma_43',['FuMa',['../ambdec_8h.html#a0f8da63331e9e213f7ee44bd60d03cc3a699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;ambdec.h'],['../devformat_8h.html#a2b5092f55fad4494d2a23f380b1d6d66a699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;devformat.h'],['../devformat_8h.html#a15b2236a892f65c93917666989aa035fa699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;devformat.h'],['../storage__formats_8h.html#ad6714f12b084cc2a8e7bd0630bbc0707a699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;storage_formats.h'],['../storage__formats_8h.html#ad70a2ce112a63dc3e2059ff5f6721dfca699e6aa33e8748cf3d91c22336e6cd82',1,'FuMa:&#160;storage_formats.h']]],
+  ['fx_5fslot_44',['fx_slot',['../call_8h.html#ae40a089479bf972c362fa8bb29b8a0afae3411c9f21ef83c53a9c1eff7d1681fa',1,'call.h']]],
+  ['fx_5fslot_5feffect_45',['fx_slot_effect',['../call_8h.html#ae40a089479bf972c362fa8bb29b8a0afaf6670d1da59c01acd7f80ab5a3b664db',1,'call.h']]],
+  ['fxaa_46',['FXAA',['../types_8h.html#a14b3174ae45217dfaab71b7ebfdcd34ba0530ba77da960687484fa61cbb46fc54',1,'types.h']]]
 ];

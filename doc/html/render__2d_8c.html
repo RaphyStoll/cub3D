@@ -115,7 +115,7 @@ Include dependency graph for render_2d.c:</div>
 <area shape="poly" title=" " alt="" coords="145,181,103,199,84,212,67,228,57,245,50,263,45,300,40,299,45,262,52,242,63,225,80,208,100,195,143,176"/>
 <area shape="rect" href="audio__types_8h.html" title=" " alt="" coords="77,226,200,267"/>
 <area shape="poly" title=" " alt="" coords="192,180,164,216,160,212,187,177"/>
-<area shape="rect" href="includes_2config_8h.html" title=" " alt="" coords="225,234,292,260"/>
+<area shape="rect" href="config_8h.html" title=" " alt="" coords="225,234,292,260"/>
 <area shape="poly" title=" " alt="" coords="210,177,242,220,238,223,205,180"/>
 <area shape="rect" title=" " alt="" coords="317,234,392,260"/>
 <area shape="poly" title=" " alt="" coords="224,177,318,224,316,229,221,181"/>
@@ -209,33 +209,22 @@ Functions</h2></td></tr>
 <div class="line"><span class="lineno">  127</span>    {</div>
 <div class="line"><span class="lineno">  128</span>        <a class="code hl_variable" href="namespacemaze.html#a6a837573860b623d550baf0e635ecc25">x</a> = px + dx * i / <a class="code hl_define" href="#a06db85516293e74c43354949da7d9f30">VIEW_LENGTH</a>;</div>
 <div class="line"><span class="lineno">  129</span>        <a class="code hl_variable" href="namespacemaze.html#a7f4a5d8a195fb7f3d0cc2bfcde76598a">y</a> = py + dy * i / <a class="code hl_define" href="#a06db85516293e74c43354949da7d9f30">VIEW_LENGTH</a>;</div>
-<div class="line"><span class="lineno">  130</span>        <a class="code hl_function" href="mlx_8h.html#a01d91395ff1481848ac0a0e8198fb749">mlx_pixel_put</a>(ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#ac0c906e4413f6e3c3c52ae418a3c4f5a">mlx</a>, ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#a35601b88aa93d3129f01718ff66a32ae">win</a>, x, y, <a class="code hl_define" href="render__2d_8h.html#a9b24dc80d1644131ce658981ab306aaa">COLOR_DIR</a>);</div>
+<div class="line"><span class="lineno">  130</span>        mlx_pixel_put(ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#ac0c906e4413f6e3c3c52ae418a3c4f5a">mlx</a>, ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#a35601b88aa93d3129f01718ff66a32ae">win</a>, x, y, <a class="code hl_define" href="render__2d_8h.html#a9b24dc80d1644131ce658981ab306aaa">COLOR_DIR</a>);</div>
 <div class="line"><span class="lineno">  131</span>        i++;</div>
 <div class="line"><span class="lineno">  132</span>    }</div>
 <div class="line"><span class="lineno">  133</span>}</div>
-<div class="ttc" id="amlx_8h_html_a01d91395ff1481848ac0a0e8198fb749"><div class="ttname"><a href="mlx_8h.html#a01d91395ff1481848ac0a0e8198fb749">mlx_pixel_put</a></div><div class="ttdeci">int mlx_pixel_put(void *mlx_ptr, void *win_ptr, int x, int y, int color)</div></div>
 <div class="ttc" id="anamespacemaze_html_a6a837573860b623d550baf0e635ecc25"><div class="ttname"><a href="namespacemaze.html#a6a837573860b623d550baf0e635ecc25">maze.x</a></div><div class="ttdeci">x</div><div class="ttdef"><b>Definition</b> maze.py:79</div></div>
 <div class="ttc" id="anamespacemaze_html_a7f4a5d8a195fb7f3d0cc2bfcde76598a"><div class="ttname"><a href="namespacemaze.html#a7f4a5d8a195fb7f3d0cc2bfcde76598a">maze.y</a></div><div class="ttdeci">y</div><div class="ttdef"><b>Definition</b> maze.py:80</div></div>
 <div class="ttc" id="arender__2d_8c_html_a06db85516293e74c43354949da7d9f30"><div class="ttname"><a href="#a06db85516293e74c43354949da7d9f30">VIEW_LENGTH</a></div><div class="ttdeci">#define VIEW_LENGTH</div><div class="ttdef"><b>Definition</b> render_2d.c:30</div></div>
 <div class="ttc" id="arender__2d_8h_html_a9b24dc80d1644131ce658981ab306aaa"><div class="ttname"><a href="render__2d_8h.html#a9b24dc80d1644131ce658981ab306aaa">COLOR_DIR</a></div><div class="ttdeci">#define COLOR_DIR</div><div class="ttdef"><b>Definition</b> render_2d.h:44</div></div>
-<div class="ttc" id="astructs__player_html_a77cdab11a7dbcc0d2ec7f26f01a60a8e"><div class="ttname"><a href="structs__player.html#a77cdab11a7dbcc0d2ec7f26f01a60a8e">s_player::dir_x</a></div><div class="ttdeci">double dir_x</div><div class="ttdef"><b>Definition</b> types.h:350</div></div>
-<div class="ttc" id="astructs__player_html_aba814df13e83dbe77689e4c74735d701"><div class="ttname"><a href="structs__player.html#aba814df13e83dbe77689e4c74735d701">s_player::pos_x</a></div><div class="ttdeci">double pos_x</div><div class="ttdef"><b>Definition</b> types.h:348</div></div>
-<div class="ttc" id="astructs__player_html_ac380ccd2e9a6a1f5afd919eb5f3406a9"><div class="ttname"><a href="structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9">s_player::pos_y</a></div><div class="ttdeci">double pos_y</div><div class="ttdef"><b>Definition</b> types.h:349</div></div>
+<div class="ttc" id="astructs__player_html_a77cdab11a7dbcc0d2ec7f26f01a60a8e"><div class="ttname"><a href="structs__player.html#a77cdab11a7dbcc0d2ec7f26f01a60a8e">s_player::dir_x</a></div><div class="ttdeci">double dir_x</div><div class="ttdef"><b>Definition</b> types.h:455</div></div>
+<div class="ttc" id="astructs__player_html_aba814df13e83dbe77689e4c74735d701"><div class="ttname"><a href="structs__player.html#aba814df13e83dbe77689e4c74735d701">s_player::pos_x</a></div><div class="ttdeci">double pos_x</div><div class="ttdef"><b>Definition</b> types.h:453</div></div>
+<div class="ttc" id="astructs__player_html_ac380ccd2e9a6a1f5afd919eb5f3406a9"><div class="ttname"><a href="structs__player.html#ac380ccd2e9a6a1f5afd919eb5f3406a9">s_player::pos_y</a></div><div class="ttdeci">double pos_y</div><div class="ttdef"><b>Definition</b> types.h:454</div></div>
 <div class="ttc" id="astructs__render2d_html_a35601b88aa93d3129f01718ff66a32ae"><div class="ttname"><a href="structs__render2d.html#a35601b88aa93d3129f01718ff66a32ae">s_render2d::win</a></div><div class="ttdeci">void * win</div><div class="ttdef"><b>Definition</b> render_2d.h:49</div></div>
 <div class="ttc" id="astructs__render2d_html_a45409e1b400d2128fb3d9a38a7627b6d"><div class="ttname"><a href="structs__render2d.html#a45409e1b400d2128fb3d9a38a7627b6d">s_render2d::player</a></div><div class="ttdeci">t_player * player</div><div class="ttdef"><b>Definition</b> render_2d.h:50</div></div>
 <div class="ttc" id="astructs__render2d_html_ac0c906e4413f6e3c3c52ae418a3c4f5a"><div class="ttname"><a href="structs__render2d.html#ac0c906e4413f6e3c3c52ae418a3c4f5a">s_render2d::mlx</a></div><div class="ttdeci">void * mlx</div><div class="ttdef"><b>Definition</b> render_2d.h:48</div></div>
 <div class="ttc" id="awindow_8h_html_a62ecd70800687eb2d625af180c4210d7"><div class="ttname"><a href="window_8h.html#a62ecd70800687eb2d625af180c4210d7">TILE_SIZE</a></div><div class="ttdeci">#define TILE_SIZE</div><div class="ttdef"><b>Definition</b> window.h:21</div></div>
-</div><!-- fragment --><div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="render__2d_8c_affbc63fa44a480be4ab5c84d33141250_cgraph.png" border="0" usemap="#arender__2d_8c_affbc63fa44a480be4ab5c84d33141250_cgraph" alt=""/></div>
-<map name="arender__2d_8c_affbc63fa44a480be4ab5c84d33141250_cgraph" id="arender__2d_8c_affbc63fa44a480be4ab5c84d33141250_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,111,31"/>
-<area shape="rect" href="mlx_8h.html#a01d91395ff1481848ac0a0e8198fb749" title=" " alt="" coords="159,5,260,31"/>
-<area shape="poly" title=" " alt="" coords="111,16,143,16,143,21,111,21"/>
-</map>
-</div>
-
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a274d1d2f33cff72a58f62436733ea9c4" name="a274d1d2f33cff72a58f62436733ea9c4"></a>
@@ -283,8 +272,6 @@ Here is the call graph for this function:</div>
 <area shape="rect" title=" " alt="" coords="5,5,108,31"/>
 <area shape="rect" href="render__2d_8c.html#a704d64bf5e05bbc65dc21b81cdd00fe7" title=" " alt="" coords="156,5,251,31"/>
 <area shape="poly" title=" " alt="" coords="108,16,140,16,140,21,108,21"/>
-<area shape="rect" href="mlx_8h.html#a01d91395ff1481848ac0a0e8198fb749" title=" " alt="" coords="299,5,400,31"/>
-<area shape="poly" title=" " alt="" coords="251,16,283,16,283,21,251,21"/>
 </map>
 </div>
 
@@ -321,7 +308,7 @@ Here is the call graph for this function:</div>
 <div class="line"><span class="lineno">  101</span>        <span class="keywordflow">while</span> (x &lt;= radius)</div>
 <div class="line"><span class="lineno">  102</span>        {</div>
 <div class="line"><span class="lineno">  103</span>            <span class="keywordflow">if</span> (x * x + y * y &lt;= radius * radius)</div>
-<div class="line"><span class="lineno">  104</span>                <a class="code hl_function" href="mlx_8h.html#a01d91395ff1481848ac0a0e8198fb749">mlx_pixel_put</a>(ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#ac0c906e4413f6e3c3c52ae418a3c4f5a">mlx</a>, ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#a35601b88aa93d3129f01718ff66a32ae">win</a>, px + x, py + y, <a class="code hl_define" href="render__2d_8h.html#a51ef1b80ad801552c12de5d4cb8635b0">COLOR_PLAYER</a>);</div>
+<div class="line"><span class="lineno">  104</span>                mlx_pixel_put(ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#ac0c906e4413f6e3c3c52ae418a3c4f5a">mlx</a>, ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#a35601b88aa93d3129f01718ff66a32ae">win</a>, px + x, py + y, <a class="code hl_define" href="render__2d_8h.html#a51ef1b80ad801552c12de5d4cb8635b0">COLOR_PLAYER</a>);</div>
 <div class="line"><span class="lineno">  105</span>            <a class="code hl_variable" href="namespacemaze.html#a6a837573860b623d550baf0e635ecc25">x</a>++;</div>
 <div class="line"><span class="lineno">  106</span>        }</div>
 <div class="line"><span class="lineno">  107</span>        <a class="code hl_variable" href="namespacemaze.html#a7f4a5d8a195fb7f3d0cc2bfcde76598a">y</a>++;</div>
@@ -329,17 +316,7 @@ Here is the call graph for this function:</div>
 <div class="line"><span class="lineno">  109</span>}</div>
 <div class="ttc" id="arender__2d_8c_html_aa4f8ea40228c3c3a9a7143b1d1ad8956"><div class="ttname"><a href="#aa4f8ea40228c3c3a9a7143b1d1ad8956">RADIUS</a></div><div class="ttdeci">#define RADIUS</div><div class="ttdef"><b>Definition</b> render_2d.c:26</div></div>
 <div class="ttc" id="arender__2d_8h_html_a51ef1b80ad801552c12de5d4cb8635b0"><div class="ttname"><a href="render__2d_8h.html#a51ef1b80ad801552c12de5d4cb8635b0">COLOR_PLAYER</a></div><div class="ttdeci">#define COLOR_PLAYER</div><div class="ttdef"><b>Definition</b> render_2d.h:43</div></div>
-</div><!-- fragment --><div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="render__2d_8c_a9103834daa8f81154d2c7774c95a7a8b_cgraph.png" border="0" usemap="#arender__2d_8c_a9103834daa8f81154d2c7774c95a7a8b_cgraph" alt=""/></div>
-<map name="arender__2d_8c_a9103834daa8f81154d2c7774c95a7a8b_cgraph" id="arender__2d_8c_a9103834daa8f81154d2c7774c95a7a8b_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,97,31"/>
-<area shape="rect" href="mlx_8h.html#a01d91395ff1481848ac0a0e8198fb749" title=" " alt="" coords="145,5,246,31"/>
-<area shape="poly" title=" " alt="" coords="97,16,129,16,129,21,97,21"/>
-</map>
-</div>
-
+</div><!-- fragment -->
 </div>
 </div>
 <a id="a704d64bf5e05bbc65dc21b81cdd00fe7" name="a704d64bf5e05bbc65dc21b81cdd00fe7"></a>
@@ -380,23 +357,13 @@ Here is the call graph for this function:</div>
 <div class="line"><span class="lineno">   55</span>        j = 0;</div>
 <div class="line"><span class="lineno">   56</span>        <span class="keywordflow">while</span> (j &lt; <a class="code hl_define" href="window_8h.html#a62ecd70800687eb2d625af180c4210d7">TILE_SIZE</a>)</div>
 <div class="line"><span class="lineno">   57</span>        {</div>
-<div class="line"><span class="lineno">   58</span>            <a class="code hl_function" href="mlx_8h.html#a01d91395ff1481848ac0a0e8198fb749">mlx_pixel_put</a>(ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#ac0c906e4413f6e3c3c52ae418a3c4f5a">mlx</a>, ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#a35601b88aa93d3129f01718ff66a32ae">win</a>, x + i, y + j, color);</div>
+<div class="line"><span class="lineno">   58</span>            mlx_pixel_put(ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#ac0c906e4413f6e3c3c52ae418a3c4f5a">mlx</a>, ctx-&gt;<a class="code hl_variable" href="structs__render2d.html#a35601b88aa93d3129f01718ff66a32ae">win</a>, x + i, y + j, color);</div>
 <div class="line"><span class="lineno">   59</span>            j++;</div>
 <div class="line"><span class="lineno">   60</span>        }</div>
 <div class="line"><span class="lineno">   61</span>        i++;</div>
 <div class="line"><span class="lineno">   62</span>    }</div>
 <div class="line"><span class="lineno">   63</span>}</div>
 </div><!-- fragment --><div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="render__2d_8c_a704d64bf5e05bbc65dc21b81cdd00fe7_cgraph.png" border="0" usemap="#arender__2d_8c_a704d64bf5e05bbc65dc21b81cdd00fe7_cgraph" alt=""/></div>
-<map name="arender__2d_8c_a704d64bf5e05bbc65dc21b81cdd00fe7_cgraph" id="arender__2d_8c_a704d64bf5e05bbc65dc21b81cdd00fe7_cgraph">
-<area shape="rect" title=" " alt="" coords="5,5,101,31"/>
-<area shape="rect" href="mlx_8h.html#a01d91395ff1481848ac0a0e8198fb749" title=" " alt="" coords="149,5,250,31"/>
-<area shape="poly" title=" " alt="" coords="101,16,133,16,133,21,101,21"/>
-</map>
-</div>
-<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="render__2d_8c_a704d64bf5e05bbc65dc21b81cdd00fe7_icgraph.png" border="0" usemap="#arender__2d_8c_a704d64bf5e05bbc65dc21b81cdd00fe7_icgraph" alt=""/></div>

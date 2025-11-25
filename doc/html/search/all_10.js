@@ -5,10 +5,9 @@ var searchData=
   ['jack_2ecpp_2',['jack.cpp',['../jack_8cpp.html',1,'']]],
   ['jack_2eh_3',['jack.h',['../jack_8h.html',1,'']]],
   ['jackbackendfactory_4',['JackBackendFactory',['../structJackBackendFactory.html',1,'']]],
-  ['jitter_5fscale_5',['jitter_scale',['../structs__taa.html#a92a705928f91901d868dec1d24ef6e0d',1,'s_taa']]],
-  ['jitter_5fx_6',['jitter_x',['../structs__stats.html#a7f4775872180229deec2ce9bf07c3f4a',1,'s_stats::jitter_x'],['../structs__antialiasing.html#a91d5fccaf86bdd1d325399899b7366ce',1,'s_antialiasing::jitter_x']]],
-  ['jitter_5fy_7',['jitter_y',['../structs__antialiasing.html#ae272eeb896e164df7d1365d2fcc21ec7',1,'s_antialiasing']]],
-  ['jobs_8',['jobs',['../structs__mt.html#aa6aec128d1c70cabad63e3d6ac876cb1',1,'s_mt']]],
-  ['join_5flist_5fto_5fstr_9',['join_list_to_str',['../libft_8h.html#a8141f566ab8cd75d446c5d5a239517c4',1,'join_list_to_str(t_str_list *start):&#160;ft_join_list_to_str.c'],['../ft__join__list__to__str_8c.html#a8141f566ab8cd75d446c5d5a239517c4',1,'join_list_to_str(t_str_list *start):&#160;ft_join_list_to_str.c']]],
-  ['justify_5fleft_10',['justify_left',['../structs__format__info.html#a6205a91fdb2c3c785a91b17cf1712b5c',1,'s_format_info']]]
+  ['jitter_5fx_5',['jitter_x',['../structs__stats.html#a7f4775872180229deec2ce9bf07c3f4a',1,'s_stats::jitter_x'],['../structs__antialiasing.html#a91d5fccaf86bdd1d325399899b7366ce',1,'s_antialiasing::jitter_x']]],
+  ['jitter_5fy_6',['jitter_y',['../structs__antialiasing.html#ae272eeb896e164df7d1365d2fcc21ec7',1,'s_antialiasing']]],
+  ['jobs_7',['jobs',['../structs__mt.html#aa6aec128d1c70cabad63e3d6ac876cb1',1,'s_mt']]],
+  ['join_5flist_5fto_5fstr_8',['join_list_to_str',['../libft_8h.html#a8141f566ab8cd75d446c5d5a239517c4',1,'join_list_to_str(t_str_list *start):&#160;ft_join_list_to_str.c'],['../ft__join__list__to__str_8c.html#a8141f566ab8cd75d446c5d5a239517c4',1,'join_list_to_str(t_str_list *start):&#160;ft_join_list_to_str.c']]],
+  ['justify_5fleft_9',['justify_left',['../structs__format__info.html#a6205a91fdb2c3c785a91b17cf1712b5c',1,'s_format_info']]]
 ];

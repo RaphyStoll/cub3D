@@ -96,135 +96,412 @@ $(function(){ initResizable(false); });
 <div class="textblock"><code>#include &quot;<a class="el" href="cub3d_8h_source.html">cub3d.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="platform_8h_source.html">platform.h</a>&quot;</code><br />
 <code>#include &lt;math.h&gt;</code><br />
-<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for doors.c:</div>
 <div class="dyncontent">
 <div class="center"><img src="03__game__engine_2doors_2doors_8c__incl.png" border="0" usemap="#asrc_203__game__engine_2doors_2doors_8c" alt=""/></div>
 <map name="asrc_203__game__engine_2doors_2doors_8c" id="asrc_203__game__engine_2doors_2doors_8c">
-<area shape="rect" title=" " alt="" coords="1330,5,1472,46"/>
-<area shape="rect" href="cub3d_8h.html" title=" " alt="" coords="1332,94,1400,120"/>
-<area shape="poly" title=" " alt="" coords="1395,47,1380,81,1375,78,1390,45"/>
-<area shape="rect" title=" " alt="" coords="2366,175,2428,201"/>
-<area shape="poly" title=" " alt="" coords="1472,30,1631,44,1850,70,2098,110,2225,136,2348,165,2355,167,2353,172,2347,170,2224,141,2097,115,1849,76,1631,50,1472,35"/>
-<area shape="rect" title=" " alt="" coords="5,338,66,363"/>
-<area shape="poly" title=" " alt="" coords="1330,32,1086,44,755,69,585,87,428,110,295,138,242,153,198,170,172,184,149,202,107,244,74,288,51,325,46,322,70,285,103,241,145,198,169,180,196,165,240,148,294,132,427,105,585,82,754,64,1085,39,1329,27"/>
-<area shape="rect" href="platform_8h.html" title=" " alt="" coords="2208,256,2287,282"/>
-<area shape="poly" title=" " alt="" coords="1472,28,1710,45,2017,74,2166,92,2295,114,2390,138,2422,152,2442,166,2451,186,2448,203,2435,218,2414,231,2360,250,2303,263,2302,257,2359,245,2412,226,2432,214,2443,201,2446,186,2437,169,2420,156,2389,143,2294,119,2165,98,2017,79,1709,50,1472,34"/>
-<area shape="rect" title=" " alt="" coords="1311,256,1368,282"/>
-<area shape="poly" title=" " alt="" coords="1367,121,1347,241,1341,240,1362,120"/>
-<area shape="rect" title=" " alt="" coords="948,175,1011,201"/>
-<area shape="poly" title=" " alt="" coords="1332,114,1196,132,1110,149,1024,170,1020,172,1018,167,1023,165,1109,143,1195,127,1332,109"/>
-<area shape="poly" title=" " alt="" coords="1400,106,1586,111,1860,122,2142,139,2260,151,2348,165,2356,167,2355,172,2347,170,2259,156,2142,144,1860,127,1585,116,1400,111"/>
-<area shape="rect" title=" " alt="" coords="1974,419,2049,444"/>
-<area shape="poly" title=" " alt="" coords="1400,106,1560,108,1779,116,1888,124,1982,134,2053,148,2077,156,2092,166,2110,195,2116,227,2113,261,2102,295,2069,359,2034,408,2029,405,2064,357,2097,293,2108,260,2111,227,2105,197,2088,170,2075,161,2052,153,1981,140,1887,129,1779,122,1559,113,1400,111"/>
-<area shape="rect" title=" " alt="" coords="339,338,407,363"/>
-<area shape="poly" title=" " alt="" coords="1332,112,1222,116,1060,125,870,143,677,170,624,177,576,178,492,180,455,185,420,198,386,221,352,258,346,273,346,289,359,323,354,325,341,290,341,272,348,255,383,217,418,193,454,180,492,174,576,173,624,171,676,165,870,138,1060,120,1222,110,1332,106"/>
-<area shape="rect" title=" " alt="" coords="1035,175,1100,201"/>
-<area shape="poly" title=" " alt="" coords="1333,117,1234,138,1114,170,1109,172,1107,167,1112,165,1232,133,1332,112"/>
-<area shape="poly" title=" " alt="" coords="1332,112,780,129,465,146,349,158,283,170,213,204,150,247,97,291,58,329,55,325,93,288,147,243,211,199,281,165,349,152,464,141,780,123,1332,106"/>
-<area shape="rect" title=" " alt="" coords="156,338,219,363"/>
-<area shape="poly" title=" " alt="" coords="1332,111,1120,115,809,125,513,143,405,155,368,162,345,170,320,185,297,203,256,245,225,289,202,325,198,323,220,286,252,242,293,199,317,180,342,165,367,157,405,150,512,137,809,120,1120,110,1332,106"/>
-<area shape="rect" title=" " alt="" coords="250,338,314,363"/>
-<area shape="poly" title=" " alt="" coords="1332,111,1129,114,834,123,554,141,453,154,419,162,397,170,376,185,358,202,328,244,306,287,292,324,287,322,301,285,323,241,354,199,373,180,394,165,417,157,452,149,554,136,834,118,1129,109,1332,106"/>
-<area shape="rect" title=" " alt="" coords="1113,256,1195,282"/>
-<area shape="poly" title=" " alt="" coords="1332,112,1220,119,1075,130,944,147,899,158,876,170,870,179,868,188,876,206,958,226,1099,254,1098,259,957,231,872,210,863,188,865,177,872,166,897,153,943,142,1074,125,1220,113,1332,107"/>
-<area shape="rect" title=" " alt="" coords="1124,175,1182,201"/>
-<area shape="poly" title=" " alt="" coords="1333,121,1195,170,1193,171,1191,166,1193,165,1331,116"/>
-<area shape="rect" title=" " alt="" coords="1219,256,1286,282"/>
-<area shape="poly" title=" " alt="" coords="1332,113,1099,132,983,149,943,159,922,170,897,195,872,214,848,226,827,233,798,235,791,231,794,224,825,214,898,211,1021,222,1205,253,1204,258,1021,227,898,217,826,219,797,228,796,229,799,230,826,228,846,221,869,209,894,191,919,166,941,154,982,144,1099,127,1332,108"/>
-<area shape="rect" title=" " alt="" coords="1600,338,1676,363"/>
-<area shape="poly" title=" " alt="" coords="1372,119,1389,160,1402,184,1419,207,1461,246,1509,280,1598,328,1595,333,1506,285,1458,250,1415,210,1398,187,1384,163,1367,121"/>
-<area shape="rect" href="includes_2config_8h.html" title=" " alt="" coords="1874,338,1941,363"/>
-<area shape="poly" title=" " alt="" coords="1401,107,1670,125,1808,143,1857,153,1884,166,1898,183,1908,202,1918,245,1919,287,1915,323,1910,322,1914,287,1913,246,1903,204,1893,186,1881,170,1855,158,1807,148,1669,131,1400,112"/>
-<area shape="rect" href="includes_2debug_8h.html" title=" " alt="" coords="1803,175,1870,201"/>
-<area shape="poly" title=" " alt="" coords="1401,107,1570,124,1680,141,1791,165,1797,167,1796,172,1789,170,1679,146,1569,129,1400,113"/>
-<area shape="rect" href="types_8h.html" title=" " alt="" coords="1805,256,1869,282"/>
-<area shape="poly" title=" " alt="" coords="1401,110,1487,129,1537,145,1586,165,1602,176,1612,186,1622,196,1637,206,1676,224,1716,238,1790,257,1789,262,1715,243,1674,228,1634,211,1619,200,1608,190,1598,180,1584,170,1536,150,1486,134,1400,116"/>
-<area shape="rect" href="audio__types_8h.html" title=" " alt="" coords="2152,330,2276,371"/>
-<area shape="poly" title=" " alt="" coords="1401,106,1902,125,2173,142,2263,153,2291,159,2306,166,2311,186,2312,220,2309,257,2302,283,2286,305,2266,323,2263,319,2282,301,2297,281,2304,256,2307,220,2306,187,2301,169,2289,164,2262,158,2172,148,1902,130,1400,112"/>
-<area shape="rect" href="error__string_8h.html" title=" " alt="" coords="1206,175,1303,201"/>
-<area shape="poly" title=" " alt="" coords="1351,122,1285,168,1282,164,1348,118"/>
-<area shape="rect" href="ft__debug_8h.html" title=" " alt="" coords="689,175,771,201"/>
-<area shape="poly" title=" " alt="" coords="1332,112,1104,127,948,144,791,170,779,173,778,168,790,165,947,139,1103,121,1332,107"/>
-<area shape="rect" href="keycodes_8h.html" title=" " alt="" coords="2203,175,2292,201"/>
-<area shape="poly" title=" " alt="" coords="1400,105,1529,107,1723,114,1952,132,2070,146,2185,165,2199,168,2197,173,2184,170,2069,152,1951,137,1722,120,1528,112,1400,111"/>
-<area shape="poly" title=" " alt="" coords="1400,105,1551,106,1766,114,1877,121,1981,131,2070,146,2135,165,2179,198,2227,243,2224,247,2176,202,2133,170,2069,151,1981,137,1877,126,1765,119,1551,112,1400,111"/>
-<area shape="rect" href="libft_8h.html" title=" " alt="" coords="1393,256,1446,282"/>
-<area shape="poly" title=" " alt="" coords="1332,110,1238,111,1118,118,1060,125,1007,136,965,150,937,170,931,179,929,188,931,197,937,207,951,218,969,228,1015,241,1072,248,1136,250,1267,250,1327,250,1377,254,1377,259,1327,255,1267,255,1136,256,1072,253,1014,246,967,233,948,223,934,210,926,199,924,188,926,177,934,166,962,146,1005,131,1059,120,1118,112,1238,105,1332,105"/>
-<area shape="rect" href="player__move_8h.html" title=" " alt="" coords="1647,168,1778,208"/>
-<area shape="poly" title=" " alt="" coords="1401,113,1633,166,1632,171,1399,118"/>
-<area shape="rect" href="audio_8h.html" title=" " alt="" coords="1944,175,2079,201"/>
-<area shape="poly" title=" " alt="" coords="1401,108,1622,127,1773,143,1927,165,1947,169,1946,174,1926,170,1773,149,1622,132,1400,113"/>
-<area shape="rect" title=" " alt="" coords="1429,175,1573,201"/>
-<area shape="poly" title=" " alt="" coords="1388,118,1468,165,1466,169,1385,122"/>
-<area shape="poly" title=" " alt="" coords="1840,201,1840,240,1834,240,1834,201"/>
-<area shape="poly" title=" " alt="" coords="1839,282,1844,324,1851,348,1864,369,1885,387,1909,401,1960,419,1958,424,1907,406,1882,392,1860,372,1846,350,1838,325,1834,283"/>
-<area shape="poly" title=" " alt="" coords="1807,285,1684,334,1682,329,1805,280"/>
-<area shape="poly" title=" " alt="" coords="1850,281,1888,324,1884,327,1846,284"/>
-<area shape="poly" title=" " alt="" coords="1870,275,2138,330,2137,336,1869,280"/>
-<area shape="poly" title=" " alt="" coords="2165,374,2058,415,2056,410,2163,369"/>
-<area shape="rect" href="al_8h.html" title=" " alt="" coords="2138,419,2200,444"/>
-<area shape="poly" title=" " alt="" coords="2205,372,2186,406,2181,404,2201,370"/>
-<area shape="rect" href="alc_8h.html" title=" " alt="" coords="2224,419,2293,444"/>
-<area shape="poly" title=" " alt="" coords="2227,370,2246,404,2242,406,2223,372"/>
-<area shape="poly" title=" " alt="" coords="772,192,1296,254,1295,260,772,197"/>
-<area shape="poly" title=" " alt="" coords="772,198,972,254,1084,288,1171,317,1258,343,1372,368,1539,394,1705,411,1959,426,1959,431,1705,416,1538,399,1371,373,1257,348,1169,322,1083,293,971,259,771,203"/>
-<area shape="poly" title=" " alt="" coords="689,193,607,198,510,209,421,228,388,242,367,258,359,272,358,289,364,323,359,324,352,289,354,271,363,255,386,237,420,223,509,204,607,193,689,188"/>
-<area shape="poly" title=" " alt="" coords="689,195,504,214,385,232,267,259,161,295,75,333,72,328,159,290,265,254,384,227,503,208,688,189"/>
-<area shape="poly" title=" " alt="" coords="689,193,616,196,523,207,419,227,367,241,318,259,288,274,259,292,213,329,209,325,256,288,285,269,316,254,366,236,418,221,522,201,616,191,688,187"/>
-<area shape="poly" title=" " alt="" coords="689,195,508,217,415,235,378,246,352,259,334,273,319,290,296,325,292,322,314,286,330,269,349,254,376,241,414,230,508,212,688,190"/>
-<area shape="poly" title=" " alt="" coords="766,199,791,206,875,223,942,233,1095,254,1099,254,1098,260,1094,259,941,238,874,228,790,211,765,204"/>
-<area shape="poly" title=" " alt="" coords="772,194,841,206,1022,227,1102,236,1204,253,1203,259,1101,242,1021,232,840,211,771,199"/>
-<area shape="rect" title=" " alt="" coords="969,338,1038,363"/>
-<area shape="poly" title=" " alt="" coords="772,192,855,211,901,229,943,254,973,287,994,322,990,325,969,290,939,258,898,234,854,216,771,197"/>
-<area shape="rect" title=" " alt="" coords="492,256,571,282"/>
-<area shape="poly" title=" " alt="" coords="701,204,577,253,575,248,699,199"/>
-<area shape="rect" title=" " alt="" coords="586,338,675,363"/>
-<area shape="poly" title=" " alt="" coords="767,199,848,228,882,243,900,255,906,269,900,284,886,296,866,306,812,324,750,336,691,345,690,340,749,331,811,318,864,301,883,291,896,280,901,269,896,258,880,248,846,233,766,204"/>
-<area shape="rect" title=" " alt="" coords="595,256,676,282"/>
-<area shape="poly" title=" " alt="" coords="717,203,663,248,660,244,714,199"/>
-<area shape="rect" title=" " alt="" coords="822,338,884,363"/>
-<area shape="poly" title=" " alt="" coords="769,199,863,231,921,255,928,275,920,296,905,314,887,330,883,326,901,311,916,293,922,275,918,258,861,236,767,204"/>
-<area shape="rect" title=" " alt="" coords="700,256,766,282"/>
-<area shape="poly" title=" " alt="" coords="733,201,735,241,729,241,728,201"/>
-<area shape="rect" title=" " alt="" coords="790,256,886,282"/>
-<area shape="poly" title=" " alt="" coords="748,199,811,245,808,249,745,203"/>
-<area shape="rect" href="ft__snprintf_8h.html" title=" " alt="" coords="377,256,467,282"/>
-<area shape="poly" title=" " alt="" coords="689,203,483,255,482,250,688,197"/>
-<area shape="poly" title=" " alt="" coords="417,284,391,326,386,323,412,281"/>
-<area shape="poly" title=" " alt="" coords="377,282,81,342,80,337,376,277"/>
-<area shape="poly" title=" " alt="" coords="384,285,239,333,234,334,233,329,237,327,382,280"/>
-<area shape="poly" title=" " alt="" coords="402,285,318,332,316,327,400,280"/>
-<area shape="poly" title=" " alt="" coords="468,277,480,279,596,295,688,304,779,313,896,327,955,337,954,342,895,333,778,318,687,309,596,301,479,285,467,283"/>
-<area shape="poly" title=" " alt="" coords="455,280,585,329,583,334,453,285"/>
-<area shape="poly" title=" " alt="" coords="468,277,480,279,808,338,807,344,479,285,467,282"/>
-<area shape="rect" title=" " alt="" coords="431,338,499,363"/>
-<area shape="poly" title=" " alt="" coords="431,281,453,323,449,325,426,284"/>
-<area shape="poly" title=" " alt="" coords="2250,201,2250,240,2245,240,2245,201"/>
-<area shape="poly" title=" " alt="" coords="1393,282,1381,285,1236,304,1111,309,1001,307,898,300,795,295,686,295,563,306,419,333,412,334,411,329,418,327,562,301,685,290,795,289,898,295,1001,301,1111,304,1235,298,1380,279,1392,277"/>
-<area shape="poly" title=" " alt="" coords="1393,282,1381,285,1201,321,1053,345,1053,339,1200,316,1380,279,1392,276"/>
-<area shape="rect" href="t__spec_8h.html" title=" " alt="" coords="1384,338,1455,363"/>
-<area shape="poly" title=" " alt="" coords="1422,282,1422,322,1417,322,1417,282"/>
-<area shape="poly" title=" " alt="" coords="1745,206,1806,245,1804,250,1742,211"/>
-<area shape="poly" title=" " alt="" coords="2014,201,2014,403,2009,403,2009,201"/>
-<area shape="poly" title=" " alt="" coords="2028,199,2179,318,2176,322,2025,203"/>
-<area shape="poly" title=" " alt="" coords="1944,202,1883,211,1462,265,1461,260,1882,206,1943,197"/>
+<area shape="rect" title=" " alt="" coords="2244,5,2386,46"/>
+<area shape="rect" href="cub3d_8h.html" title=" " alt="" coords="1284,94,1351,120"/>
+<area shape="poly" title=" " alt="" coords="2244,35,1367,104,1367,99,2243,30"/>
+<area shape="rect" title=" " alt="" coords="2243,175,2304,201"/>
+<area shape="poly" title=" " alt="" coords="2313,47,2283,161,2278,159,2307,46"/>
+<area shape="rect" title=" " alt="" coords="1893,419,1956,444"/>
+<area shape="poly" title=" " alt="" coords="2334,45,2353,71,2373,105,2389,145,2395,186,2395,271,2391,288,2381,304,2345,332,2292,356,2227,377,2088,409,1972,427,1971,422,2087,403,2226,372,2290,351,2342,327,2377,300,2386,286,2390,270,2390,187,2383,146,2368,108,2348,74,2329,48"/>
+<area shape="rect" href="platform_8h.html" title=" " alt="" coords="2085,256,2164,282"/>
+<area shape="poly" title=" " alt="" coords="2325,46,2334,79,2340,122,2337,168,2330,190,2318,210,2290,237,2254,255,2216,265,2180,270,2179,265,2215,260,2252,250,2287,233,2314,207,2325,188,2331,167,2334,123,2328,80,2319,47"/>
+<area shape="rect" title=" " alt="" coords="1682,338,1740,363"/>
+<area shape="poly" title=" " alt="" coords="1307,122,1290,142,1276,169,1265,201,1258,229,1260,254,1276,280,1288,291,1304,299,1346,311,1397,318,1454,320,1567,321,1616,322,1654,327,1668,331,1667,336,1653,333,1616,328,1567,326,1454,326,1397,323,1345,316,1302,304,1285,295,1272,284,1255,256,1252,228,1260,200,1271,167,1286,139,1303,118"/>
+<area shape="rect" title=" " alt="" coords="1431,175,1495,201"/>
+<area shape="poly" title=" " alt="" coords="1341,118,1429,165,1426,170,1338,122"/>
+<area shape="poly" title=" " alt="" coords="1352,106,1778,123,2036,140,2144,152,2225,165,2233,167,2231,172,2224,170,2143,157,2036,146,1778,128,1352,112"/>
+<area shape="rect" title=" " alt="" coords="370,419,444,444"/>
+<area shape="poly" title=" " alt="" coords="1284,112,1121,118,893,129,680,147,603,158,560,170,529,192,502,220,479,252,460,285,432,351,416,404,410,403,427,349,455,283,475,249,498,217,526,188,558,165,602,152,679,141,893,124,1120,112,1283,106"/>
+<area shape="rect" title=" " alt="" coords="676,419,744,444"/>
+<area shape="poly" title=" " alt="" coords="1284,117,1190,140,1058,182,985,211,913,245,843,286,778,332,746,368,723,406,719,404,741,365,775,328,840,281,910,241,983,206,1056,177,1188,135,1283,112"/>
+<area shape="rect" title=" " alt="" coords="1519,175,1583,201"/>
+<area shape="poly" title=" " alt="" coords="1353,115,1508,165,1511,166,1509,171,1506,170,1351,120"/>
+<area shape="rect" title=" " alt="" coords="1156,419,1216,444"/>
+<area shape="poly" title=" " alt="" coords="1331,118,1381,169,1420,206,1459,224,1497,237,1534,244,1570,247,1640,245,1706,239,1771,237,1802,239,1833,245,1863,256,1893,273,1922,297,1951,329,1960,350,1958,362,1950,373,1918,383,1849,393,1641,410,1232,431,1231,426,1641,404,1848,387,1917,378,1947,369,1953,360,1955,351,1946,331,1918,301,1890,278,1861,261,1831,250,1801,244,1771,242,1707,245,1640,251,1570,253,1533,249,1496,242,1457,229,1418,211,1377,173,1327,122"/>
+<area shape="poly" title=" " alt="" coords="1352,105,1537,105,1802,112,1933,119,2048,130,2135,145,2164,154,2182,166,2189,187,2190,221,2186,257,2179,283,2159,310,2135,334,2080,373,2023,402,1972,420,1970,415,2020,397,2077,369,2131,330,2155,307,2174,281,2181,256,2184,221,2183,188,2178,169,2162,159,2134,150,2048,135,1933,124,1802,117,1537,111,1352,111"/>
+<area shape="rect" title=" " alt="" coords="1562,419,1626,444"/>
+<area shape="poly" title=" " alt="" coords="1352,107,1451,113,1582,124,1709,141,1762,152,1800,165,1815,174,1825,184,1845,206,1885,237,1919,260,1949,286,1973,329,1981,351,1979,362,1973,372,1950,390,1915,403,1825,421,1725,430,1641,433,1641,427,1725,424,1824,416,1914,398,1947,385,1969,369,1974,360,1975,352,1969,331,1944,289,1916,264,1882,241,1841,210,1821,187,1812,178,1798,170,1760,157,1709,146,1581,129,1451,118,1352,112"/>
+<area shape="rect" title=" " alt="" coords="1763,338,1846,363"/>
+<area shape="poly" title=" " alt="" coords="1316,121,1308,153,1302,196,1306,241,1314,262,1326,280,1340,292,1359,301,1406,313,1464,320,1528,321,1655,320,1710,322,1753,327,1761,330,1760,335,1752,333,1710,327,1655,326,1528,327,1464,325,1405,319,1357,306,1337,296,1322,284,1309,264,1301,243,1297,196,1302,152,1311,120"/>
+<area shape="rect" title=" " alt="" coords="1608,175,1665,201"/>
+<area shape="poly" title=" " alt="" coords="1352,110,1462,130,1529,146,1596,165,1599,166,1597,171,1594,170,1528,151,1461,135,1351,116"/>
+<area shape="rect" title=" " alt="" coords="1869,338,1937,363"/>
+<area shape="poly" title=" " alt="" coords="1324,119,1342,162,1357,186,1377,206,1439,247,1496,271,1550,285,1604,291,1719,298,1784,308,1858,327,1863,329,1861,334,1857,333,1783,313,1718,303,1603,296,1549,290,1494,277,1436,251,1373,210,1353,189,1337,165,1319,121"/>
+<area shape="rect" title=" " alt="" coords="5,338,81,363"/>
+<area shape="poly" title=" " alt="" coords="1284,110,1040,110,675,115,490,122,327,133,202,149,159,159,132,170,114,185,99,203,74,244,59,286,50,323,45,322,54,285,70,242,94,199,110,181,130,165,157,154,201,144,326,128,490,117,675,110,1040,105,1284,105"/>
+<area shape="rect" href="config_8h.html" title=" " alt="" coords="303,338,370,363"/>
+<area shape="poly" title=" " alt="" coords="1284,112,1105,117,850,128,610,145,524,157,475,170,452,185,431,203,396,245,368,288,350,324,345,322,364,285,391,241,428,199,449,181,473,165,523,151,610,140,850,122,1105,111,1284,106"/>
+<area shape="rect" href="includes_2debug_8h.html" title=" " alt="" coords="337,175,405,201"/>
+<area shape="poly" title=" " alt="" coords="1284,112,863,129,609,147,503,158,424,170,415,172,414,167,422,165,502,152,608,141,863,124,1283,106"/>
+<area shape="rect" href="types_8h.html" title=" " alt="" coords="215,256,279,282"/>
+<area shape="poly" title=" " alt="" coords="1283,111,1036,116,671,126,334,144,222,156,187,163,171,170,166,178,165,187,172,207,188,229,210,246,207,250,185,233,167,210,159,187,161,176,168,166,186,158,221,151,334,139,671,121,1036,110,1283,106"/>
+<area shape="rect" href="audio__types_8h.html" title=" " alt="" coords="105,330,229,371"/>
+<area shape="poly" title=" " alt="" coords="1284,111,1034,116,665,126,323,144,209,156,174,163,158,170,147,185,140,202,137,241,143,280,155,315,149,316,138,281,132,241,135,201,142,182,155,166,173,158,208,151,323,138,664,121,1034,110,1284,106"/>
+<area shape="rect" href="error__string_8h.html" title=" " alt="" coords="1689,175,1786,201"/>
+<area shape="poly" title=" " alt="" coords="1352,110,1495,130,1586,146,1678,165,1688,168,1687,173,1677,170,1585,151,1494,135,1351,115"/>
+<area shape="rect" href="ft__debug_8h.html" title=" " alt="" coords="1122,256,1204,282"/>
+<area shape="poly" title=" " alt="" coords="1293,123,1259,142,1225,170,1197,207,1176,244,1172,241,1192,204,1221,166,1256,138,1290,118"/>
+<area shape="rect" href="keycodes_8h.html" title=" " alt="" coords="2080,175,2168,201"/>
+<area shape="poly" title=" " alt="" coords="1352,105,1471,107,1648,114,1857,132,1964,146,2069,165,2080,168,2078,173,2068,170,1963,152,1856,137,1648,119,1470,112,1352,111"/>
+<area shape="poly" title=" " alt="" coords="1352,107,1602,125,1743,142,1801,153,1844,165,1862,175,1874,185,1885,196,1902,206,1944,223,1989,237,2070,256,2069,262,1987,243,1942,228,1899,211,1882,200,1870,189,1859,179,1842,170,1799,158,1742,147,1601,130,1352,112"/>
+<area shape="rect" href="libft_8h.html" title=" " alt="" coords="624,256,678,282"/>
+<area shape="poly" title=" " alt="" coords="1283,111,1120,113,894,121,782,128,685,139,612,153,588,161,574,170,569,178,567,187,575,207,591,229,613,246,610,250,587,233,570,210,562,187,564,176,570,166,586,156,610,147,684,134,782,123,894,116,1120,108,1283,106"/>
+<area shape="rect" href="player__move_8h.html" title=" " alt="" coords="181,168,313,208"/>
+<area shape="poly" title=" " alt="" coords="1284,111,1135,112,902,120,621,137,474,152,328,170,327,165,473,146,620,132,902,114,1135,107,1284,105"/>
+<area shape="rect" href="audio_8h.html" title=" " alt="" coords="584,175,718,201"/>
+<area shape="poly" title=" " alt="" coords="1284,113,1054,131,897,148,737,170,716,174,715,169,736,165,896,143,1053,126,1283,108"/>
+<area shape="rect" title=" " alt="" coords="1912,175,2056,201"/>
+<area shape="poly" title=" " alt="" coords="1352,108,1580,127,1736,143,1894,165,1917,169,1916,174,1893,170,1735,149,1579,132,1351,113"/>
+<area shape="poly" title=" " alt="" coords="354,204,280,250,277,246,351,199"/>
+<area shape="poly" title=" " alt="" coords="252,282,265,323,277,347,293,369,323,393,357,410,354,415,320,397,289,373,273,350,260,325,247,283"/>
+<area shape="poly" title=" " alt="" coords="217,285,89,334,87,329,215,280"/>
+<area shape="poly" title=" " alt="" coords="262,280,313,325,309,329,259,284"/>
+<area shape="poly" title=" " alt="" coords="237,284,200,321,196,317,233,281"/>
+<area shape="poly" title=" " alt="" coords="228,369,356,411,355,416,226,374"/>
+<area shape="rect" href="al_8h.html" title=" " alt="" coords="90,419,153,444"/>
+<area shape="poly" title=" " alt="" coords="158,372,139,406,134,404,153,370"/>
+<area shape="rect" href="alc_8h.html" title=" " alt="" coords="176,419,246,444"/>
+<area shape="poly" title=" " alt="" coords="180,370,199,404,195,406,176,372"/>
+<area shape="poly" title=" " alt="" coords="1205,276,1223,279,1347,293,1445,297,1541,304,1664,327,1670,329,1669,334,1662,333,1541,309,1444,302,1347,298,1223,285,1204,281"/>
+<area shape="poly" title=" " alt="" coords="1122,278,969,299,777,333,602,376,460,417,458,412,601,370,776,327,969,293,1121,273"/>
+<area shape="poly" title=" " alt="" coords="1122,275,1067,281,998,291,924,308,852,332,819,349,787,370,735,410,732,406,784,365,816,345,850,328,923,303,997,286,1066,276,1121,270"/>
+<area shape="poly" title=" " alt="" coords="1161,283,1151,322,1149,346,1152,370,1169,405,1164,407,1147,371,1144,347,1146,322,1156,282"/>
+<area shape="poly" title=" " alt="" coords="1205,276,1223,279,1329,291,1413,294,1496,302,1543,311,1599,327,1620,337,1636,347,1651,358,1672,368,1726,386,1781,401,1878,421,1877,426,1780,406,1725,392,1670,373,1649,363,1633,352,1618,342,1597,333,1542,317,1495,307,1413,299,1329,296,1223,285,1204,281"/>
+<area shape="poly" title=" " alt="" coords="1205,276,1223,279,1301,285,1403,289,1501,300,1541,311,1570,328,1583,345,1591,364,1597,403,1592,403,1586,365,1579,347,1567,332,1539,316,1500,305,1402,294,1301,290,1223,285,1204,281"/>
+<area shape="poly" title=" " alt="" coords="1205,272,1274,279,1409,289,1515,294,1620,303,1753,327,1761,330,1760,335,1752,333,1619,308,1514,299,1409,295,1273,285,1204,278"/>
+<area shape="poly" title=" " alt="" coords="1205,271,1574,300,1858,327,1865,329,1863,334,1857,333,1573,306,1205,276"/>
+<area shape="rect" title=" " alt="" coords="772,419,840,444"/>
+<area shape="poly" title=" " alt="" coords="1122,276,1076,282,1021,292,964,308,910,332,885,349,862,369,825,408,821,405,858,365,881,345,907,328,962,303,1020,287,1075,276,1121,271"/>
+<area shape="rect" title=" " alt="" coords="1162,338,1241,363"/>
+<area shape="poly" title=" " alt="" coords="1171,281,1191,322,1187,325,1166,284"/>
+<area shape="rect" title=" " alt="" coords="864,419,953,444"/>
+<area shape="poly" title=" " alt="" coords="1121,272,1078,275,1028,284,978,302,955,315,936,332,924,348,917,366,911,404,905,403,912,365,919,345,932,328,952,311,976,297,1026,279,1077,269,1121,267"/>
+<area shape="rect" title=" " alt="" coords="1265,338,1346,363"/>
+<area shape="poly" title=" " alt="" coords="1186,280,1272,327,1269,332,1183,285"/>
+<area shape="rect" title=" " alt="" coords="1070,419,1131,444"/>
+<area shape="poly" title=" " alt="" coords="1161,283,1113,405,1108,403,1156,282"/>
+<area shape="rect" title=" " alt="" coords="1370,338,1436,363"/>
+<area shape="poly" title=" " alt="" coords="1206,279,1360,327,1363,329,1361,334,1358,333,1204,284"/>
+<area shape="rect" title=" " alt="" coords="1460,338,1556,363"/>
+<area shape="poly" title=" " alt="" coords="1205,276,1449,327,1458,330,1457,335,1448,333,1204,281"/>
+<area shape="rect" href="ft__snprintf_8h.html" title=" " alt="" coords="946,338,1036,363"/>
+<area shape="poly" title=" " alt="" coords="1138,285,1032,333,1030,328,1135,280"/>
+<area shape="poly" title=" " alt="" coords="948,366,759,419,758,414,947,361"/>
+<area shape="poly" title=" " alt="" coords="1022,361,1143,410,1141,415,1020,366"/>
+<area shape="poly" title=" " alt="" coords="1037,355,1150,368,1571,404,1877,425,1877,430,1571,409,1149,373,1036,360"/>
+<area shape="poly" title=" " alt="" coords="1037,355,1546,421,1546,427,1036,360"/>
+<area shape="poly" title=" " alt="" coords="963,366,849,415,847,410,961,361"/>
+<area shape="poly" title=" " alt="" coords="980,366,934,410,930,406,977,362"/>
+<area shape="poly" title=" " alt="" coords="1009,361,1073,407,1070,411,1006,366"/>
+<area shape="rect" title=" " alt="" coords="977,419,1045,444"/>
+<area shape="poly" title=" " alt="" coords="997,363,1007,403,1002,404,991,364"/>
+<area shape="poly" title=" " alt="" coords="2127,201,2127,240,2122,240,2122,201"/>
+<area shape="poly" title=" " alt="" coords="658,281,690,370,702,403,697,405,684,372,653,283"/>
+<area shape="poly" title=" " alt="" coords="665,281,785,405,781,409,661,284"/>
+<area shape="rect" href="t__spec_8h.html" title=" " alt="" coords="495,338,567,363"/>
+<area shape="poly" title=" " alt="" coords="634,285,563,331,560,327,631,280"/>
+<area shape="poly" title=" " alt="" coords="250,209,250,241,244,241,244,209"/>
+<area shape="poly" title=" " alt="" coords="636,204,567,257,485,332,452,371,425,408,421,405,448,368,481,328,564,252,633,199"/>
+<area shape="poly" title=" " alt="" coords="615,204,242,327,240,322,613,199"/>
+<area shape="poly" title=" " alt="" coords="719,197,1107,257,1106,262,718,202"/>
+<area shape="poly" title=" " alt="" coords="678,199,952,328,950,333,675,204"/>
+<area shape="poly" title=" " alt="" coords="654,201,654,240,648,240,648,201"/>
 </map>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a8402bb59646e620f941536512ac56bcb" id="r_a8402bb59646e620f941536512ac56bcb"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8402bb59646e620f941536512ac56bcb">find_door_index</a> (<a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *<a class="el" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, <a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *ray)</td></tr>
-<tr class="separator:a8402bb59646e620f941536512ac56bcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a591036afd8e880d0dd0a92b14ce19303" id="r_a591036afd8e880d0dd0a92b14ce19303"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a591036afd8e880d0dd0a92b14ce19303">get_door_tex_x</a> (<a class="el" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a> *texture, <a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *<a class="el" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, <a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *ray)</td></tr>
-<tr class="separator:a591036afd8e880d0dd0a92b14ce19303"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a14d0aeb38e70f2bf6d0ce58cdab9f2" id="r_a0a14d0aeb38e70f2bf6d0ce58cdab9f2"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a14d0aeb38e70f2bf6d0ce58cdab9f2">double_door_tex_x</a> (<a class="el" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a> *texture, double wall_x, <a class="el" href="types_8h.html#a540adf730786e330e6526c2552157e82">t_door</a> *door)</td></tr>
+<tr class="separator:a0a14d0aeb38e70f2bf6d0ce58cdab9f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0162988a19a2ab8ea01d43482a6f7439" id="r_a0162988a19a2ab8ea01d43482a6f7439"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0162988a19a2ab8ea01d43482a6f7439">get_door_tex_x</a> (<a class="el" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a> *texture, <a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *<a class="el" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, <a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *ray, int door_index)</td></tr>
+<tr class="separator:a0162988a19a2ab8ea01d43482a6f7439"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a68c4fae7f1e35991829663f1933cdc28" id="r_a68c4fae7f1e35991829663f1933cdc28"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68c4fae7f1e35991829663f1933cdc28">door_tex_y</a> (<a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *ray, <a class="el" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a> *texture, int y)</td></tr>
+<tr class="separator:a68c4fae7f1e35991829663f1933cdc28"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5380b3aabae16e6a68647ca9d24831eb" id="r_a5380b3aabae16e6a68647ca9d24831eb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5380b3aabae16e6a68647ca9d24831eb">draw_door</a> (<a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *<a class="el" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, <a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *ray, int x)</td></tr>
 <tr class="separator:a5380b3aabae16e6a68647ca9d24831eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a92c566f8dd347934d1c82f5dfa294f24" id="r_a92c566f8dd347934d1c82f5dfa294f24"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92c566f8dd347934d1c82f5dfa294f24">is_adjacent_to_door</a> (<a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *<a class="el" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, int *door_index)</td></tr>
 <tr class="separator:a92c566f8dd347934d1c82f5dfa294f24"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a68c4fae7f1e35991829663f1933cdc28" name="a68c4fae7f1e35991829663f1933cdc28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68c4fae7f1e35991829663f1933cdc28">&#9670;&#160;</a></span>door_tex_y()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int door_tex_y </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *</td>          <td class="paramname"><span class="paramname"><em>ray</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a> *</td>          <td class="paramname"><span class="paramname"><em>texture</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="fragment"><div class="line"><span class="lineno">   71</span>{</div>
+<div class="line"><span class="lineno">   72</span>    <span class="keywordtype">double</span>  scaled;</div>
+<div class="line"><span class="lineno">   73</span>    <span class="keywordtype">int</span>     tex_y;</div>
+<div class="line"><span class="lineno">   74</span> </div>
+<div class="line"><span class="lineno">   75</span>    scaled = <a class="code hl_variable" href="namespacemaze.html#a7f4a5d8a195fb7f3d0cc2bfcde76598a">y</a> - <a class="code hl_define" href="window_8h.html#a0a33b1743038db1adbbf1045aa839b38">WIN_HEIGHT</a> / 2 + ray-&gt;<a class="code hl_variable" href="structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a">line_height</a> / 2;</div>
+<div class="line"><span class="lineno">   76</span>    scaled *= (double)texture-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a> / ray-&gt;<a class="code hl_variable" href="structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a">line_height</a>;</div>
+<div class="line"><span class="lineno">   77</span>    tex_y = (int)scaled;</div>
+<div class="line"><span class="lineno">   78</span>    <span class="keywordflow">if</span> (tex_y &lt; 0)</div>
+<div class="line"><span class="lineno">   79</span>        <span class="keywordflow">return</span> (0);</div>
+<div class="line"><span class="lineno">   80</span>    <span class="keywordflow">if</span> (tex_y &gt;= texture-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>)</div>
+<div class="line"><span class="lineno">   81</span>        <span class="keywordflow">return</span> (texture-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a> - 1);</div>
+<div class="line"><span class="lineno">   82</span>    <span class="keywordflow">return</span> (tex_y);</div>
+<div class="line"><span class="lineno">   83</span>}</div>
+<div class="ttc" id="anamespacemaze_html_a7f4a5d8a195fb7f3d0cc2bfcde76598a"><div class="ttname"><a href="namespacemaze.html#a7f4a5d8a195fb7f3d0cc2bfcde76598a">maze.y</a></div><div class="ttdeci">y</div><div class="ttdef"><b>Definition</b> maze.py:80</div></div>
+<div class="ttc" id="astructs__img_html_ab3b33c4f1d3399614a21f7ec8a15a8c0"><div class="ttname"><a href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">s_img::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> types.h:138</div></div>
+<div class="ttc" id="astructs__ray_html_affdf499fbc5a16a6bb6f3f89c114267a"><div class="ttname"><a href="structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a">s_ray::line_height</a></div><div class="ttdeci">int line_height</div><div class="ttdef"><b>Definition</b> types.h:488</div></div>
+<div class="ttc" id="awindow_8h_html_a0a33b1743038db1adbbf1045aa839b38"><div class="ttname"><a href="window_8h.html#a0a33b1743038db1adbbf1045aa839b38">WIN_HEIGHT</a></div><div class="ttdeci">#define WIN_HEIGHT</div><div class="ttdef"><b>Definition</b> window.h:25</div></div>
+</div><!-- fragment --><div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="03__game__engine_2doors_2doors_8c_a68c4fae7f1e35991829663f1933cdc28_icgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a68c4fae7f1e35991829663f1933cdc28_icgraph" alt=""/></div>
+<map name="a03__game__engine_2doors_2doors_8c_a68c4fae7f1e35991829663f1933cdc28_icgraph" id="a03__game__engine_2doors_2doors_8c_a68c4fae7f1e35991829663f1933cdc28_icgraph">
+<area shape="rect" title=" " alt="" coords="2038,359,2123,384"/>
+<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a5380b3aabae16e6a68647ca9d24831eb" title=" " alt="" coords="1908,359,1990,384"/>
+<area shape="poly" title=" " alt="" coords="2022,374,1990,374,1990,369,2022,369"/>
+<area shape="rect" href="render__colum_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="1754,359,1860,384"/>
+<area shape="poly" title=" " alt="" coords="1892,374,1861,374,1861,369,1892,369"/>
+<area shape="rect" href="draw__floor__ceiling_8c.html#a7452eeac06619134630737d59f05ce1e" title=" " alt="" coords="1580,333,1705,359"/>
+<area shape="poly" title=" " alt="" coords="1738,364,1705,358,1706,353,1739,358"/>
+<area shape="rect" href="render__walls__mt_8c.html#a81787d3666995eb1db2aec58259992ac" title=" " alt="" coords="1579,383,1706,408"/>
+<area shape="poly" title=" " alt="" coords="1739,384,1707,389,1706,384,1738,379"/>
+<area shape="rect" href="threads__prepare_8c.html#ae5b4f81d37c71e99bad2578c071abd4e" title=" " alt="" coords="1433,357,1526,383"/>
+<area shape="poly" title=" " alt="" coords="1563,386,1526,380,1527,375,1564,381"/>
+<area shape="rect" href="render__walls__mt_8c.html#a8b61305004ca1682202253bd332b17d2" title=" " alt="" coords="1428,407,1531,432"/>
+<area shape="poly" title=" " alt="" coords="1564,410,1532,415,1531,409,1563,404"/>
+<area shape="rect" href="render__walls__mt_8c.html#a3597b39de70c2a9975d44daf424a0551" title=" " alt="" coords="1264,383,1380,408"/>
+<area shape="poly" title=" " alt="" coords="1418,383,1381,389,1380,384,1417,377"/>
+<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="1138,383,1216,408"/>
+<area shape="poly" title=" " alt="" coords="1249,398,1217,398,1217,393,1249,393"/>
+<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="1004,321,1090,347"/>
+<area shape="poly" title=" " alt="" coords="1133,378,1075,350,1077,345,1135,373"/>
+<area shape="rect" href="prosses__game_8c.html#a0e0b91fcf6847743d2d5194b12fc98fa" title=" " alt="" coords="850,284,956,310"/>
+<area shape="poly" title=" " alt="" coords="989,322,954,313,956,308,990,317"/>
+<area shape="rect" href="state__machine_8c.html#a48d6fedb810f58ca1582906b19841033" title=" " alt="" coords="696,284,802,310"/>
+<area shape="poly" title=" " alt="" coords="835,300,802,300,802,294,835,294"/>
+<area shape="rect" href="exit__handler_8c.html#ad004ce927f0fd86cc152913832a5401f" title="Handles the exit event of the game." alt="" coords="536,208,627,234"/>
+<area shape="poly" title=" " alt="" coords="704,280,610,237,613,232,706,275"/>
+<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="398,259,448,284"/>
+<area shape="poly" title=" " alt="" coords="680,294,448,276,448,271,680,289"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af0d6e172df4c2fc6b9871428104b6338" title=" " alt="" coords="532,132,631,158"/>
+<area shape="poly" title=" " alt="" coords="724,275,646,197,599,160,603,156,649,194,727,271"/>
+<area shape="rect" href="game__over_8c.html#a14f4612b22e002f1dab621f92756e54c" title=" " alt="" coords="523,508,640,534"/>
+<area shape="poly" title=" " alt="" coords="737,325,686,424,650,491,622,510,619,505,646,487,681,422,732,322"/>
+<area shape="rect" href="select__menu_8c.html#aede2aaebe5b9b46cc6246a4b262b3206" title=" " alt="" coords="534,309,629,335"/>
+<area shape="poly" title=" " alt="" coords="681,310,630,318,629,312,680,304"/>
+<area shape="rect" href="valid__menu__choice_8c.html#acedea0d6f1bb0534d8b0d78d188b5a84" title=" " alt="" coords="515,383,648,408"/>
+<area shape="poly" title=" " alt="" coords="714,320,607,384,604,380,711,316"/>
+<area shape="rect" href="handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="380,5,467,31"/>
+<area shape="poly" title=" " alt="" coords="545,201,513,172,475,111,430,33,434,30,479,108,517,168,549,197"/>
+<area shape="rect" href="handle__key__menu_8c.html#ad7b1ea78ef77e9d35950a82d11b7f126" title=" " alt="" coords="184,357,310,383"/>
+<area shape="poly" title=" " alt="" coords="520,221,451,228,415,236,380,249,341,273,307,303,260,359,255,355,303,300,338,269,378,244,413,231,450,222,520,216"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af89c5c8ac077808df73488d1ac75116d" title=" " alt="" coords="163,107,331,132"/>
+<area shape="poly" title=" " alt="" coords="521,205,291,135,293,130,522,200"/>
+<area shape="poly" title=" " alt="" coords="525,242,449,266,447,261,524,236"/>
+<area shape="poly" title=" " alt="" coords="483,14,564,22,607,32,649,48,692,73,733,103,806,171,861,236,895,282,891,285,857,239,802,175,730,107,689,77,647,53,606,37,563,27,482,19"/>
+<area shape="rect" href="prosses__menu_8c.html#ad31e7078fdd5cff402f3a6296192cbc3" title=" " alt="" coords="7,407,113,432"/>
+<area shape="poly" title=" " alt="" coords="181,390,112,409,111,403,180,385"/>
+<area shape="poly" title=" " alt="" coords="119,434,224,458,290,468,360,474,434,474,508,466,579,448,646,419,678,394,705,364,739,309,743,311,709,367,682,398,649,423,581,453,509,471,434,479,360,479,289,473,223,463,118,440"/>
+<area shape="rect" href="prosses__option_8c.html#a1347cf12aeb641fabe1df2e1aa6f98d9" title=" " alt="" coords="5,81,115,107"/>
+<area shape="poly" title=" " alt="" coords="147,109,115,104,115,99,147,103"/>
+<area shape="poly" title=" " alt="" coords="124,74,231,54,298,47,369,44,442,48,515,60,585,83,649,117,675,147,703,194,744,283,740,285,698,197,671,150,646,122,583,87,514,65,441,53,369,50,298,52,232,59,125,80"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,107,465,132"/>
+<area shape="poly" title=" " alt="" coords="516,137,465,129,466,124,517,132"/>
+<area shape="poly" title=" " alt="" coords="365,122,331,122,331,117,365,117"/>
+<area shape="poly" title=" " alt="" coords="655,503,1137,401,1138,406,656,508"/>
+<area shape="rect" href="handle__key__menu_8c.html#a946f85ecbab083ae22db8aa28d4b0749" title=" " alt="" coords="379,308,467,334"/>
+<area shape="poly" title=" " alt="" coords="518,324,468,324,468,319,518,319"/>
+<area shape="rect" href="handle__key__menu_8c.html#a5cbd0ca86fcdea0443d32d4d3211bca8" title=" " alt="" coords="382,357,464,383"/>
+<area shape="poly" title=" " alt="" coords="523,343,465,360,463,355,521,338"/>
+<area shape="poly" title=" " alt="" coords="365,340,296,359,295,354,364,335"/>
+<area shape="poly" title=" " alt="" coords="367,373,311,373,311,368,367,368"/>
+<area shape="rect" href="handle__key__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,407,465,432"/>
+<area shape="poly" title=" " alt="" coords="500,410,466,416,465,410,500,405"/>
+<area shape="poly" title=" " alt="" coords="365,406,294,386,296,381,367,401"/>
+<area shape="poly" title=" " alt="" coords="1412,412,1381,407,1381,402,1413,407"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a0a14d0aeb38e70f2bf6d0ce58cdab9f2" name="a0a14d0aeb38e70f2bf6d0ce58cdab9f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a14d0aeb38e70f2bf6d0ce58cdab9f2">&#9670;&#160;</a></span>double_door_tex_x()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int double_door_tex_x </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a> *</td>          <td class="paramname"><span class="paramname"><em>texture</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>wall_x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a540adf730786e330e6526c2552157e82">t_door</a> *</td>          <td class="paramname"><span class="paramname"><em>door</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="fragment"><div class="line"><span class="lineno">   19</span>{</div>
+<div class="line"><span class="lineno">   20</span>    <span class="keyword">struct </span><a class="code hl_struct" href="structs__double__tex.html">s_double_tex</a> ctx;</div>
+<div class="line"><span class="lineno">   21</span>    <span class="keywordtype">double</span>              local;</div>
+<div class="line"><span class="lineno">   22</span>    <span class="keywordtype">int</span>                 index;</div>
+<div class="line"><span class="lineno">   23</span> </div>
+<div class="line"><span class="lineno">   24</span>    ctx.<a class="code hl_variable" href="structs__double__tex.html#abda7549559dffe8164022de9eb783a39">left_width</a> = texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a> / 2;</div>
+<div class="line"><span class="lineno">   25</span>    <span class="keywordflow">if</span> (ctx.left_width &lt;= 0)</div>
+<div class="line"><span class="lineno">   26</span>        <span class="keywordflow">return</span> (0);</div>
+<div class="line"><span class="lineno">   27</span>    ctx.right_start = texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a> - ctx.left_width;</div>
+<div class="line"><span class="lineno">   28</span>    ctx.movement = <a class="code hl_function" href="cub3d_8h.html#aa7fd9d679561d39c994ca55ffb68c8cc">door_clamp_ratio</a>(door-&gt;<a class="code hl_variable" href="structs__door.html#aecd248b8f9be3dbe147d4bcf6db1f6b1">open_percentage</a>) * 0.5;</div>
+<div class="line"><span class="lineno">   29</span>    ctx.left_limit = 0.5 - ctx.movement;</div>
+<div class="line"><span class="lineno">   30</span>    ctx.right_limit = 0.5 + ctx.movement;</div>
+<div class="line"><span class="lineno">   31</span>    <span class="keywordflow">if</span> (wall_x &lt;= ctx.left_limit)</div>
+<div class="line"><span class="lineno">   32</span>    {</div>
+<div class="line"><span class="lineno">   33</span>        local = <a class="code hl_function" href="cub3d_8h.html#aa7fd9d679561d39c994ca55ffb68c8cc">door_clamp_ratio</a>((wall_x + ctx.movement) * 2.0);</div>
+<div class="line"><span class="lineno">   34</span>        index = (int)(local * (<span class="keywordtype">double</span>)ctx.left_width);</div>
+<div class="line"><span class="lineno">   35</span>        <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#ae02b7462af031409d3a8733144a70c47">door_clamp_index</a>(index, ctx.left_width));</div>
+<div class="line"><span class="lineno">   36</span>    }</div>
+<div class="line"><span class="lineno">   37</span>    <span class="keywordflow">if</span> (wall_x &gt;= ctx.right_limit)</div>
+<div class="line"><span class="lineno">   38</span>    {</div>
+<div class="line"><span class="lineno">   39</span>        local = <a class="code hl_function" href="cub3d_8h.html#aa7fd9d679561d39c994ca55ffb68c8cc">door_clamp_ratio</a>((wall_x - ctx.movement - 0.5) * 2.0);</div>
+<div class="line"><span class="lineno">   40</span>        index = ctx.right_start + (int)(local * (<span class="keywordtype">double</span>)ctx.left_width);</div>
+<div class="line"><span class="lineno">   41</span>        <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#ae02b7462af031409d3a8733144a70c47">door_clamp_index</a>(index, texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>));</div>
+<div class="line"><span class="lineno">   42</span>    }</div>
+<div class="line"><span class="lineno">   43</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#ae02b7462af031409d3a8733144a70c47">door_clamp_index</a>(texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a> / 2, texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>));</div>
+<div class="line"><span class="lineno">   44</span>}</div>
+<div class="ttc" id="acub3d_8h_html_aa7fd9d679561d39c994ca55ffb68c8cc"><div class="ttname"><a href="cub3d_8h.html#aa7fd9d679561d39c994ca55ffb68c8cc">door_clamp_ratio</a></div><div class="ttdeci">double door_clamp_ratio(double value)</div><div class="ttdef"><b>Definition</b> doors_utils.c:48</div></div>
+<div class="ttc" id="acub3d_8h_html_ae02b7462af031409d3a8733144a70c47"><div class="ttname"><a href="cub3d_8h.html#ae02b7462af031409d3a8733144a70c47">door_clamp_index</a></div><div class="ttdeci">int door_clamp_index(int value, int max)</div><div class="ttdef"><b>Definition</b> doors_utils.c:57</div></div>
+<div class="ttc" id="astructs__door_html_aecd248b8f9be3dbe147d4bcf6db1f6b1"><div class="ttname"><a href="structs__door.html#aecd248b8f9be3dbe147d4bcf6db1f6b1">s_door::open_percentage</a></div><div class="ttdeci">double open_percentage</div><div class="ttdef"><b>Definition</b> types.h:560</div></div>
+<div class="ttc" id="astructs__double__tex_html"><div class="ttname"><a href="structs__double__tex.html">s_double_tex</a></div><div class="ttdef"><b>Definition</b> types.h:885</div></div>
+<div class="ttc" id="astructs__double__tex_html_abda7549559dffe8164022de9eb783a39"><div class="ttname"><a href="structs__double__tex.html#abda7549559dffe8164022de9eb783a39">s_double_tex::left_width</a></div><div class="ttdeci">int left_width</div><div class="ttdef"><b>Definition</b> types.h:886</div></div>
+<div class="ttc" id="astructs__img_html_a7c8c39ef02abd2fae33a20749d23b97b"><div class="ttname"><a href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">s_img::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> types.h:137</div></div>
+</div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="03__game__engine_2doors_2doors_8c_a0a14d0aeb38e70f2bf6d0ce58cdab9f2_cgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a0a14d0aeb38e70f2bf6d0ce58cdab9f2_cgraph" alt=""/></div>
+<map name="a03__game__engine_2doors_2doors_8c_a0a14d0aeb38e70f2bf6d0ce58cdab9f2_cgraph" id="a03__game__engine_2doors_2doors_8c_a0a14d0aeb38e70f2bf6d0ce58cdab9f2_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,136,56"/>
+<area shape="rect" href="doors__utils_8c.html#ae02b7462af031409d3a8733144a70c47" title=" " alt="" coords="184,5,310,31"/>
+<area shape="poly" title=" " alt="" coords="136,32,168,27,169,32,136,37"/>
+<area shape="rect" href="doors__utils_8c.html#aa7fd9d679561d39c994ca55ffb68c8cc" title=" " alt="" coords="187,55,307,80"/>
+<area shape="poly" title=" " alt="" coords="136,50,171,55,171,60,136,55"/>
+<area shape="rect" href="output__general2_8c.html#af082905f7eac6d03e92015146bbc1925" title=" " alt="" coords="358,5,404,31"/>
+<area shape="poly" title=" " alt="" coords="311,16,343,16,343,21,311,21"/>
+</map>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="03__game__engine_2doors_2doors_8c_a0a14d0aeb38e70f2bf6d0ce58cdab9f2_icgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a0a14d0aeb38e70f2bf6d0ce58cdab9f2_icgraph" alt=""/></div>
+<map name="a03__game__engine_2doors_2doors_8c_a0a14d0aeb38e70f2bf6d0ce58cdab9f2_icgraph" id="a03__game__engine_2doors_2doors_8c_a0a14d0aeb38e70f2bf6d0ce58cdab9f2_icgraph">
+<area shape="rect" title=" " alt="" coords="2196,359,2326,384"/>
+<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a0162988a19a2ab8ea01d43482a6f7439" title=" " alt="" coords="2038,359,2148,384"/>
+<area shape="poly" title=" " alt="" coords="2181,374,2148,374,2148,369,2181,369"/>
+<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a5380b3aabae16e6a68647ca9d24831eb" title=" " alt="" coords="1908,359,1990,384"/>
+<area shape="poly" title=" " alt="" coords="2022,374,1990,374,1990,369,2022,369"/>
+<area shape="rect" href="render__colum_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="1754,359,1860,384"/>
+<area shape="poly" title=" " alt="" coords="1892,374,1861,374,1861,369,1892,369"/>
+<area shape="rect" href="draw__floor__ceiling_8c.html#a7452eeac06619134630737d59f05ce1e" title=" " alt="" coords="1580,333,1705,359"/>
+<area shape="poly" title=" " alt="" coords="1738,364,1705,358,1706,353,1739,358"/>
+<area shape="rect" href="render__walls__mt_8c.html#a81787d3666995eb1db2aec58259992ac" title=" " alt="" coords="1579,383,1706,408"/>
+<area shape="poly" title=" " alt="" coords="1739,384,1707,389,1706,384,1738,379"/>
+<area shape="rect" href="threads__prepare_8c.html#ae5b4f81d37c71e99bad2578c071abd4e" title=" " alt="" coords="1433,357,1526,383"/>
+<area shape="poly" title=" " alt="" coords="1563,386,1526,380,1527,375,1564,381"/>
+<area shape="rect" href="render__walls__mt_8c.html#a8b61305004ca1682202253bd332b17d2" title=" " alt="" coords="1428,407,1531,432"/>
+<area shape="poly" title=" " alt="" coords="1564,410,1532,415,1531,409,1563,404"/>
+<area shape="rect" href="render__walls__mt_8c.html#a3597b39de70c2a9975d44daf424a0551" title=" " alt="" coords="1264,383,1380,408"/>
+<area shape="poly" title=" " alt="" coords="1418,383,1381,389,1380,384,1417,377"/>
+<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="1138,383,1216,408"/>
+<area shape="poly" title=" " alt="" coords="1249,398,1217,398,1217,393,1249,393"/>
+<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="1004,321,1090,347"/>
+<area shape="poly" title=" " alt="" coords="1133,378,1075,350,1077,345,1135,373"/>
+<area shape="rect" href="prosses__game_8c.html#a0e0b91fcf6847743d2d5194b12fc98fa" title=" " alt="" coords="850,284,956,310"/>
+<area shape="poly" title=" " alt="" coords="989,322,954,313,956,308,990,317"/>
+<area shape="rect" href="state__machine_8c.html#a48d6fedb810f58ca1582906b19841033" title=" " alt="" coords="696,284,802,310"/>
+<area shape="poly" title=" " alt="" coords="835,300,802,300,802,294,835,294"/>
+<area shape="rect" href="exit__handler_8c.html#ad004ce927f0fd86cc152913832a5401f" title="Handles the exit event of the game." alt="" coords="536,208,627,234"/>
+<area shape="poly" title=" " alt="" coords="704,280,610,237,613,232,706,275"/>
+<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="398,259,448,284"/>
+<area shape="poly" title=" " alt="" coords="680,294,448,276,448,271,680,289"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af0d6e172df4c2fc6b9871428104b6338" title=" " alt="" coords="532,132,631,158"/>
+<area shape="poly" title=" " alt="" coords="724,275,646,197,599,160,603,156,649,194,727,271"/>
+<area shape="rect" href="game__over_8c.html#a14f4612b22e002f1dab621f92756e54c" title=" " alt="" coords="523,508,640,534"/>
+<area shape="poly" title=" " alt="" coords="737,325,686,424,650,491,622,510,619,505,646,487,681,422,732,322"/>
+<area shape="rect" href="select__menu_8c.html#aede2aaebe5b9b46cc6246a4b262b3206" title=" " alt="" coords="534,309,629,335"/>
+<area shape="poly" title=" " alt="" coords="681,310,630,318,629,312,680,304"/>
+<area shape="rect" href="valid__menu__choice_8c.html#acedea0d6f1bb0534d8b0d78d188b5a84" title=" " alt="" coords="515,383,648,408"/>
+<area shape="poly" title=" " alt="" coords="714,320,607,384,604,380,711,316"/>
+<area shape="rect" href="handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="380,5,467,31"/>
+<area shape="poly" title=" " alt="" coords="545,201,513,172,475,111,430,33,434,30,479,108,517,168,549,197"/>
+<area shape="rect" href="handle__key__menu_8c.html#ad7b1ea78ef77e9d35950a82d11b7f126" title=" " alt="" coords="184,357,310,383"/>
+<area shape="poly" title=" " alt="" coords="520,221,451,228,415,236,380,249,341,273,307,303,260,359,255,355,303,300,338,269,378,244,413,231,450,222,520,216"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af89c5c8ac077808df73488d1ac75116d" title=" " alt="" coords="163,107,331,132"/>
+<area shape="poly" title=" " alt="" coords="521,205,291,135,293,130,522,200"/>
+<area shape="poly" title=" " alt="" coords="525,242,449,266,447,261,524,236"/>
+<area shape="poly" title=" " alt="" coords="483,14,564,22,607,32,649,48,692,73,733,103,806,171,861,236,895,282,891,285,857,239,802,175,730,107,689,77,647,53,606,37,563,27,482,19"/>
+<area shape="rect" href="prosses__menu_8c.html#ad31e7078fdd5cff402f3a6296192cbc3" title=" " alt="" coords="7,407,113,432"/>
+<area shape="poly" title=" " alt="" coords="181,390,112,409,111,403,180,385"/>
+<area shape="poly" title=" " alt="" coords="119,434,224,458,290,468,360,474,434,474,508,466,579,448,646,419,678,394,705,364,739,309,743,311,709,367,682,398,649,423,581,453,509,471,434,479,360,479,289,473,223,463,118,440"/>
+<area shape="rect" href="prosses__option_8c.html#a1347cf12aeb641fabe1df2e1aa6f98d9" title=" " alt="" coords="5,81,115,107"/>
+<area shape="poly" title=" " alt="" coords="147,109,115,104,115,99,147,103"/>
+<area shape="poly" title=" " alt="" coords="124,74,231,54,298,47,369,44,442,48,515,60,585,83,649,117,675,147,703,194,744,283,740,285,698,197,671,150,646,122,583,87,514,65,441,53,369,50,298,52,232,59,125,80"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,107,465,132"/>
+<area shape="poly" title=" " alt="" coords="516,137,465,129,466,124,517,132"/>
+<area shape="poly" title=" " alt="" coords="365,122,331,122,331,117,365,117"/>
+<area shape="poly" title=" " alt="" coords="655,503,1137,401,1138,406,656,508"/>
+<area shape="rect" href="handle__key__menu_8c.html#a946f85ecbab083ae22db8aa28d4b0749" title=" " alt="" coords="379,308,467,334"/>
+<area shape="poly" title=" " alt="" coords="518,324,468,324,468,319,518,319"/>
+<area shape="rect" href="handle__key__menu_8c.html#a5cbd0ca86fcdea0443d32d4d3211bca8" title=" " alt="" coords="382,357,464,383"/>
+<area shape="poly" title=" " alt="" coords="523,343,465,360,463,355,521,338"/>
+<area shape="poly" title=" " alt="" coords="365,340,296,359,295,354,364,335"/>
+<area shape="poly" title=" " alt="" coords="367,373,311,373,311,368,367,368"/>
+<area shape="rect" href="handle__key__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,407,465,432"/>
+<area shape="poly" title=" " alt="" coords="500,410,466,416,465,410,500,405"/>
+<area shape="poly" title=" " alt="" coords="365,406,294,386,296,381,367,401"/>
+<area shape="poly" title=" " alt="" coords="1412,412,1381,407,1381,402,1413,407"/>
+</map>
+</div>
+
+</div>
+</div>
 <a id="a5380b3aabae16e6a68647ca9d24831eb" name="a5380b3aabae16e6a68647ca9d24831eb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5380b3aabae16e6a68647ca9d24831eb">&#9670;&#160;</a></span>draw_door()</h2>
 
@@ -248,64 +525,75 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   22</span>{</div>
-<div class="line"><span class="lineno">   23</span>    <a class="code hl_typedef" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a>      *texture;</div>
-<div class="line"><span class="lineno">   24</span>    <a class="code hl_typedef" href="types_8h.html#a395b7418406c4c75423dbb4fb555900c">t_draw_door</a>  d;</div>
-<div class="line"><span class="lineno">   25</span> </div>
-<div class="line"><span class="lineno">   26</span>    texture = &amp;<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;door_texture;</div>
-<div class="line"><span class="lineno">   27</span>    <span class="keywordflow">if</span> (!texture || !texture-&gt;<a class="code hl_variable" href="structs__img.html#a7f748fb0d04de74c571c48fb79cbd393">img</a>)</div>
-<div class="line"><span class="lineno">   28</span>        return ;</div>
-<div class="line"><span class="lineno">   29</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="#a8402bb59646e620f941536512ac56bcb">find_door_index</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, ray) &lt; 0)</div>
-<div class="line"><span class="lineno">   30</span>        return ;</div>
-<div class="line"><span class="lineno">   31</span>    d.<a class="code hl_variable" href="structs__door__draw.html#a2e1b3d22cd011d5dfb5882db770538a8">tex_x</a> = <a class="code hl_function" href="#a591036afd8e880d0dd0a92b14ce19303">get_door_tex_x</a>(texture, <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, ray);</div>
-<div class="line"><span class="lineno">   32</span>    d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a> = ray-&gt;<a class="code hl_variable" href="structs__ray.html#a0c5836353a39b1dcac03d4c5cfb04b15">draw_start</a>;</div>
-<div class="line"><span class="lineno">   33</span>    <span class="keywordflow">while</span> (d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a> &lt; ray-&gt;<a class="code hl_variable" href="structs__ray.html#a667166588d372445aa7a20f46fbb4dfb">draw_end</a>)</div>
-<div class="line"><span class="lineno">   34</span>    {</div>
-<div class="line"><span class="lineno">   35</span>        d.<a class="code hl_variable" href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">tex_y</a> = (int)((d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a> - <a class="code hl_define" href="window_8h.html#a0a33b1743038db1adbbf1045aa839b38">WIN_HEIGHT</a> / 2 + ray-&gt;<a class="code hl_variable" href="structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a">line_height</a> / 2)</div>
-<div class="line"><span class="lineno">   36</span>                * texture-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a> / ray-&gt;<a class="code hl_variable" href="structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a">line_height</a>);</div>
-<div class="line"><span class="lineno">   37</span>        <span class="keywordflow">if</span> (d.<a class="code hl_variable" href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">tex_y</a> &lt; 0)</div>
-<div class="line"><span class="lineno">   38</span>            d.<a class="code hl_variable" href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">tex_y</a> = 0;</div>
-<div class="line"><span class="lineno">   39</span>        <span class="keywordflow">if</span> (d.<a class="code hl_variable" href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">tex_y</a> &gt;= texture-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a>)</div>
-<div class="line"><span class="lineno">   40</span>            d.<a class="code hl_variable" href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">tex_y</a> = texture-&gt;<a class="code hl_variable" href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">height</a> - 1;</div>
-<div class="line"><span class="lineno">   41</span>        d.<a class="code hl_variable" href="structs__door__draw.html#abf0ca3f493df61d18788ee2b581bd750">color</a> = *(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *)(texture-&gt;<a class="code hl_variable" href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">addr</a></div>
-<div class="line"><span class="lineno">   42</span>                + (d.<a class="code hl_variable" href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">tex_y</a> * texture-&gt;<a class="code hl_variable" href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">line_length</a></div>
-<div class="line"><span class="lineno">   43</span>                    + d.<a class="code hl_variable" href="structs__door__draw.html#a2e1b3d22cd011d5dfb5882db770538a8">tex_x</a> * (texture-&gt;<a class="code hl_variable" href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">bits_per_pixel</a> / 8)));</div>
-<div class="line"><span class="lineno">   44</span>        <span class="keywordflow">if</span> ((d.<a class="code hl_variable" href="structs__door__draw.html#abf0ca3f493df61d18788ee2b581bd750">color</a> &amp; 0x00FFFFFF) != 0)</div>
-<div class="line"><span class="lineno">   45</span>            <a class="code hl_function" href="cub3d_8h.html#a9f878e98985a12a8728968a24d1ede36">put_pixel</a>(&amp;<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;img, x, d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a>, d.<a class="code hl_variable" href="structs__door__draw.html#abf0ca3f493df61d18788ee2b581bd750">color</a>);</div>
-<div class="line"><span class="lineno">   46</span>        d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a>++;</div>
-<div class="line"><span class="lineno">   47</span>    }</div>
-<div class="line"><span class="lineno">   48</span>}</div>
-<div class="ttc" id="a03__game__engine_2doors_2doors_8c_html_a591036afd8e880d0dd0a92b14ce19303"><div class="ttname"><a href="#a591036afd8e880d0dd0a92b14ce19303">get_door_tex_x</a></div><div class="ttdeci">static int get_door_tex_x(t_img *texture, t_data *data, t_ray *ray)</div><div class="ttdef"><b>Definition</b> doors.c:86</div></div>
-<div class="ttc" id="a03__game__engine_2doors_2doors_8c_html_a8402bb59646e620f941536512ac56bcb"><div class="ttname"><a href="#a8402bb59646e620f941536512ac56bcb">find_door_index</a></div><div class="ttdeci">static int find_door_index(t_data *data, t_ray *ray)</div><div class="ttdef"><b>Definition</b> doors.c:72</div></div>
+<div class="fragment"><div class="line"><span class="lineno">   86</span>{</div>
+<div class="line"><span class="lineno">   87</span>    <a class="code hl_typedef" href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a>      *texture;</div>
+<div class="line"><span class="lineno">   88</span>    <a class="code hl_typedef" href="types_8h.html#a395b7418406c4c75423dbb4fb555900c">t_draw_door</a>  d;</div>
+<div class="line"><span class="lineno">   89</span>    <span class="keywordtype">int</span>         index;</div>
+<div class="line"><span class="lineno">   90</span>    <span class="keywordtype">int</span>         <a class="code hl_variable" href="buffer_8cpp.html#ac2cf82d7aecf7b6ef554e37a422b5d2b">offset</a>;</div>
+<div class="line"><span class="lineno">   91</span> </div>
+<div class="line"><span class="lineno">   92</span>    texture = &amp;<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;door_texture;</div>
+<div class="line"><span class="lineno">   93</span>    <span class="keywordflow">if</span> (!texture || !texture-&gt;<a class="code hl_variable" href="structs__img.html#a7f748fb0d04de74c571c48fb79cbd393">img</a>)</div>
+<div class="line"><span class="lineno">   94</span>        return ;</div>
+<div class="line"><span class="lineno">   95</span>    index = <a class="code hl_function" href="cub3d_8h.html#a4dd2c231cf5efdd2930a4461661d2bf4">door_index_at</a>(<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, ray-&gt;<a class="code hl_variable" href="structs__ray.html#a10991c22d085099e59074ad9480b3a6f">map_x</a>, ray-&gt;<a class="code hl_variable" href="structs__ray.html#af5fe5b52b091803a6132d22ff5b94c43">map_y</a>);</div>
+<div class="line"><span class="lineno">   96</span>    <span class="keywordflow">if</span> (index &lt; 0)</div>
+<div class="line"><span class="lineno">   97</span>        return ;</div>
+<div class="line"><span class="lineno">   98</span>    d.<a class="code hl_variable" href="structs__door__draw.html#a2e1b3d22cd011d5dfb5882db770538a8">tex_x</a> = <a class="code hl_function" href="#a0162988a19a2ab8ea01d43482a6f7439">get_door_tex_x</a>(texture, <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>, ray, index);</div>
+<div class="line"><span class="lineno">   99</span>    d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a> = ray-&gt;<a class="code hl_variable" href="structs__ray.html#a0c5836353a39b1dcac03d4c5cfb04b15">draw_start</a>;</div>
+<div class="line"><span class="lineno">  100</span>    <span class="keywordflow">while</span> (d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a> &lt; ray-&gt;<a class="code hl_variable" href="structs__ray.html#a667166588d372445aa7a20f46fbb4dfb">draw_end</a>)</div>
+<div class="line"><span class="lineno">  101</span>    {</div>
+<div class="line"><span class="lineno">  102</span>        d.<a class="code hl_variable" href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">tex_y</a> = <a class="code hl_function" href="#a68c4fae7f1e35991829663f1933cdc28">door_tex_y</a>(ray, texture, d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a>);</div>
+<div class="line"><span class="lineno">  103</span>        <a class="code hl_variable" href="buffer_8cpp.html#ac2cf82d7aecf7b6ef554e37a422b5d2b">offset</a> = d.<a class="code hl_variable" href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">tex_y</a> * texture-&gt;<a class="code hl_variable" href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">line_length</a>;</div>
+<div class="line"><span class="lineno">  104</span>        <a class="code hl_variable" href="buffer_8cpp.html#ac2cf82d7aecf7b6ef554e37a422b5d2b">offset</a> += d.<a class="code hl_variable" href="structs__door__draw.html#a2e1b3d22cd011d5dfb5882db770538a8">tex_x</a> * (texture-&gt;<a class="code hl_variable" href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">bits_per_pixel</a> / 8);</div>
+<div class="line"><span class="lineno">  105</span>        d.<a class="code hl_variable" href="structs__door__draw.html#abf0ca3f493df61d18788ee2b581bd750">color</a> = *(<span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> *)(texture-&gt;<a class="code hl_variable" href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">addr</a> + <a class="code hl_variable" href="buffer_8cpp.html#ac2cf82d7aecf7b6ef554e37a422b5d2b">offset</a>);</div>
+<div class="line"><span class="lineno">  106</span>        <span class="keywordflow">if</span> ((d.<a class="code hl_variable" href="structs__door__draw.html#abf0ca3f493df61d18788ee2b581bd750">color</a> &amp; 0x00FFFFFF) != 0)</div>
+<div class="line"><span class="lineno">  107</span>            <a class="code hl_function" href="cub3d_8h.html#a9f878e98985a12a8728968a24d1ede36">put_pixel</a>(&amp;<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;img, x, d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a>, d.<a class="code hl_variable" href="structs__door__draw.html#abf0ca3f493df61d18788ee2b581bd750">color</a>);</div>
+<div class="line"><span class="lineno">  108</span>        d.<a class="code hl_variable" href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">y</a>++;</div>
+<div class="line"><span class="lineno">  109</span>    }</div>
+<div class="line"><span class="lineno">  110</span>}</div>
+<div class="ttc" id="a03__game__engine_2doors_2doors_8c_html_a0162988a19a2ab8ea01d43482a6f7439"><div class="ttname"><a href="#a0162988a19a2ab8ea01d43482a6f7439">get_door_tex_x</a></div><div class="ttdeci">static int get_door_tex_x(t_img *texture, t_data *data, t_ray *ray, int door_index)</div><div class="ttdef"><b>Definition</b> doors.c:46</div></div>
+<div class="ttc" id="a03__game__engine_2doors_2doors_8c_html_a68c4fae7f1e35991829663f1933cdc28"><div class="ttname"><a href="#a68c4fae7f1e35991829663f1933cdc28">door_tex_y</a></div><div class="ttdeci">static int door_tex_y(t_ray *ray, t_img *texture, int y)</div><div class="ttdef"><b>Definition</b> doors.c:70</div></div>
 <div class="ttc" id="abuffer_8cpp_html_a83f1c432d4cf38e9005f93d38759690b"><div class="ttname"><a href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a></div><div class="ttdeci">AL_API ALuint ALenum const ALvoid * data</div><div class="ttdef"><b>Definition</b> buffer.cpp:744</div></div>
+<div class="ttc" id="abuffer_8cpp_html_ac2cf82d7aecf7b6ef554e37a422b5d2b"><div class="ttname"><a href="buffer_8cpp.html#ac2cf82d7aecf7b6ef554e37a422b5d2b">offset</a></div><div class="ttdeci">AL_API ALuint ALsizei offset</div><div class="ttdef"><b>Definition</b> buffer.cpp:803</div></div>
+<div class="ttc" id="acub3d_8h_html_a4dd2c231cf5efdd2930a4461661d2bf4"><div class="ttname"><a href="cub3d_8h.html#a4dd2c231cf5efdd2930a4461661d2bf4">door_index_at</a></div><div class="ttdeci">int door_index_at(t_data *data, int map_x, int map_y)</div><div class="ttdef"><b>Definition</b> doors_utils.c:29</div></div>
 <div class="ttc" id="acub3d_8h_html_a9f878e98985a12a8728968a24d1ede36"><div class="ttname"><a href="cub3d_8h.html#a9f878e98985a12a8728968a24d1ede36">put_pixel</a></div><div class="ttdeci">void put_pixel(t_img *img, int x, int y, int color)</div><div class="ttdef"><b>Definition</b> pixel_utils.c:15</div></div>
-<div class="ttc" id="astructs__door__draw_html_a2e1b3d22cd011d5dfb5882db770538a8"><div class="ttname"><a href="structs__door__draw.html#a2e1b3d22cd011d5dfb5882db770538a8">s_door_draw::tex_x</a></div><div class="ttdeci">int tex_x</div><div class="ttdef"><b>Definition</b> types.h:642</div></div>
-<div class="ttc" id="astructs__door__draw_html_aa96b5589ff8715eb9cf3e2811633f2c6"><div class="ttname"><a href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">s_door_draw::tex_y</a></div><div class="ttdeci">int tex_y</div><div class="ttdef"><b>Definition</b> types.h:643</div></div>
-<div class="ttc" id="astructs__door__draw_html_abf0ca3f493df61d18788ee2b581bd750"><div class="ttname"><a href="structs__door__draw.html#abf0ca3f493df61d18788ee2b581bd750">s_door_draw::color</a></div><div class="ttdeci">int color</div><div class="ttdef"><b>Definition</b> types.h:645</div></div>
-<div class="ttc" id="astructs__door__draw_html_aeaa2f611ff202ed9023c66af7175635d"><div class="ttname"><a href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">s_door_draw::y</a></div><div class="ttdeci">int y</div><div class="ttdef"><b>Definition</b> types.h:644</div></div>
-<div class="ttc" id="astructs__img_html_a5cee221e3cc94b24bf2b840b9f7fa6fa"><div class="ttname"><a href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">s_img::bits_per_pixel</a></div><div class="ttdeci">int bits_per_pixel</div><div class="ttdef"><b>Definition</b> types.h:28</div></div>
-<div class="ttc" id="astructs__img_html_a7f748fb0d04de74c571c48fb79cbd393"><div class="ttname"><a href="structs__img.html#a7f748fb0d04de74c571c48fb79cbd393">s_img::img</a></div><div class="ttdeci">void * img</div><div class="ttdef"><b>Definition</b> types.h:26</div></div>
-<div class="ttc" id="astructs__img_html_ab3b33c4f1d3399614a21f7ec8a15a8c0"><div class="ttname"><a href="structs__img.html#ab3b33c4f1d3399614a21f7ec8a15a8c0">s_img::height</a></div><div class="ttdeci">int height</div><div class="ttdef"><b>Definition</b> types.h:32</div></div>
-<div class="ttc" id="astructs__img_html_ac7d21f11da80c077cf3278fc4f11ec7c"><div class="ttname"><a href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">s_img::line_length</a></div><div class="ttdeci">int line_length</div><div class="ttdef"><b>Definition</b> types.h:29</div></div>
-<div class="ttc" id="astructs__img_html_ae36553751be76c60e0ca07fe7419ff8d"><div class="ttname"><a href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">s_img::addr</a></div><div class="ttdeci">char * addr</div><div class="ttdef"><b>Definition</b> types.h:27</div></div>
-<div class="ttc" id="astructs__ray_html_a0c5836353a39b1dcac03d4c5cfb04b15"><div class="ttname"><a href="structs__ray.html#a0c5836353a39b1dcac03d4c5cfb04b15">s_ray::draw_start</a></div><div class="ttdeci">int draw_start</div><div class="ttdef"><b>Definition</b> types.h:383</div></div>
-<div class="ttc" id="astructs__ray_html_a667166588d372445aa7a20f46fbb4dfb"><div class="ttname"><a href="structs__ray.html#a667166588d372445aa7a20f46fbb4dfb">s_ray::draw_end</a></div><div class="ttdeci">int draw_end</div><div class="ttdef"><b>Definition</b> types.h:384</div></div>
-<div class="ttc" id="astructs__ray_html_affdf499fbc5a16a6bb6f3f89c114267a"><div class="ttname"><a href="structs__ray.html#affdf499fbc5a16a6bb6f3f89c114267a">s_ray::line_height</a></div><div class="ttdeci">int line_height</div><div class="ttdef"><b>Definition</b> types.h:382</div></div>
+<div class="ttc" id="astructs__door__draw_html_a2e1b3d22cd011d5dfb5882db770538a8"><div class="ttname"><a href="structs__door__draw.html#a2e1b3d22cd011d5dfb5882db770538a8">s_door_draw::tex_x</a></div><div class="ttdeci">int tex_x</div><div class="ttdef"><b>Definition</b> types.h:754</div></div>
+<div class="ttc" id="astructs__door__draw_html_aa96b5589ff8715eb9cf3e2811633f2c6"><div class="ttname"><a href="structs__door__draw.html#aa96b5589ff8715eb9cf3e2811633f2c6">s_door_draw::tex_y</a></div><div class="ttdeci">int tex_y</div><div class="ttdef"><b>Definition</b> types.h:755</div></div>
+<div class="ttc" id="astructs__door__draw_html_abf0ca3f493df61d18788ee2b581bd750"><div class="ttname"><a href="structs__door__draw.html#abf0ca3f493df61d18788ee2b581bd750">s_door_draw::color</a></div><div class="ttdeci">int color</div><div class="ttdef"><b>Definition</b> types.h:757</div></div>
+<div class="ttc" id="astructs__door__draw_html_aeaa2f611ff202ed9023c66af7175635d"><div class="ttname"><a href="structs__door__draw.html#aeaa2f611ff202ed9023c66af7175635d">s_door_draw::y</a></div><div class="ttdeci">int y</div><div class="ttdef"><b>Definition</b> types.h:756</div></div>
+<div class="ttc" id="astructs__img_html_a5cee221e3cc94b24bf2b840b9f7fa6fa"><div class="ttname"><a href="structs__img.html#a5cee221e3cc94b24bf2b840b9f7fa6fa">s_img::bits_per_pixel</a></div><div class="ttdeci">int bits_per_pixel</div><div class="ttdef"><b>Definition</b> types.h:134</div></div>
+<div class="ttc" id="astructs__img_html_a7f748fb0d04de74c571c48fb79cbd393"><div class="ttname"><a href="structs__img.html#a7f748fb0d04de74c571c48fb79cbd393">s_img::img</a></div><div class="ttdeci">void * img</div><div class="ttdef"><b>Definition</b> types.h:132</div></div>
+<div class="ttc" id="astructs__img_html_ac7d21f11da80c077cf3278fc4f11ec7c"><div class="ttname"><a href="structs__img.html#ac7d21f11da80c077cf3278fc4f11ec7c">s_img::line_length</a></div><div class="ttdeci">int line_length</div><div class="ttdef"><b>Definition</b> types.h:135</div></div>
+<div class="ttc" id="astructs__img_html_ae36553751be76c60e0ca07fe7419ff8d"><div class="ttname"><a href="structs__img.html#ae36553751be76c60e0ca07fe7419ff8d">s_img::addr</a></div><div class="ttdeci">char * addr</div><div class="ttdef"><b>Definition</b> types.h:133</div></div>
+<div class="ttc" id="astructs__ray_html_a0c5836353a39b1dcac03d4c5cfb04b15"><div class="ttname"><a href="structs__ray.html#a0c5836353a39b1dcac03d4c5cfb04b15">s_ray::draw_start</a></div><div class="ttdeci">int draw_start</div><div class="ttdef"><b>Definition</b> types.h:489</div></div>
+<div class="ttc" id="astructs__ray_html_a10991c22d085099e59074ad9480b3a6f"><div class="ttname"><a href="structs__ray.html#a10991c22d085099e59074ad9480b3a6f">s_ray::map_x</a></div><div class="ttdeci">int map_x</div><div class="ttdef"><b>Definition</b> types.h:475</div></div>
+<div class="ttc" id="astructs__ray_html_a667166588d372445aa7a20f46fbb4dfb"><div class="ttname"><a href="structs__ray.html#a667166588d372445aa7a20f46fbb4dfb">s_ray::draw_end</a></div><div class="ttdeci">int draw_end</div><div class="ttdef"><b>Definition</b> types.h:490</div></div>
+<div class="ttc" id="astructs__ray_html_af5fe5b52b091803a6132d22ff5b94c43"><div class="ttname"><a href="structs__ray.html#af5fe5b52b091803a6132d22ff5b94c43">s_ray::map_y</a></div><div class="ttdeci">int map_y</div><div class="ttdef"><b>Definition</b> types.h:476</div></div>
 <div class="ttc" id="atypes_8h_html_a395b7418406c4c75423dbb4fb555900c"><div class="ttname"><a href="types_8h.html#a395b7418406c4c75423dbb4fb555900c">t_draw_door</a></div><div class="ttdeci">struct s_door_draw t_draw_door</div></div>
 <div class="ttc" id="atypes_8h_html_aa2823d71a465849891fd044a6371f982"><div class="ttname"><a href="types_8h.html#aa2823d71a465849891fd044a6371f982">t_img</a></div><div class="ttdeci">struct s_img t_img</div><div class="ttdef"><b>Definition</b> types.h:23</div></div>
-<div class="ttc" id="awindow_8h_html_a0a33b1743038db1adbbf1045aa839b38"><div class="ttname"><a href="window_8h.html#a0a33b1743038db1adbbf1045aa839b38">WIN_HEIGHT</a></div><div class="ttdeci">#define WIN_HEIGHT</div><div class="ttdef"><b>Definition</b> window.h:25</div></div>
 </div><!-- fragment --><div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="03__game__engine_2doors_2doors_8c_a5380b3aabae16e6a68647ca9d24831eb_cgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a5380b3aabae16e6a68647ca9d24831eb_cgraph" alt=""/></div>
 <map name="a03__game__engine_2doors_2doors_8c_a5380b3aabae16e6a68647ca9d24831eb_cgraph" id="a03__game__engine_2doors_2doors_8c_a5380b3aabae16e6a68647ca9d24831eb_cgraph">
-<area shape="rect" title=" " alt="" coords="5,55,87,80"/>
-<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a8402bb59646e620f941536512ac56bcb" title=" " alt="" coords="135,5,247,31"/>
-<area shape="poly" title=" " alt="" coords="85,52,136,34,137,39,87,57"/>
-<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a591036afd8e880d0dd0a92b14ce19303" title=" " alt="" coords="136,55,246,80"/>
-<area shape="poly" title=" " alt="" coords="87,65,120,65,120,70,87,70"/>
-<area shape="rect" href="pixel__utils_8c.html#a9f878e98985a12a8728968a24d1ede36" title=" " alt="" coords="154,104,228,130"/>
-<area shape="poly" title=" " alt="" coords="87,78,140,97,139,102,85,83"/>
+<area shape="rect" title=" " alt="" coords="5,80,87,106"/>
+<area shape="rect" href="doors__utils_8c.html#a4dd2c231cf5efdd2930a4461661d2bf4" title=" " alt="" coords="139,5,241,31"/>
+<area shape="poly" title=" " alt="" coords="68,77,133,40,142,36,144,40,136,45,70,82"/>
+<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a68c4fae7f1e35991829663f1933cdc28" title=" " alt="" coords="147,55,232,80"/>
+<area shape="poly" title=" " alt="" coords="87,83,132,75,132,80,88,88"/>
+<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a0162988a19a2ab8ea01d43482a6f7439" title=" " alt="" coords="135,104,245,130"/>
+<area shape="poly" title=" " alt="" coords="87,97,120,102,119,108,87,102"/>
+<area shape="rect" href="pixel__utils_8c.html#a9f878e98985a12a8728968a24d1ede36" title=" " alt="" coords="153,153,226,179"/>
+<area shape="poly" title=" " alt="" coords="71,104,136,140,144,144,142,149,133,145,68,109"/>
+<area shape="rect" href="doors__utils_8c.html#ae02b7462af031409d3a8733144a70c47" title=" " alt="" coords="471,80,598,106"/>
+<area shape="poly" title=" " alt="" coords="235,101,293,89,377,84,456,85,456,90,377,89,293,94,236,106"/>
+<area shape="rect" href="doors__utils_8c.html#aa7fd9d679561d39c994ca55ffb68c8cc" title=" " alt="" coords="474,129,595,155"/>
+<area shape="poly" title=" " alt="" coords="236,128,293,140,379,145,459,144,459,149,379,150,293,145,235,133"/>
+<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a0a14d0aeb38e70f2bf6d0ce58cdab9f2" title=" " alt="" coords="293,104,423,130"/>
+<area shape="poly" title=" " alt="" coords="245,114,277,114,277,120,245,120"/>
+<area shape="rect" href="output__general2_8c.html#af082905f7eac6d03e92015146bbc1925" title=" " alt="" coords="646,80,692,106"/>
+<area shape="poly" title=" " alt="" coords="598,90,630,90,630,96,598,96"/>
+<area shape="poly" title=" " alt="" coords="423,105,456,101,456,106,424,111"/>
+<area shape="poly" title=" " alt="" coords="424,124,459,129,458,134,423,129"/>
 </map>
 </div>
 <div class="dynheader">
@@ -313,113 +601,74 @@ Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="03__game__engine_2doors_2doors_8c_a5380b3aabae16e6a68647ca9d24831eb_icgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a5380b3aabae16e6a68647ca9d24831eb_icgraph" alt=""/></div>
 <map name="a03__game__engine_2doors_2doors_8c_a5380b3aabae16e6a68647ca9d24831eb_icgraph" id="a03__game__engine_2doors_2doors_8c_a5380b3aabae16e6a68647ca9d24831eb_icgraph">
-<area shape="rect" title=" " alt="" coords="1172,55,1253,80"/>
-<area shape="rect" href="render__3d_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="1018,55,1124,80"/>
-<area shape="poly" title=" " alt="" coords="1156,70,1125,70,1125,65,1156,65"/>
-<area shape="rect" href="render__walls__mt_8c.html#a81787d3666995eb1db2aec58259992ac" title=" " alt="" coords="842,55,970,80"/>
-<area shape="poly" title=" " alt="" coords="1002,70,970,70,970,65,1002,65"/>
-<area shape="rect" href="threads__prepare_8c.html#ae5b4f81d37c71e99bad2578c071abd4e" title=" " alt="" coords="697,29,789,55"/>
-<area shape="poly" title=" " alt="" coords="827,58,789,52,790,47,827,53"/>
-<area shape="rect" href="render__walls__mt_8c.html#a8b61305004ca1682202253bd332b17d2" title=" " alt="" coords="692,79,794,104"/>
-<area shape="poly" title=" " alt="" coords="827,82,795,87,794,81,827,76"/>
-<area shape="rect" href="render__walls__mt_8c.html#a3597b39de70c2a9975d44daf424a0551" title=" " alt="" coords="528,55,644,80"/>
-<area shape="poly" title=" " alt="" coords="682,55,645,61,644,56,681,49"/>
-<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="401,55,480,80"/>
-<area shape="poly" title=" " alt="" coords="512,70,480,70,480,65,512,65"/>
-<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="268,55,353,80"/>
-<area shape="poly" title=" " alt="" coords="386,70,354,70,354,65,386,65"/>
-<area shape="rect" href="key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="143,55,220,80"/>
-<area shape="poly" title=" " alt="" coords="253,70,221,70,221,65,253,65"/>
-<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="25,5,75,31"/>
-<area shape="poly" title=" " alt="" coords="130,51,74,30,76,25,132,46"/>
-<area shape="rect" href="platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="25,55,75,80"/>
-<area shape="poly" title=" " alt="" coords="127,70,75,70,75,65,127,65"/>
-<area shape="rect" href="reset__game_8c.html#acbe4b1f91ec620d6bab6d7c7eeeebc16" title=" " alt="" coords="5,104,95,130"/>
-<area shape="poly" title=" " alt="" coords="132,89,87,106,85,101,130,84"/>
-<area shape="poly" title=" " alt="" coords="676,84,644,79,645,74,677,79"/>
+<area shape="rect" title=" " alt="" coords="1908,359,1990,384"/>
+<area shape="rect" href="render__colum_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="1754,359,1860,384"/>
+<area shape="poly" title=" " alt="" coords="1892,374,1861,374,1861,369,1892,369"/>
+<area shape="rect" href="draw__floor__ceiling_8c.html#a7452eeac06619134630737d59f05ce1e" title=" " alt="" coords="1580,333,1705,359"/>
+<area shape="poly" title=" " alt="" coords="1738,364,1705,358,1706,353,1739,358"/>
+<area shape="rect" href="render__walls__mt_8c.html#a81787d3666995eb1db2aec58259992ac" title=" " alt="" coords="1579,383,1706,408"/>
+<area shape="poly" title=" " alt="" coords="1739,384,1707,389,1706,384,1738,379"/>
+<area shape="rect" href="threads__prepare_8c.html#ae5b4f81d37c71e99bad2578c071abd4e" title=" " alt="" coords="1433,357,1526,383"/>
+<area shape="poly" title=" " alt="" coords="1563,386,1526,380,1527,375,1564,381"/>
+<area shape="rect" href="render__walls__mt_8c.html#a8b61305004ca1682202253bd332b17d2" title=" " alt="" coords="1428,407,1531,432"/>
+<area shape="poly" title=" " alt="" coords="1564,410,1532,415,1531,409,1563,404"/>
+<area shape="rect" href="render__walls__mt_8c.html#a3597b39de70c2a9975d44daf424a0551" title=" " alt="" coords="1264,383,1380,408"/>
+<area shape="poly" title=" " alt="" coords="1418,383,1381,389,1380,384,1417,377"/>
+<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="1138,383,1216,408"/>
+<area shape="poly" title=" " alt="" coords="1249,398,1217,398,1217,393,1249,393"/>
+<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="1004,321,1090,347"/>
+<area shape="poly" title=" " alt="" coords="1133,378,1075,350,1077,345,1135,373"/>
+<area shape="rect" href="prosses__game_8c.html#a0e0b91fcf6847743d2d5194b12fc98fa" title=" " alt="" coords="850,284,956,310"/>
+<area shape="poly" title=" " alt="" coords="989,322,954,313,956,308,990,317"/>
+<area shape="rect" href="state__machine_8c.html#a48d6fedb810f58ca1582906b19841033" title=" " alt="" coords="696,284,802,310"/>
+<area shape="poly" title=" " alt="" coords="835,300,802,300,802,294,835,294"/>
+<area shape="rect" href="exit__handler_8c.html#ad004ce927f0fd86cc152913832a5401f" title="Handles the exit event of the game." alt="" coords="536,208,627,234"/>
+<area shape="poly" title=" " alt="" coords="704,280,610,237,613,232,706,275"/>
+<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="398,259,448,284"/>
+<area shape="poly" title=" " alt="" coords="680,294,448,276,448,271,680,289"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af0d6e172df4c2fc6b9871428104b6338" title=" " alt="" coords="532,132,631,158"/>
+<area shape="poly" title=" " alt="" coords="724,275,646,197,599,160,603,156,649,194,727,271"/>
+<area shape="rect" href="game__over_8c.html#a14f4612b22e002f1dab621f92756e54c" title=" " alt="" coords="523,508,640,534"/>
+<area shape="poly" title=" " alt="" coords="737,325,686,424,650,491,622,510,619,505,646,487,681,422,732,322"/>
+<area shape="rect" href="select__menu_8c.html#aede2aaebe5b9b46cc6246a4b262b3206" title=" " alt="" coords="534,309,629,335"/>
+<area shape="poly" title=" " alt="" coords="681,310,630,318,629,312,680,304"/>
+<area shape="rect" href="valid__menu__choice_8c.html#acedea0d6f1bb0534d8b0d78d188b5a84" title=" " alt="" coords="515,383,648,408"/>
+<area shape="poly" title=" " alt="" coords="714,320,607,384,604,380,711,316"/>
+<area shape="rect" href="handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="380,5,467,31"/>
+<area shape="poly" title=" " alt="" coords="545,201,513,172,475,111,430,33,434,30,479,108,517,168,549,197"/>
+<area shape="rect" href="handle__key__menu_8c.html#ad7b1ea78ef77e9d35950a82d11b7f126" title=" " alt="" coords="184,357,310,383"/>
+<area shape="poly" title=" " alt="" coords="520,221,451,228,415,236,380,249,341,273,307,303,260,359,255,355,303,300,338,269,378,244,413,231,450,222,520,216"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af89c5c8ac077808df73488d1ac75116d" title=" " alt="" coords="163,107,331,132"/>
+<area shape="poly" title=" " alt="" coords="521,205,291,135,293,130,522,200"/>
+<area shape="poly" title=" " alt="" coords="525,242,449,266,447,261,524,236"/>
+<area shape="poly" title=" " alt="" coords="483,14,564,22,607,32,649,48,692,73,733,103,806,171,861,236,895,282,891,285,857,239,802,175,730,107,689,77,647,53,606,37,563,27,482,19"/>
+<area shape="rect" href="prosses__menu_8c.html#ad31e7078fdd5cff402f3a6296192cbc3" title=" " alt="" coords="7,407,113,432"/>
+<area shape="poly" title=" " alt="" coords="181,390,112,409,111,403,180,385"/>
+<area shape="poly" title=" " alt="" coords="119,434,224,458,290,468,360,474,434,474,508,466,579,448,646,419,678,394,705,364,739,309,743,311,709,367,682,398,649,423,581,453,509,471,434,479,360,479,289,473,223,463,118,440"/>
+<area shape="rect" href="prosses__option_8c.html#a1347cf12aeb641fabe1df2e1aa6f98d9" title=" " alt="" coords="5,81,115,107"/>
+<area shape="poly" title=" " alt="" coords="147,109,115,104,115,99,147,103"/>
+<area shape="poly" title=" " alt="" coords="124,74,231,54,298,47,369,44,442,48,515,60,585,83,649,117,675,147,703,194,744,283,740,285,698,197,671,150,646,122,583,87,514,65,441,53,369,50,298,52,232,59,125,80"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,107,465,132"/>
+<area shape="poly" title=" " alt="" coords="516,137,465,129,466,124,517,132"/>
+<area shape="poly" title=" " alt="" coords="365,122,331,122,331,117,365,117"/>
+<area shape="poly" title=" " alt="" coords="655,503,1137,401,1138,406,656,508"/>
+<area shape="rect" href="handle__key__menu_8c.html#a946f85ecbab083ae22db8aa28d4b0749" title=" " alt="" coords="379,308,467,334"/>
+<area shape="poly" title=" " alt="" coords="518,324,468,324,468,319,518,319"/>
+<area shape="rect" href="handle__key__menu_8c.html#a5cbd0ca86fcdea0443d32d4d3211bca8" title=" " alt="" coords="382,357,464,383"/>
+<area shape="poly" title=" " alt="" coords="523,343,465,360,463,355,521,338"/>
+<area shape="poly" title=" " alt="" coords="365,340,296,359,295,354,364,335"/>
+<area shape="poly" title=" " alt="" coords="367,373,311,373,311,368,367,368"/>
+<area shape="rect" href="handle__key__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,407,465,432"/>
+<area shape="poly" title=" " alt="" coords="500,410,466,416,465,410,500,405"/>
+<area shape="poly" title=" " alt="" coords="365,406,294,386,296,381,367,401"/>
+<area shape="poly" title=" " alt="" coords="1412,412,1381,407,1381,402,1413,407"/>
 </map>
 </div>
 
 </div>
 </div>
-<a id="a8402bb59646e620f941536512ac56bcb" name="a8402bb59646e620f941536512ac56bcb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8402bb59646e620f941536512ac56bcb">&#9670;&#160;</a></span>find_door_index()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static int find_door_index </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a24e28e95867f9681b9d87781b1caa65b">t_data</a> *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *</td>          <td class="paramname"><span class="paramname"><em>ray</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   73</span>{</div>
-<div class="line"><span class="lineno">   74</span>    <span class="keywordtype">int</span> i;</div>
-<div class="line"><span class="lineno">   75</span> </div>
-<div class="line"><span class="lineno">   76</span>    i = 0;</div>
-<div class="line"><span class="lineno">   77</span>    <span class="keywordflow">while</span> (i &lt; data-&gt;door_count)</div>
-<div class="line"><span class="lineno">   78</span>    {</div>
-<div class="line"><span class="lineno">   79</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;doors[i].x == ray-&gt;<a class="code hl_variable" href="structs__ray.html#a10991c22d085099e59074ad9480b3a6f">map_x</a> &amp;&amp; <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;doors[i].y == ray-&gt;<a class="code hl_variable" href="structs__ray.html#af5fe5b52b091803a6132d22ff5b94c43">map_y</a>)</div>
-<div class="line"><span class="lineno">   80</span>            <span class="keywordflow">return</span> (i);</div>
-<div class="line"><span class="lineno">   81</span>        i++;</div>
-<div class="line"><span class="lineno">   82</span>    }</div>
-<div class="line"><span class="lineno">   83</span>    <span class="keywordflow">return</span> (-1);</div>
-<div class="line"><span class="lineno">   84</span>}</div>
-<div class="ttc" id="astructs__ray_html_a10991c22d085099e59074ad9480b3a6f"><div class="ttname"><a href="structs__ray.html#a10991c22d085099e59074ad9480b3a6f">s_ray::map_x</a></div><div class="ttdeci">int map_x</div><div class="ttdef"><b>Definition</b> types.h:369</div></div>
-<div class="ttc" id="astructs__ray_html_af5fe5b52b091803a6132d22ff5b94c43"><div class="ttname"><a href="structs__ray.html#af5fe5b52b091803a6132d22ff5b94c43">s_ray::map_y</a></div><div class="ttdeci">int map_y</div><div class="ttdef"><b>Definition</b> types.h:370</div></div>
-</div><!-- fragment --><div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><img src="03__game__engine_2doors_2doors_8c_a8402bb59646e620f941536512ac56bcb_icgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a8402bb59646e620f941536512ac56bcb_icgraph" alt=""/></div>
-<map name="a03__game__engine_2doors_2doors_8c_a8402bb59646e620f941536512ac56bcb_icgraph" id="a03__game__engine_2doors_2doors_8c_a8402bb59646e620f941536512ac56bcb_icgraph">
-<area shape="rect" title=" " alt="" coords="1301,55,1414,80"/>
-<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a5380b3aabae16e6a68647ca9d24831eb" title=" " alt="" coords="1172,55,1253,80"/>
-<area shape="poly" title=" " alt="" coords="1286,70,1254,70,1254,65,1286,65"/>
-<area shape="rect" href="render__3d_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="1018,55,1124,80"/>
-<area shape="poly" title=" " alt="" coords="1156,70,1125,70,1125,65,1156,65"/>
-<area shape="rect" href="render__walls__mt_8c.html#a81787d3666995eb1db2aec58259992ac" title=" " alt="" coords="842,55,970,80"/>
-<area shape="poly" title=" " alt="" coords="1002,70,970,70,970,65,1002,65"/>
-<area shape="rect" href="threads__prepare_8c.html#ae5b4f81d37c71e99bad2578c071abd4e" title=" " alt="" coords="697,29,789,55"/>
-<area shape="poly" title=" " alt="" coords="827,58,789,52,790,47,827,53"/>
-<area shape="rect" href="render__walls__mt_8c.html#a8b61305004ca1682202253bd332b17d2" title=" " alt="" coords="692,79,794,104"/>
-<area shape="poly" title=" " alt="" coords="827,82,795,87,794,81,827,76"/>
-<area shape="rect" href="render__walls__mt_8c.html#a3597b39de70c2a9975d44daf424a0551" title=" " alt="" coords="528,55,644,80"/>
-<area shape="poly" title=" " alt="" coords="682,55,645,61,644,56,681,49"/>
-<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="401,55,480,80"/>
-<area shape="poly" title=" " alt="" coords="512,70,480,70,480,65,512,65"/>
-<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="268,55,353,80"/>
-<area shape="poly" title=" " alt="" coords="386,70,354,70,354,65,386,65"/>
-<area shape="rect" href="key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="143,55,220,80"/>
-<area shape="poly" title=" " alt="" coords="253,70,221,70,221,65,253,65"/>
-<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="25,5,75,31"/>
-<area shape="poly" title=" " alt="" coords="130,51,74,30,76,25,132,46"/>
-<area shape="rect" href="platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="25,55,75,80"/>
-<area shape="poly" title=" " alt="" coords="127,70,75,70,75,65,127,65"/>
-<area shape="rect" href="reset__game_8c.html#acbe4b1f91ec620d6bab6d7c7eeeebc16" title=" " alt="" coords="5,104,95,130"/>
-<area shape="poly" title=" " alt="" coords="132,89,87,106,85,101,130,84"/>
-<area shape="poly" title=" " alt="" coords="676,84,644,79,645,74,677,79"/>
-</map>
-</div>
-
-</div>
-</div>
-<a id="a591036afd8e880d0dd0a92b14ce19303" name="a591036afd8e880d0dd0a92b14ce19303"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a591036afd8e880d0dd0a92b14ce19303">&#9670;&#160;</a></span>get_door_tex_x()</h2>
+<a id="a0162988a19a2ab8ea01d43482a6f7439" name="a0162988a19a2ab8ea01d43482a6f7439"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0162988a19a2ab8ea01d43482a6f7439">&#9670;&#160;</a></span>get_door_tex_x()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -440,7 +689,12 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *</td>          <td class="paramname"><span class="paramname"><em>ray</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a249ca701a99a7da39d83c6270adac2ec">t_ray</a> *</td>          <td class="paramname"><span class="paramname"><em>ray</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>door_index</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -449,58 +703,121 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   87</span>{</div>
-<div class="line"><span class="lineno">   88</span>    <span class="keywordtype">double</span>  wall_x;</div>
-<div class="line"><span class="lineno">   89</span>    <span class="keywordtype">int</span>     tex_x;</div>
-<div class="line"><span class="lineno">   90</span> </div>
-<div class="line"><span class="lineno">   91</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a> == 0)</div>
-<div class="line"><span class="lineno">   92</span>        wall_x = <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;player.pos_y + ray-&gt;<a class="code hl_variable" href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">perp_wall_dist</a> * ray-&gt;<a class="code hl_variable" href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">ray_dir_y</a>;</div>
-<div class="line"><span class="lineno">   93</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">   94</span>        wall_x = <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;player.pos_x + ray-&gt;<a class="code hl_variable" href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">perp_wall_dist</a> * ray-&gt;<a class="code hl_variable" href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">ray_dir_x</a>;</div>
-<div class="line"><span class="lineno">   95</span>    wall_x -= floor(wall_x);</div>
-<div class="line"><span class="lineno">   96</span>    tex_x = (int)(wall_x * texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>) % texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>;</div>
-<div class="line"><span class="lineno">   97</span>    <span class="keywordflow">if</span> (tex_x &lt; 0)</div>
-<div class="line"><span class="lineno">   98</span>        tex_x = 0;</div>
-<div class="line"><span class="lineno">   99</span>    <span class="keywordflow">if</span> (tex_x &gt;= texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>)</div>
-<div class="line"><span class="lineno">  100</span>        tex_x = texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a> - 1;</div>
-<div class="line"><span class="lineno">  101</span>    <span class="keywordflow">return</span> (tex_x);</div>
-<div class="line"><span class="lineno">  102</span>}</div>
-<div class="ttc" id="astructs__img_html_a7c8c39ef02abd2fae33a20749d23b97b"><div class="ttname"><a href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">s_img::width</a></div><div class="ttdeci">int width</div><div class="ttdef"><b>Definition</b> types.h:31</div></div>
-<div class="ttc" id="astructs__ray_html_a4f328ebc162467b017ee86c30c368ae6"><div class="ttname"><a href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">s_ray::side</a></div><div class="ttdeci">int side</div><div class="ttdef"><b>Definition</b> types.h:381</div></div>
-<div class="ttc" id="astructs__ray_html_a61683272a82f1b37d3fc7c4d7057480c"><div class="ttname"><a href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">s_ray::ray_dir_y</a></div><div class="ttdeci">double ray_dir_y</div><div class="ttdef"><b>Definition</b> types.h:366</div></div>
-<div class="ttc" id="astructs__ray_html_a63b53c7a08bf8f498f30f0711074c7ee"><div class="ttname"><a href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">s_ray::perp_wall_dist</a></div><div class="ttdeci">double perp_wall_dist</div><div class="ttdef"><b>Definition</b> types.h:375</div></div>
-<div class="ttc" id="astructs__ray_html_ac25a3b5ba28c409d405ca9009a33c2df"><div class="ttname"><a href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">s_ray::ray_dir_x</a></div><div class="ttdeci">double ray_dir_x</div><div class="ttdef"><b>Definition</b> types.h:365</div></div>
+<div class="fragment"><div class="line"><span class="lineno">   48</span>{</div>
+<div class="line"><span class="lineno">   49</span>    <span class="keywordtype">double</span>  wall_x;</div>
+<div class="line"><span class="lineno">   50</span>    <a class="code hl_typedef" href="types_8h.html#a540adf730786e330e6526c2552157e82">t_door</a>    *door;</div>
+<div class="line"><span class="lineno">   51</span>    <span class="keywordtype">int</span>     tex;</div>
+<div class="line"><span class="lineno">   52</span> </div>
+<div class="line"><span class="lineno">   53</span>    <span class="keywordflow">if</span> (ray-&gt;<a class="code hl_variable" href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">side</a> == 0)</div>
+<div class="line"><span class="lineno">   54</span>        wall_x = <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;player.pos_y + ray-&gt;<a class="code hl_variable" href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">perp_wall_dist</a> * ray-&gt;<a class="code hl_variable" href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">ray_dir_y</a>;</div>
+<div class="line"><span class="lineno">   55</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">   56</span>        wall_x = <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;player.pos_x + ray-&gt;<a class="code hl_variable" href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">perp_wall_dist</a> * ray-&gt;<a class="code hl_variable" href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">ray_dir_x</a>;</div>
+<div class="line"><span class="lineno">   57</span>    wall_x -= floor(wall_x);</div>
+<div class="line"><span class="lineno">   58</span>    door = NULL;</div>
+<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">if</span> (door_index &gt;= 0)</div>
+<div class="line"><span class="lineno">   60</span>        door = &amp;<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;doors[door_index];</div>
+<div class="line"><span class="lineno">   61</span>    <span class="keywordflow">if</span> (door &amp;&amp; door-&gt;<a class="code hl_variable" href="structs__door.html#ad88c6b801589bc54e3656c1da252d27c">door_type</a> == <a class="code hl_define" href="config_8h.html#a75af6789af3734d1979398ef6d745d7c">DOOR_TYPE_DOUBLE_HINGED</a>)</div>
+<div class="line"><span class="lineno">   62</span>        <span class="keywordflow">return</span> (<a class="code hl_function" href="#a0a14d0aeb38e70f2bf6d0ce58cdab9f2">double_door_tex_x</a>(texture, wall_x, door));</div>
+<div class="line"><span class="lineno">   63</span>    <span class="keywordflow">if</span> (door)</div>
+<div class="line"><span class="lineno">   64</span>        wall_x += <a class="code hl_function" href="cub3d_8h.html#aa7fd9d679561d39c994ca55ffb68c8cc">door_clamp_ratio</a>(door-&gt;<a class="code hl_variable" href="structs__door.html#aecd248b8f9be3dbe147d4bcf6db1f6b1">open_percentage</a>);</div>
+<div class="line"><span class="lineno">   65</span>    wall_x -= floor(wall_x);</div>
+<div class="line"><span class="lineno">   66</span>    tex = (int)(wall_x * texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>) % texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>;</div>
+<div class="line"><span class="lineno">   67</span>    <span class="keywordflow">return</span> (<a class="code hl_function" href="cub3d_8h.html#ae02b7462af031409d3a8733144a70c47">door_clamp_index</a>(tex, texture-&gt;<a class="code hl_variable" href="structs__img.html#a7c8c39ef02abd2fae33a20749d23b97b">width</a>));</div>
+<div class="line"><span class="lineno">   68</span>}</div>
+<div class="ttc" id="a03__game__engine_2doors_2doors_8c_html_a0a14d0aeb38e70f2bf6d0ce58cdab9f2"><div class="ttname"><a href="#a0a14d0aeb38e70f2bf6d0ce58cdab9f2">double_door_tex_x</a></div><div class="ttdeci">static int double_door_tex_x(t_img *texture, double wall_x, t_door *door)</div><div class="ttdef"><b>Definition</b> doors.c:18</div></div>
+<div class="ttc" id="aconfig_8h_html_a75af6789af3734d1979398ef6d745d7c"><div class="ttname"><a href="config_8h.html#a75af6789af3734d1979398ef6d745d7c">DOOR_TYPE_DOUBLE_HINGED</a></div><div class="ttdeci">#define DOOR_TYPE_DOUBLE_HINGED</div><div class="ttdef"><b>Definition</b> config.h:172</div></div>
+<div class="ttc" id="astructs__door_html_ad88c6b801589bc54e3656c1da252d27c"><div class="ttname"><a href="structs__door.html#ad88c6b801589bc54e3656c1da252d27c">s_door::door_type</a></div><div class="ttdeci">int door_type</div><div class="ttdef"><b>Definition</b> types.h:562</div></div>
+<div class="ttc" id="astructs__ray_html_a4f328ebc162467b017ee86c30c368ae6"><div class="ttname"><a href="structs__ray.html#a4f328ebc162467b017ee86c30c368ae6">s_ray::side</a></div><div class="ttdeci">int side</div><div class="ttdef"><b>Definition</b> types.h:487</div></div>
+<div class="ttc" id="astructs__ray_html_a61683272a82f1b37d3fc7c4d7057480c"><div class="ttname"><a href="structs__ray.html#a61683272a82f1b37d3fc7c4d7057480c">s_ray::ray_dir_y</a></div><div class="ttdeci">double ray_dir_y</div><div class="ttdef"><b>Definition</b> types.h:472</div></div>
+<div class="ttc" id="astructs__ray_html_a63b53c7a08bf8f498f30f0711074c7ee"><div class="ttname"><a href="structs__ray.html#a63b53c7a08bf8f498f30f0711074c7ee">s_ray::perp_wall_dist</a></div><div class="ttdeci">double perp_wall_dist</div><div class="ttdef"><b>Definition</b> types.h:481</div></div>
+<div class="ttc" id="astructs__ray_html_ac25a3b5ba28c409d405ca9009a33c2df"><div class="ttname"><a href="structs__ray.html#ac25a3b5ba28c409d405ca9009a33c2df">s_ray::ray_dir_x</a></div><div class="ttdeci">double ray_dir_x</div><div class="ttdef"><b>Definition</b> types.h:471</div></div>
+<div class="ttc" id="atypes_8h_html_a540adf730786e330e6526c2552157e82"><div class="ttname"><a href="types_8h.html#a540adf730786e330e6526c2552157e82">t_door</a></div><div class="ttdeci">struct s_door t_door</div></div>
 </div><!-- fragment --><div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><img src="03__game__engine_2doors_2doors_8c_a0162988a19a2ab8ea01d43482a6f7439_cgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a0162988a19a2ab8ea01d43482a6f7439_cgraph" alt=""/></div>
+<map name="a03__game__engine_2doors_2doors_8c_a0162988a19a2ab8ea01d43482a6f7439_cgraph" id="a03__game__engine_2doors_2doors_8c_a0162988a19a2ab8ea01d43482a6f7439_cgraph">
+<area shape="rect" title=" " alt="" coords="5,29,116,55"/>
+<area shape="rect" href="doors__utils_8c.html#ae02b7462af031409d3a8733144a70c47" title=" " alt="" coords="342,5,468,31"/>
+<area shape="poly" title=" " alt="" coords="105,26,163,14,248,9,327,10,327,15,248,14,164,19,107,31"/>
+<area shape="rect" href="doors__utils_8c.html#aa7fd9d679561d39c994ca55ffb68c8cc" title=" " alt="" coords="345,55,465,80"/>
+<area shape="poly" title=" " alt="" coords="107,53,164,65,250,70,329,69,330,75,249,76,163,70,105,58"/>
+<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a0a14d0aeb38e70f2bf6d0ce58cdab9f2" title=" " alt="" coords="164,29,294,55"/>
+<area shape="poly" title=" " alt="" coords="116,40,148,40,148,45,116,45"/>
+<area shape="rect" href="output__general2_8c.html#af082905f7eac6d03e92015146bbc1925" title=" " alt="" coords="516,5,563,31"/>
+<area shape="poly" title=" " alt="" coords="469,16,501,16,501,21,469,21"/>
+<area shape="poly" title=" " alt="" coords="294,31,326,26,327,31,295,36"/>
+<area shape="poly" title=" " alt="" coords="295,49,330,54,329,59,294,54"/>
+</map>
+</div>
+<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><img src="03__game__engine_2doors_2doors_8c_a591036afd8e880d0dd0a92b14ce19303_icgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a591036afd8e880d0dd0a92b14ce19303_icgraph" alt=""/></div>
-<map name="a03__game__engine_2doors_2doors_8c_a591036afd8e880d0dd0a92b14ce19303_icgraph" id="a03__game__engine_2doors_2doors_8c_a591036afd8e880d0dd0a92b14ce19303_icgraph">
-<area shape="rect" title=" " alt="" coords="1301,55,1412,80"/>
-<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a5380b3aabae16e6a68647ca9d24831eb" title=" " alt="" coords="1172,55,1253,80"/>
-<area shape="poly" title=" " alt="" coords="1286,70,1254,70,1254,65,1286,65"/>
-<area shape="rect" href="render__3d_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="1018,55,1124,80"/>
-<area shape="poly" title=" " alt="" coords="1156,70,1125,70,1125,65,1156,65"/>
-<area shape="rect" href="render__walls__mt_8c.html#a81787d3666995eb1db2aec58259992ac" title=" " alt="" coords="842,55,970,80"/>
-<area shape="poly" title=" " alt="" coords="1002,70,970,70,970,65,1002,65"/>
-<area shape="rect" href="threads__prepare_8c.html#ae5b4f81d37c71e99bad2578c071abd4e" title=" " alt="" coords="697,29,789,55"/>
-<area shape="poly" title=" " alt="" coords="827,58,789,52,790,47,827,53"/>
-<area shape="rect" href="render__walls__mt_8c.html#a8b61305004ca1682202253bd332b17d2" title=" " alt="" coords="692,79,794,104"/>
-<area shape="poly" title=" " alt="" coords="827,82,795,87,794,81,827,76"/>
-<area shape="rect" href="render__walls__mt_8c.html#a3597b39de70c2a9975d44daf424a0551" title=" " alt="" coords="528,55,644,80"/>
-<area shape="poly" title=" " alt="" coords="682,55,645,61,644,56,681,49"/>
-<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="401,55,480,80"/>
-<area shape="poly" title=" " alt="" coords="512,70,480,70,480,65,512,65"/>
-<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="268,55,353,80"/>
-<area shape="poly" title=" " alt="" coords="386,70,354,70,354,65,386,65"/>
-<area shape="rect" href="key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="143,55,220,80"/>
-<area shape="poly" title=" " alt="" coords="253,70,221,70,221,65,253,65"/>
-<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="25,5,75,31"/>
-<area shape="poly" title=" " alt="" coords="130,51,74,30,76,25,132,46"/>
-<area shape="rect" href="platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="25,55,75,80"/>
-<area shape="poly" title=" " alt="" coords="127,70,75,70,75,65,127,65"/>
-<area shape="rect" href="reset__game_8c.html#acbe4b1f91ec620d6bab6d7c7eeeebc16" title=" " alt="" coords="5,104,95,130"/>
-<area shape="poly" title=" " alt="" coords="132,89,87,106,85,101,130,84"/>
-<area shape="poly" title=" " alt="" coords="676,84,644,79,645,74,677,79"/>
+<div class="center"><img src="03__game__engine_2doors_2doors_8c_a0162988a19a2ab8ea01d43482a6f7439_icgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a0162988a19a2ab8ea01d43482a6f7439_icgraph" alt=""/></div>
+<map name="a03__game__engine_2doors_2doors_8c_a0162988a19a2ab8ea01d43482a6f7439_icgraph" id="a03__game__engine_2doors_2doors_8c_a0162988a19a2ab8ea01d43482a6f7439_icgraph">
+<area shape="rect" title=" " alt="" coords="2038,359,2148,384"/>
+<area shape="rect" href="03__game__engine_2doors_2doors_8c.html#a5380b3aabae16e6a68647ca9d24831eb" title=" " alt="" coords="1908,359,1990,384"/>
+<area shape="poly" title=" " alt="" coords="2022,374,1990,374,1990,369,2022,369"/>
+<area shape="rect" href="render__colum_8c.html#a15ec18af608a0eaf30bd0211c59421b1" title=" " alt="" coords="1754,359,1860,384"/>
+<area shape="poly" title=" " alt="" coords="1892,374,1861,374,1861,369,1892,369"/>
+<area shape="rect" href="draw__floor__ceiling_8c.html#a7452eeac06619134630737d59f05ce1e" title=" " alt="" coords="1580,333,1705,359"/>
+<area shape="poly" title=" " alt="" coords="1738,364,1705,358,1706,353,1739,358"/>
+<area shape="rect" href="render__walls__mt_8c.html#a81787d3666995eb1db2aec58259992ac" title=" " alt="" coords="1579,383,1706,408"/>
+<area shape="poly" title=" " alt="" coords="1739,384,1707,389,1706,384,1738,379"/>
+<area shape="rect" href="threads__prepare_8c.html#ae5b4f81d37c71e99bad2578c071abd4e" title=" " alt="" coords="1433,357,1526,383"/>
+<area shape="poly" title=" " alt="" coords="1563,386,1526,380,1527,375,1564,381"/>
+<area shape="rect" href="render__walls__mt_8c.html#a8b61305004ca1682202253bd332b17d2" title=" " alt="" coords="1428,407,1531,432"/>
+<area shape="poly" title=" " alt="" coords="1564,410,1532,415,1531,409,1563,404"/>
+<area shape="rect" href="render__walls__mt_8c.html#a3597b39de70c2a9975d44daf424a0551" title=" " alt="" coords="1264,383,1380,408"/>
+<area shape="poly" title=" " alt="" coords="1418,383,1381,389,1380,384,1417,377"/>
+<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="1138,383,1216,408"/>
+<area shape="poly" title=" " alt="" coords="1249,398,1217,398,1217,393,1249,393"/>
+<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="1004,321,1090,347"/>
+<area shape="poly" title=" " alt="" coords="1133,378,1075,350,1077,345,1135,373"/>
+<area shape="rect" href="prosses__game_8c.html#a0e0b91fcf6847743d2d5194b12fc98fa" title=" " alt="" coords="850,284,956,310"/>
+<area shape="poly" title=" " alt="" coords="989,322,954,313,956,308,990,317"/>
+<area shape="rect" href="state__machine_8c.html#a48d6fedb810f58ca1582906b19841033" title=" " alt="" coords="696,284,802,310"/>
+<area shape="poly" title=" " alt="" coords="835,300,802,300,802,294,835,294"/>
+<area shape="rect" href="exit__handler_8c.html#ad004ce927f0fd86cc152913832a5401f" title="Handles the exit event of the game." alt="" coords="536,208,627,234"/>
+<area shape="poly" title=" " alt="" coords="704,280,610,237,613,232,706,275"/>
+<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="398,259,448,284"/>
+<area shape="poly" title=" " alt="" coords="680,294,448,276,448,271,680,289"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af0d6e172df4c2fc6b9871428104b6338" title=" " alt="" coords="532,132,631,158"/>
+<area shape="poly" title=" " alt="" coords="724,275,646,197,599,160,603,156,649,194,727,271"/>
+<area shape="rect" href="game__over_8c.html#a14f4612b22e002f1dab621f92756e54c" title=" " alt="" coords="523,508,640,534"/>
+<area shape="poly" title=" " alt="" coords="737,325,686,424,650,491,622,510,619,505,646,487,681,422,732,322"/>
+<area shape="rect" href="select__menu_8c.html#aede2aaebe5b9b46cc6246a4b262b3206" title=" " alt="" coords="534,309,629,335"/>
+<area shape="poly" title=" " alt="" coords="681,310,630,318,629,312,680,304"/>
+<area shape="rect" href="valid__menu__choice_8c.html#acedea0d6f1bb0534d8b0d78d188b5a84" title=" " alt="" coords="515,383,648,408"/>
+<area shape="poly" title=" " alt="" coords="714,320,607,384,604,380,711,316"/>
+<area shape="rect" href="handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="380,5,467,31"/>
+<area shape="poly" title=" " alt="" coords="545,201,513,172,475,111,430,33,434,30,479,108,517,168,549,197"/>
+<area shape="rect" href="handle__key__menu_8c.html#ad7b1ea78ef77e9d35950a82d11b7f126" title=" " alt="" coords="184,357,310,383"/>
+<area shape="poly" title=" " alt="" coords="520,221,451,228,415,236,380,249,341,273,307,303,260,359,255,355,303,300,338,269,378,244,413,231,450,222,520,216"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af89c5c8ac077808df73488d1ac75116d" title=" " alt="" coords="163,107,331,132"/>
+<area shape="poly" title=" " alt="" coords="521,205,291,135,293,130,522,200"/>
+<area shape="poly" title=" " alt="" coords="525,242,449,266,447,261,524,236"/>
+<area shape="poly" title=" " alt="" coords="483,14,564,22,607,32,649,48,692,73,733,103,806,171,861,236,895,282,891,285,857,239,802,175,730,107,689,77,647,53,606,37,563,27,482,19"/>
+<area shape="rect" href="prosses__menu_8c.html#ad31e7078fdd5cff402f3a6296192cbc3" title=" " alt="" coords="7,407,113,432"/>
+<area shape="poly" title=" " alt="" coords="181,390,112,409,111,403,180,385"/>
+<area shape="poly" title=" " alt="" coords="119,434,224,458,290,468,360,474,434,474,508,466,579,448,646,419,678,394,705,364,739,309,743,311,709,367,682,398,649,423,581,453,509,471,434,479,360,479,289,473,223,463,118,440"/>
+<area shape="rect" href="prosses__option_8c.html#a1347cf12aeb641fabe1df2e1aa6f98d9" title=" " alt="" coords="5,81,115,107"/>
+<area shape="poly" title=" " alt="" coords="147,109,115,104,115,99,147,103"/>
+<area shape="poly" title=" " alt="" coords="124,74,231,54,298,47,369,44,442,48,515,60,585,83,649,117,675,147,703,194,744,283,740,285,698,197,671,150,646,122,583,87,514,65,441,53,369,50,298,52,232,59,125,80"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,107,465,132"/>
+<area shape="poly" title=" " alt="" coords="516,137,465,129,466,124,517,132"/>
+<area shape="poly" title=" " alt="" coords="365,122,331,122,331,117,365,117"/>
+<area shape="poly" title=" " alt="" coords="655,503,1137,401,1138,406,656,508"/>
+<area shape="rect" href="handle__key__menu_8c.html#a946f85ecbab083ae22db8aa28d4b0749" title=" " alt="" coords="379,308,467,334"/>
+<area shape="poly" title=" " alt="" coords="518,324,468,324,468,319,518,319"/>
+<area shape="rect" href="handle__key__menu_8c.html#a5cbd0ca86fcdea0443d32d4d3211bca8" title=" " alt="" coords="382,357,464,383"/>
+<area shape="poly" title=" " alt="" coords="523,343,465,360,463,355,521,338"/>
+<area shape="poly" title=" " alt="" coords="365,340,296,359,295,354,364,335"/>
+<area shape="poly" title=" " alt="" coords="367,373,311,373,311,368,367,368"/>
+<area shape="rect" href="handle__key__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,407,465,432"/>
+<area shape="poly" title=" " alt="" coords="500,410,466,416,465,410,500,405"/>
+<area shape="poly" title=" " alt="" coords="365,406,294,386,296,381,367,401"/>
+<area shape="poly" title=" " alt="" coords="1412,412,1381,407,1381,402,1413,407"/>
 </map>
 </div>
 
@@ -524,48 +841,85 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="fragment"><div class="line"><span class="lineno">   51</span>{</div>
-<div class="line"><span class="lineno">   52</span>    <span class="keywordtype">int</span> i;</div>
-<div class="line"><span class="lineno">   53</span>    <span class="keywordtype">int</span> player_x;</div>
-<div class="line"><span class="lineno">   54</span>    <span class="keywordtype">int</span> player_y;</div>
-<div class="line"><span class="lineno">   55</span> </div>
-<div class="line"><span class="lineno">   56</span>    i = 0;</div>
-<div class="line"><span class="lineno">   57</span>    player_x = (int)<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;player.pos_x;</div>
-<div class="line"><span class="lineno">   58</span>    player_y = (int)<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;player.pos_y;</div>
-<div class="line"><span class="lineno">   59</span>    <span class="keywordflow">while</span> (i &lt; data-&gt;door_count)</div>
-<div class="line"><span class="lineno">   60</span>    {</div>
-<div class="line"><span class="lineno">   61</span>        <span class="keywordflow">if</span> ((abs(player_x - <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;doors[i].x) &lt;= 1)</div>
-<div class="line"><span class="lineno">   62</span>            &amp;&amp; (abs(player_y - <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;doors[i].y) &lt;= 1))</div>
-<div class="line"><span class="lineno">   63</span>        {</div>
-<div class="line"><span class="lineno">   64</span>            *door_index = i;</div>
-<div class="line"><span class="lineno">   65</span>            <span class="keywordflow">return</span> (1);</div>
-<div class="line"><span class="lineno">   66</span>        }</div>
-<div class="line"><span class="lineno">   67</span>        i++;</div>
-<div class="line"><span class="lineno">   68</span>    }</div>
-<div class="line"><span class="lineno">   69</span>    <span class="keywordflow">return</span> (0);</div>
-<div class="line"><span class="lineno">   70</span>}</div>
+<div class="fragment"><div class="line"><span class="lineno">  113</span>{</div>
+<div class="line"><span class="lineno">  114</span>    <span class="keywordtype">int</span> i;</div>
+<div class="line"><span class="lineno">  115</span>    <span class="keywordtype">int</span> player_x;</div>
+<div class="line"><span class="lineno">  116</span>    <span class="keywordtype">int</span> player_y;</div>
+<div class="line"><span class="lineno">  117</span> </div>
+<div class="line"><span class="lineno">  118</span>    i = 0;</div>
+<div class="line"><span class="lineno">  119</span>    player_x = (int)<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;player.pos_x;</div>
+<div class="line"><span class="lineno">  120</span>    player_y = (int)<a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;player.pos_y;</div>
+<div class="line"><span class="lineno">  121</span>    <span class="keywordflow">while</span> (i &lt; data-&gt;door_count)</div>
+<div class="line"><span class="lineno">  122</span>    {</div>
+<div class="line"><span class="lineno">  123</span>        <span class="keywordflow">if</span> ((abs(player_x - <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;doors[i].x) &lt;= 1)</div>
+<div class="line"><span class="lineno">  124</span>            &amp;&amp; (abs(player_y - <a class="code hl_variable" href="buffer_8cpp.html#a83f1c432d4cf38e9005f93d38759690b">data</a>-&gt;doors[i].y) &lt;= 1))</div>
+<div class="line"><span class="lineno">  125</span>        {</div>
+<div class="line"><span class="lineno">  126</span>            *door_index = i;</div>
+<div class="line"><span class="lineno">  127</span>            <span class="keywordflow">return</span> (1);</div>
+<div class="line"><span class="lineno">  128</span>        }</div>
+<div class="line"><span class="lineno">  129</span>        i++;</div>
+<div class="line"><span class="lineno">  130</span>    }</div>
+<div class="line"><span class="lineno">  131</span>    <span class="keywordflow">return</span> (0);</div>
+<div class="line"><span class="lineno">  132</span>}</div>
 </div><!-- fragment --><div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><img src="03__game__engine_2doors_2doors_8c_a92c566f8dd347934d1c82f5dfa294f24_icgraph.png" border="0" usemap="#a03__game__engine_2doors_2doors_8c_a92c566f8dd347934d1c82f5dfa294f24_icgraph" alt=""/></div>
 <map name="a03__game__engine_2doors_2doors_8c_a92c566f8dd347934d1c82f5dfa294f24_icgraph" id="a03__game__engine_2doors_2doors_8c_a92c566f8dd347934d1c82f5dfa294f24_icgraph">
-<area shape="rect" title=" " alt="" coords="825,55,963,80"/>
-<area shape="rect" href="doors__utils_8c.html#a95af5d0dde1acb4f6190497ab617f09e" title=" " alt="" coords="689,55,777,80"/>
-<area shape="poly" title=" " alt="" coords="810,70,778,70,778,65,810,65"/>
-<area shape="rect" href="handle__config__key_8c.html#a3a1ab1c1b2c57f9ca975a2ee7f31b37c" title=" " alt="" coords="536,55,641,80"/>
-<area shape="poly" title=" " alt="" coords="673,70,641,70,641,65,673,65"/>
-<area shape="rect" href="handle__config__key_8c.html#a6c12e586d1da2a4c66f1fcdbe5b35be3" title=" " alt="" coords="403,55,488,80"/>
-<area shape="poly" title=" " alt="" coords="520,70,488,70,488,65,520,65"/>
-<area shape="rect" href="handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="268,55,355,80"/>
-<area shape="poly" title=" " alt="" coords="388,70,356,70,356,65,388,65"/>
-<area shape="rect" href="key__hook_8c.html#a9f2b81c5a1bbe36f3066a03c650e1c68" title=" " alt="" coords="143,55,220,80"/>
-<area shape="poly" title=" " alt="" coords="252,70,220,70,220,65,252,65"/>
-<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="25,5,75,31"/>
-<area shape="poly" title=" " alt="" coords="130,51,74,30,76,25,132,46"/>
-<area shape="rect" href="platform__test_8c.html#a840291bc02cba5474a4cb46a9b9566fe" title=" " alt="" coords="25,55,75,80"/>
-<area shape="poly" title=" " alt="" coords="127,70,75,70,75,65,127,65"/>
-<area shape="rect" href="reset__game_8c.html#acbe4b1f91ec620d6bab6d7c7eeeebc16" title=" " alt="" coords="5,104,95,130"/>
-<area shape="poly" title=" " alt="" coords="132,89,87,106,85,101,130,84"/>
+<area shape="rect" title=" " alt="" coords="1562,324,1699,350"/>
+<area shape="rect" href="toggle__door_8c.html#a95af5d0dde1acb4f6190497ab617f09e" title=" " alt="" coords="1425,324,1514,350"/>
+<area shape="poly" title=" " alt="" coords="1546,340,1514,340,1514,334,1546,334"/>
+<area shape="rect" href="handle__config__key_8c.html#a3a1ab1c1b2c57f9ca975a2ee7f31b37c" title=" " alt="" coords="1272,324,1377,350"/>
+<area shape="poly" title=" " alt="" coords="1410,340,1378,340,1378,334,1410,334"/>
+<area shape="rect" href="handle__config__key_8c.html#a6c12e586d1da2a4c66f1fcdbe5b35be3" title=" " alt="" coords="1140,324,1224,350"/>
+<area shape="poly" title=" " alt="" coords="1256,340,1224,340,1224,334,1256,334"/>
+<area shape="rect" href="handle__key_8c.html#a556b9f5b3fd54b7f0b24632005afbd97" title="Handles key press events from the user and updates the keys structure." alt="" coords="1004,324,1092,350"/>
+<area shape="poly" title=" " alt="" coords="1124,340,1092,340,1092,334,1124,334"/>
+<area shape="rect" href="prosses__game_8c.html#a0e0b91fcf6847743d2d5194b12fc98fa" title=" " alt="" coords="850,273,956,299"/>
+<area shape="poly" title=" " alt="" coords="994,321,941,302,943,297,996,316"/>
+<area shape="rect" href="state__machine_8c.html#a48d6fedb810f58ca1582906b19841033" title=" " alt="" coords="696,273,802,299"/>
+<area shape="poly" title=" " alt="" coords="835,289,802,289,802,284,835,284"/>
+<area shape="rect" href="exit__handler_8c.html#ad004ce927f0fd86cc152913832a5401f" title="Handles the exit event of the game." alt="" coords="536,400,627,426"/>
+<area shape="poly" title=" " alt="" coords="728,312,693,347,649,383,616,402,614,397,646,379,689,343,724,308"/>
+<area shape="rect" href="src_200__init_2main_8c.html#a3c04138a5bfe5d72780bb7e82a18e627" title=" " alt="" coords="398,349,448,375"/>
+<area shape="poly" title=" " alt="" coords="710,309,648,333,593,346,537,355,449,364,448,358,537,350,592,341,647,328,708,304"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af0d6e172df4c2fc6b9871428104b6338" title=" " alt="" coords="532,475,631,500"/>
+<area shape="poly" title=" " alt="" coords="736,314,700,374,650,440,606,476,602,472,646,436,696,371,731,311"/>
+<area shape="rect" href="game__over_8c.html#a14f4612b22e002f1dab621f92756e54c" title=" " alt="" coords="523,48,640,74"/>
+<area shape="poly" title=" " alt="" coords="737,260,724,224,705,180,679,135,646,95,619,77,622,72,649,91,683,132,709,178,729,222,742,258"/>
+<area shape="rect" href="select__menu_8c.html#aede2aaebe5b9b46cc6246a4b262b3206" title=" " alt="" coords="534,248,629,274"/>
+<area shape="poly" title=" " alt="" coords="680,279,629,271,630,265,681,273"/>
+<area shape="rect" href="valid__menu__choice_8c.html#acedea0d6f1bb0534d8b0d78d188b5a84" title=" " alt="" coords="515,173,648,199"/>
+<area shape="poly" title=" " alt="" coords="711,267,603,202,606,197,714,263"/>
+<area shape="poly" title=" " alt="" coords="642,400,1003,341,1004,347,643,406"/>
+<area shape="rect" href="handle__key__menu_8c.html#ad7b1ea78ef77e9d35950a82d11b7f126" title=" " alt="" coords="184,199,310,224"/>
+<area shape="poly" title=" " alt="" coords="520,420,450,415,412,405,378,390,353,373,331,352,294,306,268,261,251,226,256,224,272,258,299,303,335,349,357,369,380,385,414,400,450,409,521,415"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#af89c5c8ac077808df73488d1ac75116d" title=" " alt="" coords="163,451,331,476"/>
+<area shape="poly" title=" " alt="" coords="520,426,468,434,332,454,331,449,467,429,520,420"/>
+<area shape="poly" title=" " alt="" coords="524,397,447,372,449,367,525,392"/>
+<area shape="rect" href="prosses__menu_8c.html#ad31e7078fdd5cff402f3a6296192cbc3" title=" " alt="" coords="7,149,113,175"/>
+<area shape="poly" title=" " alt="" coords="180,197,111,178,112,173,181,192"/>
+<area shape="poly" title=" " alt="" coords="118,142,223,118,289,108,360,102,434,102,509,111,581,129,649,159,682,184,709,215,744,271,739,274,705,219,679,188,646,163,579,134,508,116,434,108,360,108,290,113,224,123,119,147"/>
+<area shape="rect" href="prosses__option_8c.html#a1347cf12aeb641fabe1df2e1aa6f98d9" title=" " alt="" coords="5,375,115,400"/>
+<area shape="poly" title=" " alt="" coords="198,447,92,403,95,398,200,442"/>
+<area shape="poly" title=" " alt="" coords="130,374,379,334,695,290,696,296,379,340,130,379"/>
+<area shape="rect" href="handle__key__option__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,501,465,527"/>
+<area shape="poly" title=" " alt="" coords="517,501,466,510,465,505,516,496"/>
+<area shape="poly" title=" " alt="" coords="365,500,293,479,295,474,367,495"/>
+<area shape="rect" href="render__3d_8c.html#af703649969acdb164d9c222b482ac3d7" title=" " alt="" coords="384,48,462,74"/>
+<area shape="poly" title=" " alt="" coords="507,64,463,64,463,58,507,58"/>
+<area shape="rect" href="key__render_8c.html#a6ee6b124b10b8eea92b6875408bac940" title="Renders the key states on the screen." alt="" coords="204,23,290,48"/>
+<area shape="poly" title=" " alt="" coords="368,56,289,44,290,39,369,51"/>
+<area shape="poly" title=" " alt="" coords="304,20,376,9,463,3,557,9,604,18,649,33,694,56,736,86,774,119,809,155,863,223,896,271,892,274,859,226,805,158,771,123,733,90,691,61,647,38,603,23,557,14,463,8,376,14,305,25"/>
+<area shape="rect" href="handle__key__menu_8c.html#a946f85ecbab083ae22db8aa28d4b0749" title=" " alt="" coords="379,199,467,224"/>
+<area shape="poly" title=" " alt="" coords="522,245,466,228,468,222,524,240"/>
+<area shape="rect" href="handle__key__menu_8c.html#a5cbd0ca86fcdea0443d32d4d3211bca8" title=" " alt="" coords="382,248,464,274"/>
+<area shape="poly" title=" " alt="" coords="519,264,464,264,464,258,519,258"/>
+<area shape="poly" title=" " alt="" coords="363,214,311,214,311,209,363,209"/>
+<area shape="poly" title=" " alt="" coords="367,248,294,228,296,222,368,243"/>
+<area shape="rect" href="handle__key__menu_8c.html#a86c8ddac409780a3154ebe07c910a8ab" title=" " alt="" coords="381,149,465,175"/>
+<area shape="poly" title=" " alt="" coords="500,177,465,171,466,166,500,171"/>
+<area shape="poly" title=" " alt="" coords="367,181,296,201,294,196,365,175"/>
 </map>
 </div>
 
