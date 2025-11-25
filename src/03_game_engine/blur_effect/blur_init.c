@@ -3,14 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   blur_init.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:26:33 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 17:09:15 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/24 16:23:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static void	reset_cache_entry(t_blur_cache_entry *entry)
+{
+	entry->filter = NULL;
+	entry->in_use = false;
+	entry->radius = -1.0;
+	entry->gradient = -1.0;
+}
+
+static void	clear_filter_from_cache(t_data *data)
+{
+	int	index;
+
+	index = 0;
+	while (index < BLUR_CACHE_SIZE)
+	{
+		if (data->blur_cache.entries[index].filter == data->blur_filter)
+			reset_cache_entry(&data->blur_cache.entries[index]);
+		index++;
+	}
+}
 
 void	init_blur_params(t_data *data)
 {
@@ -23,31 +44,14 @@ void	init_blur_params(t_data *data)
 	data->blur_cache.enabled = BLUR_CACHE;
 }
 
-bool	need_filter_update(t_data *data, double radius, double gradient)
-{
-	if (!data->blur_filter)
-		return (true);
-	if (data->blur_radius != radius || data->blur_gradient != gradient)
-		return (true);
-	return (false);
-}
-
-void	update_blur_filter(t_data *data, double radius, double gradient)
-{
-	if (data->blur_filter)
-	{
-		mlx_destroy_image(data->mlx, data->blur_filter->img);
-		safe_free((void **)&data->blur_filter);
-	}
-	data->blur_filter = create_blur_filter(data, radius, gradient);
-	data->blur_radius = radius;
-	data->blur_gradient = gradient;
-}
-
 void	cleanup_blur_filter(t_data *data)
 {
-	if (data && data->blur_filter)
+	if (!data)
+		return ;
+	if (data->blur_filter)
 	{
+		if (data->blur_cache.enabled)
+			clear_filter_from_cache(data);
 		mlx_destroy_image(data->mlx, data->blur_filter->img);
 		safe_free((void **)&data->blur_filter);
 		data->blur_filter = NULL;

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 21:02:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/24 15:54:05 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/24 16:23:00 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -193,10 +193,6 @@ void			apply_blur(t_data *data);
 void			cleanup_blur_filter(t_data *data);
 void			set_blur_params(t_data *data, double radius, double gradient);
 void			init_blur_params(t_data *data);
-bool			need_filter_update(t_data *data, double radius,
-					double gradient);
-void			update_blur_filter(t_data *data, double radius,
-					double gradient);
 t_img			*create_blur_filter(t_data *data, double radius,
 					double gradient);
 t_img			*allocate_filter_image(t_data *data);

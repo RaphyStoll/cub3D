@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   blur_cache.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42lausanne.ch>    +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:35:49 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/10 17:07:56 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/24 16:11:12 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	cache_filter(t_data *data, double radius,
 	index = find_free_cache_entry(&data->blur_cache);
 	if (index == -1)
 		index = find_oldest_cache_entry(&data->blur_cache);
-	replace_cache_entry(data, (t_cache_data){index, radius, gradient}, filter);
+	replace_cache_entry(data, (t_cache_data){radius, gradient, index}, filter);
 }
 
 static int	find_free_cache_entry(t_blur_cache *cache)

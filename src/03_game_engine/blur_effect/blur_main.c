@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:24:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/05 15:13:31 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/24 16:28:09 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,42 +39,87 @@ static double	ennemy_distance_min(t_data *data)
 void	adjust_blur_ennemy_distance(t_data *data)
 {
 	double	distance;
+	double	gradient;
+	double	previous;
 
-	if (data->death.isdead)
+	if (!data || data->death.isdead)
 		return ;
 	distance = ennemy_distance_min(data);
-	data->blur_gradient = log(distance / 4);
-	data->blur_gradient = 0.05 * distance + 1.5;
-	if (data->blur_gradient > 3.0)
-		data->blur_gradient = 3.0;
-	if (data->blur_gradient < 1.50)
-		data->blur_gradient = 1.50;
+	if (distance < 0.1)
+		distance = 0.1;
+	gradient = 0.05 * distance + 1.5;
+	if (gradient > 3.0)
+		gradient = 3.0;
+	else if (gradient < 1.50)
+		gradient = 1.50;
+	previous = data->blur_gradient;
+	if (gradient < previous - 0.001 || gradient > previous + 0.001)
+	{
+		data->blur_gradient = gradient;
+		data->blur_dirty = true;
+	}
+}
+
+static bool	prepare_blur_context(t_data *data, bool *initialized)
+{
+	if (!*initialized)
+	{
+		init_blur_params(data);
+		init_blur_cache(data);
+		*initialized = true;
+	}
+	if (!data->blur_lookup.sqrt_table)
+	{
+		init_blur_lookup(data);
+		if (!data->blur_lookup.sqrt_table)
+			return (false);
+	}
+	return (true);
+}
+
+static bool	update_blur_filter_if_needed(t_data *data)
+{
+	t_img	*filter;
+
+	if (!data->blur_dirty)
+		return (data->blur_filter && data->blur_filter->addr);
+	filter = NULL;
+	if (data->blur_cache.enabled)
+		filter = get_cached_filter(data, data->blur_radius,
+				data->blur_gradient);
+	if (!filter)
+	{
+		if (!data->blur_cache.enabled && data->blur_filter)
+		{
+			mlx_destroy_image(data->mlx, data->blur_filter->img);
+			safe_free((void **)&data->blur_filter);
+		}
+		filter = create_blur_filter(data, data->blur_radius,
+				data->blur_gradient);
+		if (data->blur_cache.enabled && filter && filter->addr)
+			cache_filter(data, data->blur_radius,
+				data->blur_gradient, filter);
+	}
+	if (!filter || !filter->addr)
+		return (false);
+	data->blur_filter = filter;
+	data->blur_dirty = false;
+	return (true);
 }
 
 void	apply_blur(t_data *data)
 {
 	static bool	initialized = false;
 
-	data->blur_dirty = true;
-	if (!data || !data->img.addr || data->blur_radius >= 1.0)
+	if (!data)
 		return ;
-	if (!initialized)
-	{
-		init_blur_params(data);
-		init_blur_cache(data);
-		initialized = true;
-	}
+	if (!data->img.addr || data->blur_radius >= 1.0)
+		return ;
+	if (!prepare_blur_context(data, &initialized))
+		return ;
 	adjust_blur_ennemy_distance(data);
-	if (!data->blur_dirty)
+	if (!update_blur_filter_if_needed(data))
 		return ;
-	if (data->blur_filter)
-	{
-		mlx_destroy_image(data->mlx, data->blur_filter->img);
-		safe_free((void **)&data->blur_filter);
-	}
-	data->blur_filter = create_blur_filter(data, data->blur_radius,
-			data->blur_gradient);
-	data->blur_dirty = false;
 	if (data->blur_filter && data->blur_filter->addr)
 		process_blur_simd(data, data->blur_filter);
 }

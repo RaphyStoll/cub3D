@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/15 15:19:32 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/24 16:28:52 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,7 @@
 #  define RENDER_THREADS 8
 # endif
 
-# define FPS_MAX 30
+# define FPS_MAX 20
 # define MAX_REFLECTIONS 10000
 # define MIRROR_EPSILON 0.001
 
