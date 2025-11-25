@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/25 14:20:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/25 14:22:59 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/25 16:18:04 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ int	validate_colors(t_data *data)
 		debug_color_values(data->map.ceiling_color, "ceiling");
 	if (data->map.floor_color == data->map.ceiling_color
 		&& data->map.floor_color != -1)
-		printf("WARNING: Floor and ceiling colors are identical\n");
+		ft_printf("WARNING: Floor and ceiling colors are identical\n");
 	printf_debug("=================================\n\n");
 	return (valid);
 }

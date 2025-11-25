@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 19:15:44 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/28 16:03:41 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/25 16:17:46 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,15 +51,15 @@ static void	print_map_around_player(t_data *data, int map_x, int map_y)
 {
 	int	y;
 
-	printf("Map around player:\n");
+	ft_printf("Map around player:\n");
 	y = map_y - 1;
 	while (y <= map_y + 1)
 	{
 		print_map_row(data, map_x, y);
-		printf("\n");
+		ft_printf("\n");
 		y++;
 	}
-	printf("---\n");
+	ft_printf("---\n");
 }
 
 static void	print_map_row(t_data *data, int map_x, int y)
@@ -69,7 +69,7 @@ static void	print_map_row(t_data *data, int map_x, int y)
 	x = map_x - 1;
 	while (x <= map_x + 1)
 	{
-		printf("%c", get_map_char(data, x, y));
+		ft_printf("%c", get_map_char(data, x, y));
 		x++;
 	}
 }
