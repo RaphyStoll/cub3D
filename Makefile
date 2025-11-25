@@ -39,10 +39,10 @@ endif
 CC = cc
 
 ifeq ($(UNAME_S), Darwin)
-	CFLAGS = -Werror -Wextra -Wall -O3 -g -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs
+	CFLAGS = -Werror -Wextra -Wall -O3 -g -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs -Wunused-function -Wunused-member-function
 	LDFLAGS_NOWARN ?= -Wl,-w
 else
-	CFLAGS = -Werror -Wextra -Wall -O3 -g3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result
+	CFLAGS = -Werror -Wextra -Wall -O3 -g3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result -Wunused-function -Wunused-member-function
 	LDFLAGS_NOWARN ?=
 endif
 
