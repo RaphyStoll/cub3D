@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   enemy_ai.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/28 17:01:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/22 16:07:07 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:16:03 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	enemy_ai_update_one(t_data *data, t_enemy *enemy)
 	nx = (int)floor(enemy->pos_x);
 	ny = (int)floor(enemy->pos_y);
 	if (nx == req.tx && ny == req.ty)
-		data->death.isdead = 1;
+		data->death.isdead = true;
 }
 
 static void	move_to_cell(t_data *data, t_enemy *e, int nx, int ny)

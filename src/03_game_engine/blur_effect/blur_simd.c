@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:30:24 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 20:34:10 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/25 14:55:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,12 @@ static void	apply_blur_pixel(int *base_pixels, int *filter_pixels, int idx);
 static void	apply_blur_batch(int *base_pixels, int *filter_pixels,
 				int start, int total_pixels);
 
+/**
+ * @brief lol this is not SIMD, at least i try xD
+ * 
+ * @param data 
+ * @param filter 
+ */
 void	process_blur_simd(t_data *data, t_img *filter)
 {
 	int	*base_pixels;
@@ -59,6 +65,16 @@ static void	apply_blur_pixel(int *base_pixels, int *filter_pixels, int idx)
 	}
 }
 
+/**
+ * @brief 
+ * 
+ * @attention WTF????
+ * 
+ * @param base_pixels 
+ * @param filter_pixels 
+ * @param start 
+ * @param total_pixels 
+ */
 static void	apply_blur_batch(int *base_pixels, int *filter_pixels,
 								int start, int total_pixels)
 {

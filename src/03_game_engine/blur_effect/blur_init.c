@@ -6,32 +6,14 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:26:33 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/24 16:23:00 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/25 14:56:17 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-static void	reset_cache_entry(t_blur_cache_entry *entry)
-{
-	entry->filter = NULL;
-	entry->in_use = false;
-	entry->radius = -1.0;
-	entry->gradient = -1.0;
-}
-
-static void	clear_filter_from_cache(t_data *data)
-{
-	int	index;
-
-	index = 0;
-	while (index < BLUR_CACHE_SIZE)
-	{
-		if (data->blur_cache.entries[index].filter == data->blur_filter)
-			reset_cache_entry(&data->blur_cache.entries[index]);
-		index++;
-	}
-}
+static void	reset_cache_entry(t_blur_cache_entry *entry);
+static void	clear_filter_from_cache(t_data *data);
 
 void	init_blur_params(t_data *data)
 {
@@ -69,5 +51,26 @@ void	set_blur_params(t_data *data, double radius, double gradient)
 		data->blur_radius = radius;
 		data->blur_gradient = gradient;
 		data->blur_dirty = true;
+	}
+}
+
+static void	reset_cache_entry(t_blur_cache_entry *entry)
+{
+	entry->filter = NULL;
+	entry->in_use = false;
+	entry->radius = -1.0;
+	entry->gradient = -1.0;
+}
+
+static void	clear_filter_from_cache(t_data *data)
+{
+	int	index;
+
+	index = 0;
+	while (index < BLUR_CACHE_SIZE)
+	{
+		if (data->blur_cache.entries[index].filter == data->blur_filter)
+			reset_cache_entry(&data->blur_cache.entries[index]);
+		index++;
 	}
 }

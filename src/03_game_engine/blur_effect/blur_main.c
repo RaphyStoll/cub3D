@@ -6,11 +6,58 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:24:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/24 16:28:09 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/25 15:13:15 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
+
+static double	ennemy_distance_min(t_data *data);
+static bool		prepare_blur_context(t_data *data, bool *initialized);
+static bool		update_blur_filter_if_needed(t_data *data);
+void			adjust_blur_ennemy_distance(t_data *data);
+
+void	apply_blur(t_data *data)
+{
+	static bool	initialized = false;
+
+	if (!data)
+		return ;
+	if (!data->img.addr || data->blur_radius >= 1.0)
+		return ;
+	if (!prepare_blur_context(data, &initialized))
+		return ;
+	if (!data->death.isdead)
+		adjust_blur_ennemy_distance(data);
+	if (!update_blur_filter_if_needed(data))
+		return ;
+	if (data->blur_filter && data->blur_filter->addr)
+		process_blur_simd(data, data->blur_filter);
+}
+
+void	adjust_blur_ennemy_distance(t_data *data)
+{
+	double	distance;
+	double	gradient;
+	double	previous;
+
+	if (!data || data->death.isdead)
+		return ;
+	distance = ennemy_distance_min(data);
+	if (distance < 0.1)
+		distance = 0.1;
+	gradient = 0.05 * distance + 1.5;
+	if (gradient > 3.0)
+		gradient = 3.0;
+	else if (gradient < 1.50)
+		gradient = 1.50;
+	previous = data->blur_gradient;
+	if (gradient < previous - 0.002 || gradient > previous + 0.002)
+	{
+		data->blur_gradient = gradient;
+		data->blur_dirty = true;
+	}
+}
 
 static double	ennemy_distance_min(t_data *data)
 {
@@ -36,29 +83,6 @@ static double	ennemy_distance_min(t_data *data)
 	return (distance_min);
 }
 
-void	adjust_blur_ennemy_distance(t_data *data)
-{
-	double	distance;
-	double	gradient;
-	double	previous;
-
-	if (!data || data->death.isdead)
-		return ;
-	distance = ennemy_distance_min(data);
-	if (distance < 0.1)
-		distance = 0.1;
-	gradient = 0.05 * distance + 1.5;
-	if (gradient > 3.0)
-		gradient = 3.0;
-	else if (gradient < 1.50)
-		gradient = 1.50;
-	previous = data->blur_gradient;
-	if (gradient < previous - 0.001 || gradient > previous + 0.001)
-	{
-		data->blur_gradient = gradient;
-		data->blur_dirty = true;
-	}
-}
 
 static bool	prepare_blur_context(t_data *data, bool *initialized)
 {
@@ -105,21 +129,4 @@ static bool	update_blur_filter_if_needed(t_data *data)
 	data->blur_filter = filter;
 	data->blur_dirty = false;
 	return (true);
-}
-
-void	apply_blur(t_data *data)
-{
-	static bool	initialized = false;
-
-	if (!data)
-		return ;
-	if (!data->img.addr || data->blur_radius >= 1.0)
-		return ;
-	if (!prepare_blur_context(data, &initialized))
-		return ;
-	adjust_blur_ennemy_distance(data);
-	if (!update_blur_filter_if_needed(data))
-		return ;
-	if (data->blur_filter && data->blur_filter->addr)
-		process_blur_simd(data, data->blur_filter);
 }

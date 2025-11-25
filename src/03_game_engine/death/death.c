@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   death.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:42:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/13 17:27:56 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:14:02 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void	death(t_data *data)
 
 	if (!data || !data->death.isdead)
 		return ;
+	printf("DEATh\n");
 	angle = 0.0;
 	adjust_blur(data);
 	adjust_movespeed(data);
@@ -35,7 +36,7 @@ void	death(t_data *data)
 		if (data->death.x_osc < 0)
 			angle *= -1;
 	}
-	data->death.x_osc++;
+	data->death.x_osc += 1;
 	if (angle < 0)
 		camera_up(data, (fabs(angle)) * 4);
 	if (data->death.isdead)
@@ -44,9 +45,23 @@ void	death(t_data *data)
 		data->death.state = GAME_OVER;
 }
 
+/**
+ * @brief target to go -1.18 radius
+ * 
+ * 
+ * @param data 
+ */
 static void	adjust_blur(t_data *data)
 {
-	data->blur_radius -= 0.002;
+	static bool	init = false;
+	static float ratio = 0.0;
+	if (!init)
+	{
+		ratio = fabs(data->blur_radius - 1.18);
+		ratio /= 90.0;
+	}
+	data->blur_radius -= ratio;
+	data->blur_gradient -= ratio;
 }
 
 static void	adjust_rotspeed(t_data *data)
