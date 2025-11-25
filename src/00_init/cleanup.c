@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cleanup.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:48:23 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/22 15:55:50 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:38:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ void	cleanup(t_data *data)
 	cleanup_aa(data);
 	cleanup_sprites(data);
 	cleanup_map_grid(data);
-	//free_map_backup(data);
+	if (data->cub_file)
+		free_2d_array(&data->cub_file);
 	cleanup_minimap(data);
 	cleanup_map_textures(data);
 	cleanup_texture_images(data);
