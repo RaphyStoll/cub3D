@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   handle_config_key.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:53:52 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/22 15:58:39 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:16:54 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ static void	config_key_debug(const int keycode, t_data *data)
 	if (DEBUG_MODE == 1)
 	{
 		if (keycode == KEY_N)
-			data->death.isdead = !data->death.isdead;
+			data->death.isdead = true;
 		if (keycode == KEY_B)
 		{
 			cleanup(data);
