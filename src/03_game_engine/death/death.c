@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:42:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/25 15:23:21 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/25 15:46:48 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ void	death(t_data *data)
 
 	if (!data || !data->death.isdead)
 		return ;
-	printf("DEATh\n");
 	angle = 0.0;
 	adjust_blur(data);
 	adjust_movespeed(data);
@@ -48,13 +47,14 @@ void	death(t_data *data)
 /**
  * @brief target to go -1.18 radius
  * hope u like magic numbers
- * 
+ * unused ratio atm, goal is to be dynamic
  * @param data 
  */
 static void	adjust_blur(t_data *data)
 {
-	static bool	init = false;
-	static float ratio = 0.0;
+	static bool		init = false;
+	static float	ratio = 0.0;
+
 	if (!init)
 	{
 		ratio = fabs(data->blur_radius - 1.18);

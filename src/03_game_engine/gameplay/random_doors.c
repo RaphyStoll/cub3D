@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   random_doors.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/10 16:41:15 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/22 16:10:08 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:50:14 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,33 +14,29 @@
 
 void	random_doors_opening(t_data *data)
 {
-	int	door_index;
-	int	px;
-	int	py;
-	int	on_same_tile;
+	t_rdm_door	r;
 
 	if (!data || data->door_count <= 0)
 		return ;
-	px = (int)data->player.pos_x;
-	py = (int)data->player.pos_y;
-	door_index = 0;
-	while (door_index < data->door_count)
+	r.px = (int)data->player.pos_x;
+	r.door_index = 0;
+	while (r.door_index < data->door_count)
 	{
-		on_same_tile = (px == data->doors[door_index].x
-				&& py == data->doors[door_index].y);
-		if ((data->rand++ % 1000) == 0 && !on_same_tile)
+		r.on_same_tile = (r.px == data->doors[r.door_index].x
+				&& (int)data->player.pos_y == data->doors[r.door_index].y);
+		if ((data->rand++ % 1000) == 0 && !r.on_same_tile)
 		{
-			if (data->doors[door_index].open_percentage < 0.999)
+			if (data->doors[r.door_index].open_percentage < 0.999)
 			{
-				play_door_sound(data, false, door_index);
-				data->doors[door_index].open_percentage = 1.0;
+				play_door_sound(data, false, r.door_index);
+				data->doors[r.door_index].open_percentage = 1.0;
 			}
 			else
 			{
-				play_door_sound(data, true, door_index);
-				data->doors[door_index].open_percentage = 0.0;
+				play_door_sound(data, true, r.door_index);
+				data->doors[r.door_index].open_percentage = 0.0;
 			}
 		}
-		door_index++;
+		r.door_index++;
 	}
 }

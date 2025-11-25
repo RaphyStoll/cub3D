@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:24:35 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/25 15:13:15 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/25 15:45:56 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,15 @@
 
 static double	ennemy_distance_min(t_data *data);
 static bool		prepare_blur_context(t_data *data, bool *initialized);
-static bool		update_blur_filter_if_needed(t_data *data);
+static bool		update_blur_filter_if_needed(t_data *data, t_img *filter);
 void			adjust_blur_ennemy_distance(t_data *data);
 
 void	apply_blur(t_data *data)
 {
 	static bool	initialized = false;
+	t_img		*filter;
 
+	filter = NULL;
 	if (!data)
 		return ;
 	if (!data->img.addr || data->blur_radius >= 1.0)
@@ -29,7 +31,7 @@ void	apply_blur(t_data *data)
 		return ;
 	if (!data->death.isdead)
 		adjust_blur_ennemy_distance(data);
-	if (!update_blur_filter_if_needed(data))
+	if (!update_blur_filter_if_needed(data, filter))
 		return ;
 	if (data->blur_filter && data->blur_filter->addr)
 		process_blur_simd(data, data->blur_filter);
@@ -83,7 +85,6 @@ static double	ennemy_distance_min(t_data *data)
 	return (distance_min);
 }
 
-
 static bool	prepare_blur_context(t_data *data, bool *initialized)
 {
 	if (!*initialized)
@@ -101,10 +102,8 @@ static bool	prepare_blur_context(t_data *data, bool *initialized)
 	return (true);
 }
 
-static bool	update_blur_filter_if_needed(t_data *data)
+static bool	update_blur_filter_if_needed(t_data *data, t_img *filter)
 {
-	t_img	*filter;
-
 	if (!data->blur_dirty)
 		return (data->blur_filter && data->blur_filter->addr);
 	filter = NULL;

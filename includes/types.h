@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 20:01:25 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/15 15:40:01 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/25 15:49:03 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -906,4 +906,11 @@ typedef struct s_door_ray
 	double	blocked_width;
 }	t_door_ray;
 
+typedef struct s_rdm_door
+{
+	int	door_index;
+	int	px;
+	int	py;
+	int	on_same_tile;
+}	t_rdm_door;
 #endif
