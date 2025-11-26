@@ -53,3 +53,15 @@
    ...
    fun:_dl_open
 }
+{
+   ignore_pulseaudio_leaks
+   Memcheck:Leak
+   ...
+   obj:*/libpulse*
+}
+{
+   ignore_libx11_leaks
+   Memcheck:Leak
+   ...
+   obj:*/libX11.so*
+}
