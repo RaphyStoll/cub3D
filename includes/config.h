@@ -3,16 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   config.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/24 16:28:52 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/26 14:16:10 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONFIG_H
 # define CONFIG_H
 
+// placement des tab menu
+#define START_POINT_CONFIG_X 20
+#define START_POINT_CONFIG_Y 20
+#define END_POINT_CONFIG_X 350
+#define END_POINT_CONFIG_Y 200
+
+#define START_POINT_SHORTCUTS_X 20
+#define START_POINT_SHORTCUTS_Y 235
+#define END_POINT_SHORTCUTS_X 420
+#define END_POINT_SHORTCUTS_Y 400
 
 //volume de toutes les sources audio en one shot
 #ifndef VOLUME_MENU_SELECT_GAME

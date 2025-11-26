@@ -6,24 +6,24 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/19 14:51:15 by raphalme          #+#    #+#             */
-/*   Updated: 2025/11/19 15:57:17 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/26 14:17:06 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
 #define TEXT_LINE_HEIGHT 20	 // Hauteur du fond de texte en pixels
-#define TEXT_MAX_CHARS 100 // limite de caractères pour le texte (si non depasserai le carrer)
+#define TEXT_MAX_CHARS 100 // limite de caractères pour le texte
 #define CHAR_WIDTH 7  // Largeur approximative d'un caractère en pixels
 
 // Dessine un rectangle semi-transparent pour une ligne de texte
-void draw_text_line_background(t_data *data, int x, int y, int text_length)
+void	draw_text_line_background(t_data *data, int x, int y, int text_length)
 {
-	int i;
-	int j;
-	int width;
-	int color;
-	double alpha;
+	int		i;
+	int		j;
+	int		width;
+	int		color;
+	double	alpha;
 
 	color = 0x404040;
 	alpha = 0.50;
@@ -47,9 +47,9 @@ void draw_text_line_background(t_data *data, int x, int y, int text_length)
 }
 
 // Fonction helper pour dessiner texte avec fond
-void draw_text_with_background(t_data *data, int x, int y, char *text)
+void	draw_text_with_background(t_data *data, int x, int y, char *text)
 {
-	int text_len;
+	int	text_len;
 
 	text_len = ft_strlen(text);
 	if (text_len > TEXT_MAX_CHARS)
