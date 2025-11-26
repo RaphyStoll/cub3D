@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   death.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:42:42 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/25 15:46:48 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/26 13:45:16 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ static void	adjust_blur(t_data *data)
 		ratio = fabs(data->blur_radius - 1.18);
 		ratio /= 90.0;
 	}
+	(void)ratio;
 	if (data->blur_radius > -1.5 && data->blur_radius > -0.15)
 		set_blur_params(data, data->blur_radius - 0.01,
 			data->blur_gradient -0.00058);
