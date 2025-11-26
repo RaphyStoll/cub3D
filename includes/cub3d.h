@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 21:02:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/24 16:23:00 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/26 13:41:14 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -382,5 +382,5 @@ void			enemy_ai_update_all(t_data *data);
 void			enemy_update_sound(t_data *data, int index);
 void			draw_menu_back(t_data *data, int i_y, int i_x, int height, int width);
 void			draw_text_with_background(t_data *data, int x, int y, char *text);
-//void			draw_all_background(t_data *data);
+void			draw_all_background(t_data *data);
 #endif

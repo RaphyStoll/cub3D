@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 15:28:12 by raphalme          #+#    #+#             */
-/*   Updated: 2025/11/22 16:15:02 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/22 15:42:36 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ static void	draw_debug_keys(t_data *data, int *x, int *y);
 
 void	draw_tab_all_control(t_data *data, int *pos)
 {
-	int		x;
-	int		y;
-	char	info[100];
+	int x;
+	int y;
+	char info[100];
 
 	x = 25;
 	y = 250;
@@ -37,24 +37,22 @@ void	draw_tab_all_control(t_data *data, int *pos)
 	draw_all_config_keys(data, &x, &y);
 	draw_debug_keys(data, &x, &y);
 }
-
 static void	draw_global_info(t_data *data, int *x, int *y)
 {
-	char	sound_info[100];
+	char sound_info[100];
 
 	if (data->sounds.sound_enable)
 		sprintf(sound_info, "Sound : ENABLED");
 	else
-		sprintf(sound_info,
-			"Sound : DISABLED -> looking log for enable instructions");
+		sprintf(sound_info, "Sound : DISABLED -> looking log for enable instructions");
 	draw_text_with_background(data, *x, *y, sound_info);
 	up_y(y);
 }
 
 static void	draw_all_config_keys(t_data *data, int *x, int *y)
 {
-	char	minimap[100];
-	char	opendoors[100];
+	char minimap[100];
+	char opendoors[100];
 
 	sprintf(minimap, "M = toggle on/off Minimap");
 	draw_text_with_background(data, *x, *y, minimap);
@@ -66,8 +64,8 @@ static void	draw_all_config_keys(t_data *data, int *x, int *y)
 
 static void	draw_debug_keys(t_data *data, int *x, int *y)
 {
-	char	isdead[100];
-	char	fast_exit[100];
+	char isdead[100];
+	char fast_exit[100];
 
 	if (DEBUG_MODE == 1)
 	{

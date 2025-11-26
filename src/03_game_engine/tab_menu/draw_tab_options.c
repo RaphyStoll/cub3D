@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   draw_tab_options.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
+/*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 11:24:19 by raphalme          #+#    #+#             */
-/*   Updated: 2025/11/24 15:55:26 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/22 15:53:18 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	draw_tab_options(t_data *data)
 		return ;
 	pos = 2;
 	calculate_fps(data);
-	//draw_all_background(data);
+	draw_all_background(data);
 	draw_fps(data, &pos);
 	draw_option(data, &pos);
 	draw_aa_info(data, &pos);
