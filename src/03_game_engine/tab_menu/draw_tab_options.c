@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 11:24:19 by raphalme          #+#    #+#             */
-/*   Updated: 2025/11/26 14:20:52 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/26 14:38:56 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	draw_tab_options(t_data *data)
 	draw_fps(data, &pos);
 	draw_option(data, &pos);
 	draw_aa_info(data, &pos);
-	draw_tab_all_control(data);
+	draw_shortcut(data);
 }
 
 static void	draw_fps(t_data *data, int *pos)

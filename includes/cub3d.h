@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/13 21:02:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/26 14:10:50 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/26 14:52:48 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -369,7 +369,7 @@ int				check_margin_collisions(t_data *data, double x,
 					double y, double margin);
 double			get_effective_speed(t_data *data);
 void			draw_tab_options(t_data *data);
-void			draw_tab_all_control(t_data *data);
+void			draw_shortcut(t_data *data);
 
 void			cleanup_menu(t_data *data);
 bool			load_cub_file(t_data *data, char *file_path);
@@ -381,6 +381,5 @@ double			calculate_enemi_dist(t_data *data, int index);
 void			enemy_ai_update_all(t_data *data);
 void			enemy_update_sound(t_data *data, int index);
 void			draw_menu_back(t_data *data, int i_y, int i_x, int height, int width);
-void			draw_text_with_background(t_data *data, int x, int y, char *text);
 void			draw_all_background(t_data *data);
 #endif
