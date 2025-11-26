@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 20:46:40 by blucken           #+#    #+#             */
-/*   Updated: 2025/10/27 20:26:59 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/26 18:35:25 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,6 +120,9 @@ int	is_adjacent_to_door(t_data *data, int *door_index)
 	player_y = (int)data->player.pos_y;
 	while (i < data->door_count)
 	{
+		if ((player_x == data->doors[i].x)
+			&& (player_y == data->doors[i].y))
+			return (0);
 		if ((abs(player_x - data->doors[i].x) <= 1)
 			&& (abs(player_y - data->doors[i].y) <= 1))
 		{
