@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 14:54:55 by blucken           #+#    #+#             */
-/*   Updated: 2025/09/12 01:22:00 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/26 15:00:42 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 static void	move_key(const int keycode, t_data *data);
 static void	arrow_keys(const int keycode, t_data *data);
 static void	select_key(const int keycode, t_data *data);
+static void	config_key_debug(const int keycode, t_data *data);
 
 int	handle_key_menu(const int keycode, t_data *data)
 {
@@ -26,6 +27,7 @@ int	handle_key_menu(const int keycode, t_data *data)
 	move_key(keycode, data);
 	arrow_keys(keycode, data);
 	select_key(keycode, data);
+	config_key_debug(keycode, data);
 	return (0);
 }
 
@@ -64,5 +66,17 @@ static void	arrow_keys(const int keycode, t_data *data)
 		if (data->state == MENU)
 			select_menu(data, DOWN);
 		data->keys.s = true;
+	}
+}
+
+static void	config_key_debug(const int keycode, t_data *data)
+{
+	if (DEBUG_MODE == 1)
+	{
+		if (keycode == KEY_B)
+		{
+			cleanup(data);
+			exit(1);
+		}
 	}
 }
