@@ -42,7 +42,7 @@ ifeq ($(UNAME_S), Darwin)
 	CFLAGS = -Werror -Wextra -Wall -O3 -g -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Xclang -menable-no-nans -Xclang -menable-no-infs -Wunused-function -Wunused-member-function
 	LDFLAGS_NOWARN ?= -Wl,-w
 else
-	CFLAGS = -Werror -Wextra -Wall -O3 -g3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result -Wunused-function -Wunused-member-function
+	CFLAGS = -Werror -Wextra -Wall -O3 -g3 -fno-signed-zeros -freciprocal-math -ffp-contract=fast -Wno-error=unused-result -Wunused-function -Wunused-function
 	LDFLAGS_NOWARN ?=
 endif
 
@@ -333,7 +333,7 @@ $(TEST_BIN_DIR)/test_%: $(TESTS_DIR)/test_%.c $(LIBFT) $(MLX) | $(TEST_BIN_DIR)
 	$(CC) $(CFLAGS) -o $@ $< -I$(INCDIR) -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS)
 
 valgrind:
-	valgrind --track-origins=yes --leak-check=full --log-file=valgrind.log --show-leak-kinds=all --track-fds=all --max-stackframe=21008560 --default-suppressions=yes -s --suppressions=valgrind.supp --gen-suppressions=no ./cub3D maps/good/dungeon.cub
+	valgrind --track-origins=yes --leak-check=full --log-file=valgrind.log --show-leak-kinds=all --track-fds=all --max-stackframe=21008560 --default-suppressions=yes -s --suppressions=valgrind.supp --gen-suppressions=no ./cub3D maps/good/test_sound.cub
 ci-test: \
 $(LIBFT) $(MLX) \
 $(addprefix $(TEST_BIN_DIR)/test_, $(TESTS))
