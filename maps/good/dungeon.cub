@@ -1,10 +1,10 @@
 F ./assets/castle/woodfloor.xpm
-C ./textures/simonkraft/cobblestone.xpm
+C ./assets/castle/wall2.xpm
 
-NO textures/simonkraft/cobblestone.xpm
-SO textures/simonkraft/cobblestone_01.xpm
-WE textures/simonkraft/mossy_cobblestone1.xpm
-EA textures/simonkraft/cobblestone_02.xpm
+NO ./assets/castle/wall1.xpm
+SO ./assets/castle/walltorch.xpm
+WE ./assets/castle/wallcharles.xpm
+EA ./assets/castle/wallwindow.xpm
 
 X ./assets/castle/enemy.xpm
 

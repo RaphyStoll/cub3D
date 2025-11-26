@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 21:01:38 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 21:01:53 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/26 15:43:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,17 @@ void	draw_floor_texture(t_data *data)
 		while (f.x < WIN_WIDTH)
 		{
 			f.tex_x = (int)(texture->width * (f.floor_x
-						- floor((int)f.floor_x))) & (texture->width - 1);
+					- floor(f.floor_x)));
 			f.tex_y = (int)(texture->height * (f.floor_y
-						- floor((int)f.floor_y))) & (texture->height - 1);
+					- floor(f.floor_y)));
+			if (f.tex_x < 0)
+				f.tex_x += texture->width;
+			else if (f.tex_x >= texture->width)
+				f.tex_x %= texture->width;
+			if (f.tex_y < 0)
+				f.tex_y += texture->height;
+			else if (f.tex_y >= texture->height)
+				f.tex_y %= texture->height;
 			f.color = *(unsigned int *)(texture->addr
 					+ (f.tex_y * texture->line_length
 						+ f.tex_x * (texture->bits_per_pixel / 8)));

@@ -6,7 +6,7 @@
 /*   By: blucken <blucken@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 21:01:53 by blucken           #+#    #+#             */
-/*   Updated: 2025/08/31 21:02:50 by blucken          ###   ########.fr       */
+/*   Updated: 2025/11/26 15:43:36 by blucken          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,17 @@ void	draw_ceiling_texture(t_data *data)
 		while (c.x < WIN_WIDTH)
 		{
 			c.tex_x = (int)(texture->width * (c.floor_x
-						- floor((int)c.floor_x))) & (texture->width - 1);
+					- floor(c.floor_x)));
 			c.tex_y = (int)(texture->height * (c.floor_y
-						- floor((int)c.floor_y))) & (texture->height - 1);
+					- floor(c.floor_y)));
+			if (c.tex_x < 0)
+				c.tex_x += texture->width;
+			else if (c.tex_x >= texture->width)
+				c.tex_x %= texture->width;
+			if (c.tex_y < 0)
+				c.tex_y += texture->height;
+			else if (c.tex_y >= texture->height)
+				c.tex_y %= texture->height;
 			c.color = *(unsigned int *)(texture->addr
 					+ (c.tex_y * texture->line_length + c.tex_x
 						* (texture->bits_per_pixel / 8)));
