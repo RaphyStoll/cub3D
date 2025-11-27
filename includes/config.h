@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 18:15:04 by blucken           #+#    #+#             */
-/*   Updated: 2025/11/26 14:16:10 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/27 13:24:02 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,13 +100,16 @@
 #endif
 
 //----------
-
+// 4k 3840 x 2160
+// 2k 2560 x 1440
+// fullhd 1920 x 1080
+// hd 1280 x 720
 # ifndef WIN_WIDTH
-#  define WIN_WIDTH 1600
+#  define WIN_WIDTH 1280
 # endif
 
 # ifndef WIN_HEIGHT
-#  define WIN_HEIGHT 1000
+#  define WIN_HEIGHT 720
 # endif
 
 # ifndef MOVE_SPEED
