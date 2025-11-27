@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 00:11:08 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/12 00:11:13 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/27 13:14:48 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ static bool	load_options_menu(t_data *data);
 
 bool	prosses_option(t_data *data)
 {
-	mlx_clear_window(data->mlx, data->win);
 	mlx_hook(data->win, 2, 1L << 0, handle_key_option_menu, data);
 	sound_stop_menu(data);
 	data->menu.sounds_loaded = false;

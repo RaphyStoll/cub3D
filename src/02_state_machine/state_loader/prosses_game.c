@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 00:10:18 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/13 11:00:01 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/27 13:14:23 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ bool	prosses_game(t_data *data)
 			.out_src = &data->sounds.src_menu});
 		data->menu.sounds_loaded = true;
 	}
-	mlx_clear_window(data->mlx, data->win);
 	mlx_hook(data->win, 2, 1L << 0, handle_key, data);
 	mlx_hook(data->win, 3, 1L << 1, handle_key_release, data);
 	mlx_loop_hook(data->mlx, render_key, data);

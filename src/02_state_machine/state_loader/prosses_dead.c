@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/06 14:12:55 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/13 17:27:19 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/27 13:14:37 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ bool	prosses_dead(t_data *data)
 	if (data->player_is_dead == false)
 	{
 		data->player_is_dead = true;
-		mlx_clear_window(data->mlx, data->win);
 		img = mlx_xpm_file_to_image(data->mlx, YOUAREDEAD, &w, &h);
 		if (!img)
 			return (false);

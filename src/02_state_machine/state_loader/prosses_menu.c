@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/12 00:11:17 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/13 11:02:39 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/27 13:14:15 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 
 bool	prosses_menu(t_data *data)
 {
-	mlx_clear_window(data->mlx, data->win);
 	if (data->menu.sounds_loaded == false)
 	{
 		sound_play_loop(data,
