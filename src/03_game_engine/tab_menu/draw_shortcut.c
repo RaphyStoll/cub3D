@@ -6,7 +6,7 @@
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/15 15:28:12 by raphalme          #+#    #+#             */
-/*   Updated: 2025/11/26 14:58:47 by raphalme         ###   ########.fr       */
+/*   Updated: 2025/11/27 13:18:58 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ static void	draw_debug_keys(t_data *data, int *x, int *y);
 
 void	draw_shortcut(t_data *data)
 {
-
 	int		x;
 	int		y;
 	char	info[100];
