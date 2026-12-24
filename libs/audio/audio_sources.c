@@ -78,10 +78,12 @@ static int	recycle_finished_source(t_audio_system *audio)
 	slot = -1;
 	while (++slot < audio->source_count)
 	{
+		state = AL_PLAYING;
 		alGetSourcei(audio->sources[slot].source_id, AL_SOURCE_STATE, &state);
 		if (state == AL_STOPPED && !audio->sources[slot].looping)
 		{
 			alDeleteSources(1, &audio->sources[slot].source_id);
+			audio->sources[slot].in_use = false;
 			return (slot);
 		}
 	}

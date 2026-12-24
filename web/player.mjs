@@ -35,7 +35,7 @@ export async function startCub3D({ canvas, maps, onEnd, onSecretEnd, onAbort, lo
   let ended = false;
   // Left to fetch its files itself, Emscripten waits for ever when that fails.
   const files = await (await download(locate('cub3d.data'))).arrayBuffer();
-  const game = await createCub3D({
+  const options = {
     canvas,
     onSecretEnd,
     arguments: maps ?? (await (await download(locate('maps.json'))).json()),
@@ -48,9 +48,11 @@ export async function startCub3D({ canvas, maps, onEnd, onSecretEnd, onAbort, lo
     },
     onAbort: (reason) => {
       ended = true;
+      options.closeSound?.();
       onAbort?.(reason);
     },
-  });
+  };
+  const game = await createCub3D(options);
   const unlessEnded = (call) => {
     if (!ended) quietly(call);
   };

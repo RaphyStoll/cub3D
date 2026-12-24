@@ -18,12 +18,18 @@ EM_JS_DEPS(web_sound, "$AL");
 EM_JS(void, js_update_sound, (bool paused, bool muted), {
 	for (const id in AL.contexts) {
 		const context = AL.contexts[id];
-		if (!context || (context.webPaused === paused && context.webMuted === muted)) continue;
-		if (context.webPaused !== paused) context.audioCtx[paused ? 'suspend' : 'resume']();
-		context.gain.gain.value = muted ? 0 : 1;
+		if (!context) continue;
+		/* Any click or key makes Emscripten resume it, even during a pause. */
+		if (paused && context.audioCtx.state === 'running') context.audioCtx.suspend();
+		if (!paused && context.webPaused) context.audioCtx.resume();
 		context.webPaused = paused;
+		if (context.webMuted !== muted) context.gain.gain.value = muted ? 0 : 1;
 		context.webMuted = muted;
 	}
+	/* After a crash the program can no longer be called: the page closes the sound itself. */
+	Module.closeSound = Module.closeSound || (() => {
+		for (const id in AL.contexts) AL.contexts[id]?.audioCtx.close();
+	});
 });
 
 EM_JS(void, js_close_sound, (int only), {

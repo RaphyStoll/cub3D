@@ -25,6 +25,7 @@ void	change_map(t_data *data, int index)
 	data->menu.sounds_loaded = false;
 	set_blur_params(data, -0.10, 3.00);
 	data->map_index = index;
+	data->aa.config.taa.first_frame = true;
 	if (parse_map(data, data->map_paths[index]) != 0
 		|| parse_sound(data) != 0)
 	{
