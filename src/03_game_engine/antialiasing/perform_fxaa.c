@@ -5,108 +5,95 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: raphalme <raphalme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/12 02:09:27 by raphalme          #+#    #+#             */
-/*   Updated: 2025/09/12 16:12:36 by raphalme         ###   ########.fr       */
+/*   Created: 2025/08/31 14:54:15 by blucken           #+#    #+#             */
+/*   Updated: 2025/09/12 02:02:17 by raphalme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <cub3d.h>
-#include <types.h>
-#include <stdbool.h>
-#include <stdlib.h>
+#include "cub3d.h"
 
-#define PIXEL_DEBUG "Pixel (%d,%d) - Original: 0x%06X, Smoothed: 0x%06X\n"
+static bool	find_edge(t_data *data, t_fxaa_edge *e, int x, int y);
+static int	blur_along_edge(t_data *data, t_fxaa_edge *e, int x, int y);
+static int	sample_pixel(t_img *img, float x, float y);
 
-static bool	is_edge_pixel(t_data *data, int x, int y);
-static int	apply_aa_filter(t_data *data, int x, int y);
-static int	average_colors(int *colors);
-
+// floute dans le sens du contour, sur 8 pixels au plus
 void	perform_fxaa(t_data *data)
 {
-	int	x;
-	int	y;
-	int	smoothed_color;
-	int	original_color;
+	t_fxaa_edge	edge;
+	int			x;
+	int			y;
 
-	if (!data->aa.config.enabled || data->aa.config.type != FXAA)
-		return ;
+	copy_to_tmp(data);
 	y = 0;
-	while (y < data->img.height - 2)
+	while (++y < data->img.height - 1)
 	{
 		x = 0;
-		while (x < data->img.width - 2)
+		while (++x < data->img.width - 1)
 		{
-			if (is_edge_pixel(data, x, y))
-			{
-				original_color = get_pixel_color(data, x, y);
-				smoothed_color = apply_aa_filter(data, x, y);
-				if (DEBUG_AA)
-					printf(PIXEL_DEBUG, x, y, original_color, smoothed_color);
-				set_pixel_color(data, x, y, smoothed_color);
-			}
-			x += data->aa.config.intensity;
+			if (find_edge(data, &edge, x, y))
+				set_pixel_color(data, x, y, blur_along_edge(data, &edge, x, y));
 		}
-		y += data->aa.config.intensity;
 	}
 }
 
-static int	average_colors(int *colors)
+static bool	find_edge(t_data *data, t_fxaa_edge *e, int x, int y)
 {
-	int	total_r;
-	int	total_g;
-	int	total_b;
-	int	i;
+	t_img *const	src = &data->aa.tmp_buf;
+	int				luma[5];
+	int				i;
 
-	total_r = 0;
-	total_g = 0;
-	total_b = 0;
-	i = 0;
-	while (i < 4)
+	luma[0] = get_luminance(get_img_color(src, x - 1, y - 1));
+	luma[1] = get_luminance(get_img_color(src, x + 1, y - 1));
+	luma[2] = get_luminance(get_img_color(src, x - 1, y + 1));
+	luma[3] = get_luminance(get_img_color(src, x + 1, y + 1));
+	luma[4] = get_luminance(get_img_color(src, x, y));
+	e->min = luma[4];
+	e->max = luma[4];
+	i = -1;
+	while (++i < 4)
 	{
-		total_r += (colors[i] >> 16) & 0xFF;
-		total_g += (colors[i] >> 8) & 0xFF;
-		total_b += colors[i] & 0xFF;
-		i++;
+		if (luma[i] < e->min)
+			e->min = luma[i];
+		if (luma[i] > e->max)
+			e->max = luma[i];
 	}
-	return (create_rgb(total_r >> 2, total_g >> 2, total_b >> 2));
+	e->dir_x = luma[2] + luma[3] - luma[0] - luma[1];
+	e->dir_y = luma[0] + luma[2] - luma[1] - luma[3];
+	e->sum = luma[0] + luma[1] + luma[2] + luma[3];
+	return (e->max - e->min > data->aa.config.fxaa.threshold * 255);
 }
 
-static int	apply_aa_filter(t_data *data, int x, int y)
+static int	blur_along_edge(t_data *data, t_fxaa_edge *e, int x, int y)
 {
-	int	neighbor_colors[4];
+	const t_fxaa	*fxaa = &data->aa.config.fxaa;
+	t_img *const	src = &data->aa.tmp_buf;
+	float			scale;
+	int				near;
+	int				far;
 
-	neighbor_colors[0] = get_pixel_color(data, x, y);
-	neighbor_colors[1] = get_pixel_color(data, x + 1, y);
-	neighbor_colors[2] = get_pixel_color(data, x, y + 1);
-	neighbor_colors[3] = get_pixel_color(data, x + 1, y + 1);
-	return (average_colors(neighbor_colors));
+	scale = 1.0f / (fminf(fabsf(e->dir_x), fabsf(e->dir_y))
+			+ fmaxf(e->sum / 4 * fxaa->reduce_multi, fxaa->reduce_min * 255));
+	e->dir_x = fmaxf(-fxaa->span_max, fminf(fxaa->span_max, e->dir_x * scale));
+	e->dir_y = fmaxf(-fxaa->span_max, fminf(fxaa->span_max, e->dir_y * scale));
+	near = mix_colors(sample_pixel(src, x - e->dir_x / 6, y - e->dir_y / 6),
+			sample_pixel(src, x + e->dir_x / 6, y + e->dir_y / 6), 128);
+	far = mix_colors(sample_pixel(src, x - e->dir_x / 2, y - e->dir_y / 2),
+			sample_pixel(src, x + e->dir_x / 2, y + e->dir_y / 2), 128);
+	far = mix_colors(near, far, 128);
+	if (get_luminance(far) < e->min || get_luminance(far) > e->max)
+		return (near);
+	return (far);
 }
 
-static bool	is_edge_pixel(t_data *data, int x, int y)
+static int	sample_pixel(t_img *img, float x, float y)
 {
-	t_edge_pixel	px;
+	const int	x0 = fmaxf(0, fminf(img->width - 2, x));
+	const int	y0 = fmaxf(0, fminf(img->height - 2, y));
+	const int	part_x = fmaxf(0, fminf(1, x - x0)) * 256;
+	const int	part_y = fmaxf(0, fminf(1, y - y0)) * 256;
 
-	px.color_diff_threshold = AA_MERGE_MAX;
-	px.center_color = get_pixel_color(data, x, y);
-	px.right_color = get_pixel_color(data, x + 1, y);
-	px.bottom_color = get_pixel_color(data, x, y + 1);
-	px.diff_r = abs(((px.center_color >> 16) & 0xFF)
-			- ((px.right_color >> 16) & 0xFF));
-	px.diff_g = abs(((px.center_color >> 8) & 0xFF)
-			- ((px.right_color >> 8) & 0xFF));
-	px.diff_b = abs((px.center_color & 0xFF) - (px.right_color & 0xFF));
-	if (px.diff_r > px.color_diff_threshold
-		|| px.diff_g > px.color_diff_threshold
-		|| px.diff_b > px.color_diff_threshold)
-		return (true);
-	px.diff_r = abs(((px.center_color >> 16) & 0xFF)
-			- ((px.bottom_color >> 16) & 0xFF));
-	px.diff_g = abs(((px.center_color >> 8) & 0xFF)
-			- ((px.bottom_color >> 8) & 0xFF));
-	px.diff_b = abs((px.center_color & 0xFF) - (px.bottom_color & 0xFF));
-	if (px.diff_r > px.color_diff_threshold
-		|| px.diff_g > px.color_diff_threshold
-		|| px.diff_b > px.color_diff_threshold)
-		return (true);
-	return (false);
+	return (mix_colors(mix_colors(get_img_color(img, x0, y0),
+				get_img_color(img, x0 + 1, y0), part_x),
+			mix_colors(get_img_color(img, x0, y0 + 1),
+				get_img_color(img, x0 + 1, y0 + 1), part_x), part_y));
 }

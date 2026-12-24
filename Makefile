@@ -69,6 +69,9 @@ LINKFLAGS = -L$(LIBFTDIR) -lft -L$(MLXDIR) -lmlx $(MLX_FLAGS) \
 SRCFILES = 00_init/main.c \
 		   00_init/init_data.c \
 		   00_init/cleanup.c \
+		   00_init/cleanup_map.c \
+		   00_init/change_map.c \
+		   00_init/handle_key_select.c \
 		   00_init/cleanup_menu.c \
 		   00_init/cleanup_aa.c \
 		   00_init/cleanup_ray.c \
@@ -148,6 +151,9 @@ SRCFILES = 00_init/main.c \
 		   utils/safe_memory.c \
 		   utils/is_empty_line.c \
 		   utils/pixel_utils.c \
+		   utils/draw_shapes.c \
+		   utils/draw_text.c \
+		   utils/draw_menu_text.c \
 		   utils/get_alpha.c \
 		   utils/print_map_debug.c  \
 		   utils/check_color_validity.c \
@@ -236,7 +242,16 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/ennemies/enemy_walkable.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
+		   03_game_engine/antialiasing/perform_bilinear.c \
+		   03_game_engine/antialiasing/perform_bilinear_optimized.c \
+		   03_game_engine/antialiasing/perform_trilinear.c \
 		   03_game_engine/antialiasing/perform_fxaa.c \
+		   03_game_engine/antialiasing/perform_mlaa.c \
+		   03_game_engine/antialiasing/perform_taa.c \
+		   03_game_engine/antialiasing/render_scene.c \
+		   03_game_engine/antialiasing/aa_passes.c \
+		   03_game_engine/antialiasing/aa_guard.c \
+		   03_game_engine/antialiasing/draw_aa_notice.c \
 		   03_game_engine/antialiasing/aa_helper.c \
 		   03_game_engine/doors/doors.c \
 		   03_game_engine/doors/doors_utils.c \
@@ -257,11 +272,17 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/state_loader/prosses_exit.c \
 		   02_state_machine/state_loader/prosses_game.c \
 		   02_state_machine/state_loader/prosses_menu.c \
+		   02_state_machine/state_loader/prosses_select.c \
+		   02_state_machine/state_loader/end_screen.c \
+		   02_state_machine/state_loader/prosses_waited.c \
 		   02_state_machine/state_loader/prosses_option.c \
 		   02_state_machine/calculate_menu_positions.c \
+		   02_state_machine/scale_image.c \
 		   03_game_engine/gameplay/random_doors.c \
 		   03_game_engine/raycasting/render_colum.c \
 		   03_game_engine/gameplay/game_over.c \
+		   03_game_engine/gameplay/goal.c \
+		   03_game_engine/gameplay/draw_goal.c \
 		   03_game_engine/ennemies/enemy_ai_helper.c \
 		   utils/clear_img.c \
 		   utils/fps_locker.c \

@@ -12,18 +12,17 @@
 
 #include "cub3d.h"
 
+// une fois par image : le son des pas et des ennemis suit cette horloge
 void	calculate_fps(t_data *data)
 {
-	unsigned long	current_time;
-	unsigned long	frame_time;
+	const unsigned long	current_time = get_time_in_ms();
+	const unsigned long	frame_time = current_time - data->last_frame_time;
 
-	current_time = get_time_in_ms();
-	if (data->last_frame_time == 0)
-		data->last_frame_time = current_time;
-	frame_time = current_time - data->last_frame_time;
-	if (frame_time > 0)
-		data->fps = 1000.0 / frame_time;
-	else
-		data->fps = 0.0;
+	if (data->last_frame_time != 0 && frame_time > 0)
+	{
+		if (data->fps == 0.0)
+			data->fps = 1000.0 / frame_time;
+		data->fps += (1000.0 / frame_time - data->fps) * FPS_SMOOTHING;
+	}
 	data->last_frame_time = current_time;
 }

@@ -39,7 +39,10 @@ typedef enum e_state_machine
 	GAME,
 	OPTION,
 	EXIT,
-	DEAD
+	DEAD,
+	SELECT,
+	WON,
+	WAITED
 }	t_state_machine;
 
 typedef struct s_sound_loop_args
@@ -138,6 +141,14 @@ typedef struct s_img
 	int				height;
 }					t_img;
 
+typedef struct s_box
+{
+	int	x0;
+	int	y0;
+	int	x1;
+	int	y1;
+}	t_box;
+
 typedef enum e_current_state
 {
 	START_HOVER,
@@ -184,10 +195,57 @@ typedef struct s_bfs_ctx
 
 typedef enum e_aa_type
 {
+	BILINEAR,
+	BILINEAR_OPTIMIZED,
+	TRILINEAR,
 	FXAA,
+	FSAA,
+	MLAA,
+	SMAA,
+	MSAA_2X,
+	TAA,
+	MSAA_4X,
+	SSAA_2X,
+	CSAA,
 	AA_OVERFLOW
 }	t_aa_type;
 
+typedef struct s_fxaa
+{
+	float	threshold;		// 0.063 - seuil détection bords
+	float	reduce_min;		// 1.0/128.0 - réduction minimale
+	float	reduce_multi;	// 1.0/8.0 - multiplicateur
+	float	span_max;		// 8.0 - portée maximale
+}			t_fxaa;
+
+typedef struct s_fxaa_edge
+{
+	int		min;
+	int		max;
+	int		sum;
+	float	dir_x;
+	float	dir_y;
+}			t_fxaa_edge;
+
+typedef struct s_taa
+{
+	float	alpha;			// 0.15 - part de la nouvelle image
+	int		*history;		// frame précédente
+	int		frame_index;	// index pour séquence
+	bool	first_frame;	// première frame
+}			t_taa;
+
+// along suit le contour, across le traverse
+typedef struct s_mlaa
+{
+	const int	*src;
+	int			*dst;
+	int			along;
+	int			across;
+	int			count;
+	int			threshold;
+	bool		local;
+}				t_mlaa;
 
 typedef struct s_config
 {
@@ -196,6 +254,8 @@ typedef struct s_config
     bool		debug_mode;
     int			intensity;
 	float		f_intensity;
+	t_fxaa		fxaa;
+	t_taa		taa;
 }				t_config;
 
 typedef struct s_stats
@@ -204,6 +264,9 @@ typedef struct s_stats
 	float			fps_impact;
 	t_aa_type		current_algo;
 	float			jitter_x;		// offset X actuel
+	int				slow_frames;	// images trop lentes de suite
+	int				notice_frames;	// images restantes du message
+	bool			too_slow;
 }					t_stats;
 
 typedef struct s_antialiasing
@@ -211,6 +274,7 @@ typedef struct s_antialiasing
 	t_config	config;
 	t_stats		stats;
 	t_img		tmp_buf;
+	unsigned int	*sum;			// somme des passes
 	float		jitter_x;
 	float		jitter_y;
 }				t_aa;
@@ -585,6 +649,45 @@ typedef enum e_mode
 	MODE_HYBRID
 }	t_mode;
 
+typedef struct s_goal
+{
+	bool			active;
+	int				total;
+	int				found;
+	int				elapsed;
+	unsigned long	last_tick;
+	int				message_left;
+}	t_goal;
+
+typedef struct s_waiting
+{
+	unsigned long	since;
+	bool			hinted;
+}	t_waiting;
+
+typedef struct s_text
+{
+	int	x;
+	int	y;
+	int	scale;
+	int	color;
+}	t_text;
+
+typedef struct s_menu_text
+{
+	double	x;
+	double	y;
+	double	unit;
+}	t_menu_text;
+
+typedef struct s_area
+{
+	int	x;
+	int	y;
+	int	width;
+	int	height;
+}	t_area;
+
 typedef struct s_data
 {
 	void			*mlx;
@@ -638,6 +741,11 @@ typedef struct s_data
 	bool			tab_options_enable;
 	bool			player_is_dead;
 	char			**cub_file;
+	char			**map_paths;
+	int				map_count;
+	int				map_index;
+	t_goal			goal;
+	t_waiting		waiting;
 }	t_data;
 
 typedef struct s_path_req

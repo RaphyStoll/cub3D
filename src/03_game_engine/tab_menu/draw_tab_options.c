@@ -23,7 +23,6 @@ void	draw_tab_options(t_data *data)
 	if (data->tab_options_enable == false)
 		return ;
 	pos = 2;
-	calculate_fps(data);
 	draw_all_background(data);
 	draw_fps(data, &pos);
 	draw_option(data, &pos);
@@ -48,13 +47,14 @@ static void	draw_fps(t_data *data, int *pos)
 static void	draw_aa_info(t_data *data, int *pos)
 {
 	char	aa_info[50];
-	char	aa[50];
+	char	aa[80];
 
 	if (!data->aa.config.enabled)
 		sprintf(aa_info, "Anti-alaising :  OFF (K key)");
 	else
 		sprintf(aa_info, "Anti-alaising : ON (K key)");
-	sprintf(aa, "intensity : %d (L key)", data->aa.config.intensity);
+	sprintf(aa, "%s (L key), %lu ms, step %d (I key)", aa_name(data),
+		data->aa.stats.frame_time_us / 1000, data->aa.config.intensity);
 	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0xFF8000, aa_info);
 	mlx_string_put(data->mlx, data->win, 25, 20 * (*pos)++, 0xFF8000, aa);
 }

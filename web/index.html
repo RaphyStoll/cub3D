@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <title>cub3D</title>
+  <style>
+    body { margin: 0; background: #111; }
+    canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+  </style>
+  <canvas id="ecran" tabindex="0" aria-label="cub3D"></canvas>
+  <script type="module">
+    import { startCub3D } from './player.mjs';
+
+    const CODES = {
+      ArrowLeft: 'left', ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down',
+      Escape: 'escape', Tab: 'tab', Enter: 'enter', Space: 'space', ShiftLeft: 'sprint',
+      KeyW: 'forward', KeyA: 'strafeLeft', KeyS: 'back', KeyD: 'strafeRight', KeyE: 'door', KeyM: 'map', KeyK: 'smooth', KeyL: 'smoothing',
+    };
+    const canvas = document.querySelector('canvas');
+    const game = await startCub3D({
+      canvas,
+      onEnd: () => { document.title = 'fini'; },
+      onAbort: (reason) => { document.title = `erreur ${reason}`; },
+    });
+    window.game = game;
+    canvas.addEventListener('click', () => canvas.requestPointerLock());
+    canvas.addEventListener('mousemove', (event) => { if (document.pointerLockElement) game.look(event.movementX); });
+    let isLoud = false;
+    for (const type of ['keydown', 'keyup'])
+      addEventListener(type, (event) => {
+        if (event.code === 'KeyN' && type === 'keydown') game.sound(isLoud = !isLoud);
+        const name = CODES[event.code];
+        if (!name) return;
+        event.preventDefault();
+        if (!event.repeat) game.key(name, type === 'keydown');
+      });
+    addEventListener('blur', game.pause);
+    addEventListener('focus', game.resume);
+    canvas.focus();
+  </script>
+</html>

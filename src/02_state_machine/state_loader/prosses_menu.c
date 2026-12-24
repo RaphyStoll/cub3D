@@ -14,14 +14,7 @@
 
 bool	prosses_menu(t_data *data)
 {
-	if (data->menu.sounds_loaded == false)
-	{
-		sound_play_loop(data,
-			(t_sound_loop_args){.buffer_id = data->sounds.menu,
-			.volume = VOLUME_MENU, .is_3d = false,
-			.out_src = &data->sounds.src_menu});
-		data->menu.sounds_loaded = true;
-	}
+	play_menu_music(data);
 	if (!calculate_menu_positions(data))
 		return (false);
 	if (data->menu.current_state == START_HOVER)
@@ -31,6 +24,18 @@ bool	prosses_menu(t_data *data)
 	else if (data->menu.current_state == EXIT_HOVER)
 		update_menu_display(data, EXIT_HOVER);
 	mlx_hook(data->win, 2, 1L << 0, handle_key_menu, data);
+	start_waiting(data);
 	mlx_loop(data->mlx);
 	return (true);
+}
+
+void	play_menu_music(t_data *data)
+{
+	if (data->menu.sounds_loaded)
+		return ;
+	sound_play_loop(data,
+		(t_sound_loop_args){.buffer_id = data->sounds.menu,
+		.volume = VOLUME_MENU, .is_3d = false,
+		.out_src = &data->sounds.src_menu});
+	data->menu.sounds_loaded = true;
 }

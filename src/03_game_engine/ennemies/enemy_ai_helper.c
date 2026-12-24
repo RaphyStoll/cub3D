@@ -38,8 +38,8 @@ void	play_and_update_mob_footstep(t_data *data, t_sound_one_shot_args l,
 
 double	calculate_enemi_dist(t_data *data, int index)
 {
-	return (sqrt(pow(data->player.pos_x + data->enemies[index].pos_x, 2)
-			+ pow(data->player.pos_y + data->enemies[index].pos_y, 2)));
+	return (sqrt(pow(data->player.pos_x - data->enemies[index].pos_x, 2)
+			+ pow(data->player.pos_y - data->enemies[index].pos_y, 2)));
 }
 
 void	enemy_ai_update_all(t_data *data)
@@ -65,15 +65,12 @@ void	enemy_update_sound(t_data *data, int index)
 	l.is_3d = false;
 	l.out_src = NULL;
 	data->enemies[index].distance = calculate_enemi_dist(data, index);
-	data->enemies[index].distance -= 4;
 	data->enemies[index].volume = VOLUME_MOB_FOOTSTEPS
-		* 1.0 / (float)data->enemies[index].distance;
-	if (data->enemies[index].volume > 1.0)
-		data->enemies[index].volume = 1.0;
+		* fmin(1.0, 4.0 / fmax(0.1, data->enemies[index].distance));
 	delta = data->last_frame_time
 		- data->enemies[index].last_time;
 	randed = data->rand % 500;
-	if (data->enemies[index].distance <= 4)
+	if (data->enemies[index].distance <= 8)
 	{
 		if (randed == 42)
 			play_mob_cry(data);

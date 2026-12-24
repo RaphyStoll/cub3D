@@ -18,20 +18,22 @@ bool	render_3d(t_data *data)
 {
 	if (data->keys.j || fps_locker())
 	{
+		calculate_fps(data);
 		clear_image(data);
 		if (data->death.state == GAME_OVER)
 			return (print_game_over(data), true);
 		if (!set(&data->ray, init_ray(data)))
 			return (false);
 		move_player(data);
+		update_goal(data);
+		if (data->state == WON)
+			return (safe_free((void **)&data->ray), state_machine(data));
 		gameplay_events(data);
-		draw_floor_and_ceiling(data);
-		render_walls_mt(data);
-		enemy_ai_update_all(data);
-		draw_all_entities(data);
+		render_scene(data);
 		death(data);
 		apply_blur(data);
 		draw_minimap(data);
+		draw_goal(data);
 		aa_switch(data);
 		draw_tab_options(data);
 		safe_free((void **)&data->ray);

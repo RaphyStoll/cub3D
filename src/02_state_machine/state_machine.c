@@ -56,6 +56,12 @@ static bool	state_machine_next(t_data *data)
 			return (false);
 		return (true);
 	}
+	else if (data->state == SELECT)
+		return (prosses_select(data));
+	else if (data->state == WON)
+		return (prosses_won(data));
+	else if (data->state == WAITED)
+		return (prosses_waited(data));
 	else if (data->state == EXIT)
 	{
 		if (prosses_exit(data))
@@ -79,6 +85,12 @@ static void	print_state(t_data *data)
 		print_debug("State: EXIT\n");
 	else if (data->state == DEAD)
 		print_debug("State: DEAD\n");
+	else if (data->state == SELECT)
+		print_debug("State: SELECT\n");
+	else if (data->state == WON)
+		print_debug("State: WON\n");
+	else if (data->state == WAITED)
+		print_debug("State: WAITED\n");
 	else
 		print_debug("State: UNKNOWN\n");
 }

@@ -18,7 +18,7 @@ static int	center_x(int win_w, int img_w);
 
 bool	calculate_menu_positions(t_data *data)
 {
-	int	spacing;
+	int	gap;
 	int	btn_h;
 
 	if (!data || !data->mlx || !data->win)
@@ -27,18 +27,20 @@ bool	calculate_menu_positions(t_data *data)
 			img_w_or(&data->menu.background, WIN_WIDTH));
 	data->menu.bg_y = 0;
 	data->menu.title_x = center_x(WIN_WIDTH, img_w_or(&data->menu.title, 512));
-	data->menu.title_y = WIN_HEIGHT / 12;
-	spacing = 40;
+	gap = MENU_GAP * fit_ratio(MENU_DESIGN_WIDTH, MENU_DESIGN_HEIGHT);
 	btn_h = img_h_or(&data->menu.start_button, 64);
 	data->menu.start_x = center_x(WIN_WIDTH,
 			img_w_or(&data->menu.start_button, 256));
-	data->menu.start_y = WIN_HEIGHT / 2 - btn_h - spacing;
+	data->menu.title_y = (WIN_HEIGHT - img_h_or(&data->menu.title, 128)
+			- 3 * (btn_h + gap)) / 2;
+	data->menu.start_y = data->menu.title_y
+		+ img_h_or(&data->menu.title, 128) + gap;
 	data->menu.option_x = center_x(WIN_WIDTH,
 			img_w_or(&data->menu.option_button, 256));
-	data->menu.option_y = WIN_HEIGHT / 2;
+	data->menu.option_y = data->menu.start_y + btn_h + gap;
 	data->menu.exit_x = center_x(WIN_WIDTH,
 			img_w_or(&data->menu.exit_button, 256));
-	data->menu.exit_y = WIN_HEIGHT / 2 + btn_h + spacing;
+	data->menu.exit_y = data->menu.option_y + btn_h + gap;
 	return (true);
 }
 

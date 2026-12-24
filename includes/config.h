@@ -67,6 +67,10 @@
 # define SLEEP_EXIT 2977958
 #endif
 
+#ifndef VOLUME_PICKUP
+# define VOLUME_PICKUP 0.7f
+#endif
+
 //volume de toutes les sources audio en loop
 #ifndef VOLUME_MENU
 # define VOLUME_MENU 0.5f
@@ -112,6 +116,27 @@
 #  define WIN_HEIGHT 720
 # endif
 
+// taille pour laquelle les images du menu sont dessinees
+# define MENU_DESIGN_WIDTH 1920
+# define MENU_DESIGN_HEIGHT 1080
+# define MENU_GAP 40
+
+// une carte qui contient les deux a un but : tout ramasser, puis sortir
+# define GOAL_ITEM '8'
+# define GOAL_EXIT '9'
+# define GOAL_REACH 0.6
+# define GOAL_MESSAGE_MS 4000
+# define SELECT_ROWS 3
+# define MAP_NAME_SIZE 32
+
+// 4,2 minutes sans toucher au menu : une fin secrete
+# ifndef WAIT_END_MS
+#  define WAIT_END_MS 252000
+# endif
+# ifndef WAIT_SLEEP_US
+#  define WAIT_SLEEP_US 20000
+# endif
+
 # ifndef MOVE_SPEED
 #  define MOVE_SPEED 0.1
 # endif
@@ -137,12 +162,15 @@
 # endif
 
 # define FPS_MAX 20
+# define FPS_SMOOTHING 0.1
 # define MAX_REFLECTIONS 10000
 # define MIRROR_EPSILON 0.001
 
 # define MAX_DOORS 50
 # define BLUR_LOOKUP_SIZE 65536
-# define BLUR_CACHE_SIZE 65536
+# ifndef BLUR_CACHE_SIZE
+#  define BLUR_CACHE_SIZE 65536
+# endif
 # define BLUR_CACHE 1
 
 # define MINIMAP_SCALE 15
@@ -192,5 +220,9 @@
 //? AA
 # define AA_INTENSITY_DEFAULT		1.0f
 # define AA_MERGE_MAX 30
+// au-dela, l'antialiasing revient tout seul a une methode legere
+# define AA_BUDGET_US 100000UL
+# define AA_SLOW_FRAMES 10
+# define AA_NOTICE_FRAMES 40
 
 #endif

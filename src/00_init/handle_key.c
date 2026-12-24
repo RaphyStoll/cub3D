@@ -30,7 +30,7 @@ int	handle_key(const int keycode, t_data *data)
 	if (DEBUG_MODE && DEBUG_KEY)
 		ft_printf("keycode :%d\n", keycode);
 	if (keycode == KEY_ESC)
-		exit_handler(data);
+		return (leave_game(data), 0);
 	move_key(keycode, data);
 	arrow_keys(keycode, data);
 	player_action_key(keycode, data);

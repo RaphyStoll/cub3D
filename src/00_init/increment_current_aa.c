@@ -14,7 +14,10 @@
 
 void	increment_current_aa(t_data *data)
 {
-	data->aa.stats.current_algo += 1;
-	if (data->aa.stats.current_algo == AA_OVERFLOW)
-		data->aa.stats.current_algo = 0;
+	data->aa.config.type += 1;
+	if (data->aa.config.type == AA_OVERFLOW)
+		data->aa.config.type = 0;
+	data->aa.stats.current_algo = data->aa.config.type;
+	data->aa.config.enabled = true;
+	announce_aa(data);
 }

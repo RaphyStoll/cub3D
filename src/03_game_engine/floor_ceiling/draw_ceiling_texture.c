@@ -64,7 +64,7 @@ static void	set_params(t_data *data, t_cf_draw *c)
 	c->ray_dir_y0 = -data->player.dir_y + data->player.plane_y;
 	c->ray_dir_x1 = -data->player.dir_x - data->player.plane_x;
 	c->ray_dir_y1 = -data->player.dir_y - data->player.plane_y;
-	c->p = c->y - WIN_HEIGHT / 2;
+	c->p = c->y - WIN_HEIGHT / 2 + data->aa.jitter_y;
 	c->pos_z = 0.5 * WIN_HEIGHT;
 	c->row_distance = c->pos_z / c->p;
 	c->floor_step_x = c->row_distance
