@@ -18,6 +18,8 @@ void	cleanup_aa(t_data *data)
 {
 	if (!data || !data->mlx)
 		return ;
+	safe_free((void **)&data->aa.sum);
+	safe_free((void **)&data->aa.config.taa.history);
 	if (data->aa.tmp_buf.img)
 	{
 		mlx_destroy_image(data->mlx, data->aa.tmp_buf.img);

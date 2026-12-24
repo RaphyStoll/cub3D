@@ -20,11 +20,37 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static void	perform_aa(t_data *data);
+
 void	aa_switch(t_data *data)
 {
-	if (data->aa.stats.current_algo == FXAA)
-		perform_fxaa(data);
+	const unsigned long	start = get_real_time_us();
+
+	if (data->aa.config.enabled)
+		perform_aa(data);
+	data->aa.stats.frame_time_us += get_real_time_us() - start;
+	aa_guard(data);
+	draw_aa_notice(data);
 	mlx_put_image_to_window(data->mlx, data->win,
 		data->img.img, 0, 0);
 	return ;
+}
+
+// FSAA, MSAA, SSAA et CSAA se font dans render_scene
+static void	perform_aa(t_data *data)
+{
+	if (data->aa.stats.current_algo == BILINEAR)
+		perform_bilinear(data);
+	else if (data->aa.stats.current_algo == BILINEAR_OPTIMIZED)
+		perform_bilinear_optimized(data);
+	else if (data->aa.stats.current_algo == TRILINEAR)
+		perform_trilinear(data);
+	else if (data->aa.stats.current_algo == FXAA)
+		perform_fxaa(data);
+	else if (data->aa.stats.current_algo == MLAA)
+		perform_mlaa(data);
+	else if (data->aa.stats.current_algo == SMAA)
+		perform_smaa(data);
+	else if (data->aa.stats.current_algo == TAA)
+		perform_taa(data);
 }

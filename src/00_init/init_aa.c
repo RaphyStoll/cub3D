@@ -33,11 +33,13 @@ static t_config	init_config(void)
 	t_config	config;
 
 	ft_memset(&config, 0, sizeof(t_config));
-	config.type = FXAA;
+	config.type = BILINEAR;
 	config.enabled = true;
 	config.debug_mode = false;
 	config.intensity = 1;
 	config.f_intensity = AA_INTENSITY_DEFAULT;
+	config.fxaa = (t_fxaa){0.063f, 1.0f / 128.0f, 1.0f / 8.0f, 8.0f};
+	config.taa = (t_taa){.alpha = 0.15f, .first_frame = true};
 	return (config);
 }
 
@@ -45,9 +47,8 @@ static	t_stats	init_stats(void)
 {
 	t_stats	stats;
 
-	stats.frame_time_us = 0;
-	stats.fps_impact = 0.0f;
-	stats.current_algo = FXAA;
+	ft_memset(&stats, 0, sizeof(t_stats));
+	stats.current_algo = BILINEAR;
 	return (stats);
 }
 

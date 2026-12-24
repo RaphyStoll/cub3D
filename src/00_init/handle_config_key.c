@@ -84,8 +84,13 @@ static void	config_key_01(const int keycode, t_data *data)
 	else if (keycode == KEY_0)
 		set_blur_params(data, data->blur_radius + 0.02, data->blur_gradient);
 	else if (keycode == KEY_K)
+	{
 		data->aa.config.enabled = !data->aa.config.enabled;
+		announce_aa(data);
+	}
 	else if (keycode == KEY_L)
+		increment_current_aa(data);
+	else if (keycode == KEY_I)
 		increment_intensity(data);
 }
 

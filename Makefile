@@ -241,7 +241,16 @@ SRCFILES = 00_init/main.c \
 		   03_game_engine/ennemies/enemy_walkable.c \
 		   03_game_engine/sprites/entity_manager.c \
 		   03_game_engine/sprites/entity_sorter.c \
+		   03_game_engine/antialiasing/perform_bilinear.c \
+		   03_game_engine/antialiasing/perform_bilinear_optimized.c \
+		   03_game_engine/antialiasing/perform_trilinear.c \
 		   03_game_engine/antialiasing/perform_fxaa.c \
+		   03_game_engine/antialiasing/perform_mlaa.c \
+		   03_game_engine/antialiasing/perform_taa.c \
+		   03_game_engine/antialiasing/render_scene.c \
+		   03_game_engine/antialiasing/aa_passes.c \
+		   03_game_engine/antialiasing/aa_guard.c \
+		   03_game_engine/antialiasing/draw_aa_notice.c \
 		   03_game_engine/antialiasing/aa_helper.c \
 		   03_game_engine/doors/doors.c \
 		   03_game_engine/doors/doors_utils.c \

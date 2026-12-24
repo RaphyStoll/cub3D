@@ -67,6 +67,10 @@
 # define SLEEP_EXIT 2977958
 #endif
 
+#ifndef VOLUME_PICKUP
+# define VOLUME_PICKUP 0.7f
+#endif
+
 //volume de toutes les sources audio en loop
 #ifndef VOLUME_MENU
 # define VOLUME_MENU 0.5f
@@ -122,7 +126,8 @@
 # define GOAL_EXIT '9'
 # define GOAL_REACH 0.6
 # define GOAL_MESSAGE_MS 4000
-# define SELECT_ROWS 4
+# define SELECT_ROWS 3
+# define MAP_NAME_SIZE 32
 
 // 4,2 minutes sans toucher au menu : une fin secrete
 # ifndef WAIT_END_MS
@@ -157,6 +162,7 @@
 # endif
 
 # define FPS_MAX 20
+# define FPS_SMOOTHING 0.1
 # define MAX_REFLECTIONS 10000
 # define MIRROR_EPSILON 0.001
 
@@ -214,5 +220,9 @@
 //? AA
 # define AA_INTENSITY_DEFAULT		1.0f
 # define AA_MERGE_MAX 30
+// au-dela, l'antialiasing revient tout seul a une methode legere
+# define AA_BUDGET_US 100000UL
+# define AA_SLOW_FRAMES 10
+# define AA_NOTICE_FRAMES 40
 
 #endif

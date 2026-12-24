@@ -18,6 +18,7 @@ bool	render_3d(t_data *data)
 {
 	if (data->keys.j || fps_locker())
 	{
+		calculate_fps(data);
 		clear_image(data);
 		if (data->death.state == GAME_OVER)
 			return (print_game_over(data), true);
@@ -28,10 +29,7 @@ bool	render_3d(t_data *data)
 		if (data->state == WON)
 			return (safe_free((void **)&data->ray), state_machine(data));
 		gameplay_events(data);
-		draw_floor_and_ceiling(data);
-		render_walls_mt(data);
-		enemy_ai_update_all(data);
-		draw_all_entities(data);
+		render_scene(data);
 		death(data);
 		apply_blur(data);
 		draw_minimap(data);
