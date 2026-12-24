@@ -41,7 +41,8 @@ typedef enum e_state_machine
 	EXIT,
 	DEAD,
 	SELECT,
-	WON
+	WON,
+	WAITED
 }	t_state_machine;
 
 typedef struct s_sound_loop_args
@@ -605,6 +606,12 @@ typedef struct s_goal
 	int				message_left;
 }	t_goal;
 
+typedef struct s_waiting
+{
+	unsigned long	since;
+	bool			hinted;
+}	t_waiting;
+
 typedef struct s_text
 {
 	int	x;
@@ -678,6 +685,7 @@ typedef struct s_data
 	int				map_count;
 	int				map_index;
 	t_goal			goal;
+	t_waiting		waiting;
 }	t_data;
 
 typedef struct s_path_req

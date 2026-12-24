@@ -124,6 +124,14 @@
 # define GOAL_MESSAGE_MS 4000
 # define SELECT_ROWS 4
 
+// 4,2 minutes sans toucher au menu : une fin secrete
+# ifndef WAIT_END_MS
+#  define WAIT_END_MS 252000
+# endif
+# ifndef WAIT_SLEEP_US
+#  define WAIT_SLEEP_US 20000
+# endif
+
 # ifndef MOVE_SPEED
 #  define MOVE_SPEED 0.1
 # endif

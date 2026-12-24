@@ -179,7 +179,7 @@ def door():
     return p
 
 
-def bug(dead=False):
+def bug(dead=False, asleep=False):
     """Le bug : une carapace magenta, de grands yeux jaunes et trop de pattes."""
     p = Picture()
     if not dead:
@@ -199,7 +199,10 @@ def bug(dead=False):
     for side in (-1, 1):
         cx = 32 + side * 7
         p.oval(cx, 20, 5, 6, 0xFFE45C)
-        if dead:
+        if asleep:
+            p.rect(cx - 5, 15, 11, 8, 0x7A1A48)
+            p.line(cx - 4, 21, cx + 4, 21, INK, 2)
+        elif dead:
             p.line(cx - 3, 17, cx + 2, 23, INK, 2)
             p.line(cx + 2, 17, cx - 3, 23, INK, 2)
         else:
@@ -320,12 +323,44 @@ def win():
     return p
 
 
+def waited():
+    """La fin secrete : a force d'attendre, tout le monde dort devant le menu."""
+    p = Picture(320, 180, 0x101624)
+    for y in range(180):
+        for x in range(320):
+            glow = max(0, 1 - math.hypot(x - 160, (y - 88) * 1.5) / 150)
+            p.dot(x, y, mix(0x101624, 0x3A4A6E, round(glow * 9) / 9))
+    p.rect(0, 146, 320, 34, 0x1B2233)
+    p.box(84, 122, 152, 7, 0x8A5A3A, 0xB87C50, 0x5C3A24)
+    for x in (92, 220):
+        p.rect(x, 129, 8, 24, 0x5C3A24)
+    p.box(121, 54, 78, 58, 0xC9C2B0, 0xF0EADB, 0x8E8878)
+    p.rect(127, 60, 66, 44, INK)
+    p.rect(129, 62, 62, 40, 0xFFFFFF)
+    p.rect(139, 66, 42, 6, INK)
+    for n in range(3):
+        p.box(147, 77 + n * 8, 26, 6, 0xFFD23F if n == 0 else 0xD0D0D0, INK, INK)
+    p.box(143, 112, 34, 10, 0xA8A290, 0xC9C2B0, 0x8E8878)
+    for n in range(6):
+        p.line(121, 54 + n * 3, 121 - 18 + n * 3, 54, 0x8C97AD)
+    p.line(121, 54, 103, 46, 0x8C97AD)
+    sleeper = bug(asleep=True)
+    p.paste(sleeper, 28, 92)
+    p.paste(sleeper, 232, 92)
+    for x, y, size in ((84, 84, 8), (96, 70, 11), (288, 84, 8), (300, 68, 11)):
+        p.rect(x, y, size, 2, 0xFFFFFF)
+        p.rect(x, y + size - 2, size, 2, 0xFFFFFF)
+        p.line(x + size - 2, y, x, y + size - 2, 0xFFFFFF, 2)
+    return p
+
+
 PICTURES = {
     'rack_blue': lambda: rack(3, (0x4CF0A0, 0x4CF0A0, 0x3FA7E8, 0xF2C230)).brighter(2.4),
     'rack_red': lambda: rack(8, (0xFF5A4A, 0xF2C230, 0x4CF0A0)).brighter(2.4),
     'cables': lambda: cables().brighter(1.25), 'monitor': lambda: monitor().brighter(1.25),
     'floor': lambda: floor().brighter(1.6), 'ceiling': lambda: ceiling().brighter(1.6), 'door': lambda: door().brighter(1.2),
     'bug': bug, 'floppy': floppy, 'portal': portal, 'plant': plant, 'desk': desk, 'crate': crate, 'win': win,
+    'waited': waited,
 }
 
 
@@ -373,8 +408,8 @@ def main():
     for n, (name, make) in enumerate(PICTURES.items()):
         picture = make()
         write_xpm(os.path.join(here, name + '.xpm'), name, picture)
-        if name == 'win':
-            sheet.paste(picture, 180, 610, 2)
+        if name in ('win', 'waited'):
+            sheet.paste(picture, 10 if name == 'win' else 500, 610, 1)
         else:
             sheet.paste(picture, n % 5 * 200 + 4, n // 5 * 200 + 4, 3)
     if len(sys.argv) > 1:

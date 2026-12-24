@@ -367,6 +367,10 @@ void			draw_select(t_data *data);
 bool			show_end_screen(t_data *data, char *path);
 bool			prosses_select(t_data *data);
 bool			prosses_won(t_data *data);
+bool			draw_end_picture(t_data *data, char *path,
+					const char *next);
+bool			prosses_waited(t_data *data);
+void			start_waiting(t_data *data);
 bool			prosses_dead(t_data *data);
 bool			prosses_menu(t_data *data);
 bool			prosses_game(t_data *data);

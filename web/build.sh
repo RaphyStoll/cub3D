@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Compile cub3D en WebAssembly dans build/web, avec Emscripten dans Docker.
 # Usage : web/build.sh [carte.cub ...] ; avec plusieurs cartes, le jeu propose un choix.
+# ATTENTE_MS raccourcit l'attente de la fin secrete, pour l'essayer.
 set -euo pipefail
 
 racine="$(cd "$(dirname "$0")/.." && pwd)"
@@ -17,7 +18,7 @@ if [ -z "${DANS_DOCKER:-}" ]; then
     [ -f "$carte" ] || { echo "Carte introuvable : $carte" >&2; exit 1; }
   done
   mkdir -p "$sortie" build/emcache
-  exec docker run --rm -u "$(id -u):$(id -g)" -e DANS_DOCKER=1 -e EM_CACHE=/src/build/emcache \
+  exec docker run --rm -u "$(id -u):$(id -g)" -e DANS_DOCKER=1 -e ATTENTE_MS="${ATTENTE_MS:-}" -e EM_CACHE=/src/build/emcache \
     -v "$racine:/src" -w /src "$image" web/build.sh "$@"
 fi
 
@@ -29,7 +30,7 @@ done < <(
   {
     printf '%s\n' "$@"
     cat "$@" | tr -d '\r' | awk '$2 ~ /\.xpm$/ { sub(/^\.\//, "", $2); print $2 }'
-    printf '%s\n' assets/hospital/youaredead.xpm assets/server_room/win.xpm assets/ui/menu/*.xpm assets/ui/options/*.xpm
+    printf '%s\n' assets/hospital/youaredead.xpm assets/server_room/win.xpm assets/server_room/waited.xpm assets/ui/menu/*.xpm assets/ui/options/*.xpm
   } | sort -u
 )
 
@@ -49,12 +50,12 @@ mapfile -t sources < <(
 # Chaque ombre gardee pese 3,7 Mo : le cache natif, bien plus grand, remplirait un telephone.
 emcc "${sources[@]}" -o "$sortie/cub3d.mjs" \
   -O3 -flto -msimd128 -fno-signed-zeros -freciprocal-math -ffp-contract=fast \
-  -Dgettimeofday=web_gettimeofday -DSLEEP_EXIT=0 -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=16 \
+  -Dgettimeofday=web_gettimeofday -DSLEEP_EXIT=0 -DWAIT_SLEEP_US=0 ${ATTENTE_MS:+-DWAIT_END_MS=$ATTENTE_MS} -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=16 \
   -Iweb/shim -Iincludes -Ilibs/libft/includes -Ilibs/audio -Ilibs/audio/dr_wave -Ilibs/audio/openal-soft/include \
   -lopenal \
   -sMODULARIZE -sEXPORT_ES6 -sEXPORT_NAME=createCub3D -sENVIRONMENT=web \
   -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=8MB -sEXIT_RUNTIME -sDYNAMIC_EXECUTION=0 \
-  -sEXPORTED_FUNCTIONS=_main,_web_key,_web_pause,_web_speed,_web_stop -sINCOMING_MODULE_JS_API=getPreloadedPackage,canvas,arguments,locateFile,onExit,onAbort,print,printErr,setStatus \
+  -sEXPORTED_FUNCTIONS=_main,_web_key,_web_pause,_web_speed,_web_stop -sINCOMING_MODULE_JS_API=canvas,arguments,locateFile,onExit,onAbort,print,printErr,setStatus \
   "${paquets[@]}"
 
 cp web/index.html web/player.mjs "$sortie/"

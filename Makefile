@@ -264,6 +264,7 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/state_loader/prosses_menu.c \
 		   02_state_machine/state_loader/prosses_select.c \
 		   02_state_machine/state_loader/end_screen.c \
+		   02_state_machine/state_loader/prosses_waited.c \
 		   02_state_machine/state_loader/prosses_option.c \
 		   02_state_machine/calculate_menu_positions.c \
 		   02_state_machine/scale_image.c \

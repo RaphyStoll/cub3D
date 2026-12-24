@@ -72,6 +72,15 @@ EMSCRIPTEN_KEEPALIVE void	web_speed(int percent)
 	g_speed = percent;
 }
 
+EM_JS(void, js_secret_end, (void), {
+	Module.onSecretEnd?.();
+});
+
+void	web_secret_end(void)
+{
+	js_secret_end();
+}
+
 EMSCRIPTEN_KEEPALIVE void	web_stop(void)
 {
 	if (web_is_looping())

@@ -24,6 +24,9 @@ int	handle_key_menu(const int keycode, t_data *data)
 		ft_printf("keycode :%d\n", keycode);
 	if (keycode == KEY_ESC)
 		exit_handler(data);
+	if (data->waiting.hinted)
+		update_menu_display(data, data->menu.current_state);
+	start_waiting(data);
 	move_key(keycode, data);
 	arrow_keys(keycode, data);
 	select_key(keycode, data);

@@ -14,19 +14,16 @@
 
 static void	draw_time(t_data *data, int unit);
 
-/* The picture, then what can be done next, with the time when the map is won. */
-bool	show_end_screen(t_data *data, char *path)
+/* A picture that fills the window, above what can be done next. */
+bool	draw_end_picture(t_data *data, char *path, const char *next)
 {
 	const int	unit = fmax(1, WIN_HEIGHT / 180);
-	const char	*next[2] = {"ENTER: PLAY AGAIN   ESC: QUIT",
-		"ENTER: PLAY AGAIN   ESC: MAPS"};
 	double		ratio;
 	t_img		img;
 
 	if (!load_image(&img, path, data))
 		return (false);
 	mlx_loop_hook(data->mlx, NULL, NULL);
-	mlx_hook(data->win, 2, 1L << 0, handle_key_end, data);
 	ratio = fit_ratio(img.width, img.height);
 	fill_rect(&data->img, (t_area){0, 0, WIN_WIDTH, WIN_HEIGHT}, 0);
 	draw_scaled(&data->img, &img, (t_area){(WIN_WIDTH - img.width * ratio) / 2,
@@ -36,7 +33,20 @@ bool	show_end_screen(t_data *data, char *path)
 	fill_rect(&data->img, (t_area){0, WIN_HEIGHT - 20 * unit, WIN_WIDTH,
 		20 * unit}, 0x101018);
 	draw_centered(&data->img, (t_text){WIN_WIDTH / 2, WIN_HEIGHT - 14 * unit,
-		unit, 0xFFFFFF}, next[data->map_count > 1]);
+		unit, 0xFFFFFF}, next);
+	return (true);
+}
+
+/* With the time when the map is won. */
+bool	show_end_screen(t_data *data, char *path)
+{
+	const int	unit = fmax(1, WIN_HEIGHT / 180);
+	const char	*next[2] = {"ENTER: PLAY AGAIN   ESC: QUIT",
+		"ENTER: PLAY AGAIN   ESC: MAPS"};
+
+	if (!draw_end_picture(data, path, next[data->map_count > 1]))
+		return (false);
+	mlx_hook(data->win, 2, 1L << 0, handle_key_end, data);
 	if (data->state == WON)
 		draw_time(data, unit);
 	mlx_put_image_to_window(data->mlx, data->win, data->img.img, 0, 0);
