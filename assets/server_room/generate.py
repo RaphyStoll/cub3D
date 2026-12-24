@@ -139,6 +139,8 @@ def monitor():
     for y in (49, 52):
         for x in range(14, 50, 3):
             p.rect(x, y, 2, 2, 0x9FB0BF)
+    # Le moteur affiche les murs ouest en miroir.
+    p.px = [row[::-1] for row in p.px]
     return p
 
 

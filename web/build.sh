@@ -49,7 +49,7 @@ mapfile -t sources < <(
 # Chaque ombre gardee pese 3,7 Mo : le cache natif, bien plus grand, remplirait un telephone.
 emcc "${sources[@]}" -o "$sortie/cub3d.mjs" \
   -O3 -flto -msimd128 -fno-signed-zeros -freciprocal-math -ffp-contract=fast \
-  -DSLEEP_EXIT=0 -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=${CACHE_OMBRE:-16} \
+  -DSLEEP_EXIT=0 -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=16 \
   -Iweb/shim -Iincludes -Ilibs/libft/includes -Ilibs/audio -Ilibs/audio/dr_wave -Ilibs/audio/openal-soft/include \
   -lopenal \
   -sMODULARIZE -sEXPORT_ES6 -sEXPORT_NAME=createCub3D -sENVIRONMENT=web \
