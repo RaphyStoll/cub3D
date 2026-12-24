@@ -138,6 +138,14 @@ typedef struct s_img
 	int				height;
 }					t_img;
 
+typedef struct s_box
+{
+	int	x0;
+	int	y0;
+	int	x1;
+	int	y1;
+}	t_box;
+
 typedef enum e_current_state
 {
 	START_HOVER,

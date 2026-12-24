@@ -130,6 +130,8 @@ bool			render_3d(t_data *data);
 bool			state_machine(t_data *data);
 bool			load_game(t_data *data);
 bool			load_menu(t_data *data);
+double			fit_ratio(int width, int height);
+bool			scale_image(t_data *data, t_img *img, double ratio);
 bool			load_image(t_img *img, const char *path, t_data *data);
 bool			render_hybrid(t_data *data);
 void            render_walls_mt(t_data *data);

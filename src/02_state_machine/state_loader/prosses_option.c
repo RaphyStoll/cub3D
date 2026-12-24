@@ -60,6 +60,7 @@ static void	display_centered_img(t_data *data, t_img *img)
 		print_debug("Error: Invalid image provided to display_centered_img.\n");
 		return ;
 	}
+	put_menu_background(data);
 	x = (WIN_WIDTH - img->width) / 2;
 	y = (WIN_HEIGHT - img->height) / 2;
 	mlx_put_image_to_window(data->mlx, data->win, img->img, x, y);

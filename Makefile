@@ -259,6 +259,7 @@ SRCFILES = 00_init/main.c \
 		   02_state_machine/state_loader/prosses_menu.c \
 		   02_state_machine/state_loader/prosses_option.c \
 		   02_state_machine/calculate_menu_positions.c \
+		   02_state_machine/scale_image.c \
 		   03_game_engine/gameplay/random_doors.c \
 		   03_game_engine/raycasting/render_colum.c \
 		   03_game_engine/gameplay/game_over.c \

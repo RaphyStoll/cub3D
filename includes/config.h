@@ -112,6 +112,11 @@
 #  define WIN_HEIGHT 720
 # endif
 
+// taille pour laquelle les images du menu sont dessinees
+# define MENU_DESIGN_WIDTH 1920
+# define MENU_DESIGN_HEIGHT 1080
+# define MENU_GAP 40
+
 # ifndef MOVE_SPEED
 #  define MOVE_SPEED 0.1
 # endif
