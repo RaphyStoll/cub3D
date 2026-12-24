@@ -24,6 +24,9 @@ bool	render_3d(t_data *data)
 		if (!set(&data->ray, init_ray(data)))
 			return (false);
 		move_player(data);
+		update_goal(data);
+		if (data->state == WON)
+			return (safe_free((void **)&data->ray), state_machine(data));
 		gameplay_events(data);
 		draw_floor_and_ceiling(data);
 		render_walls_mt(data);
@@ -32,6 +35,7 @@ bool	render_3d(t_data *data)
 		death(data);
 		apply_blur(data);
 		draw_minimap(data);
+		draw_goal(data);
 		aa_switch(data);
 		draw_tab_options(data);
 		safe_free((void **)&data->ray);

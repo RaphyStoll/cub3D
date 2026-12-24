@@ -39,7 +39,9 @@ typedef enum e_state_machine
 	GAME,
 	OPTION,
 	EXIT,
-	DEAD
+	DEAD,
+	SELECT,
+	WON
 }	t_state_machine;
 
 typedef struct s_sound_loop_args
@@ -593,6 +595,32 @@ typedef enum e_mode
 	MODE_HYBRID
 }	t_mode;
 
+typedef struct s_goal
+{
+	bool			active;
+	int				total;
+	int				found;
+	int				elapsed;
+	unsigned long	last_tick;
+	int				message_left;
+}	t_goal;
+
+typedef struct s_text
+{
+	int	x;
+	int	y;
+	int	scale;
+	int	color;
+}	t_text;
+
+typedef struct s_area
+{
+	int	x;
+	int	y;
+	int	width;
+	int	height;
+}	t_area;
+
 typedef struct s_data
 {
 	void			*mlx;
@@ -646,6 +674,10 @@ typedef struct s_data
 	bool			tab_options_enable;
 	bool			player_is_dead;
 	char			**cub_file;
+	char			**map_paths;
+	int				map_count;
+	int				map_index;
+	t_goal			goal;
 }	t_data;
 
 typedef struct s_path_req

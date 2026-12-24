@@ -1,30 +1,35 @@
 #!/usr/bin/env bash
 # Compile cub3D en WebAssembly dans build/web, avec Emscripten dans Docker.
-# Usage : web/build.sh [carte.cub]
+# Usage : web/build.sh [carte.cub ...] ; avec plusieurs cartes, le jeu propose un choix.
 set -euo pipefail
 
 racine="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$racine"
 
-carte="${1:-maps/good/dungeon.cub}"
+if [ $# -eq 0 ]; then
+  set -- maps/good/server_room.cub maps/good/dungeon.cub maps/good/creepy_hospital_double.cub
+fi
 image='emscripten/emsdk:4.0.10'
 sortie='build/web'
 
 if [ -z "${DANS_DOCKER:-}" ]; then
-  [ -f "$carte" ] || { echo "Carte introuvable : $carte" >&2; exit 1; }
+  for carte in "$@"; do
+    [ -f "$carte" ] || { echo "Carte introuvable : $carte" >&2; exit 1; }
+  done
   mkdir -p "$sortie" build/emcache
   exec docker run --rm -u "$(id -u):$(id -g)" -e DANS_DOCKER=1 -e EM_CACHE=/src/build/emcache \
-    -v "$racine:/src" -w /src "$image" web/build.sh "$carte"
+    -v "$racine:/src" -w /src "$image" web/build.sh "$@"
 fi
 
-# Seuls les fichiers que la carte cite sont embarques, plus ceux des menus et de la fin de partie.
-paquets=(--preload-file "$carte@/carte.cub")
+# Seuls les fichiers que les cartes citent sont embarques, plus ceux des menus et de la fin de partie.
+paquets=()
 while read -r fichier; do
   paquets+=(--preload-file "$fichier@/$fichier")
 done < <(
   {
-    tr -d '\r' < "$carte" | awk '$2 ~ /\.xpm$/ { sub(/^\.\//, "", $2); print $2 }'
-    printf '%s\n' assets/hospital/youaredead.xpm assets/ui/menu/*.xpm assets/ui/options/*.xpm
+    printf '%s\n' "$@"
+    cat "$@" | tr -d '\r' | awk '$2 ~ /\.xpm$/ { sub(/^\.\//, "", $2); print $2 }'
+    printf '%s\n' assets/hospital/youaredead.xpm assets/server_room/win.xpm assets/ui/menu/*.xpm assets/ui/options/*.xpm
   } | sort -u
 )
 
@@ -41,9 +46,10 @@ mapfile -t sources < <(
 )
 
 # main garde t_data (plus de 2 Mo) sur sa pile : meme taille que sous Linux.
+# Chaque ombre gardee pese 3,7 Mo : le cache natif, bien plus grand, remplirait un telephone.
 emcc "${sources[@]}" -o "$sortie/cub3d.mjs" \
   -O3 -flto -msimd128 -fno-signed-zeros -freciprocal-math -ffp-contract=fast \
-  -DSLEEP_EXIT=0 -DRENDER_THREADS=1 \
+  -DSLEEP_EXIT=0 -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=${CACHE_OMBRE:-16} \
   -Iweb/shim -Iincludes -Ilibs/libft/includes -Ilibs/audio -Ilibs/audio/dr_wave -Ilibs/audio/openal-soft/include \
   -lopenal \
   -sMODULARIZE -sEXPORT_ES6 -sEXPORT_NAME=createCub3D -sENVIRONMENT=web \
@@ -52,4 +58,5 @@ emcc "${sources[@]}" -o "$sortie/cub3d.mjs" \
   "${paquets[@]}"
 
 cp web/index.html "$sortie/"
+printf '%s\n' "$@" | sed 's/.*/"&"/' | paste -sd, | sed 's/.*/[&]/' > "$sortie/maps.json"
 ls -l "$sortie"

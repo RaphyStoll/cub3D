@@ -18,7 +18,7 @@
     const canvas = document.querySelector('canvas');
     const game = createCub3D({
       canvas,
-      arguments: ['/carte.cub'],
+      arguments: await (await fetch('./maps.json')).json(),
       onExit: (code) => { document.title = `fini ${code}`; },
     });
     window.game = await game;

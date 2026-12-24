@@ -117,6 +117,13 @@
 # define MENU_DESIGN_HEIGHT 1080
 # define MENU_GAP 40
 
+// une carte qui contient les deux a un but : tout ramasser, puis sortir
+# define GOAL_ITEM '8'
+# define GOAL_EXIT '9'
+# define GOAL_REACH 0.6
+# define GOAL_MESSAGE_MS 4000
+# define SELECT_ROWS 4
+
 # ifndef MOVE_SPEED
 #  define MOVE_SPEED 0.1
 # endif
@@ -147,7 +154,9 @@
 
 # define MAX_DOORS 50
 # define BLUR_LOOKUP_SIZE 65536
-# define BLUR_CACHE_SIZE 65536
+# ifndef BLUR_CACHE_SIZE
+#  define BLUR_CACHE_SIZE 65536
+# endif
 # define BLUR_CACHE 1
 
 # define MINIMAP_SCALE 15
