@@ -47,6 +47,8 @@ void	leave_game(t_data *data)
 {
 	if (data->map_count > 1)
 	{
+		sound_stop_menu(data);
+		data->menu.sounds_loaded = false;
 		data->state = SELECT;
 		state_machine(data);
 	}
@@ -54,7 +56,7 @@ void	leave_game(t_data *data)
 		exit_handler(data);
 }
 
-/* "maps/good/server_room.cub" becomes "SERVER ROOM". */
+/* "maps/good/server_room.cub" becomes "Server Room". */
 void	map_name(const char *path, char *name, int size)
 {
 	const char	*start;
@@ -68,9 +70,10 @@ void	map_name(const char *path, char *name, int size)
 	i = 0;
 	while (start[i] && start[i] != '.' && i < size - 1)
 	{
+		name[i] = start[i];
 		if (start[i] == '_')
 			name[i] = ' ';
-		else
+		else if (i == 0 || start[i - 1] == '_')
 			name[i] = ft_toupper(start[i]);
 		i++;
 	}

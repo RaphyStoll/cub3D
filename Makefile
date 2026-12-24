@@ -153,6 +153,7 @@ SRCFILES = 00_init/main.c \
 		   utils/pixel_utils.c \
 		   utils/draw_shapes.c \
 		   utils/draw_text.c \
+		   utils/draw_menu_text.c \
 		   utils/get_alpha.c \
 		   utils/print_map_debug.c  \
 		   utils/check_color_validity.c \
