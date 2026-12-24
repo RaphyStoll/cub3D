@@ -41,6 +41,12 @@ int	web_gettimeofday(struct timeval *restrict tv, void *restrict zone)
 	return (0);
 }
 
+bool	web_is_paused(void)
+{
+	return (g_paused_at != 0);
+}
+
+/* The loop goes on and skips its frames: paused by Emscripten, it can end the program. */
 EMSCRIPTEN_KEEPALIVE void	web_pause(int paused)
 {
 	if (!web_is_looping() || !!paused == !!g_paused_at)
@@ -49,13 +55,11 @@ EMSCRIPTEN_KEEPALIVE void	web_pause(int paused)
 	{
 		web_release_keys();
 		g_paused_at = real_time();
-		emscripten_pause_main_loop();
 	}
 	else
 	{
 		restart_clock(real_time());
 		g_paused_at = 0;
-		emscripten_resume_main_loop();
 	}
 }
 

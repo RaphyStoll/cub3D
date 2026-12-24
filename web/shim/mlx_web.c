@@ -58,6 +58,8 @@ static void	present(void)
 
 static void	tick(void)
 {
+	if (web_is_paused())
+		return ;
 	if (g_web.on_loop)
 		g_web.on_loop(g_web.loop_param);
 	present();
@@ -86,7 +88,7 @@ static void	remember_key(int keysym, bool pressed)
 
 EMSCRIPTEN_KEEPALIVE void	web_key(int keysym, int pressed)
 {
-	if (!g_web.looping)
+	if (!g_web.looping || web_is_paused())
 		return ;
 	remember_key(keysym, pressed);
 	if (pressed && g_web.on_press)

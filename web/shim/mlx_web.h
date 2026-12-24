@@ -12,6 +12,7 @@ typedef struct s_web_img
 }	t_web_img;
 
 bool	web_is_looping(void);
+bool	web_is_paused(void);
 void	web_key(int keysym, int pressed);
 void	web_release_keys(void);
 
