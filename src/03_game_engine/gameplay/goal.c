@@ -47,6 +47,9 @@ void	update_goal(t_data *data)
 	{
 		goal->found++;
 		goal->message_left = GOAL_MESSAGE_MS;
+		sound_play_one_shot(data, (t_sound_one_shot_args){
+			.buffer_id = data->sounds.menu_select_game,
+			.volume = VOLUME_PICKUP});
 		if (goal->found == goal->total)
 			show_sprites(data, GOAL_EXIT, 1);
 	}

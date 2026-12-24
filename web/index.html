@@ -13,7 +13,7 @@
     const CODES = {
       ArrowLeft: 'left', ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down',
       Escape: 'escape', Tab: 'tab', Enter: 'enter', Space: 'space', ShiftLeft: 'sprint',
-      KeyW: 'forward', KeyA: 'strafeLeft', KeyS: 'back', KeyD: 'strafeRight', KeyE: 'door', KeyM: 'map',
+      KeyW: 'forward', KeyA: 'strafeLeft', KeyS: 'back', KeyD: 'strafeRight', KeyE: 'door', KeyM: 'map', KeyK: 'smooth', KeyL: 'smoothing',
     };
     const canvas = document.querySelector('canvas');
     const game = await startCub3D({
@@ -22,8 +22,10 @@
       onAbort: (reason) => { document.title = `erreur ${reason}`; },
     });
     window.game = game;
+    let isLoud = false;
     for (const type of ['keydown', 'keyup'])
       addEventListener(type, (event) => {
+        if (event.code === 'KeyN' && type === 'keydown') game.sound(isLoud = !isLoud);
         const name = CODES[event.code];
         if (!name) return;
         event.preventDefault();

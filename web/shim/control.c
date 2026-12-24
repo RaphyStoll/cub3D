@@ -61,6 +61,7 @@ EMSCRIPTEN_KEEPALIVE void	web_pause(int paused)
 		restart_clock(real_time());
 		g_paused_at = 0;
 	}
+	web_update_sound();
 }
 
 /* The frames follow the clock too: the whole game slows down, not only its timers. */
@@ -85,5 +86,6 @@ EMSCRIPTEN_KEEPALIVE void	web_stop(void)
 {
 	if (web_is_looping())
 		emscripten_cancel_main_loop();
+	web_close_sound();
 	emscripten_force_exit(0);
 }

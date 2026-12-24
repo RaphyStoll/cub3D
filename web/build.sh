@@ -30,6 +30,7 @@ done < <(
   {
     printf '%s\n' "$@"
     cat "$@" | tr -d '\r' | awk '$2 ~ /\.xpm$/ { sub(/^\.\//, "", $2); print $2 }'
+    cat "$@" | tr -d '\r' | awk '$1 == "A" { sub(/^\.\//, "", $2); print $2 }' | while read -r sons; do find "$sons" -name '*.wav'; done
     printf '%s\n' assets/hospital/youaredead.xpm assets/server_room/win.xpm assets/server_room/waited.xpm assets/ui/menu/*.xpm assets/ui/options/*.xpm
   } | sort -u
 )
@@ -50,12 +51,12 @@ mapfile -t sources < <(
 # Chaque ombre gardee pese 3,7 Mo : le cache natif, bien plus grand, remplirait un telephone.
 emcc "${sources[@]}" -o "$sortie/cub3d.mjs" \
   -O3 -flto -msimd128 -fno-signed-zeros -freciprocal-math -ffp-contract=fast \
-  -Dgettimeofday=web_gettimeofday -DSLEEP_EXIT=0 -DWAIT_SLEEP_US=0 ${ATTENTE_MS:+-DWAIT_END_MS=$ATTENTE_MS} -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=16 \
+  -Dgettimeofday=web_gettimeofday -DalcDestroyContext=web_destroy_context -DalListenerf=web_listenerf -DSLEEP_EXIT=0 -DWAIT_SLEEP_US=0 ${ATTENTE_MS:+-DWAIT_END_MS=$ATTENTE_MS} -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=16 \
   -Iweb/shim -Iincludes -Ilibs/libft/includes -Ilibs/audio -Ilibs/audio/dr_wave -Ilibs/audio/openal-soft/include \
   -lopenal \
   -sMODULARIZE -sEXPORT_ES6 -sEXPORT_NAME=createCub3D -sENVIRONMENT=web \
   -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=8MB -sEXIT_RUNTIME -sDYNAMIC_EXECUTION=0 \
-  -sEXPORTED_FUNCTIONS=_main,_web_key,_web_pause,_web_speed,_web_stop -sINCOMING_MODULE_JS_API=canvas,arguments,locateFile,onExit,onAbort,print,printErr,setStatus \
+  -sEXPORTED_FUNCTIONS=_main,_web_key,_web_pause,_web_sound,_web_speed,_web_stop -sINCOMING_MODULE_JS_API=canvas,arguments,locateFile,onExit,onAbort,print,printErr,setStatus \
   "${paquets[@]}"
 
 cp web/index.html web/player.mjs "$sortie/"

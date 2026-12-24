@@ -15,6 +15,7 @@
 #include <stdlib.h>
 
 static int	find_free_source_slot(t_audio_system *audio);
+static int	recycle_finished_source(t_audio_system *audio);
 static bool	create_openal_source(t_sound_source *source);
 static void	configure_source_properties(t_sound_source *source, bool is_3d);
 static void	setup_source_defaults(t_sound_source *source, int buffer_index);
@@ -64,8 +65,27 @@ static int	find_free_source_slot(t_audio_system *audio)
 	while (slot < audio->source_count && audio->sources[slot].in_use)
 		slot++;
 	if (slot >= audio->max_sources)
-		return (-1);
+		return (recycle_finished_source(audio));
 	return (slot);
+}
+
+/* A one shot sound keeps its slot once played: reuse it when none is left. */
+static int	recycle_finished_source(t_audio_system *audio)
+{
+	ALint	state;
+	int		slot;
+
+	slot = -1;
+	while (++slot < audio->source_count)
+	{
+		alGetSourcei(audio->sources[slot].source_id, AL_SOURCE_STATE, &state);
+		if (state == AL_STOPPED && !audio->sources[slot].looping)
+		{
+			alDeleteSources(1, &audio->sources[slot].source_id);
+			return (slot);
+		}
+	}
+	return (-1);
 }
 
 static bool	create_openal_source(t_sound_source *source)

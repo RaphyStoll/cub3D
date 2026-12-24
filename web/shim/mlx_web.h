@@ -15,5 +15,7 @@ bool	web_is_looping(void);
 bool	web_is_paused(void);
 void	web_key(int keysym, int pressed);
 void	web_release_keys(void);
+void	web_update_sound(void);
+void	web_close_sound(void);
 
 #endif

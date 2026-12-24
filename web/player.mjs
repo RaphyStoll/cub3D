@@ -4,7 +4,7 @@ import createCub3D from './cub3d.mjs';
 export const KEYS = {
   left: 65361, up: 65362, right: 65363, down: 65364,
   escape: 65307, tab: 65289, enter: 65293, space: 32, sprint: 65505,
-  forward: 119, strafeLeft: 97, back: 115, strafeRight: 100, door: 101, map: 109,
+  forward: 119, strafeLeft: 97, back: 115, strafeRight: 100, door: 101, map: 109, smooth: 107, smoothing: 108,
 };
 
 /** Emscripten throws this to unwind the stack when the game exits. */
@@ -61,6 +61,8 @@ export async function startCub3D({ canvas, maps, onEnd, onSecretEnd, onAbort, lo
     resume: () => unlessEnded(() => game._web_pause(0)),
     /** From 1 to 100 percent of the normal speed. */
     speed: (percent) => unlessEnded(() => game._web_speed(percent)),
+    /** The game starts silent: the page turns the sound on when the player asks for it. */
+    sound: (on) => unlessEnded(() => game._web_sound(on ? 1 : 0)),
     stop: () => unlessEnded(() => game._web_stop()),
   };
 }

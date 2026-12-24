@@ -58,6 +58,7 @@ static void	present(void)
 
 static void	tick(void)
 {
+	web_update_sound();
 	if (web_is_paused())
 		return ;
 	if (g_web.on_loop)
