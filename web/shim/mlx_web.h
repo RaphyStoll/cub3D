@@ -11,4 +11,8 @@ typedef struct s_web_img
 	uint32_t	*pixels;
 }	t_web_img;
 
+bool	web_is_looping(void);
+void	web_key(int keysym, int pressed);
+void	web_release_keys(void);
+
 #endif

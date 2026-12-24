@@ -7,6 +7,7 @@
 
 #define KEY_PRESS 2
 #define KEY_RELEASE 3
+#define MAX_HELD 16
 
 /* Handlers are called with their real signature: WebAssembly traps on any other. */
 typedef int	(*t_key_handler)(int, void *);
@@ -25,6 +26,7 @@ static struct
 	void			*release_param;
 	t_loop_handler	on_loop;
 	void			*loop_param;
+	int				held[MAX_HELD];
 }	g_web;
 
 EM_JS(void, js_open, (int width, int height), {
@@ -61,14 +63,46 @@ static void	tick(void)
 	present();
 }
 
+bool	web_is_looping(void)
+{
+	return (g_web.looping);
+}
+
+static void	remember_key(int keysym, bool pressed)
+{
+	for (int i = 0; i < MAX_HELD; i++)
+	{
+		if (g_web.held[i] == keysym)
+			g_web.held[i] = 0;
+	}
+	for (int i = 0; pressed && i < MAX_HELD; i++)
+	{
+		if (g_web.held[i])
+			continue ;
+		g_web.held[i] = keysym;
+		return ;
+	}
+}
+
 EMSCRIPTEN_KEEPALIVE void	web_key(int keysym, int pressed)
 {
 	if (!g_web.looping)
 		return ;
+	remember_key(keysym, pressed);
 	if (pressed && g_web.on_press)
 		g_web.on_press(keysym, g_web.press_param);
 	else if (!pressed && g_web.on_release)
 		g_web.on_release(keysym, g_web.release_param);
+}
+
+/* A key let go outside the page would otherwise stay down in the game. */
+void	web_release_keys(void)
+{
+	for (int i = 0; i < MAX_HELD; i++)
+	{
+		if (g_web.held[i])
+			web_key(g_web.held[i], 0);
+	}
 }
 
 /* The game frees this handle itself after mlx_destroy_display. */

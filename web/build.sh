@@ -49,14 +49,14 @@ mapfile -t sources < <(
 # Chaque ombre gardee pese 3,7 Mo : le cache natif, bien plus grand, remplirait un telephone.
 emcc "${sources[@]}" -o "$sortie/cub3d.mjs" \
   -O3 -flto -msimd128 -fno-signed-zeros -freciprocal-math -ffp-contract=fast \
-  -DSLEEP_EXIT=0 -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=16 \
+  -Dgettimeofday=web_gettimeofday -DSLEEP_EXIT=0 -DRENDER_THREADS=1 -DBLUR_CACHE_SIZE=16 \
   -Iweb/shim -Iincludes -Ilibs/libft/includes -Ilibs/audio -Ilibs/audio/dr_wave -Ilibs/audio/openal-soft/include \
   -lopenal \
   -sMODULARIZE -sEXPORT_ES6 -sEXPORT_NAME=createCub3D -sENVIRONMENT=web \
   -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=8MB -sEXIT_RUNTIME -sDYNAMIC_EXECUTION=0 \
-  -sEXPORTED_FUNCTIONS=_main,_web_key -sINCOMING_MODULE_JS_API=canvas,arguments,locateFile,onExit,onAbort,print,printErr,setStatus \
+  -sEXPORTED_FUNCTIONS=_main,_web_key,_web_pause,_web_stop -sINCOMING_MODULE_JS_API=canvas,arguments,locateFile,onExit,onAbort,print,printErr,setStatus \
   "${paquets[@]}"
 
-cp web/index.html "$sortie/"
+cp web/index.html web/player.mjs "$sortie/"
 printf '%s\n' "$@" | sed 's/.*/"&"/' | paste -sd, | sed 's/.*/[&]/' > "$sortie/maps.json"
 ls -l "$sortie"

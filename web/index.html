@@ -8,32 +8,29 @@
   </style>
   <canvas id="ecran" tabindex="0" aria-label="cub3D"></canvas>
   <script type="module">
-    import createCub3D from './cub3d.mjs';
+    import { startCub3D } from './player.mjs';
 
-    const KEYSYMS = {
-      ArrowLeft: 65361, ArrowUp: 65362, ArrowRight: 65363, ArrowDown: 65364,
-      Escape: 65307, Tab: 65289, Enter: 65293, Space: 32, ShiftLeft: 65505,
-      KeyW: 119, KeyA: 97, KeyS: 115, KeyD: 100, KeyE: 101, KeyM: 109,
+    const CODES = {
+      ArrowLeft: 'left', ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down',
+      Escape: 'escape', Tab: 'tab', Enter: 'enter', Space: 'space', ShiftLeft: 'sprint',
+      KeyW: 'forward', KeyA: 'strafeLeft', KeyS: 'back', KeyD: 'strafeRight', KeyE: 'door', KeyM: 'map',
     };
     const canvas = document.querySelector('canvas');
-    const game = createCub3D({
+    const game = await startCub3D({
       canvas,
-      arguments: await (await fetch('./maps.json')).json(),
-      onExit: (code) => { document.title = `fini ${code}`; },
+      onEnd: () => { document.title = 'fini'; },
+      onAbort: (reason) => { document.title = `erreur ${reason}`; },
     });
-    window.game = await game;
+    window.game = game;
     for (const type of ['keydown', 'keyup'])
       addEventListener(type, (event) => {
-        const keysym = KEYSYMS[event.code];
-        if (!keysym || event.repeat) return;
+        const name = CODES[event.code];
+        if (!name) return;
         event.preventDefault();
-        try {
-          window.game._web_key(keysym, type === 'keydown' ? 1 : 0);
-        } catch (error) {
-          // Emscripten throws this to unwind the stack when the game exits.
-          if (error?.name !== 'ExitStatus') throw error;
-        }
+        if (!event.repeat) game.key(name, type === 'keydown');
       });
+    addEventListener('blur', game.pause);
+    addEventListener('focus', game.resume);
     canvas.focus();
   </script>
 </html>

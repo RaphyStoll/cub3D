@@ -1,0 +1,49 @@
+import createCub3D from './cub3d.mjs';
+
+/** What the game understands, as X11 names its keys. */
+export const KEYS = {
+  left: 65361, up: 65362, right: 65363, down: 65364,
+  escape: 65307, tab: 65289, enter: 65293, space: 32, sprint: 65505,
+  forward: 119, strafeLeft: 97, back: 115, strafeRight: 100, door: 101, map: 109,
+};
+
+/** Emscripten throws this to unwind the stack when the game exits. */
+const quietly = (call) => {
+  try {
+    call();
+  } catch (error) {
+    if (error?.name !== 'ExitStatus') throw error;
+  }
+};
+
+/**
+ * Loads the game on a canvas and starts it. The page decides which of its keys go to the game.
+ * `onEnd` runs once, whether the player quits or the page calls `stop`.
+ */
+export async function startCub3D({ canvas, maps, onEnd, onAbort }) {
+  let ended = false;
+  const game = await createCub3D({
+    canvas,
+    arguments: maps ?? (await (await fetch(new URL('./maps.json', import.meta.url))).json()),
+    locateFile: (file) => new URL(file, import.meta.url).href,
+    onExit: () => {
+      if (ended) return;
+      ended = true;
+      onEnd?.();
+    },
+    onAbort: (reason) => {
+      ended = true;
+      onAbort?.(reason);
+    },
+  });
+  const unlessEnded = (call) => {
+    if (!ended) quietly(call);
+  };
+
+  return {
+    key: (name, isDown) => unlessEnded(() => game._web_key(KEYS[name], isDown ? 1 : 0)),
+    pause: () => unlessEnded(() => game._web_pause(1)),
+    resume: () => unlessEnded(() => game._web_pause(0)),
+    stop: () => unlessEnded(() => game._web_stop()),
+  };
+}
