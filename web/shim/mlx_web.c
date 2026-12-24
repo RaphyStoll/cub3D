@@ -7,10 +7,12 @@
 
 #define KEY_PRESS 2
 #define KEY_RELEASE 3
+#define MOUSE_MOVE 6
 #define MAX_HELD 16
 
 /* Handlers are called with their real signature: WebAssembly traps on any other. */
 typedef int	(*t_key_handler)(int, void *);
+typedef int	(*t_mouse_handler)(int, int, void *);
 typedef int	(*t_loop_handler)(void *);
 
 static struct
@@ -24,6 +26,8 @@ static struct
 	void			*press_param;
 	t_key_handler	on_release;
 	void			*release_param;
+	t_mouse_handler	on_move;
+	void			*move_param;
 	t_loop_handler	on_loop;
 	void			*loop_param;
 	int				held[MAX_HELD];
@@ -96,6 +100,14 @@ EMSCRIPTEN_KEEPALIVE void	web_key(int keysym, int pressed)
 		g_web.on_press(keysym, g_web.press_param);
 	else if (!pressed && g_web.on_release)
 		g_web.on_release(keysym, g_web.release_param);
+}
+
+/* The page holds the pointer: it gives distances, and the game expects a place on the screen. */
+EMSCRIPTEN_KEEPALIVE void	web_look(int distance)
+{
+	if (g_web.looping && !web_is_paused() && g_web.on_move)
+		g_web.on_move(g_web.width / 2 + distance, g_web.height / 2,
+			g_web.move_param);
 }
 
 /* A key let go outside the page would otherwise stay down in the game. */
@@ -201,6 +213,11 @@ int	mlx_hook(void *win, int event, int mask, int (*f)(), void *param)
 	{
 		g_web.on_release = (t_key_handler)f;
 		g_web.release_param = param;
+	}
+	else if (event == MOUSE_MOVE)
+	{
+		g_web.on_move = (t_mouse_handler)f;
+		g_web.move_param = param;
 	}
 	return (0);
 }

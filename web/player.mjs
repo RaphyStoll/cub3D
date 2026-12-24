@@ -57,6 +57,8 @@ export async function startCub3D({ canvas, maps, onEnd, onSecretEnd, onAbort, lo
 
   return {
     key: (name, isDown) => unlessEnded(() => game._web_key(KEYS[name], isDown ? 1 : 0)),
+    /** Turns the view, by a distance of the mouse in pixels: positive to the right. */
+    look: (distance) => unlessEnded(() => game._web_look(Math.round(distance))),
     pause: () => unlessEnded(() => game._web_pause(1)),
     resume: () => unlessEnded(() => game._web_pause(0)),
     /** From 1 to 100 percent of the normal speed. */

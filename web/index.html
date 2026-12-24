@@ -22,6 +22,8 @@
       onAbort: (reason) => { document.title = `erreur ${reason}`; },
     });
     window.game = game;
+    canvas.addEventListener('click', () => canvas.requestPointerLock());
+    canvas.addEventListener('mousemove', (event) => { if (document.pointerLockElement) game.look(event.movementX); });
     let isLoud = false;
     for (const type of ['keydown', 'keyup'])
       addEventListener(type, (event) => {

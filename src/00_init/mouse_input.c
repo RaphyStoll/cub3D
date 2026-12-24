@@ -22,7 +22,7 @@ int	handle_mouse_move(int x, int y, void *param)
 
 	(void)y;
 	data = (t_data *)param;
-	if (!data || !data->win)
+	if (!data || !data->win || data->state != GAME || data->death.isdead)
 		return (0);
 	cx = WIN_WIDTH / 2;
 	cy = WIN_HEIGHT / 2;

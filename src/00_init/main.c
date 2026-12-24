@@ -30,6 +30,9 @@ int	main(int argc, char **argv)
 			1);
 	init_goal(&data);
 	mlx_hook(data.win, 17, 0, exit_handler, &data);
+#ifdef __EMSCRIPTEN__
+	mlx_hook(data.win, 6, 1L << 6, handle_mouse_move, &data);
+#endif
 	// mlx_hook(data.win, 6, 1L << 6, handle_mouse_move, &data);
 	// mlx_mouse_hook(data.win, handle_mouse_button, &data);
 	// mouse_hide(data.mlx, data.win);
