@@ -16,16 +16,19 @@ const quietly = (call) => {
   }
 };
 
+const nextToThisFile = (file) => new URL(file, import.meta.url).href;
+
 /**
  * Loads the game on a canvas and starts it. The page decides which of its keys go to the game.
+ * `locate` gives the address of a file of the build, for a page that renames them.
  * `onEnd` runs once, whether the player quits or the page calls `stop`.
  */
-export async function startCub3D({ canvas, maps, onEnd, onAbort }) {
+export async function startCub3D({ canvas, maps, onEnd, onAbort, locate = nextToThisFile }) {
   let ended = false;
   const game = await createCub3D({
     canvas,
-    arguments: maps ?? (await (await fetch(new URL('./maps.json', import.meta.url))).json()),
-    locateFile: (file) => new URL(file, import.meta.url).href,
+    arguments: maps ?? (await (await fetch(locate('maps.json'))).json()),
+    locateFile: (file) => locate(file),
     onExit: () => {
       if (ended) return;
       ended = true;
@@ -44,6 +47,8 @@ export async function startCub3D({ canvas, maps, onEnd, onAbort }) {
     key: (name, isDown) => unlessEnded(() => game._web_key(KEYS[name], isDown ? 1 : 0)),
     pause: () => unlessEnded(() => game._web_pause(1)),
     resume: () => unlessEnded(() => game._web_pause(0)),
+    /** From 1 to 100 percent of the normal speed. */
+    speed: (percent) => unlessEnded(() => game._web_speed(percent)),
     stop: () => unlessEnded(() => game._web_stop()),
   };
 }

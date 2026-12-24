@@ -4,7 +4,9 @@
 #include "mlx_web.h"
 
 static int64_t	g_paused_at;
-static int64_t	g_time_away;
+static int64_t	g_real_start;
+static int64_t	g_game_start;
+static int		g_speed = 100;
 
 static int64_t	real_time(void)
 {
@@ -14,10 +16,24 @@ static int64_t	real_time(void)
 	return (now.tv_sec * 1000000LL + now.tv_nsec / 1000);
 }
 
-/* build.sh renames gettimeofday to this: the game's clock stops during a pause. */
+static int64_t	game_time(void)
+{
+	const int64_t	now = g_paused_at ? g_paused_at : real_time();
+
+	return (g_game_start + (now - g_real_start) * g_speed / 100);
+}
+
+/* From here on, the game's clock runs on from where it was. */
+static void	restart_clock(int64_t real_now)
+{
+	g_game_start = game_time();
+	g_real_start = real_now;
+}
+
+/* build.sh renames gettimeofday to this: the clock stops with the game, and slows with it. */
 int	web_gettimeofday(struct timeval *restrict tv, void *restrict zone)
 {
-	const int64_t	now = (g_paused_at ? g_paused_at : real_time()) - g_time_away;
+	const int64_t	now = game_time();
 
 	(void)zone;
 	tv->tv_sec = now / 1000000;
@@ -37,10 +53,19 @@ EMSCRIPTEN_KEEPALIVE void	web_pause(int paused)
 	}
 	else
 	{
-		g_time_away += real_time() - g_paused_at;
+		restart_clock(real_time());
 		g_paused_at = 0;
 		emscripten_resume_main_loop();
 	}
+}
+
+/* The frames follow the clock too: the whole game slows down, not only its timers. */
+EMSCRIPTEN_KEEPALIVE void	web_speed(int percent)
+{
+	if (percent <= 0 || percent > 100)
+		return ;
+	restart_clock(g_paused_at ? g_paused_at : real_time());
+	g_speed = percent;
 }
 
 EMSCRIPTEN_KEEPALIVE void	web_stop(void)

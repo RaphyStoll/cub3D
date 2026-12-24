@@ -34,7 +34,7 @@ int	handle_key_end(const int keycode, t_data *data)
 {
 	if (keycode == KEY_ESC)
 		leave_game(data);
-	else if (keycode == KEY_ENTER)
+	else if (keycode == KEY_ENTER || keycode == KEY_E)
 		replay_map(data);
 	return (0);
 }
