@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <title>cub3D</title>
+  <style>
+    body { margin: 0; background: #111; }
+    canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+  </style>
+  <canvas id="ecran" tabindex="0" aria-label="cub3D"></canvas>
+  <script type="module">
+    import createCub3D from './cub3d.mjs';
+
+    const KEYSYMS = {
+      ArrowLeft: 65361, ArrowUp: 65362, ArrowRight: 65363, ArrowDown: 65364,
+      Escape: 65307, Tab: 65289, Enter: 65293, Space: 32, ShiftLeft: 65505,
+      KeyW: 119, KeyA: 97, KeyS: 115, KeyD: 100, KeyE: 101, KeyM: 109,
+    };
+    const canvas = document.querySelector('canvas');
+    const game = createCub3D({
+      canvas,
+      arguments: ['/carte.cub'],
+      onExit: (code) => { document.title = `fini ${code}`; },
+    });
+    window.game = await game;
+    for (const type of ['keydown', 'keyup'])
+      addEventListener(type, (event) => {
+        const keysym = KEYSYMS[event.code];
+        if (!keysym || event.repeat) return;
+        event.preventDefault();
+        try {
+          window.game._web_key(keysym, type === 'keydown' ? 1 : 0);
+        } catch (error) {
+          // Emscripten throws this to unwind the stack when the game exits.
+          if (error?.name !== 'ExitStatus') throw error;
+        }
+      });
+    canvas.focus();
+  </script>
+</html>
