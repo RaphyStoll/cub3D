@@ -54,7 +54,7 @@ emcc "${sources[@]}" -o "$sortie/cub3d.mjs" \
   -lopenal \
   -sMODULARIZE -sEXPORT_ES6 -sEXPORT_NAME=createCub3D -sENVIRONMENT=web \
   -sALLOW_MEMORY_GROWTH -sSTACK_SIZE=8MB -sEXIT_RUNTIME -sDYNAMIC_EXECUTION=0 \
-  -sEXPORTED_FUNCTIONS=_main,_web_key,_web_pause,_web_speed,_web_stop -sINCOMING_MODULE_JS_API=canvas,arguments,locateFile,onExit,onAbort,print,printErr,setStatus \
+  -sEXPORTED_FUNCTIONS=_main,_web_key,_web_pause,_web_speed,_web_stop -sINCOMING_MODULE_JS_API=getPreloadedPackage,canvas,arguments,locateFile,onExit,onAbort,print,printErr,setStatus \
   "${paquets[@]}"
 
 cp web/index.html web/player.mjs "$sortie/"

@@ -18,6 +18,13 @@ const quietly = (call) => {
 
 const nextToThisFile = (file) => new URL(file, import.meta.url).href;
 
+const download = async (address) => {
+  const response = await fetch(address);
+
+  if (!response.ok) throw new Error(`${address}: ${response.status}`);
+  return response;
+};
+
 /**
  * Loads the game on a canvas and starts it. The page decides which of its keys go to the game.
  * `locate` gives the address of a file of the build, for a page that renames them.
@@ -25,9 +32,12 @@ const nextToThisFile = (file) => new URL(file, import.meta.url).href;
  */
 export async function startCub3D({ canvas, maps, onEnd, onAbort, locate = nextToThisFile }) {
   let ended = false;
+  // Left to fetch its files itself, Emscripten waits for ever when that fails.
+  const files = await (await download(locate('cub3d.data'))).arrayBuffer();
   const game = await createCub3D({
     canvas,
-    arguments: maps ?? (await (await fetch(locate('maps.json'))).json()),
+    arguments: maps ?? (await (await download(locate('maps.json'))).json()),
+    getPreloadedPackage: () => files,
     locateFile: (file) => locate(file),
     onExit: () => {
       if (ended) return;
