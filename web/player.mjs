@@ -28,15 +28,17 @@ const download = async (address) => {
 /**
  * Loads the game on a canvas and starts it. The page decides which of its keys go to the game.
  * `locate` gives the address of a file of the build, for a page that renames them.
+ * `onWin` runs each time the player collects everything and reaches the way out of a map.
  * `onSecretEnd` runs each time the player reaches the hidden ending.
  * `onEnd` runs once, whether the player quits or the page calls `stop`.
  */
-export async function startCub3D({ canvas, maps, onEnd, onSecretEnd, onAbort, locate = nextToThisFile }) {
+export async function startCub3D({ canvas, maps, onEnd, onWin, onSecretEnd, onAbort, locate = nextToThisFile }) {
   let ended = false;
   // Left to fetch its files itself, Emscripten waits for ever when that fails.
   const files = await (await download(locate('cub3d.data'))).arrayBuffer();
   const options = {
     canvas,
+    onWin,
     onSecretEnd,
     arguments: maps ?? (await (await download(locate('maps.json'))).json()),
     getPreloadedPackage: () => files,
