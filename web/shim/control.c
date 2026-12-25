@@ -82,6 +82,15 @@ void	web_secret_end(void)
 	js_secret_end();
 }
 
+EM_JS(void, js_won, (void), {
+	Module.onWin?.();
+});
+
+void	web_won(void)
+{
+	js_won();
+}
+
 EMSCRIPTEN_KEEPALIVE void	web_stop(void)
 {
 	if (web_is_looping())

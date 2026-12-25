@@ -12,6 +12,16 @@
 
 #include "cub3d.h"
 
+#ifdef __EMSCRIPTEN__
+
+void		web_won(void);
+#else
+
+static void	web_won(void)
+{
+}
+#endif
+
 static void	draw_time(t_data *data, int unit);
 
 /* A picture that fills the window, above what can be done next. */
@@ -67,5 +77,8 @@ static void	draw_time(t_data *data, int unit)
 
 bool	prosses_won(t_data *data)
 {
-	return (show_end_screen(data, "assets/server_room/win.xpm"));
+	if (!show_end_screen(data, "assets/server_room/win.xpm"))
+		return (false);
+	web_won();
+	return (true);
 }
